@@ -4,7 +4,7 @@ import numpy as np, pandas as pd, pytest
 import open_pcm as P
 from open_pcm.zonal import aggregate, zone_map
 
-CASE=os.path.join(os.path.dirname(__file__),'..','examples','synthetic_4node')
+CASE=os.path.join(os.path.dirname(__file__),'..','open_pcm','examples','synthetic_4node')
 HOURS=range(3)
 
 def write_case(path, nodes, gens, branches, cfg, load=1.0):

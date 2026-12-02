@@ -5,7 +5,7 @@ import open_pcm as P
 from open_pcm.lp import LP, check_status, reported_figure
 from open_pcm.model import terminal_storage
 
-CASE=os.path.join(os.path.dirname(__file__),'..','examples','synthetic_4node')
+CASE=os.path.join(os.path.dirname(__file__),'..','open_pcm','examples','synthetic_4node')
 QUIET=lambda s: None
 
 def write_case(path, nodes, gens, storage, load=1.0):

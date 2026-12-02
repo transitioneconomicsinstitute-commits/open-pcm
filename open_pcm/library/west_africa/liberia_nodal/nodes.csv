@@ -1,0 +1,12 @@
+node,name,peak_MW,zone,load_profile,bus_id
+1,B1,6.263,B1,load_B1,B1
+2,B2,3.758,B2,load_B2,B2
+3,B3,8.768,B3,load_B3,B3
+4,B4,23.799,B4,load_B4,B4
+5,B5,2.505,B5,load_B5,B5
+6,B6,0.501,B6,load_B6,B6
+7,B7,5.01,B7,load_B7,B7
+8,B8,6.263,B8,load_B8,B8
+9,B9,10.021,B9,load_B9,B9
+10,B10,15.031,B10,load_B10,B10
+11,B11,2.505,B11,load_B11,B11

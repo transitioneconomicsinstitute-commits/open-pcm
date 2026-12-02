@@ -1,0 +1,11 @@
+{
+ "title": "Europe zonal (ENTSO-E, 2019)",
+ "region": "Europe",
+ "description": "90 bidding-zone and TYNDP nodes, 2019 load and weather, NTC borders. Observed 2019 day-ahead prices are included for comparison.",
+ "source": "TEI europe-validation inputs_zonal",
+ "base_year": 2019,
+ "voll_usd_mwh": 3000,
+ "ref_node": 6,
+ "demand_growth": 0.0,
+ "mode": "zonal"
+}

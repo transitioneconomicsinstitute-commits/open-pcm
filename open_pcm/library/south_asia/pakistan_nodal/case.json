@@ -1,0 +1,15 @@
+{
+ "title": "Pakistan nodal",
+ "region": "South Asia",
+ "description": "Pakistan NTDC and K-Electric grid, 881 buses, DISCO load shapes, CPPA-G fleet.",
+ "source": "TEI open-pcm-pakistan",
+ "base_year": 2025,
+ "discount_rate": 0.1,
+ "voll_usd_mwh": 1500.0,
+ "ref_node": 1,
+ "demand_growth": 0.0412,
+ "converted_for_year": 2027,
+ "uc_min_up_h": 4.0,
+ "uc_min_down_h": 4.0,
+ "unit_commitment": false
+}
