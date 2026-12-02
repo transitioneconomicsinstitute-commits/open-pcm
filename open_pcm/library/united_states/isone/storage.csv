@@ -1,0 +1,164 @@
+name,node,mw,mwh,efficiency,initial_mwh,vom
+Rocky River (CT) 1,93,2.0,20.0,0.78,0,0.0
+Rocky River (CT) 2,93,2.0,20.0,0.78,0,0.0
+Rocky River (CT) 3,93,25.4,254.0,0.78,0,0.0
+Northfield Mountain 1,22,292.0,2920.0,0.78,0,0.0
+Northfield Mountain 2,22,292.0,2920.0,0.78,0,0.0
+Northfield Mountain 3,22,292.0,2920.0,0.78,0,0.0
+Northfield Mountain 4,22,292.0,2920.0,0.78,0,0.0
+Bonny Eagle BES1,3,8.0,16.0,0.85,0,0.5
+William F Wyman Hybrid BESS,3,16.2,32.4,0.85,0,0.5
+Nantucket Hybrid 20,26,6.0,12.0,0.85,0,0.5
+Cleary Flood Hybrid BS1,19,2.9,5.8,0.85,0,0.5
+Bear Swamp GEN1,22,333.0,3330.0,0.78,0,0.0
+Bear Swamp GEN2,22,333.0,3330.0,0.78,0,0.0
+Rumford Falls Hydro Facility BES1,9,8.0,16.0,0.85,0,0.5
+Great Lakes Hydro America - ME BES1,10,9.4,18.8,0.85,0,0.5
+Great Lakes Hydro America - ME BES2,10,9.4,18.8,0.85,0,0.5
+Berlin Gorham BESS1,34,14.0,28.0,0.85,0,0.5
+Stafford Hill Solar Hybrid BA1,81,2.0,4.0,0.85,0,0.5
+GMP Solar - Panton Hybrid GMPBP,71,1.0,2.0,0.85,0,0.5
+CMEEC - Polaris Park Solar Hybrid BA1,92,0.8,1.6,0.85,0,0.5
+CMEEC - Norwich Stott St Solar Hybrid BA1,92,0.8,1.6,0.85,0,0.5
+Hampshire College Hybrid BA1,24,0.5,1.0,0.85,0,0.5
+Hampshire College Hybrid BA2,24,0.5,1.0,0.85,0,0.5
+Mt. Tom Solar Project Hybrid BA1,23,3.1,6.2,0.85,0,0.5
+Boston Medical Center CHP Plant BATT,29,1.0,2.0,0.85,0,0.5
+MA Solar Storage 1 Hybrid 61730,30,1.0,2.0,0.85,0,0.5
+Ashburnham Energy Storage Project AMLPB,30,3.0,6.0,0.85,0,0.5
+Station 9 Energy Storage System ESS1,27,2.0,4.0,0.85,0,0.5
+GMP Solar/Storage-Milton Hybrid GMPBM,74,2.0,4.0,0.85,0,0.5
+GMP Solar/Storage-Ferrisburgh Hybrid GMPBF,71,2.0,4.0,0.85,0,0.5
+GMP Solar/Storage-Essex Hybrid GMPBE,74,2.0,4.0,0.85,0,0.5
+Plainfield Community Solar LLC 91710,24,1.0,2.0,0.85,0,0.5
+Beebe Substation Battery Storage WAKFD,25,3.0,6.0,0.85,0,0.5
+Outer Cape Community Battery OCESS,17,25.0,50.0,0.85,0,0.5
+Minuteman Energy Storage MMES,25,5.0,10.0,0.85,0,0.5
+Happy Hollow CSG Hybrid HHESS,30,3.3,6.6,0.85,0,0.5
+CED Northampton Solar LLC Hybrid NSES,24,2.3,4.6,0.85,0,0.5
+Cranberry Point Energy Storage ,28,150.0,300.0,0.85,0,0.5
+Hinesburg VEC,74,1.9,3.8,0.85,0,0.5
+Syncarpha Tewksbury Hybrid CSG SYTKB,21,2.0,4.0,0.85,0,0.5
+Syncarpha Puddon I Hybrid CSG SYP1B,30,4.0,8.0,0.85,0,0.5
+Syncarpha Puddon II Hybrid CSG SYP2B,30,4.0,8.0,0.85,0,0.5
+Syncarpha Westminster Hybrid CSG SYWEB,30,2.9,5.8,0.85,0,0.5
+Syncarpha Leicester Hybrid CSG SYLEB,30,2.0,4.0,0.85,0,0.5
+Syncarpha Halifax Hybrid CSG SYHAB,28,1.6,3.2,0.85,0,0.5
+Syncarpha Millbury Hybrid (CSG) SYMIB,30,3.8,7.6,0.85,0,0.5
+Syncarpha Blandford Hybrid CSG SYBLB,23,3.9,7.8,0.85,0,0.5
+Syncarpha Northampton Hybrid CSG SYNOB,24,2.0,4.0,0.85,0,0.5
+Syncarpha Northbridge I Hybrid(CSG) SYN1B,30,4.0,8.0,0.85,0,0.5
+Syncarpha Northbridge II Hybrid CSG SYN2B,30,3.0,6.0,0.85,0,0.5
+"Cronin Road Solar 1, LLC CSG Hybrid BESS",30,1.5,3.0,0.85,0,0.5
+Ryan Road Solar LLC Hybrid(CSG) BESS,30,4.3,8.6,0.85,0,0.5
+Middleton Solar Park MDB02,21,3.0,6.0,0.85,0,0.5
+Partridge Hill Solar Hybrid BATT,30,1.3,2.6,0.85,0,0.5
+"Granby Solar, LLC CSG 4788",24,2.0,4.0,0.85,0,0.5
+Kearsarge Amesbury Hybrid AMBAT,21,1.6,3.2,0.85,0,0.5
+Hurteau Solar Project Hybrid BATT,69,1.3,2.6,0.85,0,0.5
+Alicea Solar Project Hybrid CSG BATT,30,1.5,3.0,0.85,0,0.5
+McDougle-Mitchell Solar Project Hybrid C BATT,30,2.9,5.8,0.85,0,0.5
+Cycz Solar Project CSG Hybrid BATT,30,1.3,2.6,0.85,0,0.5
+West A&B Solar Project Hybrid CSG BATT,30,1.8,3.6,0.85,0,0.5
+Annese Solar Project Hybrid CSG BATT,30,3.5,7.0,0.85,0,0.5
+Randall Solar Project Hybrid BATT,30,3.3,6.6,0.85,0,0.5
+CES Agawam Tuckahoe Solar Hybrid ATES,23,2.6,5.2,0.85,0,0.5
+Partridgeville Hybrid CSG PBESS,30,2.0,4.0,0.85,0,0.5
+Williamsville Hybrid CSG WBESS,30,3.3,6.6,0.85,0,0.5
+Amaterasu LLC BESS,25,3.2,6.4,0.85,0,0.5
+Montague Road Solar 39581,24,2.0,4.0,0.85,0,0.5
+Ware Palmer Road Solar LLC CSG WPRB,24,2.0,4.0,0.85,0,0.5
+East Brookfield Adams Road Solar LLC CSG EBARB,30,2.8,5.6,0.85,0,0.5
+"BWC Stony Brook, LLC Hybrid BESS",25,0.7,1.4,0.85,0,0.5
+ZPD-PT Solar Project 2017-038 Hybrid LLC DRAES,25,3.5,7.0,0.85,0,0.5
+"BWC Muddy Brook, LLC Hybrid MBES",27,0.9,1.8,0.85,0,0.5
+"BWC Lake Lashaway, LLC Hybrid DRAES",30,3.7,7.4,0.85,0,0.5
+ZPD-PT Solar Project 2017-023 LLC Hybrid DRAES,30,1.9,3.8,0.85,0,0.5
+ZPD-PT Solar Project 2017-021 LLC Hybrid DRAES,23,1.0,2.0,0.85,0,0.5
+Auburn Solar Project BEAUB,30,3.8,7.6,0.85,0,0.5
+Hadley 3 Solar (North) 09170,24,1.0,2.0,0.85,0,0.5
+Hadley 3 Solar (South) 30930,24,1.0,2.0,0.85,0,0.5
+ZPD-PT Solar Project 2017-006 LLC Hybrid DRAES,24,4.0,8.0,0.85,0,0.5
+Breckenridge Solar BBA,23,2.2,4.4,0.85,0,0.5
+Wilmarth Solar WILB,27,2.3,4.6,0.85,0,0.5
+Kearsarge William Way BWBAT,27,2.6,5.2,0.85,0,0.5
+Kearsarge Haverhill HABAT,21,2.0,4.0,0.85,0,0.5
+Kearsarge Upper Union UUBAT,27,0.8,1.6,0.85,0,0.5
+Kearsarge Montague BD(CSG) MBBAT,22,1.3,2.6,0.85,0,0.5
+Blodgett Solar CSG BLO,25,5.0,10.0,0.85,0,0.5
+"Clark Road Solar 1, LLC 10605",30,3.3,6.6,0.85,0,0.5
+"Dunstable Solar 1, LLC DUBLN",25,4.5,9.0,0.85,0,0.5
+Glenmere Lake BESS,57,2.0,4.0,0.85,0,0.5
+West Haydenville PJ Community Solar BESS,24,3.6,7.2,0.85,0,0.5
+Brookwood Drive Community Solar BESS,19,3.0,6.0,0.85,0,0.5
+Maple(CSG) M2,27,2.3,4.6,0.85,0,0.5
+Old Middleboro Road Solar OLDBA,28,4.5,9.0,0.85,0,0.5
+Ocean State BTM MESS,69,3.0,6.0,0.85,0,0.5
+Rumford ESS RUM,9,4.9,9.8,0.85,0,0.5
+Madison BTM MBTM,13,1.5,3.0,0.85,0,0.5
+Madison ESS MESS,13,4.9,9.8,0.85,0,0.5
+Three Rivers Solar LLC TRB,23,1.39,2.78,0.85,0,0.5
+276 Federal Rd(CSG) 276FB,28,3.3,6.6,0.85,0,0.5
+0 Hammond St CSG OHAMB,28,5.0,10.0,0.85,0,0.5
+59 Federal Rd(CSG) 59FBA,28,5.0,10.0,0.85,0,0.5
+UMass Boston BATT1,29,0.5,1.0,0.85,0,0.5
+ASD Cotuit MA Solar LLC COT1B,17,2.5,5.0,0.85,0,0.5
+ASD Wallum MA Solar LLC(CSG) WAL1B,69,3.8,7.6,0.85,0,0.5
+71 Charlotte Furnace Rd Hybrid(CSG) 71CBA,28,1.0,2.0,0.85,0,0.5
+77 Farm to Market Rd Hybrid(CSG) 77FBA,28,2.2,4.4,0.85,0,0.5
+160 Tihonet Rd Hybrid(CSG) 160BA,28,3.3,6.6,0.85,0,0.5
+299 Farm to Market Rd Hybrid(CSG) 299BA,28,2.3,4.6,0.85,0,0.5
+196 Tremont St(CSG) 196BA,28,1.5,3.0,0.85,0,0.5
+UMass PV Lot 22 U22ES,24,2.0,4.0,0.85,0,0.5
+Cranberry Highway Solar LLC BA1,28,2.0,4.0,0.85,0,0.5
+Charlemont A CMSB,22,2.5,5.0,0.85,0,0.5
+Brockelman Road Solar 2 15447,30,2.0,4.0,0.85,0,0.5
+Faunce Corner Community Solar FCBA,19,1.0,2.0,0.85,0,0.5
+Ventura VTRBA,19,1.0,2.0,0.85,0,0.5
+Kearsarge 100 Sohier Rd SOBAT,21,1.8,3.6,0.85,0,0.5
+Blacksmith Road Solar 1 18121,17,2.0,4.0,0.85,0,0.5
+Electric Avenue Lunenburg Solar 1 20410,30,1.0,2.0,0.85,0,0.5
+Huxley Solar HUXBA,23,5.0,10.0,0.85,0,0.5
+"Beacon Solar, LLC BEABA",24,5.0,10.0,0.85,0,0.5
+Town of Amherst Solar AMHBA,24,2.5,5.0,0.85,0,0.5
+MA Blackstone B8170,69,3.0,6.0,0.85,0,0.5
+Cross Town Energy Storage CROS1,3,175.0,350.0,0.85,0,0.5
+Georgia Ballard BESS GBBES,76,5.0,10.0,0.85,0,0.5
+Springfield BESS SFBES,84,5.0,10.0,0.85,0,0.5
+Acton-Boxborough Schools BESS ABRSD,25,2.1,4.2,0.85,0,0.5
+Ring Road 686B,28,2.0,4.0,0.85,0,0.5
+Groton BESS 2 90910,25,2.0,4.0,0.85,0,0.5
+Groton BESS 1 90911,25,2.0,4.0,0.85,0,0.5
+Holden BESS 1 90913,30,5.0,10.0,0.85,0,0.5
+Paxton BESS 1 90912,30,3.0,6.0,0.85,0,0.5
+401 South 401SB,18,1.0,2.0,0.85,0,0.5
+5 Berry 5BES1,27,3.0,6.0,0.85,0,0.5
+Upland 703B,28,2.3,4.6,0.85,0,0.5
+CVEC Round 4 Brewster Captn Golf Course 3658B,17,0.4,0.8,0.85,0,0.5
+665 Scenic Highway SHBE1,17,1.5,3.0,0.85,0,0.5
+1 Commercial CM1BS,27,1.0,2.0,0.85,0,0.5
+Monument Valley MONBA,18,1.0,2.0,0.85,0,0.5
+Sandwich SWABA,17,2.0,4.0,0.85,0,0.5
+Old Frontier Solar III 16502,22,2.0,4.0,0.85,0,0.5
+Kearsarge Riverpark I LLC RIV1,25,5.0,10.0,0.85,0,0.5
+Kearsarge Riverpark II LLC RIV2,25,5.0,10.0,0.85,0,0.5
+Central Heating Plant BAT1,24,1.3,2.6,0.85,0,0.5
+Central Heating Plant BAT2,24,2.0,4.0,0.85,0,0.5
+Partridge Solar BA1,18,3.0,6.0,0.85,0,0.5
+Saddleback Solar BA1,18,2.5,5.0,0.85,0,0.5
+Skyline Solar BA1,18,3.0,6.0,0.85,0,0.5
+Adams Grove Solar BA1,18,3.3,6.6,0.85,0,0.5
+Apollo 52B,19,1.3,2.6,0.85,0,0.5
+Wakefield MA BESS 1 90914,25,5.0,10.0,0.85,0,0.5
+Marston Mills Solar BA,17,3.0,6.0,0.85,0,0.5
+20 Bedford BA237,28,1.0,2.0,0.85,0,0.5
+376 Nash BA149,19,0.5,1.0,0.85,0,0.5
+342 Circuit BA148,28,1.0,2.0,0.85,0,0.5
+Dudley Landfill Solar LLC 53976,30,1.3,2.6,0.85,0,0.5
+Hampden Landfill Solar LLC 27726,23,3.0,6.0,0.85,0,0.5
+0 Middle BA108,17,1.5,3.0,0.85,0,0.5
+15 Lincoln BA073,27,0.5,1.0,0.85,0,0.5
+NL MA - Division DIVIB,19,1.0,2.0,0.85,0,0.5
+Dudley DUBA,30,2.4,4.8,0.85,0,0.5
+"Milk Street Solar, LLC BATT",30,1.2,2.4,0.85,0,0.5
+Lincoln Public Schools LPSBA,25,0.5,1.0,0.85,0,0.5

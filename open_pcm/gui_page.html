@@ -1,197 +1,370 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OPEN-PCM</title>
 <style>
-:root { --ink:#1b241c; --muted:#5b655c; --line:#d4dbd4; --bg:#f6f7f4; --card:#fff; --accent:#1f6b4a; --warn:#8a2f1a; }
-* { box-sizing:border-box; }
-body { margin:0; font:15px/1.45 "Source Sans 3", "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
-header { padding:20px 28px 8px; }
-h1 { margin:0; font-size:22px; font-weight:650; }
-.sub { color:var(--muted); margin-top:4px; }
-main { padding:8px 28px 40px; max-width:1100px; }
-form { display:flex; flex-wrap:wrap; gap:12px 16px; align-items:end; background:var(--card); border:1px solid var(--line); padding:16px 18px; margin:16px 0; }
-label { display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
-input, select { font:15px/1.3 inherit; color:var(--ink); border:1px solid var(--line); padding:6px 8px; min-width:8rem; background:#fff; }
-button { background:var(--accent); color:#fff; border:0; padding:8px 18px; font:600 15px inherit; cursor:pointer; }
-button:disabled { opacity:.6; cursor:wait; }
-#status { min-height:1.4em; color:var(--muted); }
-#status.err { color:var(--warn); }
-.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin:12px 0 20px; }
-.tile { background:var(--card); border:1px solid var(--line); padding:12px 14px; }
-.tile b { display:block; font-size:12px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.04em; }
-.tile span { font-size:20px; font-variant-numeric:tabular-nums; }
-#chart { width:100%; height:280px; background:var(--card); border:1px solid var(--line); }
-table { width:100%; border-collapse:collapse; background:var(--card); margin-top:8px; }
-th, td { text-align:left; padding:6px 10px; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums; }
-th { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
-caption { text-align:left; font-weight:650; padding:8px 0; }
-.pick { flex-direction:row; align-items:center; gap:8px; margin-bottom:8px; }
+:root{--bg:#f6f7f9;--panel:#fff;--ink:#1c2230;--mute:#5d6678;--line:#dfe3ea;--accent:#2457c5;--accent-ink:#fff;--warn:#b4461f;--ok:#1f7a4d;--soft:#eef2fa;
+--c1:#2457c5;--c2:#e08a1e;--c3:#2f9e6f;--c4:#c9452f;--c5:#7a4fc2;--c6:#1d9bb3;--c7:#b5a01a;--c8:#8a6a52;--c9:#d0558f;--c10:#6b7a8f}
+@media (prefers-color-scheme:dark){:root{--bg:#12151c;--panel:#1a1f29;--ink:#e3e7ef;--mute:#98a2b6;--line:#2d3442;--accent:#7ea2ff;--accent-ink:#0d1220;--soft:#232a38;--warn:#ff9a6e;--ok:#63d39a}}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}header .v{color:var(--mute);font-size:12px}
+.app{display:grid;grid-template-columns:280px 1fr;min-height:calc(100vh - 49px)}
+aside{border-right:1px solid var(--line);background:var(--panel);padding:12px;overflow:auto;max-height:calc(100vh - 49px)}
+aside h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:14px 0 6px}
+.model{display:block;width:100%;text-align:left;border:1px solid transparent;background:none;color:inherit;padding:6px 8px;border-radius:6px;cursor:pointer;font:inherit}
+.model:hover{background:var(--soft)}.model.on{border-color:var(--accent);background:var(--soft)}
+.model small{display:block;color:var(--mute);font-size:12px}
+main{padding:16px;min-width:0}
+button,.btn{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 12px;border-radius:6px;cursor:pointer}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+input,select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:5px 8px;border-radius:6px}
+label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:12px 0}
+.tabs button{border:none;border-bottom:2px solid transparent;border-radius:0;background:none;padding:8px 12px}
+.tabs button.on{border-bottom-color:var(--accent);font-weight:600}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px}
+.tile b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);font-weight:500}
+.tile span{font-size:20px;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:1000px){.two{grid-template-columns:1fr}.app{grid-template-columns:1fr}aside{max-height:none;border-right:none;border-bottom:1px solid var(--line)}}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:var(--panel);font-weight:600}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow:auto;max-height:480px;border:1px solid var(--line);border-radius:6px}
+.edit td{padding:0}.edit td input{border:none;border-radius:0;width:100%;min-width:70px;padding:4px 6px;background:transparent}
+.edit td input:focus{outline:2px solid var(--accent);background:var(--panel)}
+.edit td.x{width:28px;text-align:center}
+.muted{color:var(--mute)}.warn{color:var(--warn)}.ok{color:var(--ok)}
+.badge{font-size:11px;padding:2px 6px;border-radius:10px;background:var(--soft);color:var(--mute)}
+svg{display:block;width:100%;height:auto}svg text{fill:var(--mute);font-size:11px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mute);margin-top:4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);width:min(720px,94vw);padding:0}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+.dlg-head{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.dlg-head input{flex:1}
+.files{max-height:55vh;overflow:auto;padding:6px}
+.files button{display:flex;gap:8px;width:100%;text-align:left;border:none;background:none;padding:6px 8px;border-radius:6px}
+.files button:hover{background:var(--soft)}
+.dlg-foot{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+#status{min-height:1.4em}
+.empty{padding:40px;text-align:center;color:var(--mute)}
 </style>
 </head>
 <body>
-<header>
-  <h1>OPEN-PCM</h1>
-  <p class="sub">Local dispatch viewer. Loads a packaged example, solves it on this machine, and draws the hourly prices.</p>
-</header>
+<header><h1>OPEN-PCM</h1><span class="v" id="ver"></span><span style="flex:1"></span>
+  <button id="openBtn" hidden>Open folder or workbook…</button></header>
+<div class="app">
+<aside>
+  <h2>Model library</h2>
+  <div id="lib"></div>
+  <p class="muted" id="wsNote" style="font-size:12px"></p>
+</aside>
 <main>
-  <form id="form">
-    <label>Example
-      <select id="case" name="case" required></select>
-    </label>
-    <label>Year
-      <input id="year" name="year" type="number" value="2027" step="1" required>
-    </label>
-    <label>First hour
-      <input id="start" name="start" type="number" value="0" min="0" max="8759" required>
-    </label>
-    <label>Last hour
-      <input id="end" name="end" type="number" value="167" min="0" max="8759" required>
-    </label>
-    <label>Mode
-      <select id="mode" name="mode"></select>
-    </label>
-    <button id="run" type="submit">Run</button>
-  </form>
-  <p id="status">Choose an example and press Run. The first week of the year is the default horizon.</p>
-  <section id="results" hidden>
-    <div class="grid" id="tiles"></div>
-    <label class="pick">Price shown
-      <select id="series"></select>
-    </label>
-    <svg id="chart" viewBox="0 0 1000 280" role="img" aria-label="Hourly price"></svg>
-    <table id="gen">
-      <caption>Generation by unit</caption>
-      <thead><tr><th>Unit</th><th>Node</th><th>Type</th><th>MWh</th></tr></thead>
-      <tbody></tbody>
-    </table>
-  </section>
+  <div id="none" class="empty">Choose a model from the library, or open your own case folder or Excel workbook.</div>
+  <div id="model" hidden>
+    <div class="row" style="justify-content:space-between">
+      <div><h2 id="mName" style="margin:0;font-size:20px"></h2><div class="muted" id="mMeta"></div></div>
+      <div class="row"><span class="badge" id="mRo"></span><button id="copyBtn">Save a copy to edit</button></div>
+    </div>
+    <div class="tabs" id="tabs">
+      <button data-t="run" class="on">Run &amp; results</button><button data-t="edit">Edit data</button><button data-t="info">Overview</button>
+    </div>
+
+    <section data-p="run">
+      <div class="card">
+        <form id="form" class="row">
+          <label>Year<input id="year" type="number" step="1" style="width:90px"></label>
+          <label>Period<select id="period">
+            <option value="0,167">First week</option><option value="0,743">January</option><option value="4344,5087">July</option>
+            <option value="0,2183">First quarter</option><option value="0,8759">Whole year</option><option value="custom">Custom hours…</option></select></label>
+          <label>First hour<input id="start" type="number" min="0" max="8759" style="width:90px"></label>
+          <label>Last hour<input id="end" type="number" min="0" max="8759" style="width:90px"></label>
+          <label>Mode<select id="mode"></select></label>
+          <label>Solve in blocks of<select id="blocks"><option value="">one solve</option><option value="6">6 hours (fastest; hydro less flexible)</option><option value="24">1 day</option><option value="168">1 week</option><option value="744">1 month</option></select></label>
+          <label style="flex-direction:row;align-items:center;gap:6px" id="saveL"><input type="checkbox" id="save" checked> Save results</label>
+          <button id="run" class="primary" type="submit">Run</button>
+        </form>
+        <p id="status" class="muted"></p>
+      </div>
+      <div id="dash" hidden>
+        <div class="grid" id="tiles"></div>
+        <div class="card" style="margin-top:12px"><h3>Hourly generation by source</h3><div id="mixChart"></div><div class="legend" id="mixLegend"></div></div>
+        <div class="two">
+          <div class="card"><h3>Price <select id="series" style="margin-left:8px"></select></h3><div id="priceChart"></div></div>
+          <div class="card"><h3>Price duration (mean price, sorted)</h3><div id="durChart"></div></div>
+        </div>
+        <div class="two">
+          <div class="card" id="mapCard"><h3>Network: mean price by bus, line loading</h3><div id="map"></div><div class="legend" id="mapLegend"></div></div>
+          <div class="card"><h3>Energy by source</h3><div id="typeChart"></div></div>
+        </div>
+        <div class="two">
+          <div class="card"><h3>Most loaded lines</h3><div class="scroll" style="max-height:320px"><table id="lineTbl"></table></div></div>
+          <div class="card"><h3>Prices by location</h3><div class="scroll" style="max-height:320px"><table id="locTbl"></table></div></div>
+        </div>
+        <div class="card" id="regCard" hidden><h3>Regions</h3><div class="scroll" style="max-height:320px"><table id="regTbl"></table></div></div>
+        <div class="card" id="whCard" hidden><h3>Wheeling</h3><div class="scroll" style="max-height:320px"><table id="whTbl"></table></div></div>
+        <div class="card" id="resCard" hidden><h3>Reserve</h3><div id="resChart"></div></div>
+        <div class="card"><h3>Plants</h3><div class="scroll" style="max-height:320px"><table id="plantTbl"></table></div></div>
+      </div>
+    </section>
+
+    <section data-p="edit" hidden>
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <div class="row"><label>Table<select id="tbl"></select></label><label>Filter<input id="filter" placeholder="type to filter rows"></label></div>
+          <div class="row"><button id="addRow">Add row</button><button id="saveTbl" class="primary">Save table</button></div>
+        </div>
+        <p class="muted" id="editNote"></p>
+        <div class="scroll"><table class="edit" id="grid"></table></div>
+      </div>
+      <div class="card"><h3>Settings (case.json)</h3><div id="cfg" class="grid"></div>
+        <div class="row" style="margin-top:8px"><button id="addKey">Add setting</button><button id="saveCfg" class="primary">Save settings</button></div></div>
+    </section>
+
+    <section data-p="info" hidden>
+      <div class="card"><h3>About this model</h3><p id="desc"></p><p class="muted" id="src"></p><div id="problems"></div></div>
+      <div class="card"><h3>Hourly profiles</h3><div class="scroll" style="max-height:300px"><table id="profTbl"></table></div></div>
+    </section>
+  </div>
 </main>
+</div>
+
+<dialog id="dlg">
+  <div class="dlg-head"><button id="up" title="Up one folder">↑</button><input id="dlgPath"><button id="go">Go</button></div>
+  <div class="row" id="shortcuts" style="padding:6px 12px"></div>
+  <div class="files" id="files"></div>
+  <div class="dlg-foot"><span class="muted" id="dlgNote">Folders with nodes.csv are cases. Excel workbooks (.xlsx) open directly.</span>
+    <span class="row"><button id="dlgCancel">Cancel</button><button id="dlgOpen" class="primary" disabled>Open this case</button></span></div>
+</dialog>
+
 <script>
-const $ = (id) => document.getElementById(id);
-const fmt = (n, d=1) => n==null ? '—' : Number(n).toLocaleString(undefined, {maximumFractionDigits:d});
+const $=id=>document.getElementById(id);
+const fmt=(n,d=1)=>n==null||Number.isNaN(n)?'–':Number(n).toLocaleString(undefined,{maximumFractionDigits:d});
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const COLORS={thermal:'--c4',hydro:'--c1',solar:'--c7',wind:'--c6',storage:'--c5',net_import:'--c10',unserved:'--c9',nuclear:'--c8'};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const col=(k,i)=>css(COLORS[k]||('--c'+((i%10)+1)));
+let S={paths:false,model:null,data:null,last:null,table:null,rows:[],cols:[]};
 
-async function boot() {
-  const r = await fetch('/api/examples');
-  const j = await r.json();
-  for (const name of j.examples) {
-    const o = document.createElement('option'); o.value = name; o.textContent = name; $('case').appendChild(o);
-  }
-  for (const mode of j.modes) {
-    const o = document.createElement('option'); o.value = mode; o.textContent = mode; $('mode').appendChild(o);
-  }
+async function api(path,body){
+  const r=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});
+  const j=await r.json(); if(!r.ok) throw new Error(j.error||'request failed'); return j;
 }
+function status(msg,cls){$('status').className=cls||'muted';$('status').textContent=msg;}
 
-function tile(label, value) {
-  const d = document.createElement('div'); d.className = 'tile';
-  d.innerHTML = '<b></b><span></span>';
-  d.firstChild.textContent = label;
-  d.lastChild.textContent = value;
-  return d;
-}
-
-function drawChart(hour, values, label) {
-  const svg = $('chart');
-  while (svg.firstChild) svg.removeChild(svg.firstChild);
-  const W=1000, H=280, p={l:52,r:16,t:16,b:32};
-  const iw=W-p.l-p.r, ih=H-p.t-p.b;
-  const lo=Math.min(...values), hi=Math.max(...values);
-  const ymin=Math.min(0, lo*1.05), ymax=Math.max(1, hi*1.05);
-  const x = (i) => p.l + (hour.length<=1 ? iw/2 : iw*i/(hour.length-1));
-  const y = (v) => p.t + ih*(1 - (v-ymin)/(ymax-ymin));
-  const ns = 'http://www.w3.org/2000/svg';
-  const el = (name, attrs, text) => {
-    const n = document.createElementNS(ns, name);
-    for (const [k,v] of Object.entries(attrs)) n.setAttribute(k,v);
-    if (text!=null) n.textContent = text;
-    svg.appendChild(n); return n;
-  };
-  el('rect', {x:0,y:0,width:W,height:H,fill:'#fff'});
-  for (let t=0;t<=4;t++) {
-    const v = ymin + (ymax-ymin)*t/4, yy=y(v);
-    el('line', {x1:p.l,y1:yy,x2:W-p.r,y2:yy,stroke:'#e3e8e3'});
-    el('text', {x:p.l-8,y:yy+4,'text-anchor':'end',fill:'#5b655c','font-size':'11'}, fmt(v,0));
+async function boot(){
+  const j=await api('/api/models'); S.paths=j.paths; $('ver').textContent='v'+j.version;
+  $('openBtn').hidden=!j.paths;
+  $('wsNote').textContent=j.paths?'Your copies are saved in '+j.workspace:'This server is not on 127.0.0.1, so only packaged models can be opened.';
+  const lib=$('lib'); lib.innerHTML=''; let region=null;
+  for(const m of j.models){
+    if(m.region!==region){region=m.region;const h=document.createElement('h2');h.textContent=region;lib.appendChild(h);}
+    const b=document.createElement('button');b.className='model';b.dataset.path=m.path;
+    b.innerHTML=esc(m.name)+'<small>'+fmt(m.nodes,0)+' buses · '+fmt(m.generators,0)+' plants'+(m.readonly?'':' · editable')+'</small>';
+    b.onclick=()=>openModel(m.path);lib.appendChild(b);
   }
-  const pts = values.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
-  el('polyline', {fill:'none',stroke:'#1f6b4a','stroke-width':'2',points:pts});
-  el('text', {x:p.l,y:H-8,fill:'#5b655c','font-size':'11'}, 'Hour ' + hour[0] + '–' + hour[hour.length-1] + '  ·  ' + label + ', $/MWh');
+  if(!$('mode').options.length){const ex=await api('/api/examples');
+    for(const mo of ex.modes){const o=document.createElement('option');o.value=mo;o.textContent=mo;$('mode').appendChild(o);}}
+  const last=localStorageGet('model'); if(last&&!S.model&&j.models.some(m=>m.path===last)) openModel(last);
 }
+function localStorageGet(k){try{return localStorage.getItem('opcm.'+k)}catch(e){return null}}
+function localStorageSet(k,v){try{localStorage.setItem('opcm.'+k,v)}catch(e){}}
 
-let last = null;
-
-function redraw() {
-  if (!last) return;
-  const k = $('series').value;
-  if (k) drawChart(last.chart.hour, last.chart.series[k], 'price at ' + ($('series').selectedOptions[0].textContent));
-  else drawChart(last.chart.hour, last.chart.mean_price_usd_mwh, 'mean price');
+async function openModel(path){
+  try{
+    const d=await api('/api/model?path='+encodeURIComponent(path));
+    S.model=path;S.data=d;localStorageSet('model',path);
+    document.querySelectorAll('.model').forEach(b=>b.classList.toggle('on',b.dataset.path===path));
+    $('none').hidden=true;$('model').hidden=false;
+    $('mName').textContent=d.info.name; const t=d.tables;
+    $('mMeta').textContent=[d.info.region,fmt(t.nodes.rows.length,0)+' buses',fmt(t.generators.rows.length,0)+' plants',fmt(t.branches.rows.length,0)+' lines','base year '+(d.config.base_year??'–')].filter(Boolean).join(' · ');
+    $('mRo').textContent=d.info.readonly?'read-only':'editable';
+    $('copyBtn').hidden=!S.paths;
+    $('year').value=(d.config.base_year||2026)+1;
+    if(d.config.mode) $('mode').value=d.config.mode;
+    setPeriod(); $('saveL').hidden=!S.paths;
+    // Large models solve much faster in daily blocks; blocks without storage run side by side.
+    $('blocks').value=t.nodes.rows.length+t.branches.rows.length>400?'24':'';
+    $('desc').textContent=d.config.description||d.info.description||'No description.';
+    $('src').textContent=d.config.source?('Source: '+d.config.source):'';
+    $('problems').innerHTML=d.problems.length?('<p class="warn">'+d.problems.length+' problem(s) with the data:</p><ul>'+d.problems.slice(0,50).map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul>'):'<p class="ok">The data passes every check.</p>';
+    $('profTbl').innerHTML='<tr><th>Column</th><th>Mean</th><th>Max</th></tr>'+d.profiles.map(p=>`<tr><td>${esc(p.name)}</td><td class="num">${fmt(p.mean,3)}</td><td class="num">${fmt(p.max,3)}</td></tr>`).join('');
+    const tbl=$('tbl');tbl.innerHTML='';for(const k of Object.keys(t)){const o=document.createElement('option');o.value=k;o.textContent=k+' ('+t[k].rows.length+')';tbl.appendChild(o);}
+    loadTable('nodes');renderCfg();$('dash').hidden=true;status(d.problems.length?'Fix the data problems in Overview before running.':'Ready. Choose a period and press Run.',d.problems.length?'warn':'muted');
+  }catch(e){alert(e.message);}
 }
+function setPeriod(){const v=$('period').value;if(v!=='custom'){const [a,b]=v.split(',');$('start').value=a;$('end').value=b;}}
+$('period').onchange=setPeriod;
+['start','end'].forEach(id=>$(id).oninput=()=>{$('period').value='custom'});
 
-function show(j) {
-  $('results').hidden = false;
-  const tiles = $('tiles'); tiles.innerHTML = '';
-  tiles.append(
-    tile('Status', j.status + (j.flagged ? ' (flagged)' : '')),
-    tile('Mode', j.mode),
-    tile('Hours', String(j.hours)),
-    tile('Load, MWh', fmt(j.load_MWh,1)),
-    tile('Generation, MWh', fmt(j.generation_MWh,1)),
-    tile('Unserved, MWh', fmt(j.unserved_MWh,2)),
-    tile('Mean price, $/MWh', fmt(j.price_mean_usd_mwh,2)),
-    tile('Price range, $/MWh', fmt(j.price_min_usd_mwh,2) + ' – ' + fmt(j.price_max_usd_mwh,2)),
-  );
-  const pick = $('series'); pick.innerHTML = '';
-  const area = j.mode === 'zonal' ? 'zone' : 'node';
-  const mean = document.createElement('option'); mean.value = ''; mean.textContent = 'Mean of all ' + area + 's'; pick.appendChild(mean);
-  const keys = Object.keys(j.chart.series).sort((a, b) => a.localeCompare(b, undefined, {numeric:true}));
-  for (const k of keys) {
-    const o = document.createElement('option'); o.value = k; o.textContent = area + ' ' + k; pick.appendChild(o);
-  }
-  last = j;
-  redraw();
-  const tb = $('gen').querySelector('tbody');
-  tb.innerHTML = '';
-  for (const r of j.generation) {
-    const tr = document.createElement('tr');
-    tr.innerHTML = '<td></td><td></td><td></td><td></td>';
-    tr.children[0].textContent = r.name;
-    tr.children[1].textContent = r.zone ? (r.node + ' / ' + r.zone) : r.node;
-    tr.children[2].textContent = r.type;
-    tr.children[3].textContent = fmt(r.MWh, 1);
-    tb.appendChild(tr);
-  }
-}
-
-$('form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const btn = $('run'); btn.disabled = true;
-  $('status').className = '';
-  $('status').textContent = 'Solving…';
-  const body = {
-    case: $('case').value,
-    year: Number($('year').value),
-    start: Number($('start').value),
-    end: Number($('end').value),
-    mode: $('mode').value,
-  };
-  try {
-    const r = await fetch('/api/run', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
-    const j = await r.json();
-    if (!r.ok) throw new Error(j.error || 'request failed');
-    $('status').textContent = j.case + '  ·  ' + j.year + '  ·  hours ' + j.start + '–' + j.end;
-    show(j);
-  } catch (err) {
-    $('status').className = 'err';
-    $('status').textContent = err.message || String(err);
-  } finally {
-    btn.disabled = false;
-  }
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('section[data-p]').forEach(s=>s.hidden=s.dataset.p!==b.dataset.t);
 });
 
-$('series').addEventListener('change', redraw);
+// ---------- editing
+function loadTable(name){
+  S.table=name;$('tbl').value=name;const t=S.data.tables[name];
+  S.cols=t.columns.length?t.columns.slice():defaultCols(name);S.rows=t.rows.map(r=>r.slice());
+  $('editNote').textContent=S.data.info.readonly?'This model is read-only. Use “Save a copy to edit” to change it.':'Edit cells, then Save table. Empty rows are dropped.';
+  $('saveTbl').disabled=$('addRow').disabled=S.data.info.readonly;renderGrid();
+}
+function defaultCols(n){return {storage:['name','node','mw','mwh','efficiency','initial_mwh','vom'],interchange:['name','node','import_mw','export_mw','price_usd_mwh','price_profile'],regions:['region','parent','max_export_mw','max_import_mw'],wheeling:['a','b','usd_mwh']}[n]||[];}
+function renderGrid(){
+  const f=$('filter').value.toLowerCase();const ro=S.data.info.readonly;
+  let h='<tr><th></th>'+S.cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>';let shown=0;
+  S.rows.forEach((r,i)=>{
+    if(f&&!r.some(v=>String(v??'').toLowerCase().includes(f)))return; if(++shown>1500)return;
+    h+='<tr><td class="x">'+(ro?'':'<button data-del="'+i+'" title="Delete row" style="border:none;background:none;padding:0 4px">×</button>')+'</td>'+
+      S.cols.map((c,j)=>'<td><input data-r="'+i+'" data-c="'+j+'" value="'+esc(r[j]??'')+'"'+(ro?' readonly':'')+'></td>').join('')+'</tr>';
+  });
+  $('grid').innerHTML=h+(shown>1500?'<tr><td colspan="99" class="muted">Showing the first 1,500 matching rows. Filter to find others.</td></tr>':'');
+}
+$('grid').addEventListener('input',e=>{const t=e.target;if(t.dataset.r!=null)S.rows[+t.dataset.r][+t.dataset.c]=t.value;});
+$('grid').addEventListener('click',e=>{const d=e.target.dataset.del;if(d!=null){S.rows.splice(+d,1);renderGrid();}});
+$('tbl').onchange=()=>loadTable($('tbl').value);$('filter').oninput=renderGrid;
+$('addRow').onclick=()=>{S.rows.unshift(S.cols.map(()=>''));$('filter').value='';renderGrid();};
+$('saveTbl').onclick=async()=>{
+  try{const j=await api('/api/save_table',{path:S.model,table:S.table,columns:S.cols,rows:S.rows});
+    S.data.tables[S.table]={columns:S.cols,rows:S.rows};$('editNote').textContent='Saved '+j.saved+' rows. '+(j.problems.length?j.problems.length+' problem(s): '+j.problems.slice(0,3).join('; '):'The data passes every check.');
+    S.data.problems=j.problems;}catch(e){$('editNote').textContent=e.message;}
+};
+function renderCfg(){
+  const ro=S.data.info.readonly;const c=S.data.config;
+  $('cfg').innerHTML=Object.keys(c).map(k=>`<label>${esc(k)}<input data-k="${esc(k)}" value="${esc(typeof c[k]==='object'&&c[k]!==null?JSON.stringify(c[k]):(c[k]??''))}"${ro?' readonly':''}></label>`).join('');
+  $('saveCfg').disabled=$('addKey').disabled=ro;
+}
+$('addKey').onclick=()=>{const k=prompt('Setting name (for example reserve_up_frac)');if(k){S.data.config[k]='';renderCfg();}};
+$('saveCfg').onclick=async()=>{
+  const cfg={};document.querySelectorAll('#cfg input').forEach(i=>{const v=i.value.trim();let x=v;
+    if(v==='')x=null;else if(!isNaN(Number(v)))x=Number(v);else if(/^[\[{]/.test(v)){try{x=JSON.parse(v)}catch(e){}}else if(v==='true'||v==='false')x=v==='true';cfg[i.dataset.k]=x;});
+  try{const j=await api('/api/save_config',{path:S.model,config:cfg});S.data.config=cfg;alert(j.problems.length?'Saved. Problems: '+j.problems.slice(0,5).join('; '):'Saved.');}catch(e){alert(e.message);}
+};
+$('copyBtn').onclick=async()=>{
+  const name=prompt('Name for your copy',S.data.info.name+' copy');if(!name)return;
+  try{const j=await api('/api/copy',{path:S.model,name});await boot();openModel(j.path);}catch(e){alert(e.message);}
+};
 
-boot();
+// ---------- run
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();const btn=$('run');btn.disabled=true;status('Solving… large models take a minute or more per simulated week; daily blocks are faster.');
+  const body={case:S.model,year:+$('year').value,start:+$('start').value,end:+$('end').value,mode:$('mode').value,blocks:$('blocks').value||null,save:S.paths&&$('save').checked};
+  try{const j=await api('/api/run',body);S.last=j;
+    status(`${j.status} in ${j.seconds}s · ${j.mode} · ${j.year} · hours ${j.start}–${j.end}`+(j.saved_to?' · results saved to '+j.saved_to:''),'ok');
+    if(j.saved_to) $('status').innerHTML+=' · <a href="/api/report?path='+encodeURIComponent(j.saved_to+'/report_'+j.year+'.html')+'" target="_blank">open report</a>';
+    show(j);
+  }catch(err){status(err.message,'warn');}finally{btn.disabled=false;}
+});
+
+function tile(label,value){return '<div class="tile"><b>'+esc(label)+'</b><span>'+esc(value)+'</span></div>';}
+function show(j){
+  const d=j.dashboard,s=d.summary;$('dash').hidden=false;
+  const share=s.load_MWh?100*s.unserved_MWh/s.load_MWh:0;
+  $('tiles').innerHTML=[tile('Load, GWh',fmt(s.load_MWh/1e3,1)),tile('Unserved, GWh',fmt(s.unserved_MWh/1e3,2)+(share?` (${fmt(share,1)}%)`:'')),
+    tile('Mean price, $/MWh',fmt(s.price_mean_usd_mwh,1)),tile('Production cost, $m',fmt(s.production_cost_usd/1e6,1)),
+    tile('Hours at VOLL',fmt(s.hours_at_voll,0)),tile('Status',s.status)].join('')+(d.reserve?tile('Reserve shortfall, MWh',fmt(s.reserve.shortfall_MWh,0)):'')+(s.commitment?tile('Plant starts',fmt(s.commitment.starts,0)):'')+(s.wheeling?tile('Wheeling charges, $',fmt(s.wheeling.usd,0)):'')+(s.interchange?tile('Net import, GWh',fmt((s.interchange.import_MWh-s.interchange.export_MWh)/1e3,1)):'');
+  stackChart($('mixChart'),d.hour,d.mix);
+  const sel=$('series');sel.innerHTML='<option value="">Mean of all locations</option>'+j.chart.locations.map(l=>`<option>${esc(l)}</option>`).join('');
+  lineChart($('priceChart'),d.hour,[{v:d.mean_price,c:css('--c1')}],'$/MWh');
+  lineChart($('durChart'),d.duration.map((_,i)=>i),[{v:d.duration,c:css('--c2')}],'$/MWh','hours, highest price first');
+  mapChart(d.map);barChart($('typeChart'),d.gen_by_type);
+  $('lineTbl').innerHTML='<tr><th>Line</th><th>From</th><th>To</th><th>MVA</th><th>Mean loading</th><th>Hours at limit</th></tr>'+d.lines.slice(0,100).map(l=>`<tr><td>${esc(l.name)}</td><td>${esc(l.frm)}</td><td>${esc(l.to)}</td><td class="num">${fmt(l.MVA,0)}</td><td class="num">${fmt(100*l.loading,0)}%</td><td class="num">${fmt(l.congested_h,0)}</td></tr>`).join('');
+  const locs=Object.entries(d.locations).sort((a,b)=>b[1].mean-a[1].mean);
+  $('locTbl').innerHTML='<tr><th>Location</th><th>Mean $/MWh</th><th>Max $/MWh</th></tr>'+locs.slice(0,300).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="num">${fmt(v.mean,1)}</td><td class="num">${fmt(v.max,0)}</td></tr>`).join('');
+  $('plantTbl').innerHTML='<tr><th>Plant</th><th>Type</th><th>Bus / zone</th><th>GWh</th></tr>'+d.plants.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.type)}</td><td>${esc(p.node)}</td><td class="num">${fmt(p.MWh/1e3,2)}</td></tr>`).join('');
+  $('regCard').hidden=!d.regions; if(d.regions) $('regTbl').innerHTML='<tr><th>Region</th><th>Parent</th><th>Load, GWh</th><th>Unserved, GWh</th><th>Generation, GWh</th><th>Net export, GWh</th><th>Mean price</th></tr>'+d.regions.map(r=>`<tr><td>${'&nbsp;&nbsp;'.repeat(Math.max(0,(d.regions.reduce((m,x)=>Math.max(m,x.level),0))-r.level))}${esc(r.region)}</td><td>${esc(r.parent||'')}</td><td class="num">${fmt(r.load_MWh/1e3,1)}</td><td class="num">${fmt(r.unserved_MWh/1e3,2)}</td><td class="num">${fmt(r.generation_MWh/1e3,1)}</td><td class="num">${fmt(r.net_position_MWh/1e3,1)}</td><td class="num">${r.price_mean_usd_mwh==null?'':fmt(r.price_mean_usd_mwh,1)}</td></tr>`).join('');
+  $('whCard').hidden=!d.wheeling; if(d.wheeling) $('whTbl').innerHTML='<tr><th>Border</th><th>GWh</th><th>Charges, $</th></tr>'+d.wheeling.map(r=>`<tr><td>${esc(r.border)}</td><td class="num">${fmt(r.MWh/1e3,2)}</td><td class="num">${fmt(r.usd,0)}</td></tr>`).join('');
+  $('resCard').hidden=!d.reserve; if(d.reserve) lineChart($('resChart'),d.hour,[{v:d.reserve.requirement,c:css('--c1')},{v:d.reserve.shortfall,c:css('--c4')},],'MW');
+}
+$('series').onchange=async()=>{
+  const j=S.last;if(!j)return;const loc=$('series').value;
+  if(!loc){lineChart($('priceChart'),j.dashboard.hour,[{v:j.dashboard.mean_price,c:css('--c1')}],'$/MWh');return;}
+  let v=j.chart.series[loc];
+  if(!v){try{v=(await api('/api/series?run='+j.run_id+'&loc='+encodeURIComponent(loc))).values}catch(e){status(e.message,'warn');return;}}
+  lineChart($('priceChart'),j.dashboard.hour,[{v,c:css('--c1')}],'$/MWh');
+};
+
+// ---------- charts (inline SVG)
+const W=760,H=240,P={l:52,r:10,t:10,b:28};
+function scale(lo,hi,a,b){return v=>a+(v-lo)/((hi-lo)||1)*(b-a);}
+function axes(xs,lo,hi,yl,xl){
+  const ty=[lo,(lo+hi)/2,hi];let g='';
+  for(const t of ty){const y=scale(lo,hi,H-P.b,P.t)(t);g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y}" y2="${y}" stroke="${css('--line')}"/><text x="${P.l-6}" y="${y+4}" text-anchor="end">${fmt(t,0)}</text>`;}
+  g+=`<text x="${P.l}" y="${H-8}">${esc(xl||('hour '+xs[0]))}</text><text x="${W-P.r}" y="${H-8}" text-anchor="end">${xl?'':'hour '+xs[xs.length-1]}</text><text x="4" y="${P.t+10}">${esc(yl)}</text>`;return g;
+}
+function down(arr,n){if(arr.length<=n)return arr.map((v,i)=>[i,v]);const st=arr.length/n,o=[];for(let i=0;i<n;i++){const a=Math.floor(i*st),b=Math.floor((i+1)*st);let m=0,c=0;for(let k=a;k<b;k++){if(arr[k]!=null){m+=arr[k];c++;}}o.push([a,c?m/c:null]);}return o;}
+function lineChart(el,xs,series,yl,xl){
+  let lo=0,hi=1;for(const s of series)for(const v of s.v){if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v);}}
+  const X=scale(0,xs.length-1,P.l,W-P.r),Y=scale(lo,hi,H-P.b,P.t);
+  let g=axes(xs,lo,hi,yl,xl);
+  for(const s of series){const pts=down(s.v,700).filter(p=>p[1]!=null).map(([i,v])=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ');g+=`<polyline fill="none" stroke="${s.c}" stroke-width="1.4" points="${pts}"/>`;}
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;
+}
+function stackChart(el,xs,mix){
+  const order=['nuclear','thermal','hydro','wind','solar','storage','net_import','unserved'];
+  const rank=k=>{const i=order.indexOf(k);return i<0?99:i;};
+  const keys=Object.keys(mix).filter(k=>k!=='load').sort((a,b)=>rank(a)-rank(b));
+  const n=xs.length,N=Math.min(n,700);const ds={};for(const k of keys)ds[k]=down(mix[k].map(v=>Math.max(v||0,0)),N);
+  const load=mix.load?down(mix.load,N):null;let hi=1;const len=keys.length?ds[keys[0]].length:0;
+  for(let i=0;i<len;i++){let t=0;for(const k of keys)t+=ds[k][i][1]||0;hi=Math.max(hi,t,load?load[i][1]:0);}
+  const X=scale(0,n-1,P.l,W-P.r),Y=scale(0,hi,H-P.b,P.t);let g=axes(xs,0,hi,'MW');const base=new Array(len).fill(0);
+  keys.forEach((k,ki)=>{const top=ds[k].map(([i,v],j)=>base[j]+(v||0));
+    const upper=ds[k].map(([i],j)=>X(i).toFixed(1)+','+Y(top[j]).toFixed(1));
+    const lower=ds[k].map(([i],j)=>X(i).toFixed(1)+','+Y(base[j]).toFixed(1)).reverse();
+    g+=`<polygon fill="${col(k,ki)}" fill-opacity=".85" points="${upper.concat(lower).join(' ')}"/>`;top.forEach((v,j)=>base[j]=v);});
+  if(load)g+=`<polyline fill="none" stroke="${css('--ink')}" stroke-width="1.2" stroke-dasharray="4 3" points="${load.map(([i,v])=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}"/>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;
+  $('mixLegend').innerHTML=keys.map((k,i)=>`<span><i style="background:${col(k,i)}"></i>${esc(k.replace('_',' '))}</span>`).join('')+(load?'<span><i style="background:none;border-top:2px dashed '+css('--ink')+'"></i>load</span>':'');
+}
+function barChart(el,obj){
+  const e=Object.entries(obj);if(!e.length){el.innerHTML='';return;}const BW=400,hi=Math.max(...e.map(x=>x[1]),1),rh=26,h=e.length*rh+10;
+  el.innerHTML=`<svg viewBox="0 0 ${BW} ${h}" style="max-width:640px">`+e.map(([k,v],i)=>{const w=(BW-210)*v/hi;return `<text x="110" y="${i*rh+18}" text-anchor="end" style="fill:${css('--ink')}">${esc(k)}</text><rect x="118" y="${i*rh+5}" width="${Math.max(w,1)}" height="18" rx="3" fill="${col(k,i)}"/><text x="${124+w}" y="${i*rh+18}">${fmt(v/1e3,1)} GWh</text>`}).join('')+'</svg>';
+}
+function mapChart(m){
+  const card=$('mapCard');if(!m||!m.nodes.length){card.hidden=true;return;}card.hidden=false;
+  const la=m.nodes.map(n=>n.lat),lo=m.nodes.map(n=>n.lon);const k=Math.cos((Math.min(...la)+Math.max(...la))/2*Math.PI/180);
+  const x0=Math.min(...lo),x1=Math.max(...lo),y0=Math.min(...la),y1=Math.max(...la);const w=(x1-x0)*k||1,h=(y1-y0)||1;
+  const MW=760,MH=Math.max(260,Math.min(620,MW*h/w));const sc=Math.min((MW-20)/w,(MH-20)/h);
+  const X=v=>10+(v-x0)*k*sc,Y=v=>MH-10-(v-y0)*sc;
+  const pr=m.nodes.map(n=>n.price).filter(v=>v!=null).sort((a,b)=>a-b);const plo=pr[Math.floor(pr.length*.05)]??0,phi=pr[Math.floor(pr.length*.95)]??1;
+  const pc=v=>{if(v==null)return css('--mute');const t=Math.max(0,Math.min(1,(v-plo)/((phi-plo)||1)));return `hsl(${220-200*t},70%,48%)`;};
+  let g='';for(const l of m.lines){const [a,b]=l.path;const t=Math.min(l.loading,1);g+=`<line x1="${X(a[1])}" y1="${Y(a[0])}" x2="${X(b[1])}" y2="${Y(b[0])}" stroke="${l.congested_h>0?css('--c4'):css('--mute')}" stroke-opacity="${.25+.6*t}" stroke-width="${.6+2.4*t}"><title>${esc(l.name)}: ${fmt(100*l.loading,0)}% mean loading, ${l.congested_h} h at limit</title></line>`;}
+  for(const n of m.nodes){g+=`<circle cx="${X(n.lon)}" cy="${Y(n.lat)}" r="${n.unserved>0?4:2.6}" fill="${pc(n.price)}" ${n.unserved>0?'stroke="'+css('--c9')+'" stroke-width="1.5"':''}><title>${esc(n.name)} (bus ${n.node}): ${fmt(n.price,1)} $/MWh${n.unserved>0?', unserved '+fmt(n.unserved,0)+' MWh':''}</title></circle>`;}
+  $('map').innerHTML=`<svg viewBox="0 0 ${MW} ${MH}" role="img" aria-label="Network map">${g}</svg>`;
+  $('mapLegend').innerHTML=`<span><i style="background:hsl(220,70%,48%)"></i>${fmt(plo,0)} $/MWh</span><span><i style="background:hsl(20,70%,48%)"></i>${fmt(phi,0)} $/MWh</span><span><i style="background:${css('--c4')}"></i>line at its limit some hours</span><span>Hover a bus or line for details</span>`;
+}
+
+// ---------- file explorer
+async function browse(p){
+  try{const j=await api('/api/browse'+(p?'?path='+encodeURIComponent(p):''));
+    $('dlgPath').value=j.path;$('up').dataset.p=j.parent||'';$('dlgOpen').disabled=!j.is_case;$('dlgOpen').dataset.p=j.path;
+    $('shortcuts').innerHTML=j.shortcuts.map(s=>`<button data-p="${esc(s.path)}">${esc(s.name)}</button>`).join('');
+    $('files').innerHTML=j.entries.length?j.entries.map(e=>`<button data-p="${esc(e.path)}" data-k="${e.kind}">${e.kind==='folder'?'📁':e.kind==='case'?'⚡':'📗'} ${esc(e.name)} <span class="muted">${e.kind==='folder'?'':e.kind==='case'?'case':'workbook'}</span></button>`).join(''):'<p class="muted" style="padding:8px">No folders or workbooks here.</p>';
+  }catch(e){$('dlgNote').textContent=e.message;}
+}
+$('openBtn').onclick=()=>{$('dlg').showModal();browse(localStorageGet('dir'));};
+$('files').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k==='workbook'){choose(b.dataset.p);}else browse(b.dataset.p);};
+$('files').ondblclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.k==='case')choose(b.dataset.p);};
+$('shortcuts').onclick=e=>{const b=e.target.closest('button');if(b)browse(b.dataset.p);};
+$('up').onclick=()=>{if($('up').dataset.p)browse($('up').dataset.p);};
+$('go').onclick=()=>browse($('dlgPath').value);
+$('dlgPath').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();browse($('dlgPath').value);}};
+$('dlgCancel').onclick=()=>$('dlg').close();
+$('dlgOpen').onclick=()=>choose($('dlgOpen').dataset.p);
+function choose(p){$('dlg').close();localStorageSet('dir',p.replace(/[\/\\][^\/\\]*$/,''));openModel(p);}
+
+boot().catch(e=>{$('none').textContent='Could not start: '+e.message;});
 </script>
 </body>
 </html>

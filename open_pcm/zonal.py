@@ -19,13 +19,13 @@ import os
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np, pandas as pd
-from .case import Case
+from .case import Case, INTERCHANGE_COLUMNS
 from .lp import LP, check_status
 from .model import build, solve, extract, has_storage, terminal_storage
 
 class Slice(Case):
     """In-memory case. Load growth matches Case."""
-    def __init__(s, cfg, nodes, generators, branches, profiles, storage=None):
+    def __init__(s, cfg, nodes, generators, branches, profiles, storage=None, interchange=None):
         s.path=None
         s.cfg=dict(cfg)
         s.nodes=nodes.reset_index(drop=True).copy()
@@ -36,6 +36,15 @@ class Slice(Case):
             s.storage=pd.DataFrame(columns=['name','node','mw','mwh','efficiency','initial_mwh','vom'])
         else:
             s.storage=storage.reset_index(drop=True).copy()
+        if interchange is None:
+            s.interchange=pd.DataFrame(columns=INTERCHANGE_COLUMNS)
+        else:
+            s.interchange=interchange.reset_index(drop=True).copy()
+        s.regions=None; s.wheeling=None
+
+def _interchange(case):
+    ic=getattr(case,'interchange',None)
+    return ic if ic is not None else pd.DataFrame(columns=INTERCHANGE_COLUMNS)
 
 def zone_map(case):
     """bus id -> zone name. Raises if any bus has no zone."""
@@ -75,7 +84,22 @@ def aggregate(case):
     peak=defaultdict(float)
     for rec in case.nodes.to_dict('records'):
         peak[zmap[int(rec['node'])]]+=float(rec['peak_MW'])
-    nodes=pd.DataFrame([dict(node=zid[z], name=z, peak_MW=peak[z]) for z in zones])
+    nodes=pd.DataFrame([dict(node=zid[z], name=z, peak_MW=peak[z], zone=z) for z in zones])
+    if 'region' in case.nodes.columns:
+        first={}
+        for n,r in zip(case.nodes.node.astype(int),case.nodes.region): first.setdefault(zmap[int(n)],r)
+        nodes['region']=[first.get(z) for z in zones]
+    profiles=case.profiles
+    if 'load_profile' in case.nodes.columns:
+        # Each zone's shape is its buses' shapes weighted by their peaks, so zonal energy matches nodal.
+        profiles=profiles.copy(); shapes={}
+        for rec in case.nodes.to_dict('records'):
+            c=rec.get('load_profile'); c=c if isinstance(c,str) and c else 'load'
+            z=zmap[int(rec['node'])]
+            shapes[z]=shapes.get(z,0)+float(rec['peak_MW'])*profiles[c].to_numpy(float)
+        for z in zones:
+            profiles[f'_zone_load_{zid[z]}']=shapes[z]/peak[z] if peak[z]>0 else 0.
+        nodes['load_profile']=[f'_zone_load_{zid[z]}' for z in zones]
     gens=case.generators.copy()
     gens['node']=gens.node.astype(int).map(lambda n: zid[zmap[int(n)]])
     groups=defaultdict(list)
@@ -107,7 +131,11 @@ def aggregate(case):
     cfg=dict(case.cfg)
     cfg['ref_node']=zid[zmap[int(case.cfg['ref_node'])]]
     meta=dict(zmap=zmap, zones=zones, zid=zid, ties=ties)
-    return Slice(cfg, nodes, gens, branches, case.profiles, stores), meta
+    ic=_interchange(case).copy()
+    if len(ic): ic['node']=ic.node.astype(int).map(lambda n: zid[zmap[int(n)]])
+    view=Slice(cfg, nodes, gens, branches, profiles, stores, ic)
+    view.regions=getattr(case,'regions',None); view.wheeling=getattr(case,'wheeling',None)
+    return view, meta
 
 def transfers_frame(meta):
     return pd.DataFrame([dict(name=t['name'], frm=t['za'], to=t['zb'],
@@ -146,6 +174,7 @@ def _label_zonal(result, meta):
     price=result['price'].copy()
     price.columns=[idz.get(int(c), c) if c!='hour' else c for c in price.columns]
     result['price']=price
+    if 'interchange' in result: result['interchange']['zone']=result['interchange']['node'].astype(int).map(idz)
     for frame,col in ((result['gen'],'node'), (result['use'],'node')):
         frame['zone']=frame[col].astype(int).map(idz)
     if len(result['flows']):
@@ -243,7 +272,14 @@ def zone_slice(case, zone, zmap):
         st=case.storage[case.storage.node.astype(int).isin(keep)].copy()
     else:
         st=case.storage.iloc[0:0].copy()
-    sl=Slice(cfg, nodes, gens, branches, case.profiles, st)
+    # The reserve requirement is system-wide and was met in stage A, so the zone solves carry none.
+    for k in ('reserve_up_frac','reserve_up_mw'): cfg[k]=0.0
+    ic=_interchange(case); ic=ic[ic.node.astype(int).isin(keep)].copy() if len(ic) else ic
+    sl=Slice(cfg, nodes, gens, branches, case.profiles, st, ic)
+    # Wheeling inside a zone still applies; region limits were met in stage A.
+    sl.wheeling=getattr(case,'wheeling',None)
+    rg=getattr(case,'regions',None)
+    sl.regions=rg[['region','parent']] if rg is not None and len(rg) else None
     return sl, component_refs(sl.nodes, sl.branches, prefer)
 
 def _solve_zone(job):
@@ -284,7 +320,12 @@ def _stitch(case, parts):
     use=use.sort_values('node').reset_index(drop=True)
     flows=pd.concat([p['result']['flows'] for p in parts], ignore_index=True)
     if len(flows): flows=flows.sort_values(['name','frm','to']).reset_index(drop=True)
-    return dict(price=price, gen=gen, use=use, flows=flows)
+    out=dict(price=price, gen=gen, use=use, flows=flows)
+    hs=[p['result']['gen_hourly'].set_index('hour') for p in parts if 'gen_hourly' in p['result']]
+    if hs: out['gen_hourly']=pd.concat(hs).groupby(level=0).sum().reset_index()
+    ics=[p['result']['interchange'] for p in parts if 'interchange' in p['result']]
+    if ics: out['interchange']=pd.concat(ics, ignore_index=True).sort_values('name').reset_index(drop=True)
+    return out
 
 def stage_c(meta, hours, received, deficit, penalty, flow_cost, method, time_limit=None, accept_gap=None):
     """Move inter-zone flows to cover `deficit`, then price any remainder.

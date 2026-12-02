@@ -6,16 +6,25 @@ def num(v,d=0.):
     except (TypeError,ValueError): return d
     return d if v!=v else v
 
+INTERCHANGE_COLUMNS=['name','node','import_mw','export_mw','price_usd_mwh','price_profile']
 CAL=pd.date_range('2001-01-01',periods=8760,freq='h')  # non-leap reference calendar
 DEFAULTS=dict(base_year=2026,discount_rate=0.08,voll_usd_mwh=1500.,ref_node=None,demand_growth=0.0,
-              line_loss_frac=0.015,flow_cost_usd_mwh=0.01,mode='nodal',imbalance_penalty_usd_mwh=None)
+              line_loss_frac=0.015,flow_cost_usd_mwh=0.01,mode='nodal',imbalance_penalty_usd_mwh=None,
+              reserve_up_frac=0.0,reserve_up_mw=0.0,reserve_penalty_usd_mwh=None,spill_usd_mwh=None,
+              unit_commitment=False,uc_mip_gap=0.01,uc_time_limit_s=300,uc_min_up_h=1,uc_min_down_h=1,uc_start_usd_mw=0.0)
 
 class Case:
     def __init__(s,path,validate=True):
         s.path=path
-        def r(f,req=True):
+        if str(path).lower().endswith('.xlsx'):
+            import tempfile
+            from .workbook import xlsx_to_case
+            s._tmp=tempfile.TemporaryDirectory(prefix='open_pcm_')
+            path=str(xlsx_to_case(path, os.path.join(s._tmp.name,'case')))
+        def r(f,req=True,cm=None):
             p=os.path.join(path,f)
-            if os.path.exists(p): return pd.read_csv(p)
+            if os.path.exists(p): return pd.read_csv(p, comment=cm)
+            if os.path.exists(p+'.gz'): return pd.read_csv(p+'.gz', comment=cm)  # large tables may be stored gzipped
             if req: raise FileNotFoundError(f'case is missing {f}')
             return None
         cfg=json.load(open(os.path.join(path,'case.json'))) if os.path.exists(os.path.join(path,'case.json')) else {}
@@ -25,6 +34,11 @@ class Case:
         s.storage=r('storage.csv', req=False)
         if s.storage is None:
             s.storage=pd.DataFrame(columns=['name','node','mw','mwh','efficiency','initial_mwh','vom'])
+        s.interchange=r('interchange.csv', req=False)
+        if s.interchange is None: s.interchange=pd.DataFrame(columns=INTERCHANGE_COLUMNS)
+        s.regions=r('regions.csv', req=False, cm='#')
+        s.wheeling=r('wheeling.csv', req=False, cm='#')
+        if s.wheeling is not None and 'usd_mwh' not in s.wheeling.columns: s.wheeling=None
         if s.cfg['ref_node'] is None and len(s.nodes) and 'node' in s.nodes.columns:
             try: s.cfg['ref_node']=int(s.nodes.node.iloc[0])
             except (TypeError,ValueError): pass
@@ -37,8 +51,13 @@ class Case:
         g=s.cfg['demand_growth']
         return s.nodes.peak_MW.values*(1+g)**(year-s.cfg['base_year'])
     def load(s,year,hours):
-        """node x hour demand in MW"""
-        sh=np.tile(s.profiles['load'].values[hours],(len(s.nodes),1))
+        """node x hour demand in MW. A bus uses its `load_profile` column of profiles.csv when it has one, else `load`."""
+        H=np.asarray(hours)
+        if 'load_profile' in s.nodes.columns:
+            cols=s.nodes.load_profile.where(s.nodes.load_profile.notna() & (s.nodes.load_profile.astype(str)!=''),'load').astype(str)
+            sh=np.vstack([s.profiles[c].values[H] for c in cols]) if len(cols) else np.zeros((0,len(H)))
+        else:
+            sh=np.tile(s.profiles['load'].values[H],(len(s.nodes),1))
         return s.peaks(year)[:,None]*sh
 
 def crf(r,n):

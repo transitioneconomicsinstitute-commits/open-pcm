@@ -1,0 +1,1586 @@
+name,node,type,mw,vom,heat_rate,fuel_usd_mmbtu,energy_mwh_year,profile
+Platte 1,311,thermal,100.0,4.5,10.4,2.2,,
+Whelan Energy Center 1,275,thermal,76.0,4.5,10.4,2.2,,
+Whelan Energy Center 2,275,thermal,220.0,4.5,10.4,2.2,,
+Holcomb 1,77,thermal,358.9,4.5,10.4,2.2,,
+GREC 2,479,thermal,478.9,4.5,10.4,2.2,,
+GREC 3CT,479,thermal,310.2,2.5,6.9,3.2,,
+GREC 3ST,479,thermal,170.5,2.5,6.9,3.2,,
+Beaver Dam (AR) 2,678,hydro,64.4,1.5,,,214374.7,
+Narrows (AR) 1,691,hydro,9.7,1.5,,,32289.4,
+Narrows (AR) 2,691,hydro,9.7,1.5,,,32289.4,
+Narrows (AR) 3,691,hydro,9.7,1.5,,,32289.4,
+Thomas Fitzhugh 1,680,thermal,61.0,2.5,6.9,3.2,,
+Thomas Fitzhugh 2,680,thermal,101.0,2.5,6.9,3.2,,
+Wolf Creek Generating Station 1,65,thermal,1176.7,2.5,10.4,0.7,,
+Trenton North 1,219,thermal,2.7,6.0,11.0,16.0,,
+Trenton North 2,219,thermal,2.7,6.0,11.0,16.0,,
+Trenton North 3,219,thermal,2.7,6.0,11.0,16.0,,
+Trenton North 4,219,thermal,2.7,6.0,11.0,16.0,,
+Trenton North 5,219,thermal,2.7,6.0,11.0,16.0,,
+Kingsley 1,322,hydro,41.0,1.5,,,136480.8,
+Algona 6,27,thermal,3.2,6.0,11.0,16.0,,
+Algona 7,27,thermal,4.1,6.0,11.0,16.0,,
+Algona 8,27,thermal,4.4,6.0,11.0,16.0,,
+Algona 9,27,thermal,4.4,6.0,11.0,16.0,,
+Estherville 2,18,thermal,1.1,6.0,11.0,16.0,,
+Estherville 3,18,thermal,2.7,6.0,8.9,3.2,,
+Estherville 4,18,thermal,3.5,6.0,8.9,3.2,,
+Estherville 5,18,thermal,3.6,6.0,8.9,3.2,,
+Estherville 7,18,thermal,2.7,6.0,8.9,3.2,,
+Manning M1,8,thermal,2.3,6.0,11.0,16.0,,
+Manning M2,8,thermal,2.3,6.0,11.0,16.0,,
+Manning M3,8,thermal,2.3,6.0,11.0,16.0,,
+Milford 1,17,thermal,0.6,6.0,11.0,16.0,,
+Milford 4,17,thermal,0.5,6.0,11.0,16.0,,
+Milford 5,17,thermal,1.8,6.0,11.0,16.0,,
+Milford 6,17,thermal,1.8,6.0,11.0,16.0,,
+Milford 7,17,thermal,1.8,6.0,11.0,16.0,,
+New Hampton 7,12,thermal,5.3,6.0,11.0,16.0,,
+New Hampton 8,12,thermal,5.3,6.0,11.0,16.0,,
+Rock Rapids 1,29,thermal,2.5,6.0,11.0,16.0,,
+Earl F Wisdom 1,13,thermal,37.5,4.0,10.6,3.2,,
+Earl F Wisdom 2,13,thermal,76.0,5.0,10.8,3.2,,
+Bird City 1,61,thermal,2.0,6.0,11.0,16.0,,
+Colby GT1,146,thermal,13.0,5.0,10.8,3.2,,
+Cimarron River 1,137,thermal,52.1,4.0,10.6,3.2,,
+Fort Dodge 4,78,thermal,148.7,4.0,10.6,3.2,,
+Great Bend - Sunflower 3,54,thermal,99.8,4.0,10.6,3.2,,
+Riverton 10,60,thermal,13.0,6.0,11.0,16.0,,
+Riverton 12,60,thermal,144.1,2.5,6.9,3.2,,
+Riverton 12-2,60,thermal,108.1,2.5,6.9,3.2,,
+Gordon Evans Energy Center GT1,136,thermal,79.4,5.0,10.8,3.2,,
+Gordon Evans Energy Center GT2,136,thermal,79.8,5.0,10.8,3.2,,
+Gordon Evans Energy Center GT3,136,thermal,164.2,5.0,10.8,3.2,,
+La Cygne 1,103,thermal,771.3,4.5,10.4,2.2,,
+La Cygne 2,103,thermal,666.5,4.5,10.4,2.2,,
+Hutchinson Energy Center GT1,127,thermal,55.9,5.0,10.8,3.2,,
+Hutchinson Energy Center GT2,127,thermal,53.9,5.0,10.8,3.2,,
+Hutchinson Energy Center GT3,127,thermal,56.7,5.0,10.8,3.2,,
+Hutchinson Energy Center GT4,127,thermal,69.8,6.0,11.0,16.0,,
+Lawrence Energy Center 4,72,thermal,109.1,4.5,10.4,2.2,,
+Lawrence Energy Center 5,72,thermal,382.2,4.5,10.4,2.2,,
+Anthony IC1,88,thermal,4.1,6.0,8.9,3.2,,
+Anthony IC2,88,thermal,3.0,6.0,8.9,3.2,,
+Anthony IC3,88,thermal,4.0,6.0,8.9,3.2,,
+Baldwin City Plant No 1 4,79,thermal,1.8,6.0,11.0,16.0,,
+Baldwin City Plant No 1 5,79,thermal,0.8,6.0,11.0,16.0,,
+Baldwin City Plant No 1 6,79,thermal,0.8,6.0,11.0,16.0,,
+Belleville 4,128,thermal,1.0,6.0,8.9,3.2,,
+Belleville 5,128,thermal,1.7,6.0,8.9,3.2,,
+Belleville 6,128,thermal,3.7,6.0,8.9,3.2,,
+Belleville 8,128,thermal,3.0,6.0,11.0,16.0,,
+Beloit 1,111,thermal,1.1,6.0,8.9,3.2,,
+Beloit 2,111,thermal,1.1,6.0,8.9,3.2,,
+Beloit 3,111,thermal,1.8,6.0,8.9,3.2,,
+Beloit 4,111,thermal,3.0,6.0,8.9,3.2,,
+Beloit 5,111,thermal,0.6,6.0,8.9,3.2,,
+Beloit 6,111,thermal,3.5,6.0,8.9,3.2,,
+Beloit 7,111,thermal,5.5,6.0,8.9,3.2,,
+Burlingame 1,119,thermal,1.0,6.0,8.9,3.2,,
+Burlingame 3,119,thermal,0.8,6.0,8.9,3.2,,
+Burlingame 4,119,thermal,1.0,6.0,8.9,3.2,,
+Burlingame 5,119,thermal,0.8,6.0,8.9,3.2,,
+Chanute 2 14,116,thermal,42.0,5.0,10.8,3.2,,
+Chanute 2 7,116,thermal,2.0,6.0,8.9,3.2,,
+Chanute 2 8,116,thermal,2.0,6.0,8.9,3.2,,
+Clay Center 5,63,thermal,3.0,4.0,10.6,3.2,,
+Clay Center 6,63,thermal,5.0,4.0,10.6,3.2,,
+Clay Center IC1,63,thermal,0.9,6.0,11.0,16.0,,
+Clay Center IC2,63,thermal,2.0,6.0,11.0,16.0,,
+Clay Center IC3,63,thermal,5.0,6.0,11.0,16.0,,
+Clay Center IC4,63,thermal,3.5,6.0,11.0,16.0,,
+Clay Center IC5,63,thermal,3.5,6.0,11.0,16.0,,
+Clay Center IC6,63,thermal,6.8,6.0,11.0,16.0,,
+Coffeyville 1,112,thermal,2.0,6.0,11.0,16.0,,
+Coffeyville 2,112,thermal,2.0,6.0,11.0,16.0,,
+Coffeyville 7,112,thermal,37.0,4.0,10.6,3.2,,
+Colby City of 3A,146,thermal,3.0,6.0,11.0,16.0,,
+Colby City of 4,146,thermal,1.2,6.0,11.0,16.0,,
+Colby City of 6,146,thermal,4.4,6.0,11.0,16.0,,
+Colby City of 7,146,thermal,4.1,6.0,11.0,16.0,,
+Colby City of 8,146,thermal,2.5,6.0,11.0,16.0,,
+Colby City of 9,146,thermal,3.0,6.0,11.0,16.0,,
+Ellinwood 1,54,thermal,1.8,6.0,8.9,3.2,,
+Ellinwood 2,54,thermal,1.3,6.0,8.9,3.2,,
+Ellinwood 4,54,thermal,1.0,6.0,8.9,3.2,,
+Ellinwood 5,54,thermal,2.7,6.0,8.9,3.2,,
+Erie 3,116,thermal,0.9,6.0,11.0,16.0,,
+Erie 6,116,thermal,1.0,6.0,11.0,16.0,,
+Erie 7,116,thermal,1.0,6.0,11.0,16.0,,
+Erie 8,116,thermal,1.0,6.0,11.0,16.0,,
+Garnett Municipal 1,51,thermal,1.3,6.0,11.0,16.0,,
+Garnett Municipal 2,51,thermal,0.3,6.0,11.0,16.0,,
+Garnett Municipal 3,51,thermal,1.3,6.0,11.0,16.0,,
+Garnett Municipal 4,51,thermal,0.8,6.0,11.0,16.0,,
+Garnett Municipal 7,51,thermal,2.2,6.0,11.0,16.0,,
+Garnett Municipal IC5,51,thermal,2.1,6.0,11.0,16.0,,
+Garnett Municipal IC6,51,thermal,2.2,6.0,11.0,16.0,,
+Girard 1,68,thermal,1.1,6.0,11.0,16.0,,
+Girard 4,68,thermal,1.8,6.0,8.9,3.2,,
+Girard 6,68,thermal,3.2,6.0,11.0,16.0,,
+Girard 7,68,thermal,3.4,6.0,11.0,16.0,,
+Goodland 10,140,thermal,1.8,6.0,8.9,3.2,,
+Goodland 11,140,thermal,3.5,6.0,8.9,3.2,,
+Goodland 12,140,thermal,0.8,6.0,8.9,3.2,,
+Goodland 13,140,thermal,1.1,6.0,8.9,3.2,,
+Goodland 3,140,thermal,0.7,6.0,11.0,16.0,,
+Goodland 6,140,thermal,1.8,6.0,8.9,3.2,,
+Goodland 7,140,thermal,1.8,6.0,8.9,3.2,,
+Goodland 8,140,thermal,4.6,6.0,8.9,3.2,,
+Hill City 1,82,thermal,1.1,6.0,11.0,16.0,,
+Hill City 2,82,thermal,1.1,6.0,11.0,16.0,,
+Hill City 3,82,thermal,0.6,6.0,11.0,16.0,,
+Hill City 4,82,thermal,1.0,6.0,11.0,16.0,,
+Hill City 5,82,thermal,1.2,6.0,11.0,16.0,,
+Hill City 6,82,thermal,1.2,6.0,11.0,16.0,,
+Hoisington 2A,54,thermal,1.1,6.0,11.0,16.0,,
+Hoisington 6,54,thermal,2.0,6.0,8.9,3.2,,
+Hoisington 7,54,thermal,4.0,6.0,8.9,3.2,,
+Hoisington 9,54,thermal,3.9,6.0,11.0,16.0,,
+Holton 10,92,thermal,1.8,6.0,11.0,16.0,,
+Holton 11,92,thermal,2.2,6.0,11.0,16.0,,
+Holton 12,92,thermal,3.0,6.0,8.9,3.2,,
+Holton 13,92,thermal,3.0,6.0,8.9,3.2,,
+Holton 6,92,thermal,1.4,6.0,11.0,16.0,,
+Holton 7,92,thermal,2.4,6.0,11.0,16.0,,
+Holton 8,92,thermal,3.8,6.0,11.0,16.0,,
+Holton 9,92,thermal,1.8,6.0,11.0,16.0,,
+Iola 1,50,thermal,5.0,6.0,8.9,3.2,,
+Iola 10,50,thermal,2.9,6.0,11.0,16.0,,
+Iola 14,50,thermal,2.0,6.0,11.0,16.0,,
+Iola 15,50,thermal,2.0,6.0,11.0,16.0,,
+Iola 16,50,thermal,1.8,6.0,11.0,16.0,,
+Iola 2,50,thermal,5.0,6.0,8.9,3.2,,
+Iola 6,50,thermal,2.9,6.0,11.0,16.0,,
+Iola 7,50,thermal,2.9,6.0,11.0,16.0,,
+Iola 8,50,thermal,2.9,6.0,11.0,16.0,,
+Iola 9,50,thermal,2.9,6.0,11.0,16.0,,
+Quindaro GT2,154,thermal,43.0,6.0,11.0,16.0,,
+Quindaro GT3,154,thermal,51.0,6.0,11.0,16.0,,
+Kingman Municipal Power and Light Plant 4,88,thermal,1.9,6.0,8.9,3.2,,
+Kingman Municipal Power and Light Plant 6,88,thermal,3.4,6.0,8.9,3.2,,
+Kingman Municipal Power and Light Plant 7,88,thermal,2.1,6.0,8.9,3.2,,
+Kingman Municipal Power and Light Plant 8,88,thermal,2.4,6.0,8.9,3.2,,
+Kingman Municipal Power and Light Plant 9,88,thermal,6.3,6.0,8.9,3.2,,
+La Crosse 1,132,thermal,1.1,6.0,11.0,16.0,,
+La Crosse 2,132,thermal,1.1,6.0,11.0,16.0,,
+La Crosse 5,132,thermal,1.5,6.0,11.0,16.0,,
+La Crosse 6,132,thermal,1.8,6.0,11.0,16.0,,
+La Crosse 7,132,thermal,2.0,6.0,11.0,16.0,,
+Larned CAT1,122,thermal,2.0,6.0,11.0,16.0,,
+Larned CAT2,122,thermal,2.0,6.0,11.0,16.0,,
+Larned CAT3,122,thermal,2.0,6.0,11.0,16.0,,
+Larned CAT4,122,thermal,2.0,6.0,11.0,16.0,,
+Larned IC5,122,thermal,6.0,6.0,11.0,16.0,,
+McPherson 2 GT1,106,thermal,50.5,5.0,10.8,3.2,,
+McPherson 2 GT2,106,thermal,51.7,6.0,11.0,16.0,,
+McPherson 2 GT3,106,thermal,52.1,5.0,10.8,3.2,,
+Meade 2,109,thermal,0.6,6.0,8.9,3.2,,
+Meade 3,109,thermal,0.9,6.0,8.9,3.2,,
+Meade 4,109,thermal,1.0,6.0,8.9,3.2,,
+Meade 5,109,thermal,1.5,6.0,8.9,3.2,,
+Meade 6,109,thermal,1.7,6.0,8.9,3.2,,
+Minneapolis City of 3,121,thermal,1.2,6.0,8.9,3.2,,
+Minneapolis City of 4,121,thermal,0.5,6.0,8.9,3.2,,
+Minneapolis City of 5,121,thermal,1.8,6.0,8.9,3.2,,
+Minneapolis City of 6,121,thermal,2.7,6.0,8.9,3.2,,
+Minneapolis City of 7,121,thermal,1.8,6.0,11.0,16.0,,
+Oberlin (KS) 7,69,thermal,3.0,6.0,11.0,16.0,,
+Oberlin (KS) 8,69,thermal,3.0,6.0,11.0,16.0,,
+Osage City 1,119,thermal,0.9,6.0,8.9,3.2,,
+Osage City 2,119,thermal,1.1,6.0,8.9,3.2,,
+Osage City 4,119,thermal,1.9,6.0,8.9,3.2,,
+Osage City 5,119,thermal,1.9,6.0,8.9,3.2,,
+Osage City 7,119,thermal,1.5,6.0,8.9,3.2,,
+Osage City IC3,119,thermal,1.9,6.0,8.9,3.2,,
+Osage City IC6,119,thermal,0.9,6.0,8.9,3.2,,
+Ottawa IC3,79,thermal,3.2,6.0,8.9,3.2,,
+Ottawa IC4,79,thermal,3.0,6.0,8.9,3.2,,
+Ottawa IC6,79,thermal,5.9,6.0,8.9,3.2,,
+Ottawa IC7,79,thermal,5.9,6.0,8.9,3.2,,
+Pratt 5,125,thermal,13.0,4.0,10.6,3.2,,
+Pratt IC1,125,thermal,1.5,6.0,11.0,16.0,,
+Russell Downtown 11,133,thermal,3.2,6.0,8.9,3.2,,
+Russell Downtown 12,133,thermal,3.2,6.0,8.9,3.2,,
+Russell Downtown 7,133,thermal,3.0,6.0,8.9,3.2,,
+Russell Downtown 8,133,thermal,2.5,6.0,11.0,16.0,,
+Russell Downtown 9,133,thermal,2.5,6.0,11.0,16.0,,
+Sabetha Power Plant 11,56,thermal,2.7,6.0,11.0,16.0,,
+Sabetha Power Plant 12,56,thermal,4.1,6.0,8.9,3.2,,
+Sabetha Power Plant 2,56,thermal,1.2,6.0,11.0,16.0,,
+Sabetha Power Plant 3,56,thermal,0.6,6.0,11.0,16.0,,
+Sabetha Power Plant 4,56,thermal,0.7,6.0,11.0,16.0,,
+Sabetha Power Plant 5,56,thermal,1.2,6.0,11.0,16.0,,
+Sabetha Power Plant 6,56,thermal,1.2,6.0,11.0,16.0,,
+Sabetha Power Plant 7,56,thermal,1.8,6.0,11.0,16.0,,
+Sabetha Power Plant 8,56,thermal,2.1,6.0,11.0,16.0,,
+Sabetha Power Plant IC10,56,thermal,2.1,6.0,11.0,16.0,,
+Sabetha Power Plant IC9,56,thermal,1.0,6.0,11.0,16.0,,
+St Francis 4,61,thermal,2.7,6.0,11.0,16.0,,
+St Francis 5,61,thermal,0.9,6.0,11.0,16.0,,
+St John 2,142,thermal,1.3,6.0,11.0,16.0,,
+St John 4,142,thermal,1.7,6.0,11.0,16.0,,
+St John 5,142,thermal,2.0,6.0,11.0,16.0,,
+St John 6,142,thermal,1.8,6.0,11.0,16.0,,
+Sharon Spring 1,149,thermal,1.0,6.0,8.9,3.2,,
+Sharon Spring 2,149,thermal,1.0,6.0,8.9,3.2,,
+Sharon Spring 3,149,thermal,0.4,6.0,8.9,3.2,,
+Sharon Spring 4,149,thermal,0.6,6.0,8.9,3.2,,
+Stafford 4,142,thermal,1.4,6.0,11.0,16.0,,
+Stafford 5,142,thermal,1.1,6.0,11.0,16.0,,
+Stafford 6,142,thermal,1.2,6.0,11.0,16.0,,
+Stafford 7,142,thermal,1.2,6.0,11.0,16.0,,
+Sterling 1,129,thermal,1.3,6.0,11.0,16.0,,
+Sterling 2,129,thermal,0.4,6.0,11.0,16.0,,
+Sterling 3,129,thermal,2.2,6.0,11.0,16.0,,
+Sterling 4,129,thermal,0.8,6.0,11.0,16.0,,
+Sterling 5,129,thermal,1.2,6.0,11.0,16.0,,
+Sterling 6,129,thermal,1.2,6.0,11.0,16.0,,
+Sterling 7,129,thermal,1.2,6.0,11.0,16.0,,
+Stockton 1,131,thermal,0.9,6.0,8.9,3.2,,
+Stockton 2,131,thermal,0.9,6.0,8.9,3.2,,
+Stockton 3,131,thermal,1.7,6.0,8.9,3.2,,
+Stockton 5,131,thermal,1.0,6.0,8.9,3.2,,
+Stockton 6,131,thermal,2.8,6.0,11.0,16.0,,
+Wamego 1,124,thermal,1.3,6.0,8.9,3.2,,
+Wamego 10,124,thermal,3.2,6.0,8.9,3.2,,
+Wamego 3,124,thermal,1.3,6.0,8.9,3.2,,
+Wamego 4,124,thermal,1.1,6.0,8.9,3.2,,
+Wamego 5,124,thermal,2.0,6.0,8.9,3.2,,
+Wamego 6,124,thermal,2.4,6.0,8.9,3.2,,
+Wamego 7,124,thermal,1.3,6.0,8.9,3.2,,
+Wamego 8,124,thermal,1.3,6.0,8.9,3.2,,
+Wamego 9,124,thermal,1.3,6.0,8.9,3.2,,
+Washington 1,150,thermal,1.0,6.0,8.9,3.2,,
+Washington 10,150,thermal,2.0,6.0,8.9,3.2,,
+Washington 2,150,thermal,0.8,6.0,8.9,3.2,,
+Washington 3,150,thermal,0.7,6.0,8.9,3.2,,
+Washington 6,150,thermal,1.3,6.0,8.9,3.2,,
+Washington 9,150,thermal,2.0,6.0,8.9,3.2,,
+Washington IC4,150,thermal,2.3,6.0,11.0,16.0,,
+Wellington 1 4,145,thermal,19.5,4.0,10.6,3.2,,
+Wellington 1 7,145,thermal,2.0,6.0,11.0,16.0,,
+Wellington 1 8,145,thermal,2.0,6.0,11.0,16.0,,
+West 14th Street GT1,67,thermal,11.1,5.0,10.8,3.2,,
+Garden City S2,77,thermal,97.3,4.0,10.6,3.2,,
+Garden City S4,77,thermal,58.4,5.0,10.8,3.2,,
+Garden City S5,77,thermal,52.0,5.0,10.8,3.2,,
+Arsenal Hill 5,158,thermal,110.0,4.0,10.6,3.2,,
+Lieberman 3,158,thermal,100.0,4.0,10.6,3.2,,
+Lieberman 4,158,thermal,108.0,4.0,10.6,3.2,,
+Adrian 5,180,thermal,2.0,6.0,11.0,16.0,,
+Luverne 4C,184,thermal,3.5,6.0,11.0,16.0,,
+Luverne 5A,184,thermal,3.1,6.0,11.0,16.0,,
+Luverne 5B,184,thermal,3.1,6.0,11.0,16.0,,
+Hawthorn 5,226,thermal,561.1,4.5,10.4,2.2,,
+Hawthorn 6,226,thermal,131.6,2.5,6.9,3.2,,
+Hawthorn 7,226,thermal,78.3,5.0,10.8,3.2,,
+Hawthorn 8,226,thermal,79.1,5.0,10.8,3.2,,
+Hawthorn 9,226,thermal,110.2,2.5,6.9,3.2,,
+Northeast (MO) 11,226,thermal,48.0,6.0,11.0,16.0,,
+Northeast (MO) 12,226,thermal,48.0,6.0,11.0,16.0,,
+Northeast (MO) 13,226,thermal,49.0,6.0,11.0,16.0,,
+Northeast (MO) 14,226,thermal,51.0,6.0,11.0,16.0,,
+Northeast (MO) 15,226,thermal,48.0,6.0,11.0,16.0,,
+Northeast (MO) 16,226,thermal,48.0,6.0,11.0,16.0,,
+Northeast (MO) 17,226,thermal,49.0,6.0,11.0,16.0,,
+Northeast (MO) 18,226,thermal,49.0,6.0,11.0,16.0,,
+Northeast (MO) 19,226,thermal,2.0,6.0,11.0,16.0,,
+Nevada 1,260,thermal,17.3,6.0,11.0,16.0,,
+Ralph Green 3,206,thermal,65.8,5.0,10.8,3.2,,
+Lake Road (MO) 1,201,thermal,12.4,4.0,10.6,3.2,,
+Lake Road (MO) 2,201,thermal,9.9,4.0,10.6,3.2,,
+Lake Road (MO) 3,201,thermal,6.9,4.0,10.6,3.2,,
+Lake Road (MO) 4,201,thermal,96.6,4.0,10.6,3.2,,
+Lake Road (MO) 5,201,thermal,65.0,5.0,10.8,3.2,,
+Lake Road (MO) 6,201,thermal,20.0,6.0,11.0,16.0,,
+Lake Road (MO) 7,201,thermal,21.1,6.0,11.0,16.0,,
+Carrollton 10,205,thermal,6.0,6.0,8.9,3.2,,
+Carrollton 11,205,thermal,1.8,6.0,11.0,16.0,,
+Carrollton 3,205,thermal,1.8,6.0,8.9,3.2,,
+Carrollton 7,205,thermal,2.5,6.0,8.9,3.2,,
+Carrollton 8,205,thermal,3.7,6.0,8.9,3.2,,
+Carrollton 9,205,thermal,3.7,6.0,8.9,3.2,,
+Carthage 10,227,thermal,6.0,6.0,8.9,3.2,,
+Carthage 11,227,thermal,4.0,6.0,8.9,3.2,,
+Carthage 12,227,thermal,4.0,6.0,8.9,3.2,,
+Carthage 13,227,thermal,5.5,6.0,8.9,3.2,,
+Carthage 14,227,thermal,5.5,6.0,8.9,3.2,,
+Carthage 6,227,thermal,2.0,6.0,8.9,3.2,,
+Carthage 7,227,thermal,2.2,6.0,8.9,3.2,,
+Carthage 8,227,thermal,2.5,6.0,8.9,3.2,,
+Carthage 9,227,thermal,4.0,6.0,8.9,3.2,,
+Chillicothe D1,234,thermal,2.0,6.0,11.0,16.0,,
+Chillicothe D2,234,thermal,2.0,6.0,11.0,16.0,,
+Chillicothe D3,234,thermal,2.0,6.0,11.0,16.0,,
+Chillicothe D4,234,thermal,2.0,6.0,11.0,16.0,,
+Chillicothe D5,234,thermal,2.0,6.0,11.0,16.0,,
+Chillicothe GT1,234,thermal,40.0,5.0,10.8,3.2,,
+Chillicothe GT2,234,thermal,40.0,5.0,10.8,3.2,,
+Higginsville 4,231,thermal,37.5,5.0,10.8,3.2,,
+Higginsville 5,231,thermal,1.2,6.0,11.0,16.0,,
+Higginsville 6,231,thermal,4.5,6.0,11.0,16.0,,
+Jackson Square 1,226,thermal,15.0,6.0,11.0,16.0,,
+Jackson Square 2,226,thermal,15.0,6.0,11.0,16.0,,
+Station H 1,226,thermal,19.0,5.0,10.8,3.2,,
+Station H 2,226,thermal,20.0,5.0,10.8,3.2,,
+Station I 1,226,thermal,19.0,6.0,11.0,16.0,,
+Station I 2,226,thermal,19.0,6.0,11.0,16.0,,
+Kennett 10,216,thermal,5.6,6.0,11.0,16.0,,
+Kennett 11,216,thermal,5.6,6.0,11.0,16.0,,
+Kennett 12,216,thermal,5.7,6.0,8.9,3.2,,
+Kennett 13,216,thermal,5.7,6.0,8.9,3.2,,
+Kennett 9,216,thermal,5.6,6.0,11.0,16.0,,
+La Plata 1,236,thermal,1.7,6.0,11.0,16.0,,
+La Plata 2,236,thermal,1.7,6.0,11.0,16.0,,
+Marshall (MO) 10,254,thermal,6.3,6.0,8.9,3.2,,
+Marshall (MO) 11,254,thermal,6.3,6.0,8.9,3.2,,
+Marshall (MO) 7,254,thermal,0.9,6.0,11.0,16.0,,
+Marshall (MO) 8,254,thermal,0.9,6.0,11.0,16.0,,
+Marshall (MO) 9,254,thermal,0.9,6.0,11.0,16.0,,
+Marshall (MO) GT1,254,thermal,14.0,5.0,10.8,3.2,,
+James River Power Station GT1,218,thermal,75.0,5.0,10.8,3.2,,
+James River Power Station GT2,218,thermal,80.0,5.0,10.8,3.2,,
+Ansley 2,293,thermal,0.8,6.0,8.9,3.2,,
+Ansley 3,293,thermal,0.5,6.0,8.9,3.2,,
+Auburn 1,335,thermal,2.2,6.0,8.9,3.2,,
+Auburn 2,335,thermal,0.9,6.0,8.9,3.2,,
+Auburn 4A,335,thermal,3.7,6.0,8.9,3.2,,
+Auburn 5,335,thermal,3.0,6.0,8.9,3.2,,
+Auburn 6,335,thermal,2.5,6.0,8.9,3.2,,
+Auburn 7,335,thermal,5.2,6.0,8.9,3.2,,
+Burwell 1,308,thermal,1.3,6.0,11.0,16.0,,
+Burwell 2,308,thermal,1.1,6.0,11.0,16.0,,
+Burwell 3,308,thermal,0.9,6.0,11.0,16.0,,
+Cambridge CAT2,305,thermal,2.0,6.0,11.0,16.0,,
+Canaday 1,309,thermal,99.3,4.0,10.6,3.2,,
+Jeffrey 1,327,hydro,10.5,1.5,,,34952.4,
+Jeffrey 2,327,hydro,10.5,1.5,,,34952.4,
+Johnson 1 1,309,hydro,10.5,1.5,,,34952.4,
+Johnson 1 2,309,hydro,10.0,1.5,,,33288.0,
+Johnson 2 1,309,hydro,22.5,1.5,,,74898.0,
+Chappell 5,297,thermal,1.0,6.0,11.0,16.0,,
+Crete 7,347,thermal,6.0,6.0,8.9,3.2,,
+Curtis 2,304,thermal,0.8,6.0,8.9,3.2,,
+Curtis 3,304,thermal,1.0,6.0,8.9,3.2,,
+Curtis 4,304,thermal,1.2,6.0,8.9,3.2,,
+David City 1,284,thermal,1.3,6.0,8.9,3.2,,
+David City 2,284,thermal,0.8,6.0,11.0,16.0,,
+David City 3,284,thermal,0.9,6.0,8.9,3.2,,
+David City 4,284,thermal,1.8,6.0,8.9,3.2,,
+David City 5,284,thermal,1.3,6.0,11.0,16.0,,
+David City 6,284,thermal,1.3,6.0,11.0,16.0,,
+David City 7,284,thermal,1.3,6.0,11.0,16.0,,
+Deshler 4,356,thermal,0.6,6.0,11.0,16.0,,
+Deshler 5,356,thermal,1.1,6.0,11.0,16.0,,
+Emerson 2,294,thermal,1.1,6.0,8.9,3.2,,
+Emerson 3,294,thermal,0.1,6.0,11.0,16.0,,
+Emerson 4,294,thermal,0.4,6.0,8.9,3.2,,
+Falls City 1,345,thermal,0.6,6.0,11.0,16.0,,
+Falls City 2,345,thermal,0.9,6.0,11.0,16.0,,
+Falls City 3,345,thermal,2.3,6.0,8.9,3.2,,
+Falls City 4,345,thermal,0.8,6.0,8.9,3.2,,
+Falls City 5,345,thermal,1.4,6.0,8.9,3.2,,
+Falls City 6,345,thermal,2.0,6.0,8.9,3.2,,
+Falls City 7,345,thermal,5.9,6.0,8.9,3.2,,
+Falls City 8,345,thermal,6.0,6.0,8.9,3.2,,
+Falls City 9,345,thermal,9.3,6.0,8.9,3.2,,
+Franklin (NE) 1,303,thermal,0.6,6.0,8.9,3.2,,
+Franklin (NE) 2,303,thermal,1.3,6.0,8.9,3.2,,
+Franklin (NE) 3,303,thermal,1.1,6.0,8.9,3.2,,
+Franklin (NE) 4,303,thermal,0.9,6.0,8.9,3.2,,
+Lon Wright 5OT,299,thermal,38.0,5.0,10.8,3.2,,
+Lon Wright 6,299,thermal,15.5,4.5,10.4,2.2,,
+Lon Wright 7,299,thermal,21.0,4.5,10.4,2.2,,
+Lon Wright 8,299,thermal,82.0,4.5,10.4,2.2,,
+Lon Wright SLR1,299,solar,1.3,0.0,,,,solar
+Lon Wright SLR2,299,solar,1.0,0.0,,,,solar
+C W Burdick GT1,311,thermal,13.6,5.0,10.8,3.2,,
+C W Burdick GT2,311,thermal,34.0,5.0,10.8,3.2,,
+C W Burdick GT3,311,thermal,34.0,5.0,10.8,3.2,,
+Kimball 1A,324,thermal,1.8,6.0,11.0,16.0,,
+Kimball 2A,324,thermal,1.8,6.0,11.0,16.0,,
+Kimball 3A,324,thermal,1.8,6.0,11.0,16.0,,
+Kimball 4A,324,thermal,1.8,6.0,11.0,16.0,,
+J Street 1,326,thermal,30.1,5.0,10.8,3.2,,
+Lyons 2,283,thermal,0.2,6.0,11.0,16.0,,
+Lyons 3,283,thermal,0.3,6.0,11.0,16.0,,
+Lyons 4A,283,thermal,0.6,6.0,11.0,16.0,,
+Nebraska City # 1 10,337,thermal,5.8,6.0,8.9,3.2,,
+Nebraska City # 1 2,337,thermal,1.0,6.0,11.0,16.0,,
+Nebraska City # 1 3,337,thermal,2.0,6.0,8.9,3.2,,
+Nebraska City # 1 4,337,thermal,2.7,6.0,8.9,3.2,,
+Nebraska City # 1 5,337,thermal,1.7,6.0,8.9,3.2,,
+Nebraska City # 1 8,337,thermal,3.6,6.0,8.9,3.2,,
+Nebraska City # 1 9,337,thermal,5.8,6.0,8.9,3.2,,
+Syracuse # 2 6,337,thermal,1.6,6.0,8.9,3.2,,
+Syracuse # 2 7,337,thermal,1.6,6.0,8.9,3.2,,
+Columbus 1,342,hydro,15.0,1.5,,,49932.0,
+Columbus 2,342,hydro,15.0,1.5,,,49932.0,
+Columbus 3,342,hydro,15.0,1.5,,,49932.0,
+Hallam 1,326,thermal,40.0,6.0,11.0,16.0,,
+Hebron 1,356,thermal,42.0,6.0,11.0,16.0,,
+Kearney 1,282,hydro,1.0,1.5,,,3328.8,
+McCook 1,344,thermal,40.9,6.0,11.0,16.0,,
+Monroe (NE) 1,342,hydro,2.3,1.5,,,7656.2,
+Monroe (NE) 2,342,hydro,2.3,1.5,,,7656.2,
+Monroe (NE) 3,342,hydro,2.3,1.5,,,7656.2,
+North Platte 1,327,hydro,12.0,1.5,,,39945.6,
+North Platte 2,327,hydro,12.0,1.5,,,39945.6,
+Sheldon 1,326,thermal,102.0,4.5,10.4,2.2,,
+Sheldon 2,326,thermal,112.0,4.5,10.4,2.2,,
+Jones Street 1,300,thermal,61.2,6.0,11.0,16.0,,
+Jones Street 2,300,thermal,62.3,6.0,11.0,16.0,,
+North Omaha 1,300,thermal,63.0,4.0,10.6,3.2,,
+North Omaha 2,300,thermal,83.4,4.0,10.6,3.2,,
+North Omaha 3,300,thermal,93.6,4.0,10.6,3.2,,
+North Omaha 4,300,thermal,117.7,4.5,10.4,2.2,,
+North Omaha 5,300,thermal,206.2,4.5,10.4,2.2,,
+Sarpy County 1,348,thermal,54.9,5.0,10.8,3.2,,
+Sarpy County 2,348,thermal,57.1,5.0,10.8,3.2,,
+Sarpy County 3,348,thermal,106.6,5.0,10.8,3.2,,
+Sarpy County 4,348,thermal,46.0,5.0,10.8,3.2,,
+Sarpy County 5,348,thermal,47.9,5.0,10.8,3.2,,
+Ord 1,359,thermal,5.0,6.0,11.0,16.0,,
+Ord 2,359,thermal,1.0,6.0,11.0,16.0,,
+Ord 3,359,thermal,2.0,6.0,11.0,16.0,,
+Ord 4A,359,thermal,1.4,6.0,11.0,16.0,,
+Ord 5A,359,thermal,1.4,6.0,11.0,16.0,,
+Oxford (NE) 2,305,thermal,0.5,6.0,8.9,3.2,,
+Oxford (NE) 3,305,thermal,0.8,6.0,8.9,3.2,,
+Oxford (NE) 4,305,thermal,0.5,6.0,8.9,3.2,,
+Oxford (NE) 5,305,thermal,1.2,6.0,8.9,3.2,,
+Pender 1,292,thermal,1.2,6.0,11.0,16.0,,
+Pender 2,292,thermal,2.0,6.0,11.0,16.0,,
+Pender 4,292,thermal,0.8,6.0,11.0,16.0,,
+Red Cloud 2,362,thermal,0.6,6.0,11.0,16.0,,
+Red Cloud 3,362,thermal,1.2,6.0,11.0,16.0,,
+Red Cloud 4,362,thermal,1.2,6.0,11.0,16.0,,
+Red Cloud 5,362,thermal,2.2,6.0,11.0,16.0,,
+Sargent 1,293,thermal,1.1,6.0,11.0,16.0,,
+Sargent 3,293,thermal,0.9,6.0,11.0,16.0,,
+Sargent 4,293,thermal,0.4,6.0,11.0,16.0,,
+Spalding 1,278,hydro,0.1,1.5,,,332.9,
+Spalding 2,278,hydro,0.1,1.5,,,332.9,
+Stuart (NE) 1,316,thermal,0.7,6.0,8.9,3.2,,
+Stuart (NE) 4,316,thermal,0.8,6.0,11.0,16.0,,
+Stuart (NE) 5,316,thermal,1.8,6.0,11.0,16.0,,
+Tecumseh 1,320,thermal,0.6,6.0,11.0,16.0,,
+Tecumseh 2,320,thermal,1.4,6.0,11.0,16.0,,
+Tecumseh 3,320,thermal,1.0,6.0,11.0,16.0,,
+Tecumseh 4,320,thermal,1.2,6.0,11.0,16.0,,
+Tecumseh 5A,320,thermal,2.4,6.0,8.9,3.2,,
+Wahoo 1,349,thermal,2.1,6.0,8.9,3.2,,
+Wahoo 2,349,thermal,0.4,6.0,11.0,16.0,,
+Wahoo 3,349,thermal,4.4,6.0,8.9,3.2,,
+Wahoo 4,349,thermal,1.1,6.0,8.9,3.2,,
+Wahoo 5,349,thermal,2.2,6.0,8.9,3.2,,
+Wahoo 6,349,thermal,3.4,6.0,8.9,3.2,,
+Wakefield 2,298,thermal,0.5,6.0,11.0,16.0,,
+Wakefield 5,298,thermal,1.0,6.0,11.0,16.0,,
+Wakefield 6,298,thermal,1.1,6.0,11.0,16.0,,
+Wakefield IC4,298,thermal,0.6,6.0,11.0,16.0,,
+Wayne IC 1,361,thermal,0.8,6.0,11.0,16.0,,
+Wayne IC 3,361,thermal,1.8,6.0,11.0,16.0,,
+Wayne IC 4,361,thermal,1.9,6.0,11.0,16.0,,
+Wayne IC 5,361,thermal,3.3,6.0,11.0,16.0,,
+Wayne IC 6,361,thermal,4.9,6.0,11.0,16.0,,
+Wayne IC 7,361,thermal,3.3,6.0,11.0,16.0,,
+Wayne IC 8,361,thermal,3.3,6.0,11.0,16.0,,
+West Point Municipal 2,292,thermal,0.9,6.0,11.0,16.0,,
+West Point Municipal 3,292,thermal,1.2,6.0,11.0,16.0,,
+West Point Municipal 4,292,thermal,2.3,6.0,11.0,16.0,,
+Wilber 4,306,thermal,0.9,6.0,11.0,16.0,,
+Wilber 5,306,thermal,0.6,6.0,11.0,16.0,,
+Wilber 6,306,thermal,1.6,6.0,11.0,16.0,,
+Wisner 4,292,thermal,1.5,6.0,11.0,16.0,,
+Wisner 5,292,thermal,1.5,6.0,11.0,16.0,,
+Maddox 1,372,thermal,117.0,4.0,10.6,3.2,,
+Maddox 2,372,thermal,61.0,5.0,10.8,3.2,,
+Maddox 3,372,thermal,10.0,5.0,10.8,3.2,,
+Cunningham 2,372,thermal,183.0,4.0,10.6,3.2,,
+Cunningham 3,372,thermal,106.0,5.0,10.8,3.2,,
+Cunningham 4,372,thermal,101.0,5.0,10.8,3.2,,
+Garrison 1,409,hydro,102.0,1.5,,,339537.6,
+Garrison 2,409,hydro,102.0,1.5,,,339537.6,
+Garrison 3,409,hydro,102.0,1.5,,,339537.6,
+Garrison 4,409,hydro,102.0,1.5,,,339537.6,
+Garrison 5,409,hydro,102.0,1.5,,,339537.6,
+Leland Olds 1,409,thermal,220.0,4.5,10.4,2.2,,
+Leland Olds 2,409,thermal,440.0,4.5,10.4,2.2,,
+Horseshoe Lake 10,485,thermal,45.76,5.0,10.8,3.2,,
+Horseshoe Lake 8,485,thermal,377.0,4.0,10.6,3.2,,
+Horseshoe Lake 9,485,thermal,45.0,5.0,10.8,3.2,,
+Muskogee 4,481,thermal,498.0,4.0,10.6,3.2,,
+Muskogee 5,481,thermal,491.0,4.0,10.6,3.2,,
+Muskogee 6,481,thermal,521.0,4.5,10.4,2.2,,
+Mustang GT1,439,thermal,57.0,5.0,10.8,3.2,,
+Mustang GT2,439,thermal,56.0,5.0,10.8,3.2,,
+Mustang GT3,439,thermal,58.0,5.0,10.8,3.2,,
+Mustang GT4,439,thermal,57.0,5.0,10.8,3.2,,
+Mustang GT5,439,thermal,55.0,5.0,10.8,3.2,,
+Mustang GT6,439,thermal,58.0,5.0,10.8,3.2,,
+Mustang GT7,439,thermal,57.0,5.0,10.8,3.2,,
+Mustang SLR1,439,solar,2.5,0.0,,,,solar
+Seminole (OK) 1,497,thermal,500.0,4.0,10.6,3.2,,
+Seminole (OK) 2,497,thermal,513.0,4.0,10.6,3.2,,
+Seminole (OK) 3,497,thermal,508.5,4.0,10.6,3.2,,
+Northeastern 1,496,thermal,146.0,2.5,6.9,3.2,,
+Northeastern 1A,496,thermal,149.0,2.5,6.9,3.2,,
+Northeastern 1B,496,thermal,149.0,2.5,6.9,3.2,,
+Northeastern 2,496,thermal,434.0,4.0,10.6,3.2,,
+Northeastern 3,496,thermal,460.0,4.5,10.4,2.2,,
+Northeastern IC1,496,thermal,4.0,6.0,11.0,16.0,,
+Southwestern 1,438,thermal,56.0,4.0,10.6,3.2,,
+Southwestern 2,438,thermal,79.0,4.0,10.6,3.2,,
+Southwestern 3,438,thermal,311.0,4.0,10.6,3.2,,
+Southwestern 4,438,thermal,76.0,5.0,10.8,3.2,,
+Southwestern 5,438,thermal,76.0,5.0,10.8,3.2,,
+Tulsa 2,502,thermal,164.0,4.0,10.6,3.2,,
+Tulsa 4,502,thermal,158.0,4.0,10.6,3.2,,
+Tulsa IC1,502,thermal,8.3,6.0,11.0,16.0,,
+Weleetka 4,484,thermal,53.0,5.0,10.8,3.2,,
+Weleetka 5,484,thermal,53.0,5.0,10.8,3.2,,
+Weleetka IC1,484,thermal,4.0,6.0,11.0,16.0,,
+Cushing 1,490,thermal,1.8,6.0,8.9,3.2,,
+Cushing 10,490,thermal,4.0,6.0,8.9,3.2,,
+Cushing 11,490,thermal,6.3,6.0,8.9,3.2,,
+Cushing 3,490,thermal,0.4,6.0,8.9,3.2,,
+Cushing 4,490,thermal,0.4,6.0,8.9,3.2,,
+Cushing 5,490,thermal,0.4,6.0,8.9,3.2,,
+Cushing 6,490,thermal,0.6,6.0,8.9,3.2,,
+Cushing 7,490,thermal,1.9,6.0,8.9,3.2,,
+Cushing 8,490,thermal,1.9,6.0,8.9,3.2,,
+Markham 1,479,hydro,31.7,1.5,,,105523.0,
+Markham 2,479,hydro,31.9,1.5,,,106188.7,
+Markham 3,479,hydro,32.0,1.5,,,106521.6,
+Markham 4,479,hydro,31.8,1.5,,,105855.8,
+Pensacola 1,479,hydro,20.1,1.5,,,66908.9,
+Pensacola 2,479,hydro,20.0,1.5,,,66576.0,
+Pensacola 3,479,hydro,20.1,1.5,,,66908.9,
+Pensacola 4,479,hydro,20.0,1.5,,,66576.0,
+Pensacola 5,479,hydro,20.1,1.5,,,66908.9,
+Pensacola 6,479,hydro,20.0,1.5,,,66576.0,
+Keystone Dam 1,502,hydro,40.0,1.5,,,133152.0,
+Keystone Dam 2,502,hydro,40.0,1.5,,,133152.0,
+Robert S Kerr 1,470,hydro,28.0,1.5,,,93206.4,
+Robert S Kerr 2,470,hydro,26.0,1.5,,,86548.8,
+Robert S Kerr 4,470,hydro,20.0,1.5,,,66576.0,
+Kingfisher 3,467,thermal,2.9,6.0,11.0,16.0,,
+Kingfisher 4,467,thermal,1.2,6.0,11.0,16.0,,
+Kingfisher 5,467,thermal,3.0,6.0,11.0,16.0,,
+Kingfisher IC1,467,thermal,1.0,6.0,11.0,16.0,,
+Kingfisher IC2,467,thermal,0.6,6.0,11.0,16.0,,
+Webbers Falls 2,481,hydro,25.0,1.5,,,83220.0,
+Webbers Falls 3,481,hydro,25.0,1.5,,,83220.0,
+Pawhuska 1,487,thermal,1.1,6.0,11.0,16.0,,
+Pawhuska 2,487,thermal,1.2,6.0,11.0,16.0,,
+Pawhuska 3,487,thermal,2.5,6.0,11.0,16.0,,
+Pawhuska 5,487,thermal,2.0,6.0,11.0,16.0,,
+Fort Gibson 1,441,hydro,12.5,1.5,,,41610.0,
+Fort Gibson 2,441,hydro,12.5,1.5,,,41610.0,
+Fort Gibson 3,441,hydro,12.5,1.5,,,41610.0,
+Fort Gibson 4,441,hydro,12.5,1.5,,,41610.0,
+Anadarko Plant 10,438,thermal,45.0,5.0,10.8,3.2,,
+Anadarko Plant 11,438,thermal,45.0,5.0,10.8,3.2,,
+Anadarko Plant 4,438,thermal,94.0,2.5,6.9,3.2,,
+Anadarko Plant 5,438,thermal,94.0,2.5,6.9,3.2,,
+Anadarko Plant 6,438,thermal,94.0,2.5,6.9,3.2,,
+Anadarko Plant 9,438,thermal,45.0,5.0,10.8,3.2,,
+Anadarko Plant GEN1,438,thermal,45.0,5.0,10.8,3.2,,
+Anadarko Plant GEN2,438,thermal,45.0,5.0,10.8,3.2,,
+Mooreland 1,507,thermal,50.0,4.0,10.6,3.2,,
+Mooreland 2,507,thermal,132.0,4.0,10.6,3.2,,
+Mooreland 3,507,thermal,140.0,4.0,10.6,3.2,,
+Ben French 1,558,thermal,2.0,6.0,11.0,16.0,,
+Ben French 2,558,thermal,2.0,6.0,11.0,16.0,,
+Ben French 3,558,thermal,2.0,6.0,11.0,16.0,,
+Ben French 4,558,thermal,2.0,6.0,11.0,16.0,,
+Ben French 5,558,thermal,2.0,6.0,11.0,16.0,,
+Ben French GT1,558,thermal,17.0,5.0,10.8,3.2,,
+Ben French GT2,558,thermal,17.0,5.0,10.8,3.2,,
+Ben French GT3,558,thermal,17.0,5.0,10.8,3.2,,
+Ben French GT4,558,thermal,17.0,5.0,10.8,3.2,,
+Aberdeen CT 2,513,thermal,52.0,5.0,10.8,3.2,,
+Aberdeen CT GT1,513,thermal,20.5,6.0,11.0,16.0,,
+Oahe 1,539,hydro,102.0,1.5,,,339537.6,
+Oahe 2,539,hydro,102.0,1.5,,,339537.6,
+Oahe 3,539,hydro,102.0,1.5,,,339537.6,
+Oahe 4,539,hydro,102.0,1.5,,,339537.6,
+Oahe 5,539,hydro,102.0,1.5,,,339537.6,
+Oahe 6,539,hydro,102.0,1.5,,,339537.6,
+Oahe 7,539,hydro,102.0,1.5,,,339537.6,
+Fort Randall 1,518,hydro,45.0,1.5,,,149796.0,
+Fort Randall 2,518,hydro,45.0,1.5,,,149796.0,
+Fort Randall 3,518,hydro,45.0,1.5,,,149796.0,
+Fort Randall 4,518,hydro,45.0,1.5,,,149796.0,
+Fort Randall 5,518,hydro,45.0,1.5,,,149796.0,
+Fort Randall 7,518,hydro,45.0,1.5,,,149796.0,
+Fort Randall 8,518,hydro,45.0,1.5,,,149796.0,
+Big Bend Dam 1,549,hydro,65.0,1.5,,,216372.0,
+Big Bend Dam 2,549,hydro,65.0,1.5,,,216372.0,
+Big Bend Dam 3,549,hydro,65.0,1.5,,,216372.0,
+Big Bend Dam 4,549,hydro,65.0,1.5,,,216372.0,
+Big Bend Dam 5,549,hydro,65.0,1.5,,,216372.0,
+Big Bend Dam 6,549,hydro,65.0,1.5,,,216372.0,
+Big Bend Dam 7,549,hydro,65.0,1.5,,,216372.0,
+Big Bend Dam 8,549,hydro,65.0,1.5,,,216372.0,
+Knox Lee 5,612,thermal,342.0,4.0,10.6,3.2,,
+Wilkes 1,636,thermal,174.0,4.0,10.6,3.2,,
+Wilkes 2,636,thermal,355.0,4.0,10.6,3.2,,
+Wilkes 3,636,thermal,354.0,4.0,10.6,3.2,,
+Jones 1,634,thermal,243.0,4.0,10.6,3.2,,
+Jones 2,634,thermal,243.0,4.0,10.6,3.2,,
+Jones 3,634,thermal,166.0,5.0,10.8,3.2,,
+Jones 4,634,thermal,168.0,5.0,10.8,3.2,,
+Nichols 1,648,thermal,107.0,4.0,10.6,3.2,,
+Nichols 2,648,thermal,106.0,4.0,10.6,3.2,,
+Nichols 3,648,thermal,244.0,4.0,10.6,3.2,,
+Plant X 4,632,thermal,190.0,4.0,10.6,3.2,,
+Riverside (OK) 1,502,thermal,454.0,4.0,10.6,3.2,,
+Riverside (OK) 2,502,thermal,455.0,4.0,10.6,3.2,,
+Riverside (OK) 3,502,thermal,79.0,5.0,10.8,3.2,,
+Riverside (OK) 4,502,thermal,79.0,5.0,10.8,3.2,,
+Riverside (OK) IC1,502,thermal,2.8,6.0,11.0,16.0,,
+Nearman Creek 1,154,thermal,243.0,4.5,10.4,2.2,,
+Nearman Creek CT4,154,thermal,72.0,5.0,10.8,3.2,,
+Iatan 1,246,thermal,716.7,4.5,10.4,2.2,,
+Iatan 2,246,thermal,899.7,4.5,10.4,2.2,,
+Jeffrey Energy Center 1,124,thermal,725.2,4.5,10.4,2.2,,
+Jeffrey Energy Center 2,124,thermal,721.8,4.5,10.4,2.2,,
+Jeffrey Energy Center 3,124,thermal,731.8,4.5,10.4,2.2,,
+Greenwood (MO) 1,226,thermal,62.7,5.0,10.8,3.2,,
+Greenwood (MO) 2,226,thermal,63.0,5.0,10.8,3.2,,
+Greenwood (MO) 3,226,thermal,61.0,5.0,10.8,3.2,,
+Greenwood (MO) 4,226,thermal,61.8,5.0,10.8,3.2,,
+Greenwood (MO) 5,226,solar,3.0,0.0,,,,solar
+Gerald Gentleman 1,327,thermal,665.0,4.5,10.4,2.2,,
+Gerald Gentleman 2,327,thermal,700.0,4.5,10.4,2.2,,
+Spirit Mound 1,520,thermal,50.0,6.0,11.0,16.0,,
+Spirit Mound 2,520,thermal,45.0,6.0,11.0,16.0,,
+Sooner 1,482,thermal,519.0,4.5,10.4,2.2,,
+Sooner 2,482,thermal,519.0,4.5,10.4,2.2,,
+Nebraska City 1,337,thermal,650.3,4.5,10.4,2.2,,
+Nebraska City 2,337,thermal,687.2,4.5,10.4,2.2,,
+Flint Creek 1,676,thermal,494.0,4.5,10.4,2.2,,
+Welsh 1,663,thermal,500.0,4.5,10.4,2.2,,
+Welsh 3,663,thermal,500.0,4.5,10.4,2.2,,
+Ozark 1,680,hydro,23.0,1.5,,,76562.4,
+Ozark 3,680,hydro,23.0,1.5,,,76562.4,
+Ozark 5,680,hydro,23.0,1.5,,,76562.4,
+Harrington 1,648,thermal,339.0,4.0,10.6,3.2,,
+Harrington 2,648,thermal,339.0,4.0,10.6,3.2,,
+Harrington 3,648,thermal,340.0,4.0,10.6,3.2,,
+Tolk 1,632,thermal,532.0,4.5,10.4,2.2,,
+Tolk 2,632,thermal,535.0,4.5,10.4,2.2,,
+John Twitty Energy Center GT1,218,thermal,52.0,5.0,10.8,3.2,,
+John Twitty Energy Center GT2,218,thermal,52.0,5.0,10.8,3.2,,
+John Twitty Energy Center ST1,218,thermal,184.0,4.5,10.4,2.2,,
+John Twitty Energy Center ST2,218,thermal,275.0,4.5,10.4,2.2,,
+Empire Energy Center 1,227,thermal,78.0,5.0,10.8,3.2,,
+Empire Energy Center 2,227,thermal,77.0,5.0,10.8,3.2,,
+Empire Energy Center 3,227,thermal,48.0,5.0,10.8,3.2,,
+Empire Energy Center 4,227,thermal,41.0,5.0,10.8,3.2,,
+Mobile 1,364,thermal,1.0,6.0,11.0,16.0,,
+Mobile 2,364,thermal,1.6,6.0,11.0,16.0,,
+Mobile 500,364,thermal,0.5,6.0,11.0,16.0,,
+Ozark Beach 5,259,hydro,4.0,1.5,,,13315.2,
+Ozark Beach 6,259,hydro,4.0,1.5,,,13315.2,
+Ozark Beach 7,259,hydro,4.0,1.5,,,13315.2,
+Ozark Beach 8,259,hydro,4.0,1.5,,,13315.2,
+Rokeby 1,326,thermal,68.2,5.0,10.8,3.2,,
+Rokeby 2,326,thermal,90.3,5.0,10.8,3.2,,
+Rokeby 3,326,thermal,94.5,5.0,10.8,3.2,,
+Rokeby BSU,326,thermal,3.2,6.0,11.0,16.0,,
+Broken Bow Dam 1,475,hydro,57.5,1.5,,,191406.0,
+Broken Bow Dam 2,475,hydro,57.5,1.5,,,191406.0,
+Eufaula Dam 1,476,hydro,26.0,1.5,,,86548.8,
+Eufaula Dam 2,476,hydro,34.5,1.5,,,114843.6,
+Eufaula Dam 3,476,hydro,34.5,1.5,,,114843.6,
+Antelope Valley 1,409,thermal,450.0,4.5,10.4,2.2,,
+Antelope Valley 2,409,thermal,450.0,4.5,10.4,2.2,,
+Johnson CAT8,143,thermal,3.0,6.0,11.0,16.0,,
+Johnson CAT9,143,thermal,3.0,6.0,11.0,16.0,,
+Gavins Point 1,286,hydro,34.0,1.5,,,113179.2,
+Gavins Point 2,286,hydro,34.0,1.5,,,113179.2,
+Gavins Point 3,286,hydro,34.0,1.5,,,113179.2,
+Hugo 1,442,thermal,440.0,4.5,10.4,2.2,,
+Augusta Electric Plant No 2 1,57,thermal,4.0,6.0,8.9,3.2,,
+Augusta Electric Plant No 2 2,57,thermal,4.0,6.0,8.9,3.2,,
+Augusta Electric Plant No 2 3,57,thermal,6.0,6.0,8.9,3.2,,
+Augusta Electric Plant No 2 4,57,thermal,6.1,6.0,8.9,3.2,,
+Hugoton 2 10,144,thermal,4.0,6.0,11.0,16.0,,
+Hugoton 2 11,144,thermal,2.2,6.0,11.0,16.0,,
+Hugoton 2 12,144,thermal,2.8,6.0,11.0,16.0,,
+Hugoton 2 13,144,thermal,0.5,6.0,8.9,3.2,,
+Hugoton 2 7,144,thermal,2.0,6.0,11.0,16.0,,
+Hugoton 2 8,144,thermal,1.8,6.0,11.0,16.0,,
+Hugoton 2 9A,144,thermal,4.0,6.0,11.0,16.0,,
+East 12th Street 4,67,thermal,25.8,4.0,10.6,3.2,,
+Chanute 3 10,116,thermal,6.9,6.0,8.9,3.2,,
+Chanute 3 11,116,thermal,6.9,6.0,8.9,3.2,,
+Chanute 3 12,116,thermal,5.5,6.0,11.0,16.0,,
+Chanute 3 13,116,thermal,5.9,6.0,11.0,16.0,,
+Chanute 3 9,116,thermal,6.9,6.0,8.9,3.2,,
+Ellis Hydro 1,679,hydro,5.0,1.5,,,16644.0,
+Ellis Hydro 2,679,hydro,6.0,1.5,,,19972.8,
+Ellis Hydro 3,679,hydro,6.0,1.5,,,19972.8,
+Watertown Power Plant 1,521,thermal,45.0,6.0,11.0,16.0,,
+Gardner Energy Center CT1,95,thermal,12.5,5.0,10.8,3.2,,
+Gardner Energy Center CT2,95,thermal,19.5,5.0,10.8,3.2,,
+State Line Combined Cycle 1,227,thermal,89.0,5.0,10.8,3.2,,
+State Line Combined Cycle 2-1,227,thermal,172.3,2.5,6.9,3.2,,
+State Line Combined Cycle 2-2,227,thermal,175.0,2.5,6.9,3.2,,
+State Line Combined Cycle 2-3,227,thermal,191.0,2.5,6.9,3.2,,
+Wellington 2 6,145,thermal,21.0,5.0,10.8,3.2,,
+Poplar Bluff Generating Station 1,202,thermal,6.98,6.0,8.9,3.2,,
+Poplar Bluff Generating Station 2,202,thermal,6.69,6.0,8.9,3.2,,
+Poplar Bluff Generating Station 3,202,thermal,6.5,6.0,8.9,3.2,,
+Poplar Bluff Generating Station 4,202,thermal,6.1,6.0,8.9,3.2,,
+Poplar Bluff Generating Station 5,202,thermal,6.49,6.0,8.9,3.2,,
+Salisbury City of 1,208,thermal,0.8,6.0,11.0,16.0,,
+Salisbury City of 2,208,thermal,0.8,6.0,11.0,16.0,,
+Salisbury City of 3,208,thermal,1.8,6.0,11.0,16.0,,
+Salisbury City of 4,208,thermal,1.8,6.0,11.0,16.0,,
+Oxford (KS) 1A,145,thermal,1.6,6.0,11.0,16.0,,
+Oxford (KS) 2A,145,thermal,1.6,6.0,11.0,16.0,,
+Oxford (KS) 3A,145,thermal,1.6,6.0,11.0,16.0,,
+Pratt 2 IC2,125,thermal,7.6,6.0,8.9,3.2,,
+Pratt 2 IC3,125,thermal,7.6,6.0,8.9,3.2,,
+Madison Utilities FM1,331,thermal,1.7,6.0,11.0,16.0,,
+Madison Utilities FM2,331,thermal,1.0,6.0,11.0,16.0,,
+Madison Utilities FM3,331,thermal,0.9,6.0,11.0,16.0,,
+Madison Utilities FM5,331,thermal,1.0,6.0,11.0,16.0,,
+City Light & Water 1,362,thermal,0.9,6.0,11.0,16.0,,
+City Light & Water 2,362,thermal,0.4,6.0,11.0,16.0,,
+McPherson 3 NA1,106,thermal,80.2,5.0,10.8,3.2,,
+Kaw Hydro 1,466,hydro,29.6,1.5,,,98532.5,
+Ponca City 1,466,thermal,18.8,2.5,6.9,3.2,,
+Ponca City 3,466,thermal,44.1,2.5,6.9,3.2,,
+Ponca City 4,466,thermal,43.9,5.0,10.8,3.2,,
+Nebraska City # 2 11,337,thermal,4.0,6.0,8.9,3.2,,
+Nebraska City # 2 12,337,thermal,4.0,6.0,8.9,3.2,,
+Nebraska City # 2 13,337,thermal,4.2,6.0,11.0,16.0,,
+Nodaway 1,243,thermal,87.0,5.0,10.8,3.2,,
+Nodaway 2,243,thermal,84.0,5.0,10.8,3.2,,
+Chouteau 1,479,thermal,149.0,2.5,6.9,3.2,,
+Chouteau 2,479,thermal,151.0,2.5,6.9,3.2,,
+Chouteau 3,479,thermal,151.0,2.5,6.9,3.2,,
+Chouteau 4,479,thermal,143.0,2.5,6.9,3.2,,
+Chouteau 5,479,thermal,146.0,2.5,6.9,3.2,,
+Chouteau 6,479,thermal,158.0,2.5,6.9,3.2,,
+Erie Energy Center 1,116,thermal,2.5,6.0,11.0,16.0,,
+Erie Energy Center 2,116,thermal,2.5,6.0,11.0,16.0,,
+Erie Energy Center 3,116,thermal,2.5,6.0,11.0,16.0,,
+Erie Energy Center 4,116,thermal,2.5,6.0,11.0,16.0,,
+Erie Energy Center 5,116,thermal,2.5,6.0,11.0,16.0,,
+Erie Energy Center 6,116,thermal,2.5,6.0,11.0,16.0,,
+Erie Energy Center 7,116,thermal,2.5,6.0,11.0,16.0,,
+Erie Energy Center 8,116,thermal,2.5,6.0,11.0,16.0,,
+Springview 3,323,wind,1.5,0.0,,,,wind
+Springview 4,323,wind,1.5,0.0,,,,wind
+Fulton (AR) 1,682,thermal,153.0,5.0,10.8,3.2,,
+Holden 11,228,thermal,87.0,5.0,10.8,3.2,,
+Holden 12,228,thermal,87.0,5.0,10.8,3.2,,
+Holden 13,228,thermal,87.0,5.0,10.8,3.2,,
+West Receiving 1,14,thermal,1.8,6.0,11.0,16.0,,
+Moorhead Wind Turbine 8,173,wind,0.7,0.0,,,,wind
+Moorhead Wind Turbine 9,173,wind,0.7,0.0,,,,wind
+Terry Bundy Generating Station 1,326,thermal,27.4,2.5,6.9,3.2,,
+Terry Bundy Generating Station 2,326,thermal,47.3,2.5,6.9,3.2,,
+Terry Bundy Generating Station 3,326,thermal,47.1,2.5,6.9,3.2,,
+Terry Bundy Generating Station 4,326,thermal,47.6,5.0,10.8,3.2,,
+Terry Bundy Generating Station BSU,326,thermal,1.6,6.0,11.0,16.0,,
+Terry Bundy Generating Station LFG1,326,thermal,1.6,6.0,11.5,1.0,,
+Terry Bundy Generating Station LFG2,326,thermal,1.6,6.0,11.5,1.0,,
+Terry Bundy Generating Station LFG3,326,thermal,1.6,6.0,11.5,1.0,,
+McCartney MGS1,218,thermal,50.0,5.0,10.8,3.2,,
+McCartney MSG2,218,thermal,50.0,5.0,10.8,3.2,,
+Osawatomie 1,110,thermal,76.6,5.0,10.8,3.2,,
+West Gardner 1,95,thermal,77.9,5.0,10.8,3.2,,
+West Gardner 2,95,thermal,87.9,5.0,10.8,3.2,,
+West Gardner 3,95,thermal,88.9,5.0,10.8,3.2,,
+West Gardner 4,95,thermal,87.9,5.0,10.8,3.2,,
+Russell Energy Center T-1,133,thermal,6.0,5.0,10.8,3.2,,
+Russell Energy Center T-2,133,thermal,6.0,5.0,10.8,3.2,,
+Trenton South 1,219,thermal,1.8,6.0,11.0,16.0,,
+Trenton South 2,219,thermal,1.8,6.0,11.0,16.0,,
+Trenton South 3,219,thermal,1.8,6.0,11.0,16.0,,
+Trenton South 4,219,thermal,1.8,6.0,11.0,16.0,,
+Trenton South 5,219,thermal,2.0,6.0,11.0,16.0,,
+Trenton South 6,219,thermal,2.0,6.0,11.0,16.0,,
+Trenton South 7,219,thermal,2.0,6.0,11.0,16.0,,
+Iowa Distributed Wind Generation Project IDWG,27,wind,2.3,0.0,,,,wind
+Sharpe 1,65,thermal,2.0,6.0,11.0,16.0,,
+Sharpe 10,65,thermal,2.0,6.0,11.0,16.0,,
+Sharpe 2,65,thermal,2.0,6.0,11.0,16.0,,
+Sharpe 3,65,thermal,2.0,6.0,11.0,16.0,,
+Sharpe 4,65,thermal,2.0,6.0,11.0,16.0,,
+Sharpe 5,65,thermal,2.0,6.0,11.0,16.0,,
+Sharpe 6,65,thermal,2.0,6.0,11.0,16.0,,
+Sharpe 7,65,thermal,2.0,6.0,11.0,16.0,,
+Sharpe 8,65,thermal,2.0,6.0,11.0,16.0,,
+Sharpe 9,65,thermal,2.0,6.0,11.0,16.0,,
+Mulvane 2 10,136,thermal,3.8,6.0,11.0,16.0,,
+Mulvane 2 11,136,thermal,3.8,6.0,11.0,16.0,,
+Mulvane 2 9,136,thermal,1.0,6.0,11.0,16.0,,
+Beatrice CT1,306,thermal,70.1,2.5,6.9,3.2,,
+Beatrice CT2,306,thermal,66.2,2.5,6.9,3.2,,
+Beatrice ST1,306,thermal,83.2,2.5,6.9,3.2,,
+Baldwin City Plant No 2 10,79,thermal,2.0,6.0,11.0,16.0,,
+Baldwin City Plant No 2 7,79,thermal,3.0,6.0,8.9,3.2,,
+Baldwin City Plant No 2 8,79,thermal,3.0,6.0,8.9,3.2,,
+Baldwin City Plant No 2 9,79,thermal,2.0,6.0,11.0,16.0,,
+Cooper Nuclear Station 1,335,thermal,768.5,2.5,10.4,0.7,,
+Clifton 1,150,thermal,76.2,5.0,10.8,3.2,,
+Comanche (OK) 1G1,446,thermal,75.0,2.5,6.9,3.2,,
+Comanche (OK) 1G2,446,thermal,75.0,2.5,6.9,3.2,,
+Comanche (OK) 1S,446,thermal,83.0,2.5,6.9,3.2,,
+Engineered Carbons Borger Cogen GEN1,626,thermal,18.8,5.0,10.8,3.2,,
+Kansas River Project 1,72,hydro,0.3,1.5,,,998.6,
+Kansas River Project 10,72,hydro,1.3,1.5,,,4327.4,
+Kansas River Project 11,72,hydro,1.0,1.5,,,3328.8,
+Kansas River Project 2,72,hydro,0.3,1.5,,,998.6,
+Kansas River Project 3,72,hydro,0.3,1.5,,,998.6,
+Kansas River Project 4,72,hydro,0.3,1.5,,,998.6,
+Kansas River Project 5,72,hydro,0.4,1.5,,,1331.5,
+Kansas River Project 6,72,hydro,0.4,1.5,,,1331.5,
+Kansas River Project 7,72,hydro,0.4,1.5,,,1331.5,
+Kansas River Project 8,72,hydro,1.0,1.5,,,3328.8,
+Kansas River Project 9,72,hydro,1.3,1.5,,,4327.4,
+Georgia-Pacific Muskogee GEN1,481,thermal,11.6,4.0,10.6,3.2,,
+Georgia-Pacific Muskogee GEN2,481,thermal,21.6,4.0,10.6,3.2,,
+Georgia-Pacific Muskogee GEN3,481,thermal,34.3,4.0,10.6,3.2,,
+River Valley GEN1,470,thermal,160.6,4.5,10.4,2.2,,
+River Valley GEN2,470,thermal,160.4,4.5,10.4,2.2,,
+Archer Daniels Midland Lincoln GEN1,326,thermal,7.9,4.0,10.6,3.2,,
+Borger Plant GEN1,626,thermal,20.0,5.0,10.8,3.2,,
+Snider Industries WGN1,617,thermal,5.0,5.0,13.0,2.5,,
+International Paper Valliant OK TG1,475,thermal,57.8,5.0,13.0,2.5,,
+University of Oklahoma GEN1,444,thermal,7.5,4.0,10.6,3.2,,
+University of Oklahoma GEN2,444,thermal,2.5,4.0,10.6,3.2,,
+University of Oklahoma GEN3,444,thermal,2.5,4.0,10.6,3.2,,
+University of Oklahoma GEN4,444,thermal,4.3,4.0,10.6,3.2,,
+University of Oklahoma GEN5,444,thermal,1.8,6.0,11.0,16.0,,
+Frontier GT01,485,thermal,87.2,2.5,6.9,3.2,,
+Frontier ST01,485,thermal,126.0,2.5,6.9,3.2,,
+Wasson CO2 Removal Plant GEN1,674,thermal,18.4,5.0,10.8,3.2,,
+Tesoro Mandan Cogeneration Plant GEN1,410,thermal,2.8,5.0,10.8,3.2,,
+Tesoro Mandan Cogeneration Plant GEN2,410,thermal,2.8,5.0,10.8,3.2,,
+Tesoro Mandan Cogeneration Plant GEN3,410,thermal,2.8,5.0,10.8,3.2,,
+International Paper Texarkana Mill GEN1,584,thermal,25.0,5.0,13.0,2.5,,
+International Paper Texarkana Mill GEN2,584,thermal,40.0,5.0,13.0,2.5,,
+Ashdown GEN1,685,thermal,17.0,5.0,13.0,2.5,,
+Ashdown GEN2,685,thermal,40.0,5.0,13.0,2.5,,
+Ashdown GEN3,685,thermal,33.0,5.0,13.0,2.5,,
+Ashdown GEN4,685,thermal,38.0,5.0,13.0,2.5,,
+American Crystal Sugar Moorhead G1,173,thermal,3.0,4.5,10.4,2.2,,
+American Crystal Sugar Moorhead G2,173,thermal,2.0,4.5,10.4,2.2,,
+Papillion Creek Wastewater 951,348,thermal,0.5,6.0,8.9,3.2,,
+Papillion Creek Wastewater 952,348,thermal,0.5,6.0,8.9,3.2,,
+Papillion Creek Wastewater 953,348,thermal,0.5,6.0,8.9,3.2,,
+Missouri River Wastewater Treatment 6013,300,thermal,1.0,5.0,13.0,1.0,,
+Missouri River Wastewater Treatment 6101,300,thermal,1.0,5.0,13.0,1.0,,
+Missouri River Wastewater Treatment 6102,300,thermal,1.0,5.0,13.0,1.0,,
+Black Hawk Station UNT1,626,thermal,107.5,5.0,10.8,3.2,,
+Black Hawk Station UNT2B,626,thermal,110.76,5.0,10.8,3.2,,
+Mustang Station GEN1,674,thermal,155.2,2.5,6.9,3.2,,
+Mustang Station GEN2,674,thermal,151.7,2.5,6.9,3.2,,
+Mustang Station GEN3,674,thermal,157.9,2.5,6.9,3.2,,
+Green Country Power Station CTG1,502,thermal,155.0,2.5,6.9,3.2,,
+Green Country Power Station CTG2,502,thermal,155.0,2.5,6.9,3.2,,
+Green Country Power Station CTG3,502,thermal,155.0,2.5,6.9,3.2,,
+Green Country Power Station STG1,502,thermal,106.0,2.5,6.9,3.2,,
+Green Country Power Station STG2,502,thermal,106.0,2.5,6.9,3.2,,
+Green Country Power Station STG3,502,thermal,106.0,2.5,6.9,3.2,,
+Eastman Cogeneration Facility GEN1,617,thermal,153.7,2.5,6.9,3.2,,
+Eastman Cogeneration Facility GEN2,617,thermal,153.7,2.5,6.9,3.2,,
+Eastman Cogeneration Facility GEN3,617,thermal,109.8,2.5,6.9,3.2,,
+Dogwood Energy Facility CT-1,206,thermal,200.3,2.5,6.9,3.2,,
+Dogwood Energy Facility CT-2,206,thermal,199.1,2.5,6.9,3.2,,
+Dogwood Energy Facility ST-1,206,thermal,257.1,2.5,6.9,3.2,,
+Oneta Energy Center CTG1,503,thermal,149.3,2.5,6.9,3.2,,
+Oneta Energy Center CTG2,503,thermal,149.3,2.5,6.9,3.2,,
+Oneta Energy Center CTG3,503,thermal,149.3,2.5,6.9,3.2,,
+Oneta Energy Center CTG4,503,thermal,149.3,2.5,6.9,3.2,,
+Oneta Energy Center STG1,503,thermal,244.6,2.5,6.9,3.2,,
+Oneta Energy Center STG2,503,thermal,244.6,2.5,6.9,3.2,,
+McClain Energy Facility CT1,474,thermal,155.98,2.5,6.9,3.2,,
+McClain Energy Facility CT2,474,thermal,155.98,2.5,6.9,3.2,,
+McClain Energy Facility ST1,474,thermal,175.02,2.5,6.9,3.2,,
+Redbud Power Plant CT01,485,thermal,198.9,2.5,6.9,3.2,,
+Redbud Power Plant CT02,485,thermal,198.9,2.5,6.9,3.2,,
+Redbud Power Plant CT03,485,thermal,198.9,2.5,6.9,3.2,,
+Redbud Power Plant CT04,485,thermal,198.9,2.5,6.9,3.2,,
+Redbud Power Plant ST01,485,thermal,307.0,2.5,6.9,3.2,,
+Redbud Power Plant ST02,485,thermal,301.0,2.5,6.9,3.2,,
+Redbud Power Plant ST03,485,thermal,302.0,2.5,6.9,3.2,,
+Redbud Power Plant ST04,485,thermal,304.0,2.5,6.9,3.2,,
+Lange Generating Station 0001,558,thermal,34.0,5.0,10.8,3.2,,
+Llano Estacado Wind Ranch EXIS,583,wind,80.0,0.0,,,,wind
+Spring Creek Energy Center CT01,472,thermal,74.8,5.0,10.8,3.2,,
+Spring Creek Energy Center CT02,472,thermal,73.7,5.0,10.8,3.2,,
+Spring Creek Energy Center CT03,472,thermal,72.6,5.0,10.8,3.2,,
+Spring Creek Energy Center CT04,472,thermal,72.4,5.0,10.8,3.2,,
+Harrison County Power Project GT-1,617,thermal,144.5,2.5,6.9,3.2,,
+Harrison County Power Project GT-2,617,thermal,144.5,2.5,6.9,3.2,,
+Harrison County Power Project ST-1,617,thermal,225.4,2.5,6.9,3.2,,
+Gray County Wind Energy V47,84,wind,112.2,0.0,,,,wind
+Cass County CT-1,285,thermal,162.0,5.0,10.8,3.2,,
+Cass County CT-2,285,thermal,161.8,5.0,10.8,3.2,,
+Minot Wind Project MWP2,428,wind,4.5,0.0,,,,wind
+Exira U1,2,thermal,46.7,5.0,10.8,3.2,,
+Exira U2,2,thermal,46.7,5.0,10.8,3.2,,
+Exira U3,2,thermal,46.7,5.0,10.8,3.2,,
+Blue Canyon Windpower EW,438,wind,74.3,0.0,,,,wind
+South Dakota Wind Energy Cente GE15,541,wind,40.5,0.0,,,,wind
+Oklahoma Wind Energy Center GE15,507,wind,51.0,0.0,,,,wind
+Oklahoma Wind Energy Center GSOO,507,wind,51.0,0.0,,,,wind
+New Mexico Wind Energy Center GE15,368,wind,204.0,0.0,,,,wind
+Macon Energy Center 1,236,thermal,10.9,5.0,10.8,3.2,,
+Ft. Pierre 5,564,thermal,2.0,6.0,11.0,16.0,,
+Ft. Pierre 6,564,thermal,2.0,6.0,11.0,16.0,,
+Ft. Pierre 7,564,thermal,2.0,6.0,11.0,16.0,,
+South Harper GT1,206,thermal,105.8,5.0,10.8,3.2,,
+South Harper GT2,206,thermal,107.6,5.0,10.8,3.2,,
+South Harper GT3,206,thermal,107.8,5.0,10.8,3.2,,
+Ainsworth Wind 1,281,wind,59.4,0.0,,,,wind
+Groton Generation Station GT01,513,thermal,85.0,5.0,10.8,3.2,,
+Groton Generation Station GT02,513,thermal,85.0,5.0,10.8,3.2,,
+Weatherford Wind Energy Center 1,450,wind,106.5,0.0,,,,wind
+Weatherford Wind Energy Center 2,450,wind,40.5,0.0,,,,wind
+Caprock Wind Farm 1,375,wind,80.0,0.0,,,,wind
+Caprock Wind Farm 2,375,wind,20.0,0.0,,,,wind
+Elk River Wind 1,57,wind,150.0,0.0,,,,wind
+San Juan Mesa Wind Project LLC 1,365,wind,120.0,0.0,,,,wind
+Mustang Station Unit 4 GEN1,674,thermal,152.4,5.0,10.8,3.2,,
+Mustang Station Unit 4 GEN2,674,thermal,148.9,5.0,10.8,3.2,,
+Mustang Station Unit 4 GEN3,674,thermal,158.0,5.0,10.8,3.2,,
+Blue Canyon Windpower II EW2,438,wind,151.4,0.0,,,,wind
+Aragonne Wind LLC 1,370,wind,90.0,0.0,,,,wind
+Aragonne Wind LLC AREXP,370,wind,145.0,0.0,,,,wind
+Laverne Diesel Generating Plant 1,460,thermal,2.0,6.0,11.0,16.0,,
+Laverne Diesel Generating Plant 2,460,thermal,2.0,6.0,11.0,16.0,,
+Spearville 1,78,wind,100.5,0.0,,,,wind
+Spearville 2,78,wind,48.0,0.0,,,,wind
+Centennial Wind Farm WT1,460,wind,120.0,0.0,,,,wind
+Wildorado Wind LLC 1,645,wind,161.0,0.0,,,,wind
+Hobbs Generating Station CHW-T,372,thermal,4.3,5.0,10.8,3.2,,
+Hobbs Generating Station GT1,372,thermal,160.6,2.5,6.9,3.2,,
+Hobbs Generating Station GT2,372,thermal,159.5,2.5,6.9,3.2,,
+Hobbs Generating Station ST3,372,thermal,253.7,2.5,6.9,3.2,,
+MJMEUC Generating Station #1 0001,195,thermal,11.3,5.0,10.8,3.2,,
+Smoky Hills Wind Project Phase I 1,102,wind,100.8,0.0,,,,wind
+Elkins Generating Center A,698,thermal,20.0,5.0,10.8,3.2,,
+Elkins Generating Center B,698,thermal,20.0,5.0,10.8,3.2,,
+Elkins Generating Center C,698,thermal,20.0,5.0,10.8,3.2,,
+Goodman Energy Center 1,75,thermal,8.2,6.0,8.9,3.2,,
+Goodman Energy Center 10,75,thermal,9.2,6.0,8.9,3.2,,
+Goodman Energy Center 11,75,thermal,9.2,6.0,8.9,3.2,,
+Goodman Energy Center 12,75,thermal,9.2,6.0,8.9,3.2,,
+Goodman Energy Center 2,75,thermal,8.2,6.0,8.9,3.2,,
+Goodman Energy Center 3,75,thermal,8.2,6.0,8.9,3.2,,
+Goodman Energy Center 4,75,thermal,8.2,6.0,8.9,3.2,,
+Goodman Energy Center 5,75,thermal,8.2,6.0,8.9,3.2,,
+Goodman Energy Center 6,75,thermal,8.2,6.0,8.9,3.2,,
+Goodman Energy Center 7,75,thermal,8.2,6.0,8.9,3.2,,
+Goodman Energy Center 8,75,thermal,8.2,6.0,8.9,3.2,,
+Goodman Energy Center 9,75,thermal,8.2,6.0,8.9,3.2,,
+Emporia Energy Center 1,105,thermal,42.8,5.0,10.8,3.2,,
+Emporia Energy Center 2,105,thermal,44.4,5.0,10.8,3.2,,
+Emporia Energy Center 3,105,thermal,44.3,5.0,10.8,3.2,,
+Emporia Energy Center 4,105,thermal,43.9,5.0,10.8,3.2,,
+Emporia Energy Center 5,105,thermal,166.0,5.0,10.8,3.2,,
+Emporia Energy Center 6,105,thermal,161.4,5.0,10.8,3.2,,
+Emporia Energy Center 7,105,thermal,166.0,5.0,10.8,3.2,,
+Cow Branch 1,194,wind,50.4,0.0,,,,wind
+Conception 1,243,wind,50.4,0.0,,,,wind
+Loess Hills 1,194,wind,5.0,0.0,,,,wind
+Bluegrass Ridge 1,217,wind,56.7,0.0,,,,wind
+Porterhouse Wind (4) LLC JDW4,615,wind,79.8,0.0,,,,wind
+Filet Wind (5) LLC JDW5,659,wind,10.0,0.0,,,,wind
+Tenderloin Wind (6) LLC JDW6,659,wind,10.0,0.0,,,,wind
+John W Turk Jr Power Plant 1,682,thermal,650.0,4.5,10.4,2.2,,
+J Lamar Stall Unit 6A,158,thermal,159.0,2.5,6.9,3.2,,
+J Lamar Stall Unit 6B,158,thermal,163.0,2.5,6.9,3.2,,
+J Lamar Stall Unit 6STG,158,thermal,189.0,2.5,6.9,3.2,,
+Culbertson Generation Station 01,271,thermal,85.0,5.0,10.8,3.2,,
+Prairie Winds ND1 ND1,428,wind,115.5,0.0,,,,wind
+Prairie Winds SD1 SD1,508,wind,159.3,0.0,,,,wind
+Prairie Winds SD1 SD2,508,wind,11.1,0.0,,,,wind
+Prairie Winds SD1 SD3,508,wind,1.6,0.0,,,,wind
+Deer Creek Station 01,512,thermal,150.0,2.5,6.9,3.2,,
+Deer Creek Station 02,512,thermal,145.0,2.5,6.9,3.2,,
+Sleeping Bear LLC 1,460,wind,94.5,0.0,,,,wind
+Osceola Windpower LLC CL25,34,wind,98.2,0.0,,,,wind
+Majestic 1 Wind Farm 1,583,wind,79.5,0.0,,,,wind
+Wessington Springs 1,543,wind,51.0,0.0,,,,wind
+Dempsey Ridge Wind Farm DR,495,wind,132.0,0.0,,,,wind
+Cloud County Wind Farm 1,64,wind,105.0,0.0,,,,wind
+Cloud County Wind Farm 2,64,wind,96.0,0.0,,,,wind
+Red Hills Wind Project LLC RH,495,wind,123.0,0.0,,,,wind
+Central Plains Wind Farm 1,151,wind,99.0,0.0,,,,wind
+Flat Ridge Wind Farm 1,53,wind,50.0,0.0,,,,wind
+OREG 1 Inc CS10,271,thermal,5.0,5.0,11.0,4.0,,
+OREG 1 Inc CS11,271,thermal,5.0,5.0,11.0,4.0,,
+OREG 1 Inc CS7,271,thermal,5.0,5.0,11.0,4.0,,
+OREG 1 Inc CS9,271,thermal,5.0,5.0,11.0,4.0,,
+Ribeye Wind (11) LLC 1,639,wind,10.0,0.0,,,,wind
+T-Bone Wind (10) LLC 1,639,wind,8.8,0.0,,,,wind
+Tri-Tip Wind (9) LLC 1,639,wind,10.0,0.0,,,,wind
+Brisket Wind (8) LLC 1,639,wind,10.0,0.0,,,,wind
+Flat Iron Wind (7) LLC 1,639,wind,10.0,0.0,,,,wind
+Crosswind Energy Project 1,36,wind,21.0,0.0,,,,wind
+Flat Ridge Wind Energy LLC 1,53,wind,44.0,0.0,,,,wind
+OREG 2 Inc CS12,271,thermal,5.0,5.0,11.0,4.0,,
+OREG 2 Inc CS3,271,thermal,5.0,5.0,11.0,4.0,,
+OREG 2 Inc CS5,271,thermal,5.0,5.0,11.0,4.0,,
+OREG 2 Inc CS8,271,thermal,5.0,5.0,11.0,4.0,,
+Great Plains Windpark LLC 1,615,wind,114.0,0.0,,,,wind
+Buffalo Bear LLC 1,460,wind,18.9,0.0,,,,wind
+Elkhorn Ridge Wind LLC 1,325,wind,81.0,0.0,,,,wind
+Smoky Hills Wind Project Phase II SMKII,102,wind,148.5,0.0,,,,wind
+Waste Management Rolling Meadows LFGTE GEN1,138,thermal,0.8,6.0,11.5,1.0,,
+Waste Management Rolling Meadows LFGTE GEN2,138,thermal,0.8,6.0,11.5,1.0,,
+Waste Management Rolling Meadows LFGTE GEN3,138,thermal,0.8,6.0,11.5,1.0,,
+Waste Management Rolling Meadows LFGTE GEN4,138,thermal,0.8,6.0,11.5,1.0,,
+Waste Management Rolling Meadows LFGTE GEN5,138,thermal,0.8,6.0,11.5,1.0,,
+Waste Management Rolling Meadows LFGTE GEN6,138,thermal,0.8,6.0,11.5,1.0,,
+Waste Management Rolling Meadows LFGTE GEN7,138,thermal,0.8,6.0,11.5,1.0,,
+Rolling Thunder Wind Farm Hybrid 1,536,wind,25.0,0.0,,,,wind
+Archer Daniels Midland Columbus GEN1,342,thermal,61.0,4.5,10.4,2.2,,
+Mesalands Comm College Wind Turbine 1,375,wind,1.5,0.0,,,,wind
+Blue Canyon Windpower V LLC GEN 1,446,wind,99.0,0.0,,,,wind
+Greensburg GEN 1,98,wind,12.5,0.0,,,,wind
+Lost Creek Wind Energy Facility LCW,215,wind,168.0,0.0,,,,wind
+Day County Wind LLC GE15,525,wind,99.0,0.0,,,,wind
+Lakota Wind Wind Farm LAK1,27,wind,10.5,0.0,,,,wind
+Iowa Lakes Superior Wind Farm SUP1,17,wind,10.5,0.0,,,,wind
+Taloga Wind LLC 1,452,wind,130.0,0.0,,,,wind
+Laredo Ridge Wind LLC 1,278,wind,79.9,0.0,,,,wind
+Crofton Bluffs Wind LLC CWET1,325,wind,40.0,0.0,,,,wind
+Flat Water Wind Farm LLC WTG1,345,wind,60.0,0.0,,,,wind
+OU Spirit Wind Farm WT1,507,wind,101.2,0.0,,,,wind
+Sunray Wind I WND1,639,wind,49.5,0.0,,,,wind
+Crossroads Wind Farm 1-98,452,wind,227.5,0.0,,,,wind
+Elk City LLC 1,495,wind,98.9,0.0,,,,wind
+Elk City LLC 2,495,wind,99.2,0.0,,,,wind
+Keenan II Renewable Energy Co LLC 1,507,wind,151.8,0.0,,,,wind
+Ralls Wind Farm 1,594,wind,10.0,0.0,,,,wind
+Oak Grove Power Producers G1,68,thermal,1.5,6.0,11.5,1.0,,
+Oak Grove Power Producers G2,68,thermal,1.9,6.0,11.5,1.0,,
+Las Vegas Solar Energy Center LVSEC,378,solar,5.0,0.0,,,,solar
+"Minco Wind I, LLC 1",456,wind,99.2,0.0,,,,wind
+Broken Bow Wind LLC 1,293,wind,79.9,0.0,,,,wind
+Waverly Wind Farm LLC GEN1,65,wind,199.0,0.0,,,,wind
+Blue Canyon Windpower VI LLC GEN1,438,wind,99.8,0.0,,,,wind
+Ironwood Wind 1,78,wind,167.9,0.0,,,,wind
+Cimarron Windpower II 1,84,wind,131.0,0.0,,,,wind
+"Post Rock Wind Power Project, LLC 1",76,wind,201.0,0.0,,,,wind
+SPS1 Dollarhide 1,372,solar,10.0,0.0,,,,solar
+SPS2 Jal 1,372,solar,10.0,0.0,,,,solar
+SPS3 Lea 1,372,solar,10.0,0.0,,,,solar
+SPS4 Monument 1,372,solar,10.1,0.0,,,,solar
+SPS5 Hopi 1,369,solar,10.1,0.0,,,,solar
+TPW Petersburg PETE,278,wind,40.5,0.0,,,,wind
+Cimarron Wind Energy LLC CPV1,84,wind,165.6,0.0,,,,wind
+Flat Ridge 2 Wind Energy LLC 1,88,wind,470.4,0.0,,,,wind
+Tulsa LFG LLC GEN3M,502,thermal,1.4,6.0,11.5,1.0,,
+Tulsa LFG LLC GEN4M,502,thermal,1.4,6.0,11.5,1.0,,
+Caney River Wind Project 1,74,wind,200.0,0.0,,,,wind
+Antelope Station E01,613,thermal,9.0,6.0,8.9,3.2,,
+Antelope Station E02,613,thermal,9.1,6.0,8.9,3.2,,
+Antelope Station E03,613,thermal,9.0,6.0,8.9,3.2,,
+Antelope Station E04,613,thermal,9.0,6.0,8.9,3.2,,
+Antelope Station E05,613,thermal,9.0,6.0,8.9,3.2,,
+Antelope Station E06,613,thermal,9.1,6.0,8.9,3.2,,
+Antelope Station E07,613,thermal,8.7,6.0,8.9,3.2,,
+Antelope Station E08,613,thermal,9.1,6.0,8.9,3.2,,
+Antelope Station E09,613,thermal,9.2,6.0,8.9,3.2,,
+Antelope Station E10,613,thermal,9.1,6.0,8.9,3.2,,
+Antelope Station E11,613,thermal,9.1,6.0,8.9,3.2,,
+Antelope Station E12,613,thermal,8.9,6.0,8.9,3.2,,
+Antelope Station E13,613,thermal,9.1,6.0,8.9,3.2,,
+Antelope Station E14,613,thermal,9.0,6.0,8.9,3.2,,
+Antelope Station E15,613,thermal,9.1,6.0,8.9,3.2,,
+Antelope Station E16,613,thermal,8.4,6.0,8.9,3.2,,
+Antelope Station E17,613,thermal,9.1,6.0,8.9,3.2,,
+Antelope Station E18,613,thermal,9.0,6.0,8.9,3.2,,
+Golden Spread Panhandle Wnd Rch PWR,645,wind,78.2,0.0,,,,wind
+LCEC Generation LLVC UNIT1,372,thermal,8.7,6.0,8.9,3.2,,
+LCEC Generation LLVC UNIT2,372,thermal,8.7,6.0,8.9,3.2,,
+LCEC Generation LLVC UNIT3,372,thermal,8.7,6.0,8.9,3.2,,
+LCEC Generation LLVC UNIT4,372,thermal,8.7,6.0,8.9,3.2,,
+LCEC Generation LLVC UNIT5,372,thermal,8.7,6.0,8.9,3.2,,
+Pioneer Generation Station 01,430,thermal,42.0,5.0,10.8,3.2,,
+Pioneer Generation Station 02,430,thermal,42.0,5.0,10.8,3.2,,
+Pioneer Generation Station 03,430,thermal,42.0,5.0,10.8,3.2,,
+Pioneer Generation Station 04,430,thermal,210.2,5.0,10.8,3.2,,
+Pioneer Generation Station 05,430,thermal,210.2,5.0,10.8,3.2,,
+Pioneer Generation Station 11,430,thermal,8.9,6.0,8.9,3.2,,
+Pioneer Generation Station 12,430,thermal,8.9,6.0,8.9,3.2,,
+Pioneer Generation Station 13,430,thermal,8.9,6.0,8.9,3.2,,
+Pioneer Generation Station 14,430,thermal,8.9,6.0,8.9,3.2,,
+Pioneer Generation Station 15,430,thermal,8.9,6.0,8.9,3.2,,
+Pioneer Generation Station 16,430,thermal,8.9,6.0,8.9,3.2,,
+Pioneer Generation Station 17,430,thermal,8.9,6.0,8.9,3.2,,
+Pioneer Generation Station 18,430,thermal,8.9,6.0,8.9,3.2,,
+Pioneer Generation Station 19,430,thermal,8.9,6.0,8.9,3.2,,
+Pioneer Generation Station 20,430,thermal,8.9,6.0,8.9,3.2,,
+Pioneer Generation Station 21,430,thermal,8.9,6.0,8.9,3.2,,
+Pioneer Generation Station 22,430,thermal,8.9,6.0,8.9,3.2,,
+Pioneer Generation Station 31,430,thermal,18.3,6.0,8.9,3.2,,
+Pioneer Generation Station 32,430,thermal,18.3,6.0,8.9,3.2,,
+Pioneer Generation Station 33,430,thermal,18.3,6.0,8.9,3.2,,
+Pioneer Generation Station 34,430,thermal,18.3,6.0,8.9,3.2,,
+Pioneer Generation Station 35,430,thermal,18.3,6.0,8.9,3.2,,
+Pioneer Generation Station 36,430,thermal,18.3,6.0,8.9,3.2,,
+Wildcat Wind 1,372,wind,27.3,0.0,,,,wind
+Centennial Generating Station 1,173,thermal,2.0,6.0,11.0,16.0,,
+Centennial Generating Station 2,173,thermal,2.0,6.0,11.0,16.0,,
+Centennial Generating Station 3,173,thermal,2.0,6.0,11.0,16.0,,
+Centennial Generating Station 4,173,thermal,2.0,6.0,11.0,16.0,,
+Centennial Generating Station 5,173,thermal,2.0,6.0,11.0,16.0,,
+Western Sugar Coop - Scottsbluff SCB-2,350,thermal,5.6,4.0,10.6,3.2,,
+Lonesome Creek Station 01,407,thermal,40.0,5.0,10.8,3.2,,
+Lonesome Creek Station 02,407,thermal,40.0,5.0,10.8,3.2,,
+Lonesome Creek Station 03,407,thermal,40.0,5.0,10.8,3.2,,
+Lonesome Creek Station 04,407,thermal,40.0,5.0,10.8,3.2,,
+Lonesome Creek Station 05,407,thermal,40.0,5.0,10.8,3.2,,
+Lonesome Creek Station 06,407,thermal,40.0,5.0,10.8,3.2,,
+Fredericktown Energy Center UNIT1,237,thermal,12.0,5.0,10.8,3.2,,
+Fredericktown Energy Center UNIT2,237,thermal,12.0,5.0,10.8,3.2,,
+"Minco Wind II, LLC 1",438,wind,100.8,0.0,,,,wind
+Spinning Spur Wind LLC GEN1,645,wind,161.0,0.0,,,,wind
+Spearville 3 LLC GEN1,78,wind,108.0,0.0,,,,wind
+Canadian Hills Wind 1,439,wind,293.7,0.0,,,,wind
+Shooting Star 1,98,wind,104.0,0.0,,,,wind
+St Joseph Landfill Generating Station UNIT1,201,thermal,1.5,6.0,11.5,1.0,,
+Chisholm View Wind Project 1,454,wind,235.2,0.0,,,,wind
+Chisholm View Wind Project 2,454,wind,64.8,0.0,,,,wind
+Rocky Ridge Wind Project GE 1.,468,wind,148.8,0.0,,,,wind
+Quay County 1,375,thermal,17.0,6.0,11.0,16.0,,
+Ensign Wind LLC 1,84,wind,98.9,0.0,,,,wind
+Cirrus Wind 1 LLC CW,635,wind,61.2,0.0,,,,wind
+Arkalon Ethanol LLC ST961,137,thermal,3.0,4.0,10.6,3.2,,
+Bonanza BioEnergy LLC ST96,77,thermal,2.0,4.0,10.6,3.2,,
+"Minco Wind III, LLC 1",438,wind,100.8,0.0,,,,wind
+Grand Ave Plant 1,226,thermal,4.8,4.0,10.6,3.2,,
+"NextEra-Blackwell Wind, LLC WT",466,wind,59.8,0.0,,,,wind
+Rubart 01,83,thermal,8.8,6.0,8.9,3.2,,
+Rubart 02,83,thermal,8.9,6.0,8.9,3.2,,
+Rubart 03,83,thermal,8.7,6.0,8.9,3.2,,
+Rubart 04,83,thermal,9.0,6.0,8.9,3.2,,
+Rubart 05,83,thermal,8.6,6.0,8.9,3.2,,
+Rubart 06,83,thermal,8.8,6.0,8.9,3.2,,
+Rubart 07,83,thermal,8.8,6.0,8.9,3.2,,
+Rubart 08,83,thermal,8.9,6.0,8.9,3.2,,
+Rubart 09,83,thermal,8.9,6.0,8.9,3.2,,
+Rubart 10,83,thermal,9.0,6.0,8.9,3.2,,
+Rubart 11,83,thermal,9.0,6.0,8.9,3.2,,
+Rubart 12,83,thermal,9.0,6.0,8.9,3.2,,
+Prairie Breeze 1,276,wind,211.22,0.0,,,,wind
+Charles D. Lamb Energy Center 1,466,thermal,122.0,5.0,10.8,3.2,,
+Majestic II Wind WND1,583,wind,79.6,0.0,,,,wind
+Pantex 1,583,wind,11.5,0.0,,,,wind
+Broadview Energy Prime 0001,367,wind,9.9,0.0,,,,wind
+Broadview Energy Prime 2 0002,367,wind,9.9,0.0,,,,wind
+Buffalo Dunes Wind Project GE1,90,wind,249.8,0.0,,,,wind
+SEV NM Phase 2 NMP2,365,solar,1.4,0.0,,,,solar
+GSE NM1 NMP1,365,solar,1.7,0.0,,,,solar
+Steele Flats Wind Project LLC 1,319,wind,78.8,0.0,,,,wind
+Alexander Wind Farm LLC 1,132,wind,50.7,0.0,,,,wind
+"Osage Wind, LLC 1",487,wind,150.4,0.0,,,,wind
+Grande Prairie Wind Farm 1,316,wind,400.0,0.0,,,,wind
+Buckeye Wind Energy Center 1,75,wind,200.5,0.0,,,,wind
+Roosevelt County GEN1,376,wind,250.0,0.0,,,,wind
+Storrie Lake Solar Project MSMPV,378,solar,1.5,0.0,,,,solar
+Elk Station ELK1,613,thermal,195.8,5.0,10.8,3.2,,
+Elk Station ELK2,613,thermal,196.4,5.0,10.8,3.2,,
+Elk Station ELK3,613,thermal,190.9,5.0,10.8,3.2,,
+Balko Wind LLC BAL1,434,wind,299.7,0.0,,,,wind
+Kingfisher Wind LLC KNG1,467,wind,298.0,0.0,,,,wind
+Origin Wind WT,480,wind,150.0,0.0,,,,wind
+Anderson Wind I AND1,365,wind,5.0,0.0,,,,wind
+Anderson Wind II AND2,365,wind,10.0,0.0,,,,wind
+Butler Solar Power Project BSF1,198,solar,2.8,0.0,,,,solar
+"Broken Bow Wind II, LLC BBII",293,wind,73.1,0.0,,,,wind
+Breckinridge Wind Project LLC BWP,454,wind,98.8,0.0,,,,wind
+Goodwell Wind Project LLC GWWP,615,wind,200.0,0.0,,,,wind
+Little Elk Wind Project LLC LEWP,505,wind,74.0,0.0,,,,wind
+Jameson Energy Center JEC1,77,thermal,9.0,6.0,8.9,3.2,,
+Jameson Energy Center JEC2,77,thermal,9.0,6.0,8.9,3.2,,
+Jameson Energy Center JEC3,77,thermal,9.0,6.0,8.9,3.2,,
+Drift Sand Wind Project LLC WT1,456,wind,108.0,0.0,,,,wind
+Marshall Wind Farm RPMA,108,wind,72.0,0.0,,,,wind
+Springfield Solar 1 LLC 1,218,solar,4.9,0.0,,,,solar
+Beethoven Wind B&H80,540,wind,80.0,0.0,,,,wind
+Arbuckle Mountain Wind Farm LLC GEN1,480,wind,100.0,0.0,,,,wind
+Lorenzo Wind FIBE1,594,wind,80.0,0.0,,,,wind
+Hale Community Wind Farm HALE1,613,wind,478.0,0.0,,,,wind
+Caprock Solar 1 LLC PV1,375,solar,24.4,0.0,,,,solar
+Mammoth Plains GE1.7,452,wind,226.1,0.0,,,,wind
+Rattlesnake Creek Wind Project RCWP,298,wind,318.1,0.0,,,,wind
+Seiling Wind I SEIL1,452,wind,199.0,0.0,,,,wind
+Seiling Wind II SEIL2,452,wind,98.6,0.0,,,,wind
+"East Kansas Agri-Energy, LLC KATO",51,thermal,0.8,5.0,11.0,4.0,,
+Pleasant Hill Wind Energy Project WT1,594,wind,20.0,0.0,,,,wind
+Oak Tree Energy OTE14,519,wind,19.5,0.0,,,,wind
+"Kay Wind, LLC KNG1",466,wind,299.0,0.0,,,,wind
+Denver Intl Airport IV Solar DIA4,707,solar,1.5,0.0,,,,solar
+Palo Duro Wind GE1.7,644,wind,282.3,0.0,,,,wind
+Midwest Energy Community Solar Array 1036,146,solar,0.9,0.0,,,,solar
+Stillwater Energy Center 1,490,thermal,18.6,6.0,8.9,3.2,,
+Stillwater Energy Center 2,490,thermal,18.6,6.0,8.9,3.2,,
+Stillwater Energy Center 3,490,thermal,18.6,6.0,8.9,3.2,,
+Campbell County Wind Farm CCWF1,517,wind,94.3,0.0,,,,wind
+"Lindahl Wind Project, LLC LWP01",430,wind,150.0,0.0,,,,wind
+Holdrege Solar Center HDSC,326,solar,4.0,0.0,,,,solar
+CML&P Generating Facility No. 2 10,112,thermal,18.7,6.0,8.9,3.2,,
+CML&P Generating Facility No. 2 8,112,thermal,18.7,6.0,8.9,3.2,,
+CML&P Generating Facility No. 2 9,112,thermal,18.7,6.0,8.9,3.2,,
+Macon Solar Power Project MSF1,236,solar,2.8,0.0,,,,solar
+"Valentine Wind, LLC 7772",288,wind,1.9,0.0,,,,wind
+Waynoka Gas Processing Plant G1,506,thermal,1.3,6.0,8.9,3.2,,
+Waynoka Gas Processing Plant G2,506,thermal,1.3,6.0,8.9,3.2,,
+Waynoka Gas Processing Plant G3,506,thermal,1.3,6.0,8.9,3.2,,
+Airport 1 Solar (DIA) GBDIA,707,solar,1.5,0.0,,,,solar
+Slate Creek Wind Project LLC GEN1,145,wind,150.0,0.0,,,,wind
+Milo Wind Project LLC GEN1,376,wind,50.0,0.0,,,,wind
+Bloom Wind GEN,78,wind,178.2,0.0,,,,wind
+"Grant Wind, LLC GRANT",457,wind,150.0,0.0,,,,wind
+"Cedar Bluff Wind, LLC CBLF1",117,wind,212.8,0.0,,,,wind
+Sunflower Wind Project SNFLR,410,wind,104.0,0.0,,,,wind
+"Broadview Energy JN, LLC 1",367,wind,181.7,0.0,,,,wind
+"Broadview Energy KW, LLC 1",367,wind,142.6,0.0,,,,wind
+Frontier Windpower FC1,466,wind,200.0,0.0,,,,wind
+Bluestem 1,434,wind,198.0,0.0,,,,wind
+Prairie Breeze II GEN1,276,wind,73.4,0.0,,,,wind
+Blue Cloud Wind Energy LLC WT1,577,wind,148.4,0.0,,,,wind
+Prairie Breeze III GEN1,276,wind,35.8,0.0,,,,wind
+"Grady Wind Energy Center, LLC 1",367,wind,220.5,0.0,,,,wind
+Brady II Wind Energy Center BWEC2,424,wind,150.0,0.0,,,,wind
+Brady Wind Energy Center BWEC1,424,wind,150.0,0.0,,,,wind
+"Chaves Solar, LLC CSPV",365,solar,70.0,0.0,,,,solar
+"Roswell Solar, LLC RSPV",365,solar,70.0,0.0,,,,solar
+Bethel Wind Farm LLC GEN1,585,wind,276.0,0.0,,,,wind
+UA Central Utility Plant TRBN1,698,thermal,5.2,5.0,10.8,3.2,,
+"Grant Plains Wind, LLC WT",457,wind,147.0,0.0,,,,wind
+"Great Western Wind Energy, LLC GEN1",453,wind,225.0,0.0,,,,wind
+Rush Springs Wind WT1,456,wind,249.9,0.0,,,,wind
+"Ninnescah Wind Energy, LLC NSW",125,wind,208.3,0.0,,,,wind
+Kingman Wind KMW1,125,wind,100.0,0.0,,,,wind
+Kingman Wind KMW2,125,wind,100.0,0.0,,,,wind
+Rock Creek Wind Project WT1,243,wind,300.0,0.0,,,,wind
+Osborn Wind Energy GEN1,215,wind,195.8,0.0,,,,wind
+"Nixa Solar, LLC NIXA",209,solar,7.9,0.0,,,,solar
+"Cimarron Bend Wind Project I, LLC 1",62,wind,200.0,0.0,,,,wind
+"Cimarron Bend Wind Project II, LLC 1",62,wind,200.0,0.0,,,,wind
+Western Plains Wind Farm 1,78,wind,280.6,0.0,,,,wind
+Trenton Solar Farm (MO) TSF1,219,solar,2.8,0.0,,,,solar
+Rolla Solar Farm (MO) RSF1,245,solar,2.8,0.0,,,,solar
+Waynesville Solar Farm (MO) WSF1,248,solar,2.8,0.0,,,,solar
+Marshall Solar Farm (MO) MMSF1,254,solar,2.8,0.0,,,,solar
+Osawatomie Power Plant South Sub CAT4,110,thermal,2.0,6.0,11.0,16.0,,
+Osawatomie Power Plant South Sub CAT5,110,thermal,2.0,6.0,11.0,16.0,,
+Osawatomie Power Plant South Sub CAT6,110,thermal,2.0,6.0,11.0,16.0,,
+Osawatomie Power Plant North Sub CAT1,110,thermal,2.0,6.0,11.0,16.0,,
+Osawatomie Power Plant North Sub CAT2,110,thermal,2.0,6.0,11.0,16.0,,
+Osawatomie Power Plant North Sub CAT3,110,thermal,2.0,6.0,11.0,16.0,,
+South Sioux City Solar PV1,294,solar,2.3,0.0,,,,solar
+Ozarks Natural Energy Community Solar GEN1,698,solar,1.0,0.0,,,,solar
+CCC Hastings Wind Turbine WT1,275,wind,1.7,0.0,,,,wind
+Creston Ridge Wind Farm WT1,342,wind,6.8,0.0,,,,wind
+Westar Cities Solar PV1,127,solar,1.0,0.0,,,,solar
+Sterling I Wind Farm STER1,372,wind,29.9,0.0,,,,wind
+Reading Wind Project READW,119,wind,200.1,0.0,,,,wind
+Coyote Ridge WT1,512,wind,97.4,0.0,,,,wind
+Seward Wind Farm T1,351,wind,1.7,0.0,,,,wind
+Independence Solar Farm IPL1,226,solar,3.0,0.0,,,,solar
+"Burke Wind, LLC GE23",387,wind,199.4,0.0,,,,wind
+Lebanon Solar Farm (MO) LSF1,230,solar,2.5,0.0,,,,solar
+Redbed Plains Wind Farm WT1,456,wind,99.1,0.0,,,,wind
+Chillicothe Solar Farm CHSF1,234,solar,2.5,0.0,,,,solar
+Rock Falls Wind Farm LLC RF1,466,wind,154.5,0.0,,,,wind
+Thunder Ranch Wind Project WT1,482,wind,297.8,0.0,,,,wind
+Red Dirt Wind Project RDDRT,467,wind,299.3,0.0,,,,wind
+BPU Solar Farm BPU1,154,solar,1.0,0.0,,,,solar
+Higginsville Solar Farm HSF1,231,solar,2.5,0.0,,,,solar
+Cottonwood Wind Energy Center CTNWD,362,wind,89.7,0.0,,,,wind
+Farmington Solar Farm FSF1,253,solar,2.5,0.0,,,,solar
+City of Lexington LXNE1,296,solar,3.6,0.0,,,,solar
+Fort Hays State University Wind Farm WIND1,75,wind,2.0,0.0,,,,wind
+Fort Hays State University Wind Farm WIND2,75,wind,2.0,0.0,,,,wind
+El Dorado Springs Solar Farm EDSF1,207,solar,2.5,0.0,,,,solar
+Independence II Solar Farm 1,226,solar,4.1,0.0,,,,solar
+Independence II Solar Farm 2,226,solar,4.4,0.0,,,,solar
+UL Advanced Wind Turbine Test Facility MT-1,650,wind,0.1,0.0,,,,wind
+UL Advanced Wind Turbine Test Facility UT-1,650,wind,3.4,0.0,,,,wind
+Vilas Solar Array 1,709,solar,4.0,0.0,,,,solar
+Cyril 1,438,solar,5.0,0.0,,,,solar
+Hinton 1,438,solar,3.0,0.0,,,,solar
+Marietta 1,473,solar,3.0,0.0,,,,solar
+Pine Ridge 1,438,solar,3.0,0.0,,,,solar
+Tuttle 1,456,solar,4.0,0.0,,,,solar
+"Creston Ridge II, LLC CR2-1",342,wind,2.3,0.0,,,,wind
+"Creston Ridge II, LLC CR2-2",342,wind,2.3,0.0,,,,wind
+"Creston Ridge II, LLC CR2-3",342,wind,2.3,0.0,,,,wind
+Wildcat Ranch Wind Project WT,589,wind,150.0,0.0,,,,wind
+Perennial Windfarm T-1,302,wind,2.3,0.0,,,,wind
+Perennial Windfarm T-2,302,wind,2.3,0.0,,,,wind
+Perennial Windfarm T-3,302,wind,2.3,0.0,,,,wind
+Middle Daisy 10257,372,solar,5.0,0.0,,,,solar
+Aurora County Wind ACSD,508,wind,20.0,0.0,,,,wind
+Brule County Wind BCSD,514,wind,20.0,0.0,,,,wind
+Covington Solar Farm CVS1,454,solar,9.7,0.0,,,,solar
+Upstream Wind Energy LLC UWE,276,wind,202.5,0.0,,,,wind
+"Diamond Vista Wind Project, LLC DV",107,wind,299.3,0.0,,,,wind
+Prairie Sky Solar Farm 1,57,solar,1.0,0.0,,,,solar
+"Minco Wind IV, LLC MIV",438,wind,130.0,0.0,,,,wind
+Wildhorse Mountain Wind Facility 1,494,wind,100.0,0.0,,,,wind
+Scenic Hill Solar III SHS3,684,solar,5.0,0.0,,,,solar
+"Persimmon Creek Wind Farm 1, LLC PCWF1",507,wind,198.6,0.0,,,,wind
+Kearney NPPD Solar Project PV1,282,solar,5.8,0.0,,,,solar
+Sholes Wind Energy Center WSN1,361,wind,160.0,0.0,,,,wind
+Casa Mesa Wind Energy Center Hybrid CMNM,368,wind,50.9,0.0,,,,wind
+"Armadillo Flats Wind Project, LLC ARM",454,wind,247.3,0.0,,,,wind
+"Pratt Wind, LLC PW",125,wind,243.5,0.0,,,,wind
+"Solomon Forks Wind Project, LLC WTGS",146,wind,275.6,0.0,,,,wind
+"East Fork Wind Project, LLC WTGS",146,wind,195.8,0.0,,,,wind
+Prevailing Wind Park PWPSD,571,wind,220.0,0.0,,,,wind
+"Palmer's Creek Wind Farm, LLC PCWF",172,wind,44.6,0.0,,,,wind
+"Polk County Renewables, LLC T-1",343,wind,2.5,0.0,,,,wind
+Willow Creek Wind Power LLC 1,516,wind,103.5,0.0,,,,wind
+Kings Point Wind Energy Center KPW1,227,wind,145.6,0.0,,,,wind
+North Fork Ridge Wind Energy Center NFRW1,227,wind,145.5,0.0,,,,wind
+Neosho Ridge Wind Energy Center NRW1,116,wind,294.4,0.0,,,,wind
+Prairie Queen Wind Farm WT,50,wind,199.3,0.0,,,,wind
+Skeleton Creek Energy Center Hybrid SCSOL,432,solar,250.0,0.0,,,,solar
+Skeleton Creek Energy Center Hybrid SKC,432,wind,250.0,0.0,,,,wind
+Wolf Creek Generator WOLF,65,thermal,1.0,6.0,11.0,16.0,,
+"White Cloud Wind Project, LLC WTCWF",243,wind,236.5,0.0,,,,wind
+GE-Lubbock GE-P2,634,wind,2.5,0.0,,,,wind
+GE-Lubbock GE-P3,634,wind,3.8,0.0,,,,wind
+GE-Lubbock GE-P4,634,wind,3.4,0.0,,,,wind
+Noland Wastewater Treatment Plant Hybrid FAYE1,698,solar,5.0,0.0,,,,solar
+Westside Wastewater Treatment Plant Hybr FAYW1,698,solar,5.0,0.0,,,,solar
+Plum Creek Wind Project (NE) PLUM,361,wind,230.0,0.0,,,,wind
+Hastings Community Solar Farm PV,275,solar,0.3,0.0,,,,solar
+Frontier Windpower II FW2,466,wind,351.8,0.0,,,,wind
+Boiling Springs Wind Farm BGSPS,507,wind,148.4,0.0,,,,wind
+City of Pratt Solar PRATT,125,solar,6.0,0.0,,,,solar
+Thunderhead Wind Energy LLC GEN1,276,wind,300.0,0.0,,,,wind
+Johnson Corner Solar 1 KSJC1,143,solar,20.0,0.0,,,,solar
+Clear Creek Wind V110,243,wind,22.0,0.0,,,,wind
+Clear Creek Wind V120,243,wind,220.0,0.0,,,,wind
+San Miguel I Solar Energy Center SMI,378,solar,10.0,0.0,,,,solar
+San Miguel II Solar Energy Center SMII,378,solar,10.0,0.0,,,,solar
+Dakota Range III Wind Project WTG,532,wind,153.6,0.0,,,,wind
+Triple H Wind Project WTG,541,wind,250.2,0.0,,,,wind
+King Plains Wind Project WTG,482,wind,248.2,0.0,,,,wind
+Aurora Wind Project AURWP,430,wind,298.8,0.0,,,,wind
+"Diamond Spring, LLC 46001",465,wind,303.5,0.0,,,,wind
+"Cuming County Renewables, LLC T-1",292,wind,2.5,0.0,,,,wind
+"Traverse Wind Project, LLC GEN1",450,wind,999.0,0.0,,,,wind
+"Sundance Wind Project, LLC GEN1",506,wind,199.0,0.0,,,,wind
+"Maverick Wind Project, LLC GEN1",477,wind,288.0,0.0,,,,wind
+Choctaw Nation Solar Farm CVS1,437,solar,5.0,0.0,,,,solar
+Chickasaw Nation Solar Farm CVS1,480,solar,5.0,0.0,,,,solar
+Oso Grande Wind Farm OGW24,372,wind,33.8,0.0,,,,wind
+Oso Grande Wind Farm OGW45,372,wind,216.0,0.0,,,,wind
+Atchison County Wind GEN1,194,wind,275.5,0.0,,,,wind
+Thunderbird Generator (Tbird) TBRID,105,thermal,1.0,6.0,11.0,16.0,,
+Sagamore Wind SWF01,376,wind,522.0,0.0,,,,wind
+Ponderosa Wind Energy Center PONDE,434,wind,200.0,0.0,,,,wind
+"Scenic Hill Solar IV, LLC 252",684,solar,2.2,0.0,,,,solar
+Fort Calhoun Community Solar FTCAL,360,solar,5.0,0.0,,,,solar
+Iron Star Wind Project WTG1,78,wind,297.6,0.0,,,,wind
+Caddo Wind 46002,438,wind,303.2,0.0,,,,wind
+Cimarron Bend III 3,62,wind,198.8,0.0,,,,wind
+Irish Creek Wind ICW1,108,wind,300.6,0.0,,,,wind
+"Haystack Wind Project, LLC 4444",361,wind,298.0,0.0,,,,wind
+"Rockhaven Wind Project, LLC RHWWT",480,wind,140.0,0.0,,,,wind
+Burt County Solar Hybrid 1,283,solar,0.7,0.0,,,,solar
+Dodge County Solar Hybrid 1,299,solar,0.7,0.0,,,,solar
+Prosperity Solar Farm CSG PROS1,227,solar,2.2,0.0,,,,solar
+Hot Springs 2020 364,681,solar,1.0,0.0,,,,solar
+Soldier Creek Wind SCWKS,115,wind,300.0,0.0,,,,wind
+"Little Blue Wind Project, LLC WFW",362,wind,250.7,0.0,,,,wind
+Horizon Hill Wind Project HHILL,472,wind,201.5,0.0,,,,wind
+White Rock West Wind Project WRW,438,wind,99.5,0.0,,,,wind
+White Rock East Wind Project WRE,438,wind,201.5,0.0,,,,wind
+"Western Meadowlark Solar SCS NE 1, LLC 30003",350,solar,4.4,0.0,,,,solar
+Milligan 1 Wind Farm SG275,347,wind,99.0,0.0,,,,wind
+Milligan 1 Wind Farm SG4.5,347,wind,135.0,0.0,,,,wind
+Milligan 1 Wind Farm V110,347,wind,66.0,0.0,,,,wind
+Branch Solar Farm CVS1,686,solar,5.0,0.0,,,,solar
+Flat Ridge 3 FRW3,53,wind,128.0,0.0,,,,wind
+Scribner Diesel Generation Facility 1,299,thermal,2.0,5.0,13.0,1.0,,
+Scribner Diesel Generation Facility 2,299,thermal,2.0,5.0,13.0,1.0,,
+City of Paris Solar PARIS,686,solar,1.5,0.0,,,,solar
+Norman Solar NORMN,444,solar,2.0,0.0,,,,solar
+SoCore Clovis 1 79100,367,solar,2.0,0.0,,,,solar
+Turtle Creek 1,348,thermal,221.1,5.0,10.8,3.2,,
+Turtle Creek 2,348,thermal,221.1,5.0,10.8,3.2,,
+Standing Bear Lake 1,300,thermal,16.8,6.0,8.9,3.2,,
+Standing Bear Lake 2,300,thermal,16.8,6.0,8.9,3.2,,
+Standing Bear Lake 3,300,thermal,16.8,6.0,8.9,3.2,,
+Standing Bear Lake 4,300,thermal,16.8,6.0,8.9,3.2,,
+Standing Bear Lake 5,300,thermal,16.8,6.0,8.9,3.2,,
+Standing Bear Lake 6,300,thermal,16.8,6.0,8.9,3.2,,
+Standing Bear Lake 7,300,thermal,16.8,6.0,8.9,3.2,,
+Standing Bear Lake 8,300,thermal,16.8,6.0,8.9,3.2,,
+Standing Bear Lake 9,300,thermal,16.8,6.0,8.9,3.2,,
+Great Prairie Wind GR01,615,wind,1027.0,0.0,,,,wind
+Glass Sands Wind Facility 1,480,wind,118.3,0.0,,,,wind
+Oak Leaf Solar XVIII LLC DIA7,707,solar,9.0,0.0,,,,solar
+"Fall River Solar, LLC 452",295,solar,80.0,0.0,,,,solar
+West Plains Solar I WPS1,225,solar,8.0,0.0,,,,solar
+Jayhawk Wind Energy Center 65010,55,wind,197.4,0.0,,,,wind
+Bob Glanzer Generating Station HG1,509,thermal,9.2,6.0,8.9,3.2,,
+Bob Glanzer Generating Station HG2,509,thermal,9.2,6.0,8.9,3.2,,
+Bob Glanzer Generating Station HG3,509,thermal,9.2,6.0,8.9,3.2,,
+Bob Glanzer Generating Station HG4,509,thermal,9.2,6.0,8.9,3.2,,
+Bob Glanzer Generating Station HG5,509,thermal,9.2,6.0,8.9,3.2,,
+Bob Glanzer Generating Station HG6,509,thermal,9.2,6.0,8.9,3.2,,
+Hawthorn Solar I HAW10,226,solar,10.0,0.0,,,,solar
+Platteview Solar LLC PLTVW,349,solar,81.0,0.0,,,,solar
+POET Bioprocessing- Mitchell 1,524,thermal,3.9,4.0,10.6,3.2,,
+Fredonia (KS) GEN1,152,thermal,1.5,6.0,11.0,16.0,,
+Fredonia (KS) GEN2,152,thermal,1.5,6.0,11.0,16.0,,
+Beloit Solar LLC BS1,111,solar,2.0,0.0,,,,solar
+"Airport 009239 SCS Lexington, LLC 20215",296,solar,1.0,0.0,,,,solar
+"Monroe 009452 SCS Cozad, LLC 20214",296,solar,2.0,0.0,,,,solar
+Western Plains Wind WPW1,81,wind,2.7,0.0,,,,wind
+25 Mile Creek 44444,507,wind,250.0,0.0,,,,wind
+"Kansas Ethanol, LLC KSET",129,thermal,11.9,5.0,10.8,3.2,,
+"Sunflower Energy Center, LLC 1111",107,wind,200.6,0.0,,,,wind
+Corvias - Fort Riley II 13191,80,solar,1.3,0.0,,,,solar
+"Rocking R Solar, LLC RRS",158,solar,72.5,0.0,,,,solar
+Hecate Energy Upshur Rural LLC SOLAR,665,solar,3.0,0.0,,,,solar
+"Seven Cowboy Wind Project, LLC WT1",505,wind,301.7,0.0,,,,wind
+Ponderosa Wind II GP01,434,wind,100.0,0.0,,,,wind
+High Banks Wind WT,128,wind,604.0,0.0,,,,wind
+"South 49th 013445 SCS Norfolk, LLC 9122",331,solar,8.5,0.0,,,,solar
+"SPPW1, LLC T-1",303,wind,2.8,0.0,,,,wind
+"SPPW1, LLC T-2",303,wind,2.8,0.0,,,,wind
+Butterfield Solar Farm BSS1,437,solar,5.0,0.0,,,,solar
+Chaves County Solar II CCS2,365,solar,30.0,0.0,,,,solar
+Hayhurst New Mexico Solar HHNM,369,solar,20.0,0.0,,,,solar
+"Sweetland Wind Farm, LLC SLW",536,wind,200.0,0.0,,,,wind
+Fredonia Solar (KS) FS1,152,solar,2.0,0.0,,,,solar
+Americus SOL,105,solar,1.0,0.0,,,,solar
+Cheney Solar SOL,136,solar,1.0,0.0,,,,solar
+DeGraff Butler Electric SOL,57,solar,1.0,0.0,,,,solar
+Kiowa County Solar Project USKWA,468,solar,100.0,0.0,,,,solar
+Oak Leaf - CSG Portfolio (OL 36) P4159,708,solar,1.5,0.0,,,,solar
+Oak Leaf - CSG Portfolio (OL 37) P4161,707,solar,1.5,0.0,,,,solar
+Oak Leaf - CSG Portfolio (OL 38) P4581,707,solar,1.5,0.0,,,,solar
+Oak Leaf - CSG Portfolio (OL 39) P4162,708,solar,1.5,0.0,,,,solar
+Oak Leaf - CSG Portfolio (OL 44) P4347,707,solar,1.5,0.0,,,,solar
+North Fork Solar Project NFORK,468,solar,120.0,0.0,,,,solar
+FreeState Kiro Solar I FKS1,138,solar,1.0,0.0,,,,solar
+FreeState Crooked Post Solar I FCS1,138,solar,1.6,0.0,,,,solar
+FreeState Stull Solar I FSS1,72,solar,1.3,0.0,,,,solar
+"North Bend Wind Project, LLC NBEND",539,wind,200.0,0.0,,,,wind
+Wild Springs WLDSP,558,solar,128.0,0.0,,,,solar
+Osawatomie Solar PV,110,solar,4.9,0.0,,,,solar
+"BESSP1, LLC. S-1",634,solar,4.4,0.0,,,,solar
+Springfield Wind T1S,709,wind,1.5,0.0,,,,wind
+Russell 1,133,solar,20.0,0.0,,,,solar
+Oliver Wind IV GEN4,413,wind,198.8,0.0,,,,wind
+City of Green Forest (Carroll) 56757,678,solar,1.2,0.0,,,,solar
+Fayetteville Public Schools (Ozarks) 63583,698,solar,1.0,0.0,,,,solar
+UADA 62293,683,solar,2.8,0.0,,,,solar
+Diversion Wind Energy LLC DIV01,578,wind,98.6,0.0,,,,wind
+Diversion Wind Energy LLC DIV02,578,wind,102.0,0.0,,,,wind
+Osage City Solar OSAGE,119,solar,1.8,0.0,,,,solar
+WPWP WPWP,145,wind,307.2,0.0,,,,wind
+ABIA Parking Structure PV1,664,solar,1.8,0.0,,,,solar
+Willow Creek Wind (OK) WCW01,482,wind,220.0,0.0,,,,wind
+Bowman Wind BWMW,386,wind,200.0,0.0,,,,wind
+Flat Ridge 4 OP,88,wind,134.0,0.0,,,,wind
+Kennett Solar KSPV1,216,solar,4.9,0.0,,,,solar
+DIVOCSG 2 LLC DV2PV,190,solar,1.0,0.0,,,,solar
+Buzzard Flop 169,462,thermal,2.44,6.0,8.9,3.2,,
+Buzzard Flop 170,462,thermal,2.38,6.0,8.9,3.2,,
+Buzzard Flop 171,462,thermal,2.41,6.0,8.9,3.2,,
+Centrahoma East 142,445,thermal,2.48,6.0,8.9,3.2,,
+Centrahoma East 143,445,thermal,2.4,6.0,8.9,3.2,,
+Centrahoma East 144,445,thermal,2.4,6.0,8.9,3.2,,
+Centrahoma East 145,445,thermal,2.37,6.0,8.9,3.2,,
+Centrahoma East 149,445,thermal,2.44,6.0,8.9,3.2,,
+Centrahoma East 150,445,thermal,2.38,6.0,8.9,3.2,,
+Centrahoma East 155,445,thermal,2.4,6.0,8.9,3.2,,
+Centrahoma East 156,445,thermal,2.4,6.0,8.9,3.2,,
+Centrahoma East 157,445,thermal,2.4,6.0,8.9,3.2,,
+Centrahoma East 158,445,thermal,2.42,6.0,8.9,3.2,,
+Centrahoma West 151,445,thermal,2.41,6.0,8.9,3.2,,
+Centrahoma West 152,445,thermal,2.38,6.0,8.9,3.2,,
+Centrahoma West 153,445,thermal,2.43,6.0,8.9,3.2,,
+Centrahoma West 154,445,thermal,2.4,6.0,8.9,3.2,,
+Centrahoma West 161,445,thermal,2.42,6.0,8.9,3.2,,
+Centrahoma West 164,445,thermal,2.39,6.0,8.9,3.2,,
+Centrahoma West 165,445,thermal,2.41,6.0,8.9,3.2,,
+Centrahoma West 166,445,thermal,2.41,6.0,8.9,3.2,,
+Centrahoma West 167,445,thermal,2.42,6.0,8.9,3.2,,
+Centrahoma West 168,445,thermal,2.42,6.0,8.9,3.2,,
+Little Dixie 146,445,thermal,2.29,6.0,8.9,3.2,,
+Little Dixie 147,445,thermal,2.29,6.0,8.9,3.2,,
+Little Dixie 148,445,thermal,2.45,6.0,8.9,3.2,,
+Little Dixie 159,445,thermal,2.28,6.0,8.9,3.2,,
+Little Dixie 160,445,thermal,2.23,6.0,8.9,3.2,,
+Stuart (OK) 162,445,thermal,2.42,6.0,8.9,3.2,,
+Stuart (OK) 163,445,thermal,2.41,6.0,8.9,3.2,,
+Pixley Solar Energy PIXLY,53,solar,189.0,0.0,,,,solar
+Flat Ridge 5 FLATV,88,wind,153.0,0.0,,,,wind
+Museum Drive East Solar MDES,311,solar,9.9,0.0,,,,solar
+Arkansas Valley AVECC,680,solar,1.0,0.0,,,,solar
+BP-Kanza BPKNZ,125,solar,1.0,0.0,,,,solar
+Caney Valley CNVY1,59,solar,1.0,0.0,,,,solar
+Centerville (NE) CNTRV,326,solar,1.0,0.0,,,,solar
+CMS-Coldwater CMSCW,66,solar,2.0,0.0,,,,solar
+Deshler Solar DESCH,356,solar,1.0,0.0,,,,solar
+Greensburg Solar GRNBG,98,solar,1.0,0.0,,,,solar
+Harvey County HARVY,89,solar,1.0,0.0,,,,solar
+"Huntsville-Ark Valley, KS HUNTS",127,solar,1.0,0.0,,,,solar
+Lindsborg LINDB,106,solar,1.0,0.0,,,,solar
+Maize MAIZE,136,solar,1.0,0.0,,,,solar
+Mound MOUND,99,solar,1.0,0.0,,,,solar
+Munson-DS&O MUNSN,80,solar,1.0,0.0,,,,solar
+NLRED 5MW NLR5,694,solar,5.0,0.0,,,,solar
+Oskaloosa OSKAL,72,solar,1.0,0.0,,,,solar
+City of Clarksville CLRKS,684,solar,10.0,0.0,,,,solar
+Greenbush-Heartland GRNBH,68,solar,1.0,0.0,,,,solar
+Hindsville HINDS,687,solar,5.0,0.0,,,,solar
+Ozark Solar Park OZKSP,698,solar,2.4,0.0,,,,solar
+People's PEOPL,492,solar,5.0,0.0,,,,solar
+Rich Mountain Electric Cooperative RCHMT,692,solar,1.0,0.0,,,,solar
+Ruby-Norris RUBY,351,solar,1.0,0.0,,,,solar
+Solomon-DS&O SOLOM,70,solar,1.0,0.0,,,,solar
+Southwest Arkansas Electric SWAEC,688,solar,1.0,0.0,,,,solar
+Springdale School District SPRNG,698,solar,2.9,0.0,,,,solar
+St. George STGEO,124,solar,1.0,0.0,,,,solar
+St. Paul-Howard Greeley STPHG,318,solar,1.0,0.0,,,,solar
+Stromsburg-Polk County STROM,343,solar,1.0,0.0,,,,solar
+Studebaker STDBR,152,solar,1.0,0.0,,,,solar
+Tri County - TenK TRICO,500,solar,1.0,0.0,,,,solar
+Urbana-Heartland URBNA,116,solar,1.0,0.0,,,,solar
+XNA (NW AR Natnl Airport) XNA,676,solar,3.0,0.0,,,,solar
+Pine Forest Solar I PFPV,606,solar,300.0,0.0,,,,solar
+Madison Solar (NE) S-1,331,solar,2.0,0.0,,,,solar
+Riley III - Site 6 Community Solar 10651,80,solar,2.1,0.0,,,,solar
+Riley III - Site 12 Community Solar 10638,80,solar,1.0,0.0,,,,solar
+GIUD Solar I GIS-I,311,solar,1.0,0.0,,,,solar
+Wagon Wheel Wind WGNWL,467,wind,598.4,0.0,,,,wind
+Pluma - Curry Road North CURRY,367,solar,3.0,0.0,,,,solar
+Pluma - Pino PINO,378,solar,5.0,0.0,,,,solar
+"RE Solar, LLC SOLAR",563,solar,8.3,0.0,,,,solar
+Osmond 1 OSDF1,341,thermal,1.6,6.0,11.0,16.0,,
+Alliance Solar GEN1,279,solar,7.8,0.0,,,,solar
+Crete Solar GEN1,347,solar,1.6,0.0,,,,solar
+Gering Solar GEN1,350,solar,4.0,0.0,,,,solar
+Sidney Solar GEN1,289,solar,3.8,0.0,,,,solar
+City of Superior SUPPV,336,solar,1.0,0.0,,,,solar
+VS Hemingford NE Solar LLC 1129,279,solar,1.0,0.0,,,,solar

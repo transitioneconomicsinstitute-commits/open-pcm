@@ -1,0 +1,16 @@
+{
+ "title": "WAPP nodal (West Africa)",
+ "region": "West Africa",
+ "description": "West African Power Pool, 14 countries, 666 buses on the 90-330 kV network (OSM topology, Master Plan 2018 parameters). About 1% of demand is unserved behind network limits.",
+ "source": "TEI open-pcm-pro inputs_validated",
+ "base_year": 2026,
+ "discount_rate": 0.08,
+ "voll_usd_mwh": 1500,
+ "ref_node": 1,
+ "demand_growth": 0.0642,
+ "converted_for_year": 2027,
+ "reserve_up_mw": 390.0,
+ "uc_min_up_h": 4.0,
+ "uc_min_down_h": 4.0,
+ "unit_commitment": false
+}
