@@ -113,13 +113,17 @@ def parse_run(body):
     blocks = body.get('blocks')
     blocks = None if blocks in (None, '', 0, '0') else _int(blocks, 'blocks')
     if blocks is not None and blocks <= 0: raise ValueError('blocks must be positive')
+    uc = body.get('unit_commitment')
+    uc = None if uc in (None, '') else bool(uc)
     return dict(case_name=case_name, year=year, start=start, end=end, mode=mode, blocks=blocks,
-                save=bool(body.get('save', False)))
+                save=bool(body.get('save', False)), unit_commitment=uc)
 
-def run_case(case_name, year, start, end, mode=None, blocks=None, save=False):
-    """Solve a case and return the summary, chart series and dashboard data."""
+def run_case(case_name, year, start, end, mode=None, blocks=None, save=False, unit_commitment=None):
+    """Solve a case and return the summary, chart series and dashboard data.
+    unit_commitment, when given, overrides case.json for this run only."""
     folder = resolve_case(case_name)
     case = Case(str(folder))
+    if unit_commitment is not None: case.cfg['unit_commitment'] = unit_commitment
     t0 = time.time()
     result = dispatch(case, year, range(start, end + 1), mode=mode, blocks=blocks, log=lambda _s: None)
     out = summarise(result, case_name=folder.name, year=year, start=start, end=end)
