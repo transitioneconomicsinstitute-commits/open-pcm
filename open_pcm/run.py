@@ -158,7 +158,7 @@ def dispatch(case, year, hours=None, log=print, mode=None, method='ipm', workers
     chunks=[]
     for n in sizes:
         chunks.append(H[i:i+n]); i+=n
-    if len(chunks)>1 and not M.has_storage(case) and mode!='zonal-nodal' and not case.cfg.get('unit_commitment'):
+    if len(chunks)>1 and not M.has_storage(case) and mode!='zonal-nodal':
         # Nothing links the blocks, so they are solved side by side.
         from concurrent.futures import ThreadPoolExecutor
         import os

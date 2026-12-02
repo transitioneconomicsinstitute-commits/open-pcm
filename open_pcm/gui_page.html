@@ -92,6 +92,7 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
           <label>Last hour<input id="end" type="number" min="0" max="8759" style="width:90px"></label>
           <label>Mode<select id="mode"></select></label>
           <label>Solve in blocks of<select id="blocks"><option value="">one solve</option><option value="6">6 hours (fastest; hydro less flexible)</option><option value="24">1 day</option><option value="168">1 week</option><option value="744">1 month</option></select></label>
+          <label title="On/off decisions with start costs and minimum up and down times for thermal plants. Much slower: use daily blocks on large grids."><input type="checkbox" id="uc"> Commit plants on/off</label>
           <label style="flex-direction:row;align-items:center;gap:6px" id="saveL"><input type="checkbox" id="save" checked> Save results</label>
           <button id="run" class="primary" type="submit">Run</button>
         </form>
@@ -184,7 +185,7 @@ function localStorageSet(k,v){try{localStorage.setItem('opcm.'+k,v)}catch(e){}}
 async function openModel(path){
   try{
     const d=await api('/api/model?path='+encodeURIComponent(path));
-    S.model=path;S.data=d;localStorageSet('model',path);
+    S.model=path;S.data=d;$('uc').checked=!!(d.config&&d.config.unit_commitment);localStorageSet('model',path);
     document.querySelectorAll('.model').forEach(b=>b.classList.toggle('on',b.dataset.path===path));
     $('none').hidden=true;$('model').hidden=false;
     $('mName').textContent=d.info.name; const t=d.tables;
@@ -259,7 +260,7 @@ $('copyBtn').onclick=async()=>{
 // ---------- run
 $('form').addEventListener('submit',async e=>{
   e.preventDefault();const btn=$('run');btn.disabled=true;status('Solving… large models take a minute or more per simulated week; daily blocks are faster.');
-  const body={case:S.model,year:+$('year').value,start:+$('start').value,end:+$('end').value,mode:$('mode').value,blocks:$('blocks').value||null,save:S.paths&&$('save').checked};
+  const body={case:S.model,year:+$('year').value,start:+$('start').value,end:+$('end').value,mode:$('mode').value,blocks:$('blocks').value||null,unit_commitment:$('uc').checked,save:S.paths&&$('save').checked};
   try{const j=await api('/api/run',body);S.last=j;
     status(`${j.status} in ${j.seconds}s · ${j.mode} · ${j.year} · hours ${j.start}–${j.end}`+(j.saved_to?' · results saved to '+j.saved_to:''),'ok');
     if(j.saved_to) $('status').innerHTML+=' · <a href="/api/report?path='+encodeURIComponent(j.saved_to+'/report_'+j.year+'.html')+'" target="_blank">open report</a>';
