@@ -1,4 +1,6 @@
 {
+ "title": "Synthetic 4-node example",
+ "region": "Examples",
  "description": "SYNTHETIC 4-node test system. Invented numbers; not a real power system.",
  "base_year": 2026,
  "discount_rate": 0.08,

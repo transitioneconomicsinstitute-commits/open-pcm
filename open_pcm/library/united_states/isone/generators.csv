@@ -1,0 +1,2099 @@
+name,node,type,mw,vom,heat_rate,fuel_usd_mmbtu,energy_mwh_year,profile
+Branford UN10,91,thermal,17.4,6.0,11.0,16.0,,
+Bulls Bridge 1,93,hydro,1.4,1.5,,,4660.3,
+Bulls Bridge 2,93,hydro,1.4,1.5,,,4660.3,
+Bulls Bridge 3,93,hydro,1.4,1.5,,,4660.3,
+Bulls Bridge 4,93,hydro,1.4,1.5,,,4660.3,
+Bulls Bridge 5,93,hydro,1.4,1.5,,,4660.3,
+Bulls Bridge 6,93,hydro,1.4,1.5,,,4660.3,
+Cos Cob UN10,93,thermal,19.1,6.0,11.0,16.0,,
+Cos Cob UN11,93,thermal,18.7,6.0,11.0,16.0,,
+Cos Cob UN12,93,thermal,19.1,6.0,11.0,16.0,,
+Cos Cob UN13,93,thermal,19.1,6.0,11.0,16.0,,
+Cos Cob un14,93,thermal,19.6,6.0,11.0,16.0,,
+Devon Station 10,91,thermal,14.4,6.0,11.0,16.0,,
+Devon Station 11,91,thermal,29.2,6.0,11.0,16.0,,
+Devon Station 12,91,thermal,29.2,6.0,11.0,16.0,,
+Devon Station 13,91,thermal,29.9,6.0,11.0,16.0,,
+Devon Station 14,91,thermal,29.7,6.0,11.0,16.0,,
+Montville Station 5,92,thermal,81.0,4.0,10.6,3.2,,
+Montville Station 6,92,thermal,410.0,6.0,11.0,16.0,,
+Scotland Dam 1,92,hydro,1.7,1.5,,,5659.0,
+Shepaug 1,88,hydro,41.5,1.5,,,138145.2,
+Stevenson 1,86,hydro,7.1,1.5,,,23634.5,
+Stevenson 2,86,hydro,7.1,1.5,,,23634.5,
+Stevenson 3,86,hydro,7.1,1.5,,,23634.5,
+Stevenson 4,86,hydro,7.6,1.5,,,25298.9,
+Taftville 1,92,hydro,0.4,1.5,,,1331.5,
+Taftville 2,92,hydro,0.4,1.5,,,1331.5,
+Taftville 3,92,hydro,0.4,1.5,,,1331.5,
+Taftville 4,92,hydro,0.4,1.5,,,1331.5,
+Taftville 5,92,hydro,0.4,1.5,,,1331.5,
+Tunnel 1,92,hydro,0.8,1.5,,,2663.0,
+Tunnel 2,92,hydro,0.8,1.5,,,2663.0,
+Rainbow (CT) 1,85,hydro,4.0,1.5,,,13315.2,
+Rainbow (CT) 2,85,hydro,4.0,1.5,,,13315.2,
+Falls Village 1,90,hydro,3.3,1.5,,,10985.0,
+Falls Village 2,90,hydro,3.3,1.5,,,10985.0,
+Falls Village 3,90,hydro,3.3,1.5,,,10985.0,
+Franklin Drive UN19,90,thermal,16.1,6.0,11.0,16.0,,
+Torrington UN10,90,thermal,17.4,6.0,11.0,16.0,,
+Millstone 2,92,thermal,863.43,2.5,10.4,0.7,,
+Millstone 3,92,thermal,1244.97,2.5,10.4,0.7,,
+Bridgeport Station 501,86,thermal,334.0,2.5,6.9,3.2,,
+Bridgeport Station 502,86,thermal,162.2,2.5,6.9,3.2,,
+Tenth Street 1,92,hydro,1.0,1.5,,,3328.8,
+J C McNeil 1,74,thermal,52.0,5.0,13.0,2.5,,
+W K Sanders 1,78,hydro,0.7,1.5,,,2330.2,
+W K Sanders 2,78,hydro,0.7,1.5,,,2330.2,
+East Barnet 1,35,hydro,1.9,1.5,,,6324.7,
+Charles E Monty M-1,1,hydro,14.0,1.5,,,46603.2,
+Charles E Monty M2,1,hydro,14.0,1.5,,,46603.2,
+Ellsworth Hydro Station EL01,5,hydro,2.6,1.5,,,8654.9,
+Ellsworth Hydro Station EL02,5,hydro,2.1,1.5,,,6990.5,
+Ellsworth Hydro Station EL03,5,hydro,2.1,1.5,,,6990.5,
+Ellsworth Hydro Station EL04,5,hydro,2.5,1.5,,,8322.0,
+Milford Hydro Station MF01,10,hydro,0.7,1.5,,,2330.2,
+Milford Hydro Station MF02,10,hydro,0.7,1.5,,,2330.2,
+Milford Hydro Station MF03,10,hydro,1.6,1.5,,,5326.1,
+Milford Hydro Station MF04,10,hydro,1.6,1.5,,,5326.1,
+Milford Hydro Station MF05,10,hydro,1.6,1.5,,,5326.1,
+Milford Hydro Station MF06,10,hydro,1.6,1.5,,,5326.1,
+Stillwater Hydro Station SW01,10,hydro,0.5,1.5,,,1664.4,
+Stillwater Hydro Station SW02,10,hydro,0.5,1.5,,,1664.4,
+Stillwater Hydro Station SW03,10,hydro,0.5,1.5,,,1664.4,
+Stillwater Hydro Station SW04,10,hydro,0.6,1.5,,,1997.3,
+Bonny Eagle 1,3,hydro,1.5,1.5,,,4993.2,
+Bonny Eagle 2,3,hydro,1.5,1.5,,,4993.2,
+Bonny Eagle 3,3,hydro,1.5,1.5,,,4993.2,
+Bonny Eagle 4,3,hydro,1.5,1.5,,,4993.2,
+Bonny Eagle 5,3,hydro,1.5,1.5,,,4993.2,
+Bonny Eagle 6,3,hydro,1.5,1.5,,,4993.2,
+Brunswick Hydro B1,12,hydro,13.0,1.5,,,43274.4,
+Brunswick Hydro B2,12,hydro,3.5,1.5,,,11650.8,
+Brunswick Hydro B3,12,hydro,3.5,1.5,,,11650.8,
+Cape Gas Turbine GT4,3,thermal,16.0,6.0,11.0,16.0,,
+Cape Gas Turbine GT5,3,thermal,16.0,6.0,11.0,16.0,,
+Cataract Hydro 1,16,hydro,8.0,1.5,,,26630.4,
+Deer Rips DR1,1,hydro,0.7,1.5,,,2330.2,
+Deer Rips DR2,1,hydro,0.7,1.5,,,2330.2,
+Deer Rips DR3,1,hydro,0.8,1.5,,,2663.0,
+Deer Rips DR4,1,hydro,0.7,1.5,,,2330.2,
+Deer Rips DR5,1,hydro,0.7,1.5,,,2330.2,
+Deer Rips DR6,1,hydro,1.7,1.5,,,5659.0,
+Deer Rips DR7,1,hydro,0.9,1.5,,,2995.9,
+Gulf Island GI1,1,hydro,7.2,1.5,,,23967.4,
+Gulf Island GI2,1,hydro,8.1,1.5,,,26963.3,
+Gulf Island GI3,1,hydro,7.9,1.5,,,26297.5,
+Harris Hydro HA1,13,hydro,16.8,1.5,,,55923.8,
+Harris Hydro HA2,13,hydro,35.0,1.5,,,116508.0,
+Harris Hydro HA3,13,hydro,34.2,1.5,,,113845.0,
+Harris Hydro HA4,13,hydro,1.4,1.5,,,4660.3,
+Hiram 1,3,hydro,3.1,1.5,,,10319.3,
+Hiram 2,3,hydro,8.5,1.5,,,28294.8,
+Messalonskee 2 (Oakland) 1,6,hydro,2.8,1.5,,,9320.6,
+Messalonskee 3 1,6,hydro,1.6,1.5,,,5326.1,
+Messalonskee 5 1,6,hydro,1.8,1.5,,,5991.8,
+North Gorham 1,3,hydro,1.0,1.5,,,3328.8,
+North Gorham 2,3,hydro,1.0,1.5,,,3328.8,
+Shawmut SH1,13,hydro,0.9,1.5,,,2995.9,
+Shawmut SH2,13,hydro,0.9,1.5,,,2995.9,
+Shawmut SH3,13,hydro,0.9,1.5,,,2995.9,
+Shawmut SH4,13,hydro,0.9,1.5,,,2995.9,
+Shawmut SH5,13,hydro,0.9,1.5,,,2995.9,
+Shawmut SH6,13,hydro,0.9,1.5,,,2995.9,
+Shawmut SH7,13,hydro,1.9,1.5,,,6324.7,
+Shawmut SH8,13,hydro,1.9,1.5,,,6324.7,
+Skelton 1,16,hydro,10.8,1.5,,,35951.0,
+Skelton 2,16,hydro,10.8,1.5,,,35951.0,
+William F Wyman Hybrid 1,3,thermal,50.1,6.0,11.0,16.0,,
+William F Wyman Hybrid 2,3,thermal,47.8,6.0,11.0,16.0,,
+William F Wyman Hybrid 3,3,thermal,110.9,6.0,11.0,16.0,,
+William F Wyman Hybrid 4,3,thermal,602.1,6.0,11.0,16.0,,
+West Buxton WB1,16,hydro,0.6,1.5,,,1997.3,
+West Buxton WB2,16,hydro,0.6,1.5,,,1997.3,
+West Buxton WB3,16,hydro,1.1,1.5,,,3661.7,
+West Buxton WB4,16,hydro,0.7,1.5,,,2330.2,
+West Buxton WB5,16,hydro,0.7,1.5,,,2330.2,
+West Buxton WB6,16,hydro,4.0,1.5,,,13315.2,
+Weston Hydro WE1,13,hydro,3.3,1.5,,,10985.0,
+Weston Hydro WE2,13,hydro,3.3,1.5,,,10985.0,
+Weston Hydro WE3,13,hydro,3.3,1.5,,,10985.0,
+Weston Hydro WE4,13,hydro,3.3,1.5,,,10985.0,
+Williams Hydro WI1,13,hydro,8.2,1.5,,,27296.2,
+Williams Hydro WI2,13,hydro,6.7,1.5,,,22303.0,
+Wyman Hydro WY1,13,hydro,29.4,1.5,,,97866.7,
+Wyman Hydro WY2,13,hydro,29.9,1.5,,,99531.1,
+Wyman Hydro WY3,13,hydro,29.2,1.5,,,97201.0,
+Exelon Framingham LLC GT1,25,thermal,10.1,6.0,11.0,16.0,,
+Exelon Framingham LLC GT2,25,thermal,9.2,6.0,11.0,16.0,,
+Exelon Framingham LLC GT3,25,thermal,11.3,6.0,11.0,16.0,,
+Exelon Medway LLC GT1,27,thermal,42.0,6.0,11.0,16.0,,
+Exelon Medway LLC GT2,27,thermal,39.8,6.0,11.0,16.0,,
+Exelon Medway LLC GT3,27,thermal,41.1,6.0,11.0,16.0,,
+Kendall Square Station 3,25,thermal,22.9,2.5,6.9,3.2,,
+Kendall Square Station GEN4,25,thermal,183.1,2.5,6.9,3.2,,
+Kendall Square Station JET1,25,thermal,18.0,6.0,11.0,16.0,,
+Canal 1,17,thermal,560.0,6.0,11.0,16.0,,
+Canal 2,17,thermal,558.8,6.0,11.0,16.0,,
+Canal 3,17,thermal,330.0,5.0,10.8,3.2,,
+Boatlock 1,23,hydro,0.7,1.5,,,2330.2,
+Boatlock 2,23,hydro,1.5,1.5,,,4993.2,
+Boatlock 3,23,hydro,1.2,1.5,,,3994.6,
+Chemical 1,23,hydro,0.8,1.5,,,2663.0,
+Chemical 2,23,hydro,0.8,1.5,,,2663.0,
+Hadley Falls 1,23,hydro,18.1,1.5,,,60251.3,
+Hadley Falls 2,23,hydro,15.0,1.5,,,49932.0,
+Riverside Holyoke 4,23,hydro,0.8,1.5,,,2663.0,
+Riverside Holyoke 5,23,hydro,0.6,1.5,,,1997.3,
+Riverside Holyoke 7,23,hydro,1.5,1.5,,,4993.2,
+Riverside Holyoke 8,23,hydro,4.0,1.5,,,13315.2,
+Nantucket Hybrid 18,26,thermal,13.5,6.0,11.0,16.0,,
+Nantucket Hybrid 19,26,thermal,1.0,6.0,11.0,16.0,,
+Deerfield 5 GEN1,18,hydro,13.9,1.5,,,46270.3,
+Cabot 1,22,hydro,10.3,1.5,,,34286.6,
+Cabot 2,22,hydro,10.3,1.5,,,34286.6,
+Cabot 3,22,hydro,10.3,1.5,,,34286.6,
+Cabot 4,22,hydro,10.3,1.5,,,34286.6,
+Cabot 5,22,hydro,10.3,1.5,,,34286.6,
+Cabot 6,22,hydro,10.3,1.5,,,34286.6,
+Cobble Mountain 1,23,hydro,12.9,1.5,,,42941.5,
+Cobble Mountain 2,23,hydro,6.8,1.5,,,22635.8,
+Cobble Mountain 3,23,hydro,12.9,1.5,,,42941.5,
+Gardners Falls GF2,22,hydro,0.4,1.5,,,1331.5,
+Gardners Falls GF3,22,hydro,0.9,1.5,,,2995.9,
+Gardners Falls GF4,22,hydro,0.9,1.5,,,2995.9,
+Gardners Falls GF5,22,hydro,1.3,1.5,,,4327.4,
+Putts Bridge PB2,23,hydro,1.6,1.5,,,5326.1,
+Putts Bridge PB3,23,hydro,1.6,1.5,,,5326.1,
+Potter Station 2 WAT1,27,thermal,52.6,5.0,10.8,3.2,,
+Potter Station 2 WAT2,27,thermal,52.6,5.0,10.8,3.2,,
+High Street Station 1,21,thermal,1.2,6.0,8.9,3.2,,
+High Street Station 10,21,thermal,1.2,6.0,8.9,3.2,,
+High Street Station 11,21,thermal,1.2,6.0,8.9,3.2,,
+High Street Station 12,21,thermal,1.2,6.0,8.9,3.2,,
+High Street Station 2,21,thermal,1.3,6.0,8.9,3.2,,
+High Street Station 6,21,thermal,1.2,6.0,8.9,3.2,,
+High Street Station 9,21,thermal,1.3,6.0,8.9,3.2,,
+Waters River 1,21,thermal,16.0,5.0,10.8,3.2,,
+Waters River 2,21,thermal,30.0,5.0,10.8,3.2,,
+Cleary Flood Hybrid 9A,19,thermal,18.0,2.5,6.9,3.2,,
+Cleary Flood Hybrid CA9,19,thermal,85.0,2.5,6.9,3.2,,
+Comerford GEN1,35,hydro,22.5,1.5,,,74898.0,
+Comerford GEN2,35,hydro,47.8,1.5,,,159116.6,
+Comerford GEN3,35,hydro,47.8,1.5,,,159116.6,
+Comerford GEN4,35,hydro,47.8,1.5,,,159116.6,
+S C Moore GEN1,35,hydro,47.2,1.5,,,157119.4,
+S C Moore GEN2,35,hydro,47.2,1.5,,,157119.4,
+S C Moore GEN3,35,hydro,47.2,1.5,,,157119.4,
+S C Moore GEN4,35,hydro,47.2,1.5,,,157119.4,
+S C Moore GEN5,35,hydro,4.6,1.5,,,15312.5,
+Vernon Dam 1,83,hydro,2.4,1.5,,,7989.1,
+Vernon Dam 10,83,hydro,4.0,1.5,,,13315.2,
+Vernon Dam 2,83,hydro,2.4,1.5,,,7989.1,
+Vernon Dam 3,83,hydro,2.4,1.5,,,7989.1,
+Vernon Dam 4,83,hydro,2.4,1.5,,,7989.1,
+Vernon Dam 5,83,hydro,3.6,1.5,,,11983.7,
+Vernon Dam 6A,83,hydro,4.5,1.5,,,14979.6,
+Vernon Dam 7A,83,hydro,4.5,1.5,,,14979.6,
+Vernon Dam 8,83,hydro,3.6,1.5,,,11983.7,
+Vernon Dam 9,83,hydro,4.0,1.5,,,13315.2,
+Wilder GEN1,35,hydro,18.1,1.5,,,60251.3,
+Wilder GEN2,35,hydro,18.1,1.5,,,60251.3,
+Wilder GEN3,35,hydro,2.8,1.5,,,9320.6,
+Amoskeag 1,36,hydro,6.2,1.5,,,20638.6,
+Amoskeag 2,36,hydro,5.3,1.5,,,17642.6,
+Amoskeag 3,36,hydro,5.3,1.5,,,17642.6,
+Ayers Island 1,31,hydro,2.8,1.5,,,9320.6,
+Ayers Island 2,31,hydro,2.8,1.5,,,9320.6,
+Ayers Island 3,31,hydro,2.8,1.5,,,9320.6,
+Eastman Falls 1,37,hydro,1.8,1.5,,,5991.8,
+Eastman Falls 2,37,hydro,3.8,1.5,,,12649.4,
+Garvins Falls 1,37,hydro,3.4,1.5,,,11317.9,
+Garvins Falls 2,37,hydro,3.3,1.5,,,10985.0,
+Garvins Falls 3,37,hydro,2.4,1.5,,,7989.1,
+Garvins Falls 4,37,hydro,3.2,1.5,,,10652.2,
+Gorham 1,34,hydro,0.4,1.5,,,1331.5,
+Gorham 2,34,hydro,0.4,1.5,,,1331.5,
+Gorham 3,34,hydro,0.6,1.5,,,1997.3,
+Gorham 4,34,hydro,0.6,1.5,,,1997.3,
+Hooksett 1,37,hydro,1.6,1.5,,,5326.1,
+Jackman 1,36,hydro,3.6,1.5,,,11983.7,
+Lost Nation GT1,34,thermal,14.0,6.0,11.0,16.0,,
+Merrimack 1,37,thermal,108.0,4.5,10.4,2.2,,
+Merrimack GT1,37,thermal,16.8,6.0,11.0,16.0,,
+Merrimack GT2,37,thermal,16.8,6.0,11.0,16.0,,
+Schiller GT1,38,thermal,17.0,6.0,11.0,16.0,,
+Smith (NH) 1,34,hydro,11.7,1.5,,,38947.0,
+White Lake GT1,32,thermal,17.5,6.0,11.0,16.0,,
+Manchester Street G10A,69,thermal,110.1,2.5,6.9,3.2,,
+Manchester Street G11A,69,thermal,110.2,2.5,6.9,3.2,,
+Manchester Street GE10,69,thermal,46.9,2.5,6.9,3.2,,
+Manchester Street GE11,69,thermal,46.8,2.5,6.9,3.2,,
+Manchester Street GE9A,69,thermal,110.1,2.5,6.9,3.2,,
+Manchester Street GEN9,69,thermal,46.9,2.5,6.9,3.2,,
+Ascutney GT4,84,thermal,9.0,6.0,11.0,16.0,,
+Smith (VT) 1,79,hydro,0.7,1.5,,,2330.2,
+Smith (VT) HC2,79,hydro,0.2,1.5,,,665.8,
+Cavendish 1,84,hydro,0.4,1.5,,,1331.5,
+Cavendish 2,84,hydro,0.4,1.5,,,1331.5,
+Cavendish 3,84,hydro,0.3,1.5,,,998.6,
+Clark Falls 1,74,hydro,3.0,1.5,,,9986.4,
+Fairfax Falls 1,76,hydro,1.4,1.5,,,4660.3,
+Fairfax Falls 2,76,hydro,2.0,1.5,,,6657.6,
+Glen 1,81,hydro,1.0,1.5,,,3328.8,
+Glen 2,81,hydro,1.0,1.5,,,3328.8,
+Lower Middlebury 1,71,hydro,0.6,1.5,,,1997.3,
+Lower Middlebury 2,71,hydro,0.6,1.5,,,1997.3,
+Lower Middlebury 3,71,hydro,0.8,1.5,,,2663.0,
+Milton 1,74,hydro,3.5,1.5,,,11650.8,
+Milton 2,74,hydro,3.5,1.5,,,11650.8,
+Peterson 1,74,hydro,5.8,1.5,,,19307.0,
+Pittsford 1,81,hydro,1.3,1.5,,,4327.4,
+Pittsford 2,81,hydro,1.3,1.5,,,4327.4,
+Pittsford 3,81,hydro,0.6,1.5,,,1997.3,
+Salisbury 1,71,hydro,1.2,1.5,,,3994.6,
+Silver Lake (VT) 1,71,hydro,2.2,1.5,,,7323.4,
+Weybridge 1,71,hydro,3.4,1.5,,,11317.9,
+Newport 1,80,hydro,1.7,1.5,,,5659.0,
+Newport 2,80,hydro,1.7,1.5,,,5659.0,
+Newport 3,80,hydro,0.6,1.5,,,1997.3,
+Berlin 5 GT1,82,thermal,35.0,6.0,11.0,16.0,,
+Colchester 16 GT1,74,thermal,8.7,6.0,11.0,16.0,,
+Essex Junction 19 H1,74,hydro,1.8,1.5,,,5991.8,
+Essex Junction 19 H2,74,hydro,1.8,1.5,,,5991.8,
+Essex Junction 19 H3,74,hydro,1.8,1.5,,,5991.8,
+Essex Junction 19 H4,74,hydro,1.8,1.5,,,5991.8,
+Essex Junction 19 H9,74,hydro,0.8,1.5,,,2663.0,
+Essex Junction 19 IC-5,74,thermal,1.8,6.0,11.0,16.0,,
+Essex Junction 19 IC-6,74,thermal,1.8,6.0,11.0,16.0,,
+Essex Junction 19 IC-7,74,thermal,1.8,6.0,11.0,16.0,,
+Essex Junction 19 IC-8,74,thermal,1.8,6.0,11.0,16.0,,
+Marshfield 6 1,82,hydro,5.0,1.5,,,16644.0,
+Middlesex 2 1,82,hydro,1.6,1.5,,,5326.1,
+Middlesex 2 2,82,hydro,1.6,1.5,,,5326.1,
+West Danville 15 1,73,hydro,1.0,1.5,,,3328.8,
+Bellows Falls GEN1,83,hydro,15.7,1.5,,,52262.2,
+Bellows Falls GEN2,83,hydro,15.7,1.5,,,52262.2,
+Bellows Falls GEN3,83,hydro,15.7,1.5,,,52262.2,
+Harriman GEN1,72,hydro,13.6,1.5,,,45271.7,
+Harriman GEN2,72,hydro,13.6,1.5,,,45271.7,
+Harriman GEN3,72,hydro,13.6,1.5,,,45271.7,
+Canaan 1,34,hydro,1.1,1.5,,,3661.7,
+West Charleston 1,80,hydro,0.7,1.5,,,2330.2,
+West Charleston 2,80,hydro,0.6,1.5,,,1997.3,
+Burlington GT GT1,74,thermal,19.7,6.0,11.0,16.0,,
+Great Falls (VT) 1,73,hydro,0.3,1.5,,,998.6,
+Great Falls (VT) 2,73,hydro,0.3,1.5,,,998.6,
+Great Falls (VT) 3,73,hydro,1.3,1.5,,,4327.4,
+Morrisville 1,78,hydro,0.5,1.5,,,1664.4,
+Morrisville 2,78,hydro,1.0,1.5,,,3328.8,
+Cadys Falls 1,78,hydro,0.5,1.5,,,1664.4,
+Cadys Falls 2,78,hydro,0.6,1.5,,,1997.3,
+Sherman GEN1,22,hydro,6.1,1.5,,,20305.7,
+Deerfield 2 GEN1,22,hydro,2.2,1.5,,,7323.4,
+Deerfield 2 GEN2,22,hydro,2.2,1.5,,,7323.4,
+Deerfield 2 GEN3,22,hydro,2.2,1.5,,,7323.4,
+Stony Brook 1,23,thermal,65.0,6.0,11.0,16.0,,
+Stony Brook 2,23,thermal,65.0,6.0,11.0,16.0,,
+Stony Brook 5051S,23,solar,6.9,0.0,,,,solar
+Stony Brook CA1,23,thermal,96.0,6.0,11.0,16.0,,
+Stony Brook CT1,23,thermal,69.7,2.5,6.9,3.2,,
+Stony Brook CT2,23,thermal,69.7,2.5,6.9,3.2,,
+Stony Brook CT3,23,thermal,69.7,2.5,6.9,3.2,,
+Stony Brook EDSI,23,thermal,0.6,6.0,11.0,16.0,,
+Deerfield 3 GEN1,22,hydro,2.0,1.5,,,6657.6,
+Deerfield 3 GEN2,22,hydro,2.0,1.5,,,6657.6,
+Deerfield 3 GEN3,22,hydro,2.0,1.5,,,6657.6,
+Seabrook 1,38,thermal,1247.0,2.5,10.4,0.7,,
+Deerfield 4 GEN1,22,hydro,2.0,1.5,,,6657.6,
+Deerfield 4 GEN2,22,hydro,2.0,1.5,,,6657.6,
+Deerfield 4 GEN3,22,hydro,2.0,1.5,,,6657.6,
+Shrewsbury 1,30,thermal,2.8,6.0,11.0,16.0,,
+Shrewsbury 2,30,thermal,2.8,6.0,11.0,16.0,,
+Shrewsbury 3,30,thermal,2.8,6.0,11.0,16.0,,
+Shrewsbury 4,30,thermal,2.8,6.0,11.0,16.0,,
+Shrewsbury 5,30,thermal,2.8,6.0,11.0,16.0,,
+New Haven Steam 1,91,thermal,432.6,6.0,11.0,16.0,,
+New Haven Steam 2,91,thermal,43.2,6.0,11.0,16.0,,
+New Haven Steam 3,91,thermal,43.2,6.0,11.0,16.0,,
+New Haven Steam 4,91,thermal,43.2,6.0,11.0,16.0,,
+Dwight DW2,23,hydro,0.4,1.5,,,1331.5,
+Dwight DW3,23,hydro,0.4,1.5,,,1331.5,
+Dwight DW4,23,hydro,0.4,1.5,,,1331.5,
+Indian Orchard IO3,23,hydro,1.5,1.5,,,4993.2,
+Indian Orchard IO4,23,hydro,2.2,1.5,,,7323.4,
+Turners Falls 1,22,hydro,1.9,1.5,,,6324.7,
+Turners Falls 2,22,hydro,0.4,1.5,,,1331.5,
+Turners Falls 3,22,hydro,1.3,1.5,,,4327.4,
+Turners Falls 5,22,hydro,1.4,1.5,,,4660.3,
+Turners Falls 7,22,hydro,1.4,1.5,,,4660.3,
+Proctor 1,81,hydro,1.6,1.5,,,5326.1,
+Proctor 2,81,hydro,0.7,1.5,,,2330.2,
+Proctor 3,81,hydro,0.7,1.5,,,2330.2,
+Proctor 4,81,hydro,0.7,1.5,,,2330.2,
+Proctor 5,81,hydro,2.8,1.5,,,9320.6,
+Beldens 1,71,hydro,0.6,1.5,,,1997.3,
+Beldens 2,71,hydro,0.6,1.5,,,1997.3,
+Beldens HC3,71,hydro,3.2,1.5,,,10652.2,
+Carver Falls 1,65,hydro,1.3,1.5,,,4327.4,
+Carver Falls 2,65,hydro,0.6,1.5,,,1997.3,
+Gorge 18 1,74,hydro,3.0,1.5,,,9986.4,
+Mcindoes GEN1,73,hydro,2.3,1.5,,,7656.2,
+Mcindoes GEN2,73,hydro,2.3,1.5,,,7656.2,
+Mcindoes GEN3,73,hydro,2.8,1.5,,,9320.6,
+Mcindoes GEN4,73,hydro,2.8,1.5,,,9320.6,
+Vergennes 9 1,71,hydro,0.7,1.5,,,2330.2,
+Vergennes 9 2,71,hydro,0.7,1.5,,,2330.2,
+Vergennes 9 4,71,hydro,1.0,1.5,,,3328.8,
+Waterbury 22 1,82,hydro,5.0,1.5,,,16644.0,
+Searsburg GEN1,72,hydro,4.5,1.5,,,14979.6,
+Wilkins Station 1,21,thermal,2.5,6.0,11.0,16.0,,
+Wilkins Station 2,21,thermal,2.5,6.0,11.0,16.0,,
+Highgate Falls 1,76,hydro,1.0,1.5,,,3328.8,
+Highgate Falls 2,76,hydro,1.0,1.5,,,3328.8,
+Highgate Falls 3,76,hydro,2.9,1.5,,,9653.5,
+Highgate Falls 4,76,hydro,4.8,1.5,,,15978.2,
+Highgate Falls 5,76,hydro,0.1,1.5,,,332.9,
+A L Pierce 4,91,thermal,74.1,5.0,10.8,3.2,,
+Wrightsville Hydro Plant 1,82,hydro,0.1,1.5,,,332.9,
+Wrightsville Hydro Plant 2,82,hydro,0.2,1.5,,,665.8,
+Wrightsville Hydro Plant 3,82,hydro,0.4,1.5,,,1331.5,
+Bolton Falls 1,82,hydro,3.9,1.5,,,12982.3,
+Bolton Falls 2,82,hydro,3.9,1.5,,,12982.3,
+Searsburg Wind Turbine 1,72,wind,5.2,0.0,,,,wind
+Front Street 1,23,thermal,2.8,6.0,11.0,16.0,,
+Front Street 2,23,thermal,2.8,6.0,11.0,16.0,,
+Front Street 3,23,thermal,2.8,6.0,11.0,16.0,,
+Princeton Wind Farm 2,30,wind,3.0,0.0,,,,wind
+Newington 1,38,thermal,400.2,6.0,11.0,16.0,,
+Fife Brook GEN1,18,hydro,11.2,1.5,,,37282.6,
+Cherry Street 12,25,thermal,4.9,6.0,8.9,3.2,,
+Cherry Street 7,25,thermal,2.5,6.0,11.0,16.0,,
+Cherry Street 8,25,thermal,3.4,6.0,8.9,3.2,,
+Cabot Holyoke 1,23,hydro,0.6,1.5,,,1997.3,
+Cabot Holyoke 2,23,hydro,0.6,1.5,,,1997.3,
+Cabot Holyoke 3,23,hydro,0.4,1.5,,,1331.5,
+Cabot Holyoke 4,23,hydro,0.5,1.5,,,1664.4,
+General Electric Aircraft Engines PV,21,solar,1.5,0.0,,,,solar
+Hillsborough Hosiery GEN1,36,hydro,0.6,1.5,,,1997.3,
+Hillsborough Hosiery GEN2,36,hydro,0.6,1.5,,,1997.3,
+Derby Hydro GEN1,88,hydro,4.0,1.5,,,13315.2,
+Derby Hydro GEN2,88,hydro,4.0,1.5,,,13315.2,
+Lockwood Hydroelectric Facility GEN1,6,hydro,0.7,1.5,,,2330.2,
+Lockwood Hydroelectric Facility GEN2,6,hydro,0.7,1.5,,,2330.2,
+Lockwood Hydroelectric Facility GEN3,6,hydro,0.7,1.5,,,2330.2,
+Lockwood Hydroelectric Facility GEN4,6,hydro,0.7,1.5,,,2330.2,
+Lockwood Hydroelectric Facility GEN5,6,hydro,0.7,1.5,,,2330.2,
+Lockwood Hydroelectric Facility GEN6,6,hydro,0.7,1.5,,,2330.2,
+Lockwood Hydroelectric Facility GEN7,6,hydro,2.2,1.5,,,7323.4,
+Hampton Facility GEN8,38,thermal,3.8,5.0,10.8,3.2,,
+Stevens Mills Dam 1G,37,hydro,0.2,1.5,,,665.8,
+Stevens Mills Dam 3G,37,hydro,1.8,1.5,,,5991.8,
+Deweys Mill GEN1,84,hydro,2.4,1.5,,,7989.1,
+Deweys Mill GEN2,84,hydro,0.5,1.5,,,1664.4,
+M Street Jet NO.6,29,thermal,50.0,6.0,11.0,16.0,,
+Mine Falls Generating Station GEN1,36,hydro,1.5,1.5,,,4993.2,
+Mine Falls Generating Station GEN2,36,hydro,1.7,1.5,,,5659.0,
+Anson Abenaki Hydros AB1,13,hydro,2.2,1.5,,,7323.4,
+Anson Abenaki Hydros AB2,13,hydro,2.2,1.5,,,7323.4,
+Anson Abenaki Hydros AB3,13,hydro,2.2,1.5,,,7323.4,
+Anson Abenaki Hydros AB4,13,hydro,2.2,1.5,,,7323.4,
+Anson Abenaki Hydros AB5,13,hydro,2.2,1.5,,,7323.4,
+Anson Abenaki Hydros AB6,13,hydro,2.6,1.5,,,8654.9,
+Anson Abenaki Hydros AB7,13,hydro,2.2,1.5,,,7323.4,
+Anson Abenaki Hydros AB8,13,hydro,0.3,1.5,,,998.6,
+Anson Abenaki Hydros AN1,13,hydro,1.8,1.5,,,5991.8,
+Anson Abenaki Hydros AN2,13,hydro,1.8,1.5,,,5991.8,
+Anson Abenaki Hydros AN3,13,hydro,1.8,1.5,,,5991.8,
+Anson Abenaki Hydros AN4,13,hydro,1.8,1.5,,,5991.8,
+Anson Abenaki Hydros AN5,13,hydro,1.8,1.5,,,5991.8,
+West Enfield Hydro GEN1,10,hydro,4.4,1.5,,,14646.7,
+West Enfield Hydro GEN2,10,hydro,5.1,1.5,,,16976.9,
+Clement Dam Hydro LLC 0049,37,hydro,2.3,1.5,,,7656.2,
+Bridgewater Power LP GEN1,35,thermal,16.0,5.0,13.0,2.5,,
+Bellingham Cogeneration Facility CT1,27,thermal,102.0,2.5,6.9,3.2,,
+Bellingham Cogeneration Facility CT2,27,thermal,102.0,2.5,6.9,3.2,,
+Bellingham Cogeneration Facility ST1,27,thermal,60.0,2.5,6.9,3.2,,
+ReEnergy Livermore Falls GEN1,1,thermal,38.0,5.0,13.0,2.5,,
+Clark University GEN2,30,thermal,2.0,6.0,8.9,3.2,,
+Indian Orchard Plant 1 TG,23,thermal,3.2,4.0,10.6,3.2,,
+Rumford Falls Hydro Facility GEN1,9,hydro,8.1,1.5,,,26963.3,
+Rumford Falls Hydro Facility GEN2,9,hydro,8.1,1.5,,,26963.3,
+Rumford Falls Hydro Facility GEN3,9,hydro,8.8,1.5,,,29293.4,
+Rumford Falls Hydro Facility GEN5,9,hydro,7.6,1.5,,,25298.9,
+Rumford Falls Hydro Facility GEN6,9,hydro,7.6,1.5,,,25298.9,
+Sheldon Springs Hydroelectric IG-1,76,hydro,1.7,1.5,,,5659.0,
+Sheldon Springs Hydroelectric IG-2,76,hydro,1.7,1.5,,,5659.0,
+Sheldon Springs Hydroelectric IG-3,76,hydro,0.2,1.5,,,665.8,
+Sheldon Springs Hydroelectric SG-1,76,hydro,9.7,1.5,,,32289.4,
+Sheldon Springs Hydroelectric SG-2,76,hydro,9.7,1.5,,,32289.4,
+Sheldon Springs Hydroelectric SG-3,76,hydro,1.0,1.5,,,3328.8,
+Rumford Cogeneration GEN1,9,thermal,85.0,5.0,13.0,2.5,,
+Milton Hydro 1,39,hydro,0.1,1.5,,,332.9,
+Milton Hydro 2,39,hydro,0.2,1.5,,,665.8,
+Milton Hydro 3,39,hydro,0.1,1.5,,,332.9,
+Milton Hydro 4,39,hydro,0.3,1.5,,,998.6,
+Benton Falls Associates GEN1,6,hydro,3.3,1.5,,,10985.0,
+Benton Falls Associates GEN2,6,hydro,0.7,1.5,,,2330.2,
+Dodge Falls Associates 1UNI,73,hydro,5.0,1.5,,,16644.0,
+Brassua Hydroelectric Project 1,13,hydro,3.6,1.5,,,11983.7,
+Boott Hydropower GEN1,25,hydro,7.1,1.5,,,23634.5,
+Boott Hydropower GEN2,25,hydro,7.1,1.5,,,23634.5,
+Boott Hydropower GEN3,25,hydro,7.5,1.5,,,24966.0,
+Algonquin Windsor Locks GTG,85,thermal,35.0,2.5,6.9,3.2,,
+Algonquin Windsor Locks GTG2,85,thermal,13.0,2.5,6.9,3.2,,
+Algonquin Windsor Locks STG,85,thermal,16.0,2.5,6.9,3.2,,
+Errol Hydroelectric Project 1,34,hydro,3.0,1.5,,,9986.4,
+Gilman Mill GEN1,34,hydro,2.1,1.5,,,6990.5,
+Gilman Mill GEN2,34,hydro,0.9,1.5,,,2995.9,
+Gilman Mill GEN3,34,hydro,0.7,1.5,,,2330.2,
+Gilman Mill GEN4,34,hydro,0.6,1.5,,,1997.3,
+"Woodland Pulp, LLC HG1",15,hydro,2.9,1.5,,,9653.5,
+"Woodland Pulp, LLC HG3",15,hydro,3.1,1.5,,,10319.3,
+"Woodland Pulp, LLC HG7",15,hydro,1.5,1.5,,,4993.2,
+"Woodland Pulp, LLC HG8",15,hydro,1.9,1.5,,,6324.7,
+"Woodland Pulp, LLC HG9",15,hydro,1.9,1.5,,,6324.7,
+"Woodland Pulp, LLC TG10",15,thermal,26.0,5.0,13.0,2.5,,
+"Woodland Pulp, LLC TG11",15,thermal,20.0,5.0,13.0,2.5,,
+Covanta Southeastern Connecticut Company GEN1,92,thermal,16.3,8.0,16.0,0.5,,
+Pepperell Hydro Power Plant 2121,25,hydro,0.8,1.5,,,2663.0,
+Pepperell Hydro Power Plant 8281,25,hydro,0.8,1.5,,,2663.0,
+Pepperell Hydro Power Plant G3,25,hydro,0.6,1.5,,,1997.3,
+Masspower GEN1,23,thermal,83.0,2.5,6.9,3.2,,
+Masspower GEN2,23,thermal,83.0,2.5,6.9,3.2,,
+Masspower GEN3,23,thermal,79.0,2.5,6.9,3.2,,
+Barker Lower GEN1,1,hydro,1.5,1.5,,,4993.2,
+NE Renewable Power West Enfield GEN1,10,thermal,20.4,5.0,13.0,2.5,,
+Deer Island Treatment Plant H101,29,hydro,1.0,1.5,,,3328.8,
+Deer Island Treatment Plant H201,29,hydro,1.0,1.5,,,3328.8,
+Deer Island Treatment Plant PV101,29,solar,0.1,0.0,,,,solar
+Deer Island Treatment Plant S101,29,thermal,9.0,5.0,13.0,1.0,,
+Deer Island Treatment Plant WT101,29,wind,0.6,0.0,,,,wind
+Deer Island Treatment Plant WT102,29,wind,0.6,0.0,,,,wind
+Oakdale Power Station OAKD,30,hydro,3.0,1.5,,,9986.4,
+Cosgrove Intake and Power Station UNI1,30,hydro,1.0,1.5,,,3328.8,
+Cosgrove Intake and Power Station UNI2,30,hydro,1.0,1.5,,,3328.8,
+"NE Renewable Springfield, LLC GEN1",40,thermal,16.1,5.0,13.0,2.5,,
+"NE Renewable Whitefield, LLC GEN1",34,thermal,17.0,5.0,13.0,2.5,,
+Medical Area Total Energy Plant CT1,29,thermal,12.5,5.0,10.8,3.2,,
+Medical Area Total Energy Plant CT2,29,thermal,12.5,5.0,10.8,3.2,,
+Medical Area Total Energy Plant CT3,29,thermal,13.5,5.0,10.8,3.2,,
+Medical Area Total Energy Plant STG2,29,thermal,11.0,4.0,10.6,3.2,,
+Medical Area Total Energy Plant STG3,29,thermal,11.0,4.0,10.6,3.2,,
+Pittsfield Generating LP GEN1,18,thermal,36.7,2.5,6.9,3.2,,
+Pittsfield Generating LP GEN2,18,thermal,35.2,2.5,6.9,3.2,,
+Pittsfield Generating LP GEN3,18,thermal,38.2,2.5,6.9,3.2,,
+Pittsfield Generating LP GEN4,18,thermal,47.6,2.5,6.9,3.2,,
+MMWAC Resource Recovery Facility ST1,1,thermal,2.7,8.0,16.0,0.5,,
+International Paper Jay Hydro GEN1,4,hydro,0.5,1.5,,,1664.4,
+International Paper Jay Hydro GEN2,4,hydro,0.5,1.5,,,1664.4,
+International Paper Jay Hydro GEN3,4,hydro,0.5,1.5,,,1664.4,
+International Paper Jay Hydro GEN4,4,hydro,0.5,1.5,,,1664.4,
+International Paper Jay Hydro GEN5,4,hydro,0.5,1.5,,,1664.4,
+International Paper Jay Hydro GEN6,4,hydro,0.6,1.5,,,1997.3,
+Eagle Point Energy Center GEN1,10,thermal,21.2,8.0,16.0,0.5,,
+Otis Hydro GEN1,1,hydro,5.1,1.5,,,16976.9,
+Otis Hydro GEN2,1,hydro,5.1,1.5,,,16976.9,
+International Paper Riley Hydro GEN1,4,hydro,1.1,1.5,,,3661.7,
+International Paper Riley Hydro GEN2,4,hydro,1.1,1.5,,,3661.7,
+International Paper Riley Hydro GEN3,4,hydro,1.1,1.5,,,3661.7,
+International Paper Riley Hydro GEN4,4,hydro,1.1,1.5,,,3661.7,
+International Paper Riley Hydro GEN5,4,hydro,1.1,1.5,,,3661.7,
+International Paper Riley Hydro GEN6,4,hydro,1.1,1.5,,,3661.7,
+International Paper Livermore Hydro GEN1,1,hydro,1.1,1.5,,,3661.7,
+International Paper Livermore Hydro GEN2,1,hydro,1.1,1.5,,,3661.7,
+International Paper Livermore Hydro GEN3,1,hydro,1.1,1.5,,,3661.7,
+International Paper Livermore Hydro GEN4,1,hydro,1.2,1.5,,,3994.6,
+International Paper Livermore Hydro GEN5,1,hydro,1.1,1.5,,,3661.7,
+International Paper Livermore Hydro GEN6,1,hydro,0.7,1.5,,,2330.2,
+International Paper Livermore Hydro GEN7,1,hydro,0.9,1.5,,,2995.9,
+International Paper Livermore Hydro GEN8,1,hydro,1.0,1.5,,,3328.8,
+International Paper Livermore Hydro GEN9,1,hydro,1.0,1.5,,,3328.8,
+Univ of Massachusetts Medical Center GEN1,30,thermal,1.5,4.0,10.6,3.2,,
+Univ of Massachusetts Medical Center GEN2,30,thermal,1.5,4.0,10.6,3.2,,
+Univ of Massachusetts Medical Center GEN3,30,thermal,3.0,4.0,10.6,3.2,,
+Univ of Massachusetts Medical Center GEN4,30,thermal,6.0,5.0,10.8,3.2,,
+China Mill Hydro GEN 1,37,hydro,1.0,1.5,,,3328.8,
+Ottauquechee Hydro 1,84,hydro,1.1,1.5,,,3661.7,
+Ottauquechee Hydro 2,84,hydro,0.6,1.5,,,1997.3,
+International Paper Woronoco Mill GEN1,23,hydro,0.4,1.5,,,1331.5,
+International Paper Woronoco Mill GEN2,23,hydro,1.7,1.5,,,5659.0,
+International Paper Woronoco Mill GEN2A,23,hydro,0.4,1.5,,,1331.5,
+Blackstone/Tupperware GEN1,69,hydro,0.4,1.5,,,1331.5,
+Blackstone/Tupperware GEN2,69,hydro,0.4,1.5,,,1331.5,
+Blackstone/Tupperware GEN3,69,hydro,0.4,1.5,,,1331.5,
+Blackstone/Tupperware GEN4,69,hydro,0.4,1.5,,,1331.5,
+"NE Renewable Bethlehem, LLC GEN1",34,thermal,15.0,5.0,13.0,2.5,,
+Regional Waste Systems TG1,3,thermal,11.5,8.0,16.0,0.5,,
+Robbins Lumber CAT,14,thermal,1.8,6.0,11.0,16.0,,
+Bucksport Generation LLC GEN4,5,thermal,178.0,5.0,10.8,3.2,,
+Worumbo Hydro Station GEN1,12,hydro,4.6,1.5,,,15312.5,
+Worumbo Hydro Station GEN2,12,hydro,4.6,1.5,,,15312.5,
+Lower Village Water Power Project 0001,40,hydro,0.6,1.5,,,1997.3,
+Lower Village Water Power Project 0002,40,hydro,0.6,1.5,,,1997.3,
+SEMASS Resource Recovery GEN1,28,thermal,53.3,8.0,16.0,0.5,,
+SEMASS Resource Recovery GEN2,28,thermal,26.7,8.0,16.0,0.5,,
+Pembroke Hydro 1,37,hydro,0.6,1.5,,,1997.3,
+Newfound Hydroelectric 1,31,hydro,0.7,1.5,,,2330.2,
+Newfound Hydroelectric 2,31,hydro,0.7,1.5,,,2330.2,
+Rolfe Canal Hydro 1,37,hydro,4.3,1.5,,,14313.8,
+Penacook Lower Falls 1,37,hydro,4.6,1.5,,,15312.5,
+Ridgewood Providence Power PH21,69,thermal,1.5,6.0,11.5,1.0,,
+Ridgewood Providence Power PH22,69,thermal,1.5,6.0,11.5,1.0,,
+Ridgewood Providence Power PH23,69,thermal,1.5,6.0,11.5,1.0,,
+Ridgewood Providence Power PH24,69,thermal,1.5,6.0,11.5,1.0,,
+Gregg Falls 1,36,hydro,2.1,1.5,,,6990.5,
+Gregg Falls 2,36,hydro,1.3,1.5,,,4327.4,
+Somerset Plant GEN1,13,thermal,48.8,5.0,13.0,2.5,,
+Somerset Plant GEN2,13,thermal,51.0,5.0,13.0,2.5,,
+Penacook Upper Falls Hydro 1,37,hydro,3.4,1.5,,,11317.9,
+S D Warren Westbrook GEN1,3,hydro,0.6,1.5,,,1997.3,
+S D Warren Westbrook GEN2,3,hydro,0.6,1.5,,,1997.3,
+S D Warren Westbrook GEN3,3,hydro,0.6,1.5,,,1997.3,
+S D Warren Westbrook GEN4,3,hydro,0.8,1.5,,,2663.0,
+S D Warren Westbrook GEN5,3,hydro,0.8,1.5,,,2663.0,
+S D Warren Westbrook GEN6,3,hydro,0.8,1.5,,,2663.0,
+S D Warren Westbrook GEN7,3,hydro,0.6,1.5,,,1997.3,
+S D Warren Westbrook GN11,3,hydro,0.6,1.5,,,1997.3,
+S D Warren Westbrook GN12,3,hydro,0.2,1.5,,,665.8,
+S D Warren Westbrook GN13,3,hydro,0.2,1.5,,,665.8,
+S D Warren Westbrook GN14,3,hydro,0.2,1.5,,,665.8,
+S D Warren Westbrook GN15,3,hydro,0.2,1.5,,,665.8,
+S D Warren Westbrook GN16,3,hydro,0.5,1.5,,,1664.4,
+S D Warren Westbrook GN17,3,hydro,0.5,1.5,,,1664.4,
+Boltonville Hydro Associates 1,79,hydro,0.5,1.5,,,1664.4,
+Boltonville Hydro Associates 2,79,hydro,0.3,1.5,,,998.6,
+Lawrence Hydroelectric Associates GEN1,21,hydro,7.0,1.5,,,23301.6,
+Lawrence Hydroelectric Associates GEN2,21,hydro,7.0,1.5,,,23301.6,
+New Milford Gas Recovery GEN2,93,thermal,0.8,6.0,11.5,1.0,,
+New Milford Gas Recovery GEN4,93,thermal,0.8,6.0,11.5,1.0,,
+Central Power Plant GEN5,69,thermal,2.8,5.0,10.8,3.2,,
+Central Power Plant GEN6,69,thermal,2.8,5.0,10.8,3.2,,
+Central Power Plant GEN7,69,thermal,2.0,6.0,8.9,3.2,,
+Covanta Bristol Energy GEN1,88,thermal,13.2,8.0,16.0,0.5,,
+ReEnergy Stratton LLC UNI1,4,thermal,46.1,5.0,13.0,2.5,,
+Covanta Haverhill GEN1,21,thermal,42.8,8.0,16.0,0.5,,
+Gardiner GEN1,6,hydro,1.0,1.5,,,3328.8,
+Pumpkin Hill GEN1,10,hydro,1.0,1.5,,,3328.8,
+Salmon Falls GEN1,16,hydro,0.4,1.5,,,1331.5,
+Salmon Falls GEN2,16,hydro,0.4,1.5,,,1331.5,
+Salmon Falls GEN3,16,hydro,0.4,1.5,,,1331.5,
+Somersworth Lower Great Dam GEN1,16,hydro,1.2,1.5,,,3994.6,
+Huntington Falls GEN1,71,hydro,0.8,1.5,,,2663.0,
+Huntington Falls GEN2,71,hydro,0.8,1.5,,,2663.0,
+Huntington Falls GEN3,71,hydro,3.9,1.5,,,12982.3,
+"NE Renewable Tamworth, LLC GEN1",32,thermal,20.0,5.0,13.0,2.5,,
+Pontook Hydro Facility GEN1,34,hydro,3.5,1.5,,,11650.8,
+Pontook Hydro Facility GEN2,34,hydro,3.5,1.5,,,11650.8,
+Pontook Hydro Facility GEN3,34,hydro,3.5,1.5,,,11650.8,
+Pejepscot Hydroelectric Project GEN1,12,hydro,11.7,1.5,,,38947.0,
+Pejepscot Hydroelectric Project GEN2,12,hydro,0.4,1.5,,,1331.5,
+Pejepscot Hydroelectric Project GEN3,12,hydro,0.3,1.5,,,998.6,
+Pejepscot Hydroelectric Project GEN4,12,hydro,0.5,1.5,,,1664.4,
+Wheelabrator Concord Facility GEN1,37,thermal,12.0,8.0,16.0,0.5,,
+Wheelabrator North Andover GEN1,21,thermal,30.0,8.0,16.0,0.5,,
+Wheelabrator Millbury Facility GEN1,30,thermal,40.0,8.0,16.0,0.5,,
+Wheelabrator Saugus GEN1,21,thermal,32.8,8.0,16.0,0.5,,
+Wheelabrator Bridgeport GEN1,86,thermal,58.0,8.0,16.0,0.5,,
+Aziscohos Hydroelectric Project GEN1,4,hydro,6.8,1.5,,,22635.8,
+"Ryegate Associates, LLC GEN1",73,thermal,19.7,5.0,13.0,2.5,,
+Ocean State Power GEN1,69,thermal,77.8,2.5,6.9,3.2,,
+Ocean State Power GEN2,69,thermal,77.8,2.5,6.9,3.2,,
+Ocean State Power GEN3,69,thermal,76.2,2.5,6.9,3.2,,
+Rhode Island Hospital GEN2,69,thermal,1.7,4.0,10.6,3.2,,
+Rhode Island Hospital GEN4,69,thermal,1.7,4.0,10.6,3.2,,
+Rhode Island Hospital NEW1,69,thermal,3.5,4.0,10.6,3.2,,
+Rhode Island Hospital NEW3,69,thermal,3.5,4.0,10.6,3.2,,
+Dartmouth Power Associates LP GEN1,19,thermal,62.1,2.5,6.9,3.2,,
+Dartmouth Power Associates LP GEN2,19,thermal,32.2,2.5,6.9,3.2,,
+Dartmouth Power Associates LP GEN3,19,thermal,19.6,5.0,10.8,3.2,,
+Hartford Hospital Cogeneration GEN2,85,thermal,2.4,2.5,6.9,3.2,,
+Hartford Hospital Cogeneration GEN3,85,thermal,6.2,2.5,6.9,3.2,,
+Hartford Hospital Cogeneration GEN4,85,thermal,1.4,5.0,10.8,3.2,,
+Collins Facility 1,23,hydro,0.8,1.5,,,2663.0,
+Collins Facility 2,23,hydro,0.8,1.5,,,2663.0,
+Upper Barker GEN1,1,hydro,1.0,1.5,,,3328.8,
+Mechanic Falls GEN1,1,hydro,1.0,1.5,,,3328.8,
+Mechanic Falls GEN2,1,hydro,0.4,1.5,,,1331.5,
+Pittsfield Hydro GEN1,13,hydro,0.4,1.5,,,1331.5,
+Pittsfield Hydro GEN2,13,hydro,0.3,1.5,,,998.6,
+Pittsfield Hydro GEN3,13,hydro,0.4,1.5,,,1331.5,
+Great Lakes Hydro America - ME DOH5,10,hydro,5.0,1.5,,,16644.0,
+Great Lakes Hydro America - ME DOH6,10,hydro,3.9,1.5,,,12982.3,
+Great Lakes Hydro America - ME DOH7,10,hydro,3.9,1.5,,,12982.3,
+Great Lakes Hydro America - ME DOH8,10,hydro,3.4,1.5,,,11317.9,
+Great Lakes Hydro America - ME EMH1,10,hydro,1.5,1.5,,,4993.2,
+Great Lakes Hydro America - ME EMH2,10,hydro,1.5,1.5,,,4993.2,
+Great Lakes Hydro America - ME EMH3,10,hydro,1.5,1.5,,,4993.2,
+Great Lakes Hydro America - ME EMH4,10,hydro,1.5,1.5,,,4993.2,
+Great Lakes Hydro America - ME EMH5,10,hydro,1.5,1.5,,,4993.2,
+Great Lakes Hydro America - ME EMH6,10,hydro,1.5,1.5,,,4993.2,
+Great Lakes Hydro America - ME MCH1,10,hydro,11.6,1.5,,,38614.1,
+Great Lakes Hydro America - ME MCH2,10,hydro,11.6,1.5,,,38614.1,
+Great Lakes Hydro America - ME MCH3,10,hydro,12.5,1.5,,,41610.0,
+Great Lakes Hydro America - ME MIH3,10,hydro,5.3,1.5,,,17642.6,
+Great Lakes Hydro America - ME MIH4,10,hydro,5.5,1.5,,,18308.4,
+Great Lakes Hydro America - ME MIH5,10,hydro,4.9,1.5,,,16311.1,
+Great Lakes Hydro America - ME MIH6,10,hydro,4.9,1.5,,,16311.1,
+Great Lakes Hydro America - ME MIH7,10,hydro,5.5,1.5,,,18308.4,
+Great Lakes Hydro America - ME MIH8,10,hydro,5.1,1.5,,,16976.9,
+Great Lakes Hydro America - ME MIHI,10,hydro,5.1,1.5,,,16976.9,
+Great Lakes Hydro America - ME NOH1,10,hydro,3.0,1.5,,,9986.4,
+Great Lakes Hydro America - ME NOH2,10,hydro,3.0,1.5,,,9986.4,
+Great Lakes Hydro America - ME NOH3,10,hydro,3.0,1.5,,,9986.4,
+Great Lakes Hydro America - ME WEH1,10,hydro,4.6,1.5,,,15312.5,
+Great Lakes Hydro America - ME WEH2,10,hydro,4.6,1.5,,,15312.5,
+Great Lakes Hydro America - ME WEH3,10,hydro,4.6,1.5,,,15312.5,
+Great Lakes Hydro America - ME WEH4,10,hydro,4.6,1.5,,,15312.5,
+Hydro Kennebec Project GEN1,6,hydro,7.7,1.5,,,25631.8,
+Hydro Kennebec Project GEN2,6,hydro,7.7,1.5,,,25631.8,
+Gillette SBMC CTG3,29,thermal,7.2,5.0,10.8,3.2,,
+Gillette SBMC TG2,29,thermal,5.0,4.0,10.6,3.2,,
+Erving Paper Mills 2,22,thermal,0.6,4.0,10.6,3.2,,
+Erving Paper Mills 3,22,thermal,5.5,5.0,10.8,3.2,,
+Pfizer Groton Plant GT-1,92,thermal,9.5,5.0,10.8,3.2,,
+Pfizer Groton Plant TG 3,92,thermal,10.0,4.0,10.6,3.2,,
+Pfizer Groton Plant TG 4,92,thermal,5.0,4.0,10.6,3.2,,
+Pfizer Groton Plant TG5,92,thermal,7.5,4.0,10.6,3.2,,
+Ocean State Power II GEN1,69,thermal,77.8,2.5,6.9,3.2,,
+Ocean State Power II GEN2,69,thermal,77.8,2.5,6.9,3.2,,
+Ocean State Power II GEN3,69,thermal,112.0,2.5,6.9,3.2,,
+Chace Mill Winooski One GEN1,74,hydro,2.5,1.5,,,8322.0,
+Chace Mill Winooski One GEN2,74,hydro,2.5,1.5,,,8322.0,
+Chace Mill Winooski One GEN3,74,hydro,2.5,1.5,,,8322.0,
+EHC West Hopkinton GEN1,37,hydro,1.0,1.5,,,3328.8,
+Kinneytown New Old GEN1,88,hydro,0.8,1.5,,,2663.0,
+Kinneytown New Old GEN2,88,hydro,1.4,1.5,,,4660.3,
+Dartmouth College Heating Plant GEN1,35,thermal,2.0,6.0,11.0,16.0,,
+Dartmouth College Heating Plant GEN2,35,thermal,2.0,6.0,11.0,16.0,,
+Dartmouth College Heating Plant GEN3,35,thermal,3.0,6.0,11.0,16.0,,
+Rollinsford GEN1,16,hydro,0.7,1.5,,,2330.2,
+Rollinsford GEN2,16,hydro,0.7,1.5,,,2330.2,
+Mascoma Hydro 01,35,hydro,0.5,1.5,,,1664.4,
+Mascoma Hydro 02,35,hydro,0.5,1.5,,,1664.4,
+Mascoma Hydro 03,35,hydro,0.5,1.5,,,1664.4,
+Lochmere Hydroelectric Plant UNT1,31,hydro,0.3,1.5,,,998.6,
+Lochmere Hydroelectric Plant UNT2,31,hydro,0.3,1.5,,,998.6,
+Lochmere Hydroelectric Plant UNT3,31,hydro,0.3,1.5,,,998.6,
+Lochmere Hydroelectric Plant UNT4,31,hydro,0.3,1.5,,,998.6,
+Pratt & Whitney FT-8,85,thermal,28.0,5.0,10.8,3.2,,
+"NE Renewable Fitchburg, LLC NO-1",30,thermal,14.9,5.0,13.0,2.5,,
+Berlin Gorham CAS1,34,hydro,2.4,1.5,,,7989.1,
+Berlin Gorham CAS2,34,hydro,2.4,1.5,,,7989.1,
+Berlin Gorham CAS3,34,hydro,3.1,1.5,,,10319.3,
+Berlin Gorham GOR1,34,hydro,1.2,1.5,,,3994.6,
+Berlin Gorham GOR2,34,hydro,1.2,1.5,,,3994.6,
+Berlin Gorham GOR3,34,hydro,1.2,1.5,,,3994.6,
+Berlin Gorham GOR4,34,hydro,1.2,1.5,,,3994.6,
+Berlin Gorham RS1,34,hydro,3.8,1.5,,,12649.4,
+Berlin Gorham RS3,34,hydro,4.1,1.5,,,13648.1,
+Berlin Gorham SH2,34,hydro,0.9,1.5,,,2995.9,
+Berlin Gorham SHL1,34,hydro,0.9,1.5,,,2995.9,
+Berlin Gorham SHL3,34,hydro,1.8,1.5,,,5991.8,
+Berlin Gorham SM1,34,hydro,0.8,1.5,,,2663.0,
+Berlin Gorham SM2,34,hydro,0.8,1.5,,,2663.0,
+Berlin Gorham SM3,34,hydro,0.8,1.5,,,2663.0,
+Berlin Gorham SM4,34,hydro,0.8,1.5,,,2663.0,
+Berlin Gorham XP1,34,hydro,0.6,1.5,,,1997.3,
+Berlin Gorham XP2,34,hydro,0.6,1.5,,,1997.3,
+Berlin Gorham XP3,34,hydro,0.6,1.5,,,1997.3,
+Berlin Gorham XP4,34,hydro,0.5,1.5,,,1664.4,
+Berlin Gorham XP5,34,hydro,0.7,1.5,,,2330.2,
+Turnkey Landfill Gas Recovery GEN1,39,thermal,0.8,6.0,11.5,1.0,,
+Turnkey Landfill Gas Recovery GEN2,39,thermal,0.8,6.0,11.5,1.0,,
+Turnkey Landfill Gas Recovery GEN3,39,thermal,0.8,6.0,11.5,1.0,,
+Turnkey Landfill Gas Recovery GEN4,39,thermal,0.8,6.0,11.5,1.0,,
+Turnkey Landfill Gas Recovery GEN5,39,thermal,2.9,6.0,11.5,1.0,,
+Turnkey Landfill Gas Recovery GEN6,39,thermal,2.9,6.0,11.5,1.0,,
+Thundermist Hydro HYD1,69,hydro,1.1,1.5,,,3661.7,
+Wheelabrator Lisbon GEN1,92,thermal,13.0,8.0,16.0,0.5,,
+Milford Power LP GT-1,30,thermal,123.0,2.5,6.9,3.2,,
+Milford Power LP ST-1,30,thermal,81.8,2.5,6.9,3.2,,
+Mass Inst Tech Cntrl Utilities/Cogen Plt GT200,25,thermal,17.7,5.0,10.8,3.2,,
+Mass Inst Tech Cntrl Utilities/Cogen Plt GT300,25,thermal,17.7,5.0,10.8,3.2,,
+Wellesley College Central Utility Plant 1122,27,thermal,2.0,6.0,8.9,3.2,,
+Wellesley College Central Utility Plant 1123,27,thermal,2.0,6.0,8.9,3.2,,
+Nashua Plant UNT2,36,thermal,0.7,6.0,11.5,1.0,,
+Nashua Plant UNT3,36,thermal,1.5,6.0,11.5,1.0,,
+Dighton Power Plant UNT1,19,thermal,165.6,2.5,6.9,3.2,,
+Berkshire Power GEN2,23,thermal,229.22,2.5,6.9,3.2,,
+Bridgeport Energy Project GEN1,86,thermal,180.0,2.5,6.9,3.2,,
+Bridgeport Energy Project GEN2,86,thermal,180.0,2.5,6.9,3.2,,
+Bridgeport Energy Project GEN3,86,thermal,178.0,2.5,6.9,3.2,,
+Tiverton Power Plant UNT1,68,thermal,182.4,2.5,6.9,3.2,,
+Tiverton Power Plant UNT2,68,thermal,90.6,2.5,6.9,3.2,,
+Maine Independence Station GEN1,10,thermal,161.8,2.5,6.9,3.2,,
+Maine Independence Station GEN2,10,thermal,162.1,2.5,6.9,3.2,,
+Maine Independence Station GEN3,10,thermal,173.7,2.5,6.9,3.2,,
+Millennium Power CT01,30,thermal,222.1,2.5,6.9,3.2,,
+Millennium Power ST01,30,thermal,108.0,2.5,6.9,3.2,,
+Rumford Power LLC UNT1,9,thermal,167.8,2.5,6.9,3.2,,
+Rumford Power LLC UNT2,9,thermal,86.0,2.5,6.9,3.2,,
+Rhode Island State Energy Center CTG1,69,thermal,168.0,2.5,6.9,3.2,,
+Rhode Island State Energy Center CTG2,69,thermal,168.0,2.5,6.9,3.2,,
+Rhode Island State Energy Center STG1,69,thermal,218.0,2.5,6.9,3.2,,
+Milford Power Project CA01,91,thermal,256.24,2.5,6.9,3.2,,
+Milford Power Project CA02,91,thermal,253.91,2.5,6.9,3.2,,
+Lake Road Generating Plant U1,89,thermal,278.0,2.5,6.9,3.2,,
+Lake Road Generating Plant U2,89,thermal,277.9,2.5,6.9,3.2,,
+Lake Road Generating Plant U3,89,thermal,272.9,2.5,6.9,3.2,,
+Granite Ridge CT11,38,thermal,218.0,2.5,6.9,3.2,,
+Granite Ridge CT12,38,thermal,218.0,2.5,6.9,3.2,,
+Granite Ridge STG,38,thermal,232.0,2.5,6.9,3.2,,
+ANP Bellingham Energy Project U1,27,thermal,258.1,2.5,6.9,3.2,,
+ANP Bellingham Energy Project U2,27,thermal,262.13,2.5,6.9,3.2,,
+ANP Blackstone Energy Project U1,30,thermal,239.77,2.5,6.9,3.2,,
+ANP Blackstone Energy Project U2,30,thermal,241.89,2.5,6.9,3.2,,
+Medway Hydro MW01,10,hydro,0.7,1.5,,,2330.2,
+Medway Hydro MW02,10,hydro,0.7,1.5,,,2330.2,
+Medway Hydro MW03,10,hydro,0.7,1.5,,,2330.2,
+Medway Hydro MW04,10,hydro,0.9,1.5,,,2995.9,
+Medway Hydro MW05,10,hydro,0.9,1.5,,,2995.9,
+Westbrook Energy Center Power Plant GTG1,3,thermal,171.87,2.5,6.9,3.2,,
+Westbrook Energy Center Power Plant GTG2,3,thermal,173.0,2.5,6.9,3.2,,
+Westbrook Energy Center Power Plant STG3,3,thermal,181.9,2.5,6.9,3.2,,
+Fore River Generating Station GT11,27,thermal,231.0,2.5,6.9,3.2,,
+Fore River Generating Station GT12,27,thermal,231.0,2.5,6.9,3.2,,
+Fore River Generating Station ST15,27,thermal,262.0,2.5,6.9,3.2,,
+Wallingford Energy CTG1,91,thermal,46.28,5.0,10.8,3.2,,
+Wallingford Energy CTG2,91,thermal,44.5,5.0,10.8,3.2,,
+Wallingford Energy CTG3,91,thermal,45.09,5.0,10.8,3.2,,
+Wallingford Energy CTG4,91,thermal,44.15,5.0,10.8,3.2,,
+Wallingford Energy CTG5,91,thermal,46.62,5.0,10.8,3.2,,
+Wallingford Energy CTG6,91,thermal,45.32,5.0,10.8,3.2,,
+Wallingford Energy CTG7,91,thermal,45.98,5.0,10.8,3.2,,
+Newington Energy Center GT-1,38,thermal,164.4,2.5,6.9,3.2,,
+Newington Energy Center GT-2,38,thermal,164.4,2.5,6.9,3.2,,
+Newington Energy Center ST,38,thermal,231.7,2.5,6.9,3.2,,
+Quinebaug Lower Project 5-M,89,hydro,0.3,1.5,,,998.6,
+Quinebaug Lower Project MF,89,hydro,0.1,1.5,,,332.9,
+Quinebaug Lower Project U2,89,hydro,0.8,1.5,,,2663.0,
+Quinebaug Lower Project UI,89,hydro,1.2,1.5,,,3994.6,
+CPV Towantic Energy Center CTG1,88,thermal,249.52,2.5,6.9,3.2,,
+CPV Towantic Energy Center CTG2,88,thermal,233.96,2.5,6.9,3.2,,
+CPV Towantic Energy Center STG,88,thermal,260.28,2.5,6.9,3.2,,
+"Waterside Power, LLC 4",93,thermal,23.3,6.0,11.0,16.0,,
+"Waterside Power, LLC 5",93,thermal,23.3,6.0,11.0,16.0,,
+"Waterside Power, LLC 7",93,thermal,23.3,6.0,11.0,16.0,,
+Lempster Wind LLC 1,40,wind,24.0,0.0,,,,wind
+Mars Hill Wind Farm Project 1,2,wind,42.0,0.0,,,,wind
+Fitchburg Gas Recovery GEN1,30,thermal,1.6,6.0,11.5,1.0,,
+Fitchburg Gas Recovery GEN2,30,thermal,1.6,6.0,11.5,1.0,,
+Fitchburg Gas Recovery GEN3,30,thermal,1.6,6.0,11.5,1.0,,
+Waterbury Generation 10,88,thermal,96.0,5.0,10.8,3.2,,
+Kleen Energy Systems ST,87,thermal,268.0,2.5,6.9,3.2,,
+Kleen Energy Systems U1,87,thermal,177.0,2.5,6.9,3.2,,
+Kleen Energy Systems U2,87,thermal,177.0,2.5,6.9,3.2,,
+Kibby Wind Facility 1,4,wind,66.0,0.0,,,,wind
+Kibby Wind Facility 2,4,wind,66.0,0.0,,,,wind
+Plainfield Renewable Energy LLC STG,89,thermal,37.5,5.0,13.0,2.5,,
+Fairfield University CHP Plant CHP1,86,thermal,4.5,5.0,10.8,3.2,,
+Stetson Wind I 1,15,wind,57.0,0.0,,,,wind
+Rollins Wind Project 1,10,wind,60.0,0.0,,,,wind
+Stetson Wind II 1,15,wind,25.5,0.0,,,,wind
+Oakfield Wind Project 1,2,wind,148.0,0.0,,,,wind
+Waste Management Crossroads LFGTE GEN1,13,thermal,1.6,6.0,11.5,1.0,,
+Waste Management Crossroads LFGTE GEN2,13,thermal,1.6,6.0,11.5,1.0,,
+GenConn Middletown LLC 12,87,thermal,46.9,6.0,11.0,16.0,,
+GenConn Middletown LLC 13,87,thermal,46.9,6.0,11.0,16.0,,
+GenConn Middletown LLC 14,87,thermal,46.9,6.0,11.0,16.0,,
+GenConn Middletown LLC 15,87,thermal,46.9,6.0,11.0,16.0,,
+GenConn Devon LLC 15,91,thermal,49.0,6.0,11.0,16.0,,
+GenConn Devon LLC 16,91,thermal,49.0,6.0,11.0,16.0,,
+GenConn Devon LLC 17,91,thermal,49.0,6.0,11.0,16.0,,
+GenConn Devon LLC 18,91,thermal,49.0,6.0,11.0,16.0,,
+Sheffield Wind 1,73,wind,40.0,0.0,,,,wind
+Bull Hill Wind Project 1,5,wind,34.5,0.0,,,,wind
+Beaver Ridge Wind BR1,6,wind,4.5,0.0,,,,wind
+HSCo CHP 1,85,thermal,3.5,5.0,10.8,3.2,,
+Orono Hydro Station 1,10,hydro,0.5,1.5,,,1664.4,
+Orono Hydro Station 2,10,hydro,0.6,1.5,,,1997.3,
+Orono Hydro Station 3,10,hydro,0.8,1.5,,,2663.0,
+Orono Hydro Station 4,10,hydro,0.8,1.5,,,2663.0,
+MA Military Reservation Wind Project 1,17,wind,1.5,0.0,,,,wind
+MA Military Reservation Wind Project 2,17,wind,1.5,0.0,,,,wind
+MA Military Reservation Wind Project 3,17,wind,1.5,0.0,,,,wind
+Dorchester Solar Site 1,29,solar,1.0,0.0,,,,solar
+Haverhill Solar Power Project 1,21,solar,0.9,0.0,,,,solar
+NEDC Solar Site 1,30,solar,0.9,0.0,,,,solar
+Fox Island Wind LLC 1,7,wind,4.5,0.0,,,,wind
+New England Wind LLC 1,18,wind,28.5,0.0,,,,wind
+Notus Wind 1 1,17,wind,1.7,0.0,,,,wind
+Dartmouth Solar DSMA,19,solar,1.6,0.0,,,,solar
+Chittenden County Solar Partners 01,74,solar,2.1,0.0,,,,solar
+Bingham Wind 1,13,wind,186.0,0.0,,,,wind
+Record Hill Wind RHW,9,wind,50.6,0.0,,,,wind
+Bridge Street 1 & 2 BS1,92,thermal,2.5,6.0,11.0,16.0,,
+Bridge Street 1 & 2 BS2,92,thermal,2.5,6.0,11.0,16.0,,
+"Fort Hill 1, 2, 3 & 4 FH1",92,thermal,2.5,6.0,11.0,16.0,,
+"Fort Hill 1, 2, 3 & 4 FH2",92,thermal,2.5,6.0,11.0,16.0,,
+"Fort Hill 1, 2, 3 & 4 FH3",92,thermal,2.5,6.0,11.0,16.0,,
+"Fort Hill 1, 2, 3 & 4 FH4",92,thermal,2.5,6.0,11.0,16.0,,
+Fishers Island 1 FI1,92,thermal,2.5,6.0,11.0,16.0,,
+Gary Court 1 & 2 GC1,92,thermal,2.5,6.0,11.0,16.0,,
+Gary Court 1 & 2 GC2,92,thermal,2.5,6.0,11.0,16.0,,
+Jewett City 1 JC1,92,thermal,2.5,6.0,11.0,16.0,,
+LNG 1 & 2 LNG1,92,thermal,2.5,6.0,11.0,16.0,,
+LNG 1 & 2 LNG2,92,thermal,2.5,6.0,11.0,16.0,,
+Lebanon Pines 1 & 2 LP1,92,thermal,2.5,6.0,11.0,16.0,,
+Lebanon Pines 1 & 2 LP2,92,thermal,2.5,6.0,11.0,16.0,,
+Water Treatment 1 & 2 WT1,92,thermal,2.5,6.0,11.0,16.0,,
+Water Treatment 1 & 2 WT2,92,thermal,2.5,6.0,11.0,16.0,,
+Norwich WWTP 1,92,thermal,2.0,6.0,11.0,16.0,,
+Foxwoods CoGen CT1,92,thermal,6.0,2.5,6.9,3.2,,
+Foxwoods CoGen CT2,92,thermal,6.0,2.5,6.9,3.2,,
+Foxwoods CoGen STG1,92,thermal,2.5,2.5,6.9,3.2,,
+Indian Orchard PV Facility 1,23,solar,1.9,0.0,,,,solar
+Silver Lake Solar Photovoltaic Facility 1,18,solar,1.5,0.0,,,,solar
+Berkshire Wind Power Project BWP,18,wind,15.0,0.0,,,,wind
+Berkshire Wind Power Project HN-8,18,wind,2.3,0.0,,,,wind
+Berkshire Wind Power Project HN-9,18,wind,2.3,0.0,,,,wind
+Middlebury College 3,71,thermal,0.3,5.0,13.0,2.5,,
+Dartmouth II Solar D2MA,19,solar,2.0,0.0,,,,solar
+Ipswich Wind Turbine 1,21,wind,1.6,0.0,,,,wind
+Holyoke Solar Cooperative at Mueller PV1,23,solar,2.7,0.0,,,,solar
+Douglas Solar DOMA,30,solar,2.0,0.0,,,,solar
+Town of Uxbridge MA at Commerce Dr PV1,30,solar,1.8,0.0,,,,solar
+Town of Norfolk MA at Medway Branch PV1,27,solar,1.2,0.0,,,,solar
+Kingdom Community Wind KCW,80,wind,65.0,0.0,,,,wind
+Groveland Solar GSMA,21,solar,3.2,0.0,,,,solar
+Shrewsbury Solar SSMA,30,solar,2.5,0.0,,,,solar
+Boston Scientific Solar BSMA,27,solar,1.1,0.0,,,,solar
+Granite Reliable Power 1,34,wind,99.0,0.0,,,,wind
+Mt Wachusett Community College WTG1,30,wind,1.7,0.0,,,,wind
+Mt Wachusett Community College WTG2,30,wind,1.7,0.0,,,,wind
+Spruce Mountain WInd 1,9,wind,20.0,0.0,,,,wind
+Padelford Solar PSMA,19,solar,2.2,0.0,,,,solar
+Block Island Wind Farm BIWF,70,wind,29.3,0.0,,,,wind
+Burgess BioPower ST01,34,thermal,67.5,5.0,13.0,2.5,,
+Charlestown Wind Turbine CWT1,25,wind,1.5,0.0,,,,wind
+"Kimberly Clark-Unit 1,2,3 GT100",93,thermal,14.5,2.5,6.9,3.2,,
+"Kimberly Clark-Unit 1,2,3 GT200",93,thermal,14.5,5.0,10.8,3.2,,
+"Kimberly Clark-Unit 1,2,3 GT300",93,thermal,4.1,2.5,6.9,3.2,,
+Green Meadows 1,17,solar,3.5,0.0,,,,solar
+Cellu Tissue GEN1,85,thermal,2.5,6.0,8.9,3.2,,
+Groton Wind LLC 1,35,wind,48.0,0.0,,,,wind
+SVEP Solar Project Company SVEP1,72,solar,2.0,0.0,,,,solar
+Williamstown Solar WTS_1,82,solar,2.0,0.0,,,,solar
+Twin Rivers Paper Co LLC GEN5,2,thermal,22.0,5.0,11.0,4.0,,
+Danbury Hospital Cogen Plant GEN1,93,thermal,3.6,5.0,10.8,3.2,,
+Eastern Maine Medical Center COGE,10,thermal,3.8,5.0,10.8,3.2,,
+Wesleyan University Cogen 1 1,87,thermal,2.3,6.0,8.9,3.2,,
+UCONN Cogen Facility CGT1,85,thermal,6.4,2.5,6.9,3.2,,
+UCONN Cogen Facility CGT2,85,thermal,6.9,2.5,6.9,3.2,,
+UCONN Cogen Facility CGT3,85,thermal,6.4,2.5,6.9,3.2,,
+UCONN Cogen Facility STG1,85,thermal,4.9,2.5,6.9,3.2,,
+Williams College - Campus CHP GEN2,18,thermal,3.0,4.0,10.6,3.2,,
+Williams College - Campus CHP GEN4,18,thermal,2.0,6.0,11.0,16.0,,
+Williams College - Campus CHP GEN5,18,thermal,2.0,6.0,11.0,16.0,,
+Smith College Central Heating Plant GT-1,24,thermal,2.7,5.0,10.8,3.2,,
+Wilson Solar (MA) WSMA,30,solar,2.0,0.0,,,,solar
+UNH 7.9 MW Plant 1,39,thermal,7.9,6.0,11.5,1.0,,
+Rand Whitney CHP Plant TG-1,92,thermal,16.5,5.0,10.8,3.2,,
+Amherst College Co Gen CTG,24,thermal,1.2,5.0,10.8,3.2,,
+NFM Solar Power LLC 1,22,solar,1.9,0.0,,,,solar
+West Greenwich Solar WGRI,67,solar,1.9,0.0,,,,solar
+CCSU Fuel Cell Project CCSU,85,thermal,1.4,5.0,10.8,3.2,,
+Georgia Mountain Community Wind Farm GMCW,74,wind,10.0,0.0,,,,wind
+Acushnet AD Makepeace 1,28,solar,3.5,0.0,,,,solar
+Acushnet Hawes Reed Road 1,19,solar,1.0,0.0,,,,solar
+Easthampton Landfill-City of Easthampton 1,24,solar,1.9,0.0,,,,solar
+Mass Midstate Solar 3 1,30,solar,4.0,0.0,,,,solar
+Mass Midstate Solar 2 1,30,solar,5.0,0.0,,,,solar
+Mass Midstate Solar 1 1,30,solar,5.0,0.0,,,,solar
+Millbury Solar 1,30,solar,3.0,0.0,,,,solar
+Leicester One MA Solar LLC 1,30,solar,4.8,0.0,,,,solar
+Freetown Solar 1,19,solar,4.5,0.0,,,,solar
+Bradley Energy Center UNIT1,85,thermal,1.5,6.0,8.9,3.2,,
+Bradley Energy Center UNIT2,85,thermal,1.2,6.0,8.9,3.2,,
+Bradley Energy Center UNIT3,85,thermal,1.2,6.0,8.9,3.2,,
+Bradley Energy Center UNIT4,85,thermal,1.9,6.0,8.9,3.2,,
+Quittacas Pond Solar QPMA,28,solar,3.5,0.0,,,,solar
+Northbridge Solar NSMA,30,solar,1.9,0.0,,,,solar
+CES Sterling LLC 1,30,solar,2.0,0.0,,,,solar
+Bellingham PV SO032,30,solar,3.0,0.0,,,,solar
+Marshfield PV SO032,28,solar,3.0,0.0,,,,solar
+Orange PV SO023,22,solar,2.0,0.0,,,,solar
+Maynard PV SO026,25,solar,1.0,0.0,,,,solar
+Southbridge PV SO022,30,solar,3.0,0.0,,,,solar
+Westford Solar Park 1,25,solar,4.0,0.0,,,,solar
+SunGen Sharon 1 LLC 1,84,solar,1.8,0.0,,,,solar
+"Bridgeport Fuel Cell, LLC 1",86,thermal,13.7,5.0,10.8,3.2,,
+"Somers Solar Center, LLC 1",85,solar,5.0,0.0,,,,solar
+Merrimac Solar MSMA,21,solar,1.5,0.0,,,,solar
+Cottage Street Solar Facility PV-3,23,solar,3.2,0.0,,,,solar
+Forbes Street Solar FSS1,19,solar,3.0,0.0,,,,solar
+Town of East Bridgewater CSG 1,28,solar,2.0,0.0,,,,solar
+Saddleback Ridge Wind Farm SRW1,9,wind,8.5,0.0,,,,wind
+Saddleback Ridge Wind Farm SRW2,9,wind,25.7,0.0,,,,wind
+Canton Mountain Wind 1,9,wind,22.8,0.0,,,,wind
+Berkshire 1 BER1,18,solar,1.8,0.0,,,,solar
+North Brookfield PV1,30,solar,3.0,0.0,,,,solar
+Cape Cod Air Force Station - 6 SWS GE-3,17,wind,1.7,0.0,,,,wind
+Cape Cod Air Force Station - 6 SWS GE-4,17,wind,1.7,0.0,,,,wind
+Frito Lay Incorporated COGEN,89,thermal,3.6,5.0,10.8,3.2,,
+Braley Road 2 PV1,19,solar,2.6,0.0,,,,solar
+Dartmouth PV1,19,solar,6.3,0.0,,,,solar
+Hancock Wind Plant HANC1,5,wind,51.0,0.0,,,,wind
+Axio Green LLC 1,22,solar,1.83,0.0,,,,solar
+Tihonet Solar TSMA,28,solar,1.0,0.0,,,,solar
+Sheldon Solar I402,76,solar,2.3,0.0,,,,solar
+Sudbury Landfill INV1,25,solar,0.5,0.0,,,,solar
+Sudbury Landfill INV2,25,solar,0.3,0.0,,,,solar
+Sudbury Landfill INV3,25,solar,0.5,0.0,,,,solar
+Berkley East Solar LLC 1,19,solar,2.9,0.0,,,,solar
+Fusion Solar Center LLC PV,92,solar,20.0,0.0,,,,solar
+"Integrys MA Solar, LLC - Ashburnham Site ASH-R",30,solar,2.6,0.0,,,,solar
+"Integrys MA Solar, LLC - Ashburnham Site ASH10",30,solar,0.3,0.0,,,,solar
+Open View Solar Farm PV,71,solar,1.9,0.0,,,,solar
+Walpole Solar 2 WLPL1,27,solar,2.4,0.0,,,,solar
+Gardner Solar 1 GRDN1,30,solar,2.0,0.0,,,,solar
+Camelot Wind LLC CMLTW,28,wind,1.5,0.0,,,,wind
+Technology Drive Solar PV1,83,solar,2.0,0.0,,,,solar
+Fairview Farms Solar PV1,24,solar,2.3,0.0,,,,solar
+Dept of Corrections NCCI Wind WND-1,30,wind,1.7,0.0,,,,wind
+Dept of Corrections NCCI Wind WND-2,30,wind,1.7,0.0,,,,wind
+Southbridge Landfill Gas-to-Energy CAT,30,thermal,1.5,6.0,11.5,1.0,,
+Scituate PV SCT,28,solar,2.5,0.0,,,,solar
+Bolton PV BLT,30,solar,4.9,0.0,,,,solar
+Stow PV STW,25,solar,2.0,0.0,,,,solar
+Agawam Solar 0028,23,solar,1.5,0.0,,,,solar
+Rehoboth Solar 0040,19,solar,2.0,0.0,,,,solar
+Chicopee Solar 0036,23,solar,3.0,0.0,,,,solar
+Route 57 Solar 0027,23,solar,1.5,0.0,,,,solar
+EBZ Solar 0031,25,solar,2.5,0.0,,,,solar
+Whately Solar 0024,24,solar,1.5,0.0,,,,solar
+Ball Mountain Hydro GEN 7,83,hydro,0.2,1.5,,,665.8,
+Ball Mountain Hydro GEN 8,83,hydro,0.2,1.5,,,665.8,
+Ball Mountain Hydro GEN 9,83,hydro,0.2,1.5,,,665.8,
+Ball Mountain Hydro GEN10,83,hydro,0.2,1.5,,,665.8,
+Ball Mountain Hydro GEN11,83,hydro,0.2,1.5,,,665.8,
+Ball Mountain Hydro GEN12,83,hydro,0.2,1.5,,,665.8,
+West Davisville Solar PV1,70,solar,2.0,0.0,,,,solar
+651 Chase Solar NG PV1,30,solar,2.5,0.0,,,,solar
+Whitcomb Solar Farm PS01,74,solar,2.2,0.0,,,,solar
+Waste Water Treatment Plant WWPV,18,solar,1.5,0.0,,,,solar
+Jericho Power WT 1,34,wind,12.1,0.0,,,,wind
+Brewster Landfill BRE1,17,solar,1.0,0.0,,,,solar
+Chatham Landfill CHA,17,solar,1.5,0.0,,,,solar
+Harwich Landfill HAR1,17,solar,4.0,0.0,,,,solar
+Katama Farm KAT1,20,solar,1.0,0.0,,,,solar
+Nunnepog NUN1,20,solar,1.0,0.0,,,,solar
+Barnstable Landfill HAR1,17,solar,4.0,0.0,,,,solar
+Dennis Landfill DEN1,17,solar,5.0,0.0,,,,solar
+Lepomis PV Energy LLC INV-1,28,solar,4.5,0.0,,,,solar
+Rockland Solar CSG GEN1,28,solar,2.0,0.0,,,,solar
+Acushnet-Braley Road 1 57449,19,solar,1.9,0.0,,,,solar
+Acushnet- High Hill 57449,19,solar,2.8,0.0,,,,solar
+Dartmouth Landfill 57449,19,solar,1.1,0.0,,,,solar
+Easton Landfill 57449,19,solar,1.6,0.0,,,,solar
+Ludlow Landfill 57449,23,solar,2.3,0.0,,,,solar
+Methuen Landfill 57449,21,solar,1.1,0.0,,,,solar
+Plymouth Site 1 57449,28,solar,4.0,0.0,,,,solar
+EDF Lancaster INV-1,25,solar,4.5,0.0,,,,solar
+Franklin 1 KRS04,27,solar,3.0,0.0,,,,solar
+Franklin 2 KRS05,27,solar,4.0,0.0,,,,solar
+Passadumkeag Windpark LLC Q357,10,wind,39.9,0.0,,,,wind
+Brockelman BROCK,30,solar,3.0,0.0,,,,solar
+Beverly BVRLY,21,solar,2.0,0.0,,,,solar
+Johnston LFG Turbine Plant GENS1,69,thermal,8.9,6.0,11.5,1.0,,
+Johnston LFG Turbine Plant GENT1,69,thermal,5.5,6.0,11.5,1.0,,
+Johnston LFG Turbine Plant GENT2,69,thermal,5.5,6.0,11.5,1.0,,
+Johnston LFG Turbine Plant GENT3,69,thermal,5.5,6.0,11.5,1.0,,
+Johnston LFG Turbine Plant GENT4,69,thermal,5.5,6.0,11.5,1.0,,
+WED NK Green NKG1,70,wind,1.5,0.0,,,,wind
+WED Coventry 1 WEDC1,67,wind,1.5,0.0,,,,wind
+WED Coventry 2 COV2,67,wind,1.5,0.0,,,,wind
+WED Coventry 2 COV2A,67,wind,1.5,0.0,,,,wind
+WED Coventry 2 COV2B,67,wind,1.5,0.0,,,,wind
+WED Coventry 3 WEDC3,67,wind,1.5,0.0,,,,wind
+WED Coventry 4 WEDC4,89,wind,1.5,0.0,,,,wind
+WED Coventry 5 COV5,67,wind,1.5,0.0,,,,wind
+WED Coventry 6 COV6,67,wind,1.5,0.0,,,,wind
+WED Coventry 6 COV6A,67,wind,1.5,0.0,,,,wind
+WED Coventry 6 COV6B,67,wind,1.5,0.0,,,,wind
+Devens MA2,25,solar,2.0,0.0,,,,solar
+Browne Solar LLC PV1,23,solar,1.0,0.0,,,,solar
+Indian Hill Solar LLC PV1,23,solar,1.0,0.0,,,,solar
+State Street Solar LLC PV1,23,solar,1.0,0.0,,,,solar
+Westborough Solar LLC PV1,30,solar,1.8,0.0,,,,solar
+True North TNE1,21,solar,3.4,0.0,,,,solar
+Grafton Solar KRS03,30,solar,1.5,0.0,,,,solar
+Shaffer SHF01,25,solar,5.0,0.0,,,,solar
+Backus Microgrid Project BMP1,92,thermal,2.5,6.0,11.0,16.0,,
+Backus Microgrid Project BMP2,92,thermal,2.5,6.0,11.0,16.0,,
+Backus Microgrid Project BMP3,92,thermal,2.5,6.0,11.0,16.0,,
+Backus Microgrid Project BMP4,92,thermal,2.5,6.0,11.0,16.0,,
+Stillwater B SWB-1,10,hydro,0.8,1.5,,,2663.0,
+Stillwater B SWB-2,10,hydro,0.8,1.5,,,2663.0,
+Stillwater B SWB-3,10,hydro,0.8,1.5,,,2663.0,
+Orono B ORB-1,10,hydro,1.3,1.5,,,4327.4,
+Orono B ORB-2,10,hydro,1.3,1.5,,,4327.4,
+Orono B ORB-3,10,hydro,1.3,1.5,,,4327.4,
+St. Albans SPEED Project PV1,76,solar,2.0,0.0,,,,solar
+Ayers Village Solar 1,38,solar,2.0,0.0,,,,solar
+Monson Solar 2,23,solar,3.0,0.0,,,,solar
+Sullivan Solar 1,19,solar,1.5,0.0,,,,solar
+Winchendon Solar 3,30,solar,1.9,0.0,,,,solar
+KS Solar Six LLC HUBB,30,solar,2.0,0.0,,,,solar
+Clarendon Solar Farm VT001,81,solar,2.0,0.0,,,,solar
+Claire Solar Farm CSF1,74,solar,2.1,0.0,,,,solar
+"Hadley Solar NG, LLC PV1",24,solar,2.0,0.0,,,,solar
+"265 Pleasant Solar NG, LLC PV2",30,solar,0.9,0.0,,,,solar
+Antares-GRE 314 East Lyme LLC GRE01,92,solar,4.0,0.0,,,,solar
+Acton Solar Landfill ACTON,25,solar,1.5,0.0,,,,solar
+Tisbury Landfill Solar TIS1,20,solar,1.1,0.0,,,,solar
+Future Generation Wind FGMA,28,wind,7.9,0.0,,,,wind
+Twiss Street Solar PV1,23,solar,1.5,0.0,,,,solar
+Chicopee River Solar PV1,23,solar,2.0,0.0,,,,solar
+Chicopee Granby Road Solar PV1,23,solar,1.6,0.0,,,,solar
+Charlton Solar I CSG 37021,30,solar,3.9,0.0,,,,solar
+Main Street Solar Project MS258,81,solar,1.5,0.0,,,,solar
+NBC Field's Point Wind Farm FPWTG,69,wind,4.5,0.0,,,,wind
+Subase Microgrid Project SFC1,92,thermal,3.7,5.0,10.8,3.2,,
+Subase Microgrid Project SFC2,92,thermal,3.7,5.0,10.8,3.2,,
+Framingham State University Plant ACPV,25,solar,0.7,0.0,,,,solar
+Framingham State University Plant CCPV,25,solar,0.3,0.0,,,,solar
+Charlotte Solar LLC VT CS001,74,solar,2.0,0.0,,,,solar
+Scituate Wind SCIWT,28,wind,1.5,0.0,,,,wind
+Fairhaven Wind FHWTG,19,wind,3.0,0.0,,,,wind
+Templeton TEMPL,30,solar,3.0,0.0,,,,solar
+Barton Solar Farm BARTN,80,solar,1.9,0.0,,,,solar
+Leominster (MA)-South Street-R&D 1,21,solar,2.6,0.0,,,,solar
+Bourne (MA) - Holliston I 1,30,solar,2.4,0.0,,,,solar
+BlueWave Capital - Grafton (SREC II) 1,30,solar,1.3,0.0,,,,solar
+Chester Power Partners PVS1,84,solar,2.2,0.0,,,,solar
+Stetson Road Solar - Barre I BI,30,solar,2.0,0.0,,,,solar
+Barre II Solar Project BII,30,solar,1.5,0.0,,,,solar
+Chester Solar Farm CHSTR,23,solar,4.8,0.0,,,,solar
+Concord Solar Farm CMLP,25,solar,1.5,0.0,,,,solar
+Adams Farm Solar ADAMS,30,solar,3.0,0.0,,,,solar
+RGS-Rutland VNM SREC II Project (MA) 1,30,solar,2.0,0.0,,,,solar
+New Bedford (MA) Plymouth 1,28,solar,4.3,0.0,,,,solar
+Upper Blackstone (MA) Treasure Valley 1,30,solar,5.0,0.0,,,,solar
+"Advance Stores Company, Inc PV1",23,solar,1.0,0.0,,,,solar
+Granby LFG GLFG1,24,thermal,2.8,6.0,11.5,1.0,,
+Hunt Farm Solar HUNTF,22,solar,3.0,0.0,,,,solar
+205 Sturbridge A STURA,30,solar,3.0,0.0,,,,solar
+201 Sturbridge B STURB,30,solar,2.0,0.0,,,,solar
+Johnston Solar JSI01,69,solar,1.4,0.0,,,,solar
+Palmer Solar LLC 11111,23,solar,2.5,0.0,,,,solar
+Lowell Solar Landfill PV,25,solar,1.3,0.0,,,,solar
+Exelon West Medway II LLC 4,27,thermal,94.4,5.0,10.8,3.2,,
+Exelon West Medway II LLC 5,27,thermal,94.2,5.0,10.8,3.2,,
+Hunt Road Solar PV1,21,solar,4.5,0.0,,,,solar
+Antrim Wind AWND1,36,wind,28.8,0.0,,,,wind
+Pepperidge Farm Bloomfield FCB,85,thermal,0.8,5.0,10.8,3.2,,
+Pepperidge Farm Bloomfield FCC,85,thermal,1.3,5.0,10.8,3.2,,
+Mashpee Landfill Solar MASH,17,solar,1.5,0.0,,,,solar
+Oxford OXFRD,30,solar,2.8,0.0,,,,solar
+UI RCP New Haven Fuel Cell NHFC,91,thermal,2.5,5.0,10.8,3.2,,
+UI RCP Bridgeport Seaside BPFC,86,thermal,2.5,5.0,10.8,3.2,,
+UI RCP Bridgeport Seaside BPPV,86,solar,2.0,0.0,,,,solar
+"Syncarpha Palmer, LLC SYNPA",23,solar,4.8,0.0,,,,solar
+"Federal Road Solar 1, LLC CSG FEDRD",28,solar,4.4,0.0,,,,solar
+BWC Swan Pond River CSG SPRMA,19,solar,1.6,0.0,,,,solar
+Leominster SNLEO,30,solar,2.0,0.0,,,,solar
+North Adams Landfill SNNOA,18,solar,2.2,0.0,,,,solar
+Fisher Road Solar SYFRS,19,solar,4.6,0.0,,,,solar
+Palmer Landfill SYNPL,23,solar,4.0,0.0,,,,solar
+"Hewlett-Packard (HP) - Andover, MA PV1",25,solar,1.7,0.0,,,,solar
+UDR Glastonbury Fuel Cell UDRFC,85,thermal,2.5,5.0,10.8,3.2,,
+Town of Needham VNEM CSG PV1,27,solar,3.0,0.0,,,,solar
+Williamsburg Solar LLC VNEM CSG PV1,24,solar,2.2,0.0,,,,solar
+Oneida County- DPW PV1,55,solar,1.5,0.0,,,,solar
+Town of Halfmoon PV1,61,solar,1.0,0.0,,,,solar
+"BJ's Wholesale Club, Inc- Uxbridge PV1",69,solar,1.0,0.0,,,,solar
+CMEEC - Bozrah PV1,92,solar,2.5,0.0,,,,solar
+Conn Mun Electric Energy Coop PV1,92,solar,1.0,0.0,,,,solar
+Orange County Solar Farm (NY) PV1,57,solar,1.5,0.0,,,,solar
+"CED Westfield Solar, LLC WFMA",23,solar,2.0,0.0,,,,solar
+West Groton CHP G1,25,thermal,3.3,5.0,10.8,3.2,,
+Southbridge Solar SBRDG,30,solar,1.9,0.0,,,,solar
+Sudbury Solar SUD,71,solar,2.0,0.0,,,,solar
+SJA Solar LLC-Solterra Monastery CSG SJAPV,30,solar,14.7,0.0,,,,solar
+Pfizer Groton Fuel Cell MM-24,92,thermal,2.8,5.0,10.8,3.2,,
+Pfizer Groton Fuel Cell MM-25,92,thermal,2.8,5.0,10.8,3.2,,
+Pisgah Mountain Wind PISGA,10,wind,9.1,0.0,,,,wind
+"Coventry Photovoltaic, LLC COVEN",80,solar,2.2,0.0,,,,solar
+Fairhaven C CSG FCPV,19,solar,1.6,0.0,,,,solar
+West Bridgewater AB CSG WBAB,28,solar,1.7,0.0,,,,solar
+Carver MA 1 Community Solar CMA1,28,solar,2.0,0.0,,,,solar
+Wareham MA 1 Community Solar WMA1,28,solar,2.0,0.0,,,,solar
+Brookside PVBR,69,solar,1.0,0.0,,,,solar
+Athens Energy 1,13,thermal,7.1,5.0,13.0,2.5,,
+Hardwick-Athol & Eagle Hill HAEH,24,solar,2.8,0.0,,,,solar
+Onondaga County- Clearwater PV1,58,solar,2.0,0.0,,,,solar
+Greene County Meter #1 PV1,49,solar,1.6,0.0,,,,solar
+Westport MA 1 Community Solar WPMA1,19,solar,1.3,0.0,,,,solar
+Westport MA 2 Community Solar WPMA2,19,solar,1.2,0.0,,,,solar
+Rail Trail PV1,18,solar,2.0,0.0,,,,solar
+Rising Paper 1,18,solar,2.5,0.0,,,,solar
+Hampden 1,23,solar,3.2,0.0,,,,solar
+Little Bay 1,69,solar,1.3,0.0,,,,solar
+Shirley Water 1,25,solar,2.0,0.0,,,,solar
+Stafford Hill Solar Hybrid PV1,81,solar,2.0,0.0,,,,solar
+Limerick Road Solar Farm 8027,74,solar,2.2,0.0,,,,solar
+158th Fighter Wing Solar Farm 900,74,solar,1.2,0.0,,,,solar
+GMP Solar - Richmond PV1,74,solar,1.9,0.0,,,,solar
+GMP Solar - Panton Hybrid GMPSP,71,solar,4.9,0.0,,,,solar
+UI RCP Woodbridge FC WBFC,91,thermal,2.2,5.0,10.8,3.2,,
+CMEEC - Rogers Rd Solar PV1,92,solar,1.3,0.0,,,,solar
+CMEEC - Polaris Park Solar Hybrid PV1,92,solar,3.5,0.0,,,,solar
+CMEEC - Navy NE Trident PV1,92,solar,1.0,0.0,,,,solar
+CMEEC - Norwich Stott St Solar Hybrid PV1,92,solar,3.5,0.0,,,,solar
+Morin Solar 2013 LLC MORIN,30,solar,4.0,0.0,,,,solar
+Brookfield Solar 2013 LLC NBKFD,30,solar,2.0,0.0,,,,solar
+WYM 1250 Palmer LLC PALMR,23,solar,1.0,0.0,,,,solar
+Southern Sky Renew Energy Berkley LLC BRKLY,19,solar,3.0,0.0,,,,solar
+Worcester Landfill WL,30,solar,6.5,0.0,,,,solar
+Renew Canal 1 CSG LLC CANAL,17,solar,1.2,0.0,,,,solar
+"Solar Mule, LLC COLBY",6,solar,1.5,0.0,,,,solar
+"West Brookfield Solar, LLC WBRK",30,solar,1.4,0.0,,,,solar
+Belchertown PV1,24,solar,1.0,0.0,,,,solar
+Wind Colebrook South WCS,90,wind,5.0,0.0,,,,wind
+Stone Hill Solar CSG PV1,28,solar,2.0,0.0,,,,solar
+Bridgewater Solar CSG PV1,28,solar,2.0,0.0,,,,solar
+Bridgewater Solar CSG PV2,28,solar,1.0,0.0,,,,solar
+Holliston Solar CSG PV1,30,solar,1.0,0.0,,,,solar
+Wilmington Solar PV1,25,solar,2.0,0.0,,,,solar
+Fall River Solar CSG PV1,19,solar,2.0,0.0,,,,solar
+Shirley Landfill PV1,25,solar,1.0,0.0,,,,solar
+DDR Shoppers World PV1,25,solar,1.3,0.0,,,,solar
+Meadow Solar PV1,29,solar,3.0,0.0,,,,solar
+Cedarville CSG PV1,17,solar,0.5,0.0,,,,solar
+Cedarville CSG PV2,17,solar,1.0,0.0,,,,solar
+Cedarville CSG PV3,17,solar,1.0,0.0,,,,solar
+Deerfield CSG Solar PV1,22,solar,4.5,0.0,,,,solar
+"Iron Horse Solar 4, LLC PV1",25,solar,4.5,0.0,,,,solar
+Hampshire College Hybrid PV1,24,solar,1.7,0.0,,,,solar
+Hampshire College Hybrid PV2,24,solar,1.7,0.0,,,,solar
+Town of Lexington Solar PV1,25,solar,1.6,0.0,,,,solar
+Orbit Energy RI 1,69,thermal,3.2,5.0,13.0,1.0,,
+Curtis Hill Solar CSG PV1,30,solar,1.9,0.0,,,,solar
+Depot Hill Solar CSG PV1,30,solar,1.9,0.0,,,,solar
+Bird Machine Solar Farm BRDMA,27,solar,3.5,0.0,,,,solar
+Iron Horse Solar I CSG DOW,25,solar,2.9,0.0,,,,solar
+126 Grove Solar LLC PV1,27,solar,2.0,0.0,,,,solar
+VEC Alburgh Array PV1,76,solar,1.0,0.0,,,,solar
+Equity Industrial Turbines WT1,21,wind,4.0,0.0,,,,wind
+"Bashaw Solar CSG 1, LLC 4MID",21,solar,2.0,0.0,,,,solar
+Kearsarge Southwick LLC SOU,23,solar,3.3,0.0,,,,solar
+GMP Solar - Hartford GMPSH,84,solar,5.0,0.0,,,,solar
+GMP Solar - Williston GMPSW,74,solar,4.7,0.0,,,,solar
+GMP Solar - Williamstown GMPSN,79,solar,5.0,0.0,,,,solar
+Sutton Solar CSG 54508,30,solar,1.9,0.0,,,,solar
+Nexamp Peak CSG 02731,18,solar,1.7,0.0,,,,solar
+Stafford MS Ground Mount Community Solar MS1,85,solar,1.0,0.0,,,,solar
+Stafford MS Ground Mount Community Solar MS2,85,solar,1.0,0.0,,,,solar
+Salem Harbor Power Development LP 1,21,thermal,337.8,2.5,6.9,3.2,,
+Salem Harbor Power Development LP 2,21,thermal,337.2,2.5,6.9,3.2,,
+Salem Harbor Power Development LP 3,21,thermal,240.7,2.5,6.9,3.2,,
+Salem Harbor Power Development LP 4,21,thermal,240.7,2.5,6.9,3.2,,
+Mt. Tom Solar Project Hybrid PV1,23,solar,4.5,0.0,,,,solar
+Northampton Landfill Solar PV 62380,24,solar,2.4,0.0,,,,solar
+Hartford Landfill Solar EGF PV1,85,solar,1.0,0.0,,,,solar
+Cold River Road Solar PV1,81,solar,2.3,0.0,,,,solar
+VEC Magee Hill Solar PV1,74,solar,1.3,0.0,,,,solar
+AIS Solar Project SO212,30,solar,2.5,0.0,,,,solar
+"WED Portsmouth One, LLC PORT1",68,wind,1.5,0.0,,,,wind
+Redbrook Community Solar 1 REDBR,28,solar,4.0,0.0,,,,solar
+Brook Street Solar 1 CSG BROOK,28,solar,5.0,0.0,,,,solar
+Spring Street Solar 1 CSG SPRIN,28,solar,2.0,0.0,,,,solar
+Bullock Road Solar 1 BULLO,19,solar,1.9,0.0,,,,solar
+Stafford St Solar 1 CSG STAF1,30,solar,2.0,0.0,,,,solar
+Stafford St 2 Community Solar STAF2,30,solar,1.9,0.0,,,,solar
+Stafford St Solar 3 CSG STAF3,30,solar,1.0,0.0,,,,solar
+Deerfield Wind LLC WT1,72,wind,30.0,0.0,,,,wind
+"BWC Wading River One, Two, Three CSG 62381",30,solar,3.0,0.0,,,,solar
+Syncarpha Freetown SYNFR,28,solar,3.9,0.0,,,,solar
+Elizabeth Mines Solar 1 EMS1,79,solar,5.0,0.0,,,,solar
+Nebraska Valley Solar Farm NVSF,78,solar,1.0,0.0,,,,solar
+Onset East Community Solar Facility ONSE,28,solar,1.0,0.0,,,,solar
+Onset West Community Solar Facility ONSW,28,solar,1.0,0.0,,,,solar
+Boston Medical Center CHP Plant COGEN,29,thermal,2.0,6.0,8.9,3.2,,
+"433 Purchase Solar NG, LLC 5402",19,solar,2.5,0.0,,,,solar
+Old Wardour Solar 5406,30,solar,4.3,0.0,,,,solar
+Shuman Solar 5404,27,solar,2.2,0.0,,,,solar
+Vuelta Solar 5405,30,solar,4.7,0.0,,,,solar
+Farley Road Community Solar 02419,30,solar,1.9,0.0,,,,solar
+Belchertown Renewables Community Solar 02675,24,solar,4.0,0.0,,,,solar
+Theodore Drive Community Solar 02529,30,solar,1.5,0.0,,,,solar
+Upton Community Solar 02567,30,solar,2.0,0.0,,,,solar
+Pleasantdale Road Community Solar 02112,30,solar,1.0,0.0,,,,solar
+Hatfield Renewables Community Solar 02599,24,solar,1.9,0.0,,,,solar
+Peterson Road Solar 02076,23,solar,2.5,0.0,,,,solar
+Sampson Road Community Solar 02696,30,solar,2.0,0.0,,,,solar
+Golden Hills Solar 02196,30,solar,4.7,0.0,,,,solar
+Next Generation Solar Farm NGSF1,71,solar,2.2,0.0,,,,solar
+Grafton PV MSBW1,30,solar,2.7,0.0,,,,solar
+Barrett PV MSBW2,30,solar,11.9,0.0,,,,solar
+MDFA Devens-Saratoga SO145,30,solar,2.5,0.0,,,,solar
+Smith & Wesson at Springfield MA PV PV1,23,solar,1.4,0.0,,,,solar
+Centaurus Solar - MA ASH24,25,solar,2.4,0.0,,,,solar
+Kearsarge Bellingham PV BELL,27,solar,2.9,0.0,,,,solar
+Canis Major Solar Farm S1980,23,solar,2.0,0.0,,,,solar
+Ashby Duffy CSG Solar Farm DU183,25,solar,1.8,0.0,,,,solar
+Canis Minor Solar Farm B1000,85,solar,1.0,0.0,,,,solar
+West Boylston Community Shared Solar CS1,30,solar,1.5,0.0,,,,solar
+Big George PV CSG 12344,28,solar,1.0,0.0,,,,solar
+IOS - MEW Phase 1 MEW1,13,solar,4.1,0.0,,,,solar
+North Smithfield Solar Power 1 NSS01,69,solar,2.0,0.0,,,,solar
+CED Foster FORI,89,solar,2.0,0.0,,,,solar
+301 Chestnut Solar NG 3010,23,solar,2.0,0.0,,,,solar
+Antanavica Solar GEN1,30,solar,1.0,0.0,,,,solar
+Weston Landfill Solar WESTO,25,solar,1.8,0.0,,,,solar
+Braintree Landfill Solar BRAIN,27,solar,1.0,0.0,,,,solar
+GELD Solar Farm GELD,25,solar,2.3,0.0,,,,solar
+Town of Rocky Hill PV CSG PV1,85,solar,1.0,0.0,,,,solar
+Town of Rocky Hill PV CSG PV2,85,solar,1.0,0.0,,,,solar
+Town of Rocky Hill PV CSG PV3,85,solar,1.0,0.0,,,,solar
+DG Haverhill CSG HAVER,38,solar,3.0,0.0,,,,solar
+DG Crystal Spring CSG SPRIN,17,solar,4.2,0.0,,,,solar
+Falmouth Landfill Solar FAL1,17,solar,3.0,0.0,,,,solar
+DG Foxborough Elm CSG FOXEL,19,solar,2.0,0.0,,,,solar
+Town of Foxborough - Landfill (SREC II) FOXLA,19,solar,1.2,0.0,,,,solar
+Citizens Agawam Landfill Solar PV1,23,solar,1.8,0.0,,,,solar
+Norton Landfill Solar PV1,19,solar,1.5,0.0,,,,solar
+Tyngsborough Solar PV1,25,solar,2.6,0.0,,,,solar
+CED Chicopee Solar CSMA,23,solar,3.0,0.0,,,,solar
+UMASS UMASS,24,solar,4.0,0.0,,,,solar
+"WED Kingstown Solar I, LLC - West KTNEA",70,solar,1.5,0.0,,,,solar
+WED Stilson Solar STILS,70,solar,2.0,0.0,,,,solar
+WED Kingstown Solar I - East Array KTNWA,70,solar,3.0,0.0,,,,solar
+West Brookfield Solar - Gilbertsville Rd WB,24,solar,4.0,0.0,,,,solar
+DG Tufts Science LLC CSG SCIEN,30,solar,1.0,0.0,,,,solar
+DG Dighton LLC CSG DIGHT,19,solar,3.1,0.0,,,,solar
+DG Tufts Knoll LLC CSG KNOLL,30,solar,2.0,0.0,,,,solar
+DG Webster LLC CSG WEBST,25,solar,1.3,0.0,,,,solar
+Texon Hydroelectric Project 1,23,hydro,1.5,1.5,,,4993.2,
+Greater New Bedford LFG Utiliz. Facility 11052,19,thermal,3.2,6.0,11.5,1.0,,
+Sikorsky Aircraft CHP PV-1,91,solar,0.08,0.0,,,,solar
+Sikorsky Aircraft CHP STG-1,91,thermal,0.55,4.0,10.6,3.2,,
+Sikorsky Aircraft CHP TG-1,91,thermal,10.3,5.0,10.8,3.2,,
+Onyx - Pembroke Landfill Solar 10244,28,solar,2.4,0.0,,,,solar
+Onyx - Brockton Thatcher Landfill Solar 10238,28,solar,3.7,0.0,,,,solar
+Barrett Farm Solar - Phase I 10263,89,solar,1.2,0.0,,,,solar
+MA Solar Storage 1 Hybrid SCSS1,30,solar,1.1,0.0,,,,solar
+"Solten Plainville 6000, LLC PLAIN",27,solar,4.9,0.0,,,,solar
+Randolph RAND,27,solar,3.8,0.0,,,,solar
+Woods Hill Solar PV1,89,solar,20.0,0.0,,,,solar
+Naval Sub Base New London Fuel Cell MMH2,92,thermal,3.7,5.0,10.8,3.2,,
+Naval Sub Base New London Fuel Cell MMH3,92,thermal,3.7,5.0,10.8,3.2,,
+"East Acres Solar NG, LLC EA",18,solar,5.8,0.0,,,,solar
+Syncarpha Hancock I CSG SYNH1,18,solar,2.0,0.0,,,,solar
+Syncarpha Hancock II CSG SYNH2,18,solar,2.0,0.0,,,,solar
+Syncarpha Hancock III CSG SYNH3,18,solar,1.0,0.0,,,,solar
+"Syncarpha Still River, LLC CSG SYNBO",30,solar,2.0,0.0,,,,solar
+Town of Otis Wind Energy Project OT196,23,wind,1.5,0.0,,,,wind
+Trinity College Fuel Cell MB-22,85,thermal,1.4,5.0,10.8,3.2,,
+Kearsarge Concord II CII,25,solar,4.5,0.0,,,,solar
+Kearsarge Granby KSG1,23,solar,0.5,0.0,,,,solar
+Kearsarge Granby KSG2,23,solar,0.5,0.0,,,,solar
+Kearsarge Granby KSG5,23,solar,0.5,0.0,,,,solar
+Kearsarge Granby KSG6,23,solar,0.5,0.0,,,,solar
+Kearsarge Granby KSG7,23,solar,0.5,0.0,,,,solar
+IKEA New Haven Rooftop PV & Fuel Cell 213FC,91,thermal,0.3,5.0,10.8,3.2,,
+IKEA New Haven Rooftop PV & Fuel Cell 213PV,91,solar,0.8,0.0,,,,solar
+"Hope Farm Solar, LLC HOPE",69,solar,10.0,0.0,,,,solar
+Toray Plastic America's CHP Plant CG1,70,thermal,6.8,5.0,10.8,3.2,,
+Toray Plastic America's CHP Plant KG12,70,thermal,5.0,6.0,8.9,3.2,,
+Toray Plastic America's CHP Plant KG18,70,thermal,7.5,6.0,8.9,3.2,,
+Saint Albans Solar GEN1,76,solar,4.9,0.0,,,,solar
+"Coolidge Solar 1, LLC COLS",84,solar,19.6,0.0,,,,solar
+Franklin Solar (CT) FRANK,92,solar,1.0,0.0,,,,solar
+Wilson Solar (CT) WILSN,92,solar,1.0,0.0,,,,solar
+Jefferson Solar (CT) JEFRS,92,solar,1.0,0.0,,,,solar
+Hamilton Solar HAMLT,92,solar,1.0,0.0,,,,solar
+Adams Solar ADAMS,92,solar,1.0,0.0,,,,solar
+Wareham Solar PV LG395,28,solar,3.3,0.0,,,,solar
+East Longmeadow Solar PV LG400,23,solar,5.0,0.0,,,,solar
+Greenfield Solar PV LG400,22,solar,2.0,0.0,,,,solar
+Hinsdale Solar PV LG400,18,solar,2.0,0.0,,,,solar
+Savoy Solar PV LG400,18,solar,2.0,0.0,,,,solar
+Southampton Solar PV LG400,23,solar,2.0,0.0,,,,solar
+Springfield Solar PV LG395,23,solar,4.0,0.0,,,,solar
+Hampden Solar PV LG390,23,solar,3.5,0.0,,,,solar
+Town of Branford PV1,91,solar,1.1,0.0,,,,solar
+Southwick Solar PV REC34,23,solar,5.0,0.0,,,,solar
+Sunderland Solar PV REC34,24,solar,1.1,0.0,,,,solar
+Hatfield Solar PV LG395,24,solar,3.6,0.0,,,,solar
+Montague Site 36-Grosolar REC34,22,solar,4.1,0.0,,,,solar
+East Springfield Solar PV REC34,23,solar,1.4,0.0,,,,solar
+Ludlow Site 72 - Conti LG390,23,solar,1.9,0.0,,,,solar
+"WED Green Hill, LLC GHILL",69,wind,3.0,0.0,,,,wind
+"WED Plainfield II, LLC PLAI2",69,wind,3.0,0.0,,,,wind
+"WED Plainfield III, LLC PLAI3",69,wind,3.0,0.0,,,,wind
+"WED Plainfield, LLC PLAI1",69,wind,3.0,0.0,,,,wind
+"WED Shun I, LLC SHUN1",69,wind,3.0,0.0,,,,wind
+"WED Shun II, LLC SHUN2",69,wind,3.0,0.0,,,,wind
+"WED Shun III, LLC SHUN3",69,wind,3.0,0.0,,,,wind
+"WED GW Solar, LLC GWSOL",69,solar,3.0,0.0,,,,solar
+Palmer PAL01,23,solar,3.5,0.0,,,,solar
+"Hadley 2 Solar, LLC CSG 2368",24,solar,1.9,0.0,,,,solar
+East Bridgewater Solar EBRID,28,solar,2.3,0.0,,,,solar
+"Griffin Road Solar, LLC CSG 2639",30,solar,2.0,0.0,,,,solar
+"Ashby Solar, LLC CSG 4472",30,solar,1.8,0.0,,,,solar
+Dudley Solar CSG 02419,30,solar,1.9,0.0,,,,solar
+Williamsburg WIL01,22,solar,4.0,0.0,,,,solar
+"Monson Solar, LLC 2701",23,solar,2.0,0.0,,,,solar
+"Westminster Renewables, LLC CSG 2479",30,solar,1.5,0.0,,,,solar
+Pittsfield 44 - M&W PV LG400,18,solar,1.2,0.0,,,,solar
+Lee Site 31 Solar LG370,18,solar,1.9,0.0,,,,solar
+Plymouth Solar LG400,28,solar,1.1,0.0,,,,solar
+Richmond NMCA RNM02,70,solar,4.0,0.0,,,,solar
+Founders Homestead Farms Solar RFH01,68,solar,4.5,0.0,,,,solar
+"North Stonington Solar Center, LLC PAWCA",92,solar,15.0,0.0,,,,solar
+Dynamic - Walpole WAL01,27,solar,2.0,0.0,,,,solar
+Barre Solar III LLC BSPV,30,solar,1.0,0.0,,,,solar
+BWC Origination 18 62591,28,solar,4.8,0.0,,,,solar
+BWC Gibbs Brook 62595,28,solar,4.0,0.0,,,,solar
+BWC Wareham River 62593,28,solar,1.0,0.0,,,,solar
+BWC Harlow Brook 62592,28,solar,1.5,0.0,,,,solar
+BWC Pocasset River 62594,28,solar,1.5,0.0,,,,solar
+GMP Solar/Storage-Milton Hybrid GMPSM,74,solar,5.0,0.0,,,,solar
+GMP Solar/Storage-Ferrisburgh Hybrid GMPSF,71,solar,5.0,0.0,,,,solar
+GMP Solar/Storage-Essex Hybrid GMPSE,74,solar,4.5,0.0,,,,solar
+Westminster A,83,solar,1.8,0.0,,,,solar
+Winchendon Landfill Solar 10237,30,solar,2.0,0.0,,,,solar
+Kearsarge GB GB123,18,solar,1.9,0.0,,,,solar
+Kearsarge SKSC1 LLC SKSC1,70,solar,3.8,0.0,,,,solar
+Kearsarge Uxbridge UX680,30,solar,1.9,0.0,,,,solar
+Kearsarge Montague MONTA,22,solar,4.0,0.0,,,,solar
+Kearsarge SKSC2 LLC SKSC2,70,solar,3.1,0.0,,,,solar
+Kearsarge Wilmington WILM1,25,solar,1.6,0.0,,,,solar
+"GD Richmond Buttonwoods I, LLC GDBUT",70,solar,1.3,0.0,,,,solar
+"GD West Greenwich Victory I, LLC GDVIC",67,solar,1.8,0.0,,,,solar
+Jiminy Peak Wind QF 32651,18,wind,1.8,0.0,,,,wind
+Plainfield Community Solar LLC 2999,24,solar,2.0,0.0,,,,solar
+Tolland Solar NG LLC 3011,90,solar,3.5,0.0,,,,solar
+Tanglewood Circle Solar 1 LLC 5823,18,solar,5.0,0.0,,,,solar
+Derby Fuel Cell MM45,88,thermal,2.8,5.0,10.8,3.2,,
+Derby Fuel Cell MM46,88,thermal,2.8,5.0,10.8,3.2,,
+Derby Fuel Cell MM47,88,thermal,2.8,5.0,10.8,3.2,,
+Derby Fuel Cell MM48,88,thermal,2.8,5.0,10.8,3.2,,
+Derby Fuel Cell MM49,88,thermal,2.8,5.0,10.8,3.2,,
+ALDI DC 2 ADC2,85,solar,1.2,0.0,,,,solar
+West Water Street G1,19,thermal,2.5,6.0,11.0,16.0,,
+West Water Street G2,19,thermal,2.5,6.0,11.0,16.0,,
+West Water Street G3,19,thermal,2.5,6.0,11.0,16.0,,
+West Water Street G4,19,thermal,2.5,6.0,11.0,16.0,,
+Manchester Community College East 10307,85,solar,1.0,0.0,,,,solar
+Manchester Community College North 10308,85,solar,1.0,0.0,,,,solar
+Washburn Road Solar WASHB,19,solar,2.0,0.0,,,,solar
+Happy Hollow CSG Hybrid HHPV,30,solar,5.0,0.0,,,,solar
+DWW Solar ll DWWS,87,solar,36.9,0.0,,,,solar
+Nautilus Goat Island Solar LLC (CSG) GI,69,solar,2.5,0.0,,,,solar
+CED Northampton Solar LLC Hybrid NSMA,24,solar,4.3,0.0,,,,solar
+MHG Wallingford X0041,81,solar,2.2,0.0,,,,solar
+Bridgewater Complex Co-Generation Plant CG1,28,thermal,1.5,5.0,10.8,3.2,,
+Hopkinton CSG WT,30,solar,2.0,0.0,,,,solar
+Carver CSG CR,28,solar,2.0,0.0,,,,solar
+Westtown CSG WT,57,solar,2.0,0.0,,,,solar
+Dry Bridge Solar (Brown University) DBS1,70,solar,10.0,0.0,,,,solar
+Dry Bridge Solar (Brown University) DBS2,70,solar,10.0,0.0,,,,solar
+Dry Bridge Solar (Brown University) DBS3,70,solar,10.0,0.0,,,,solar
+Dry Bridge Solar (Brown University) DBS4,70,solar,10.0,0.0,,,,solar
+"10 Briggs Solar NG, LLC (East) 02818",67,solar,5.0,0.0,,,,solar
+"GSPP Devens, LLC DEVEN",30,solar,2.2,0.0,,,,solar
+GSPP Terrawatt Westfield LLC CSG WESTF,23,solar,3.6,0.0,,,,solar
+"GSPP Raynham TMLP, LLC CSG RAYN",19,solar,2.3,0.0,,,,solar
+"Ajax Solar, LLC (MA) AJAXS",19,solar,3.8,0.0,,,,solar
+Nextsun Energy Littleton 1-003,25,solar,3.8,0.0,,,,solar
+RoxWind WIND1,9,wind,15.3,0.0,,,,wind
+Coventry Clean Energy Corporation COV-1,80,thermal,1.5,6.0,11.5,1.0,,
+Coventry Clean Energy Corporation COV-2,80,thermal,1.5,6.0,11.5,1.0,,
+Coventry Clean Energy Corporation COV-3,80,thermal,1.5,6.0,11.5,1.0,,
+Coventry Clean Energy Corporation COV-4,80,thermal,1.5,6.0,11.5,1.0,,
+Coventry Clean Energy Corporation COV-5,80,thermal,1.5,6.0,11.5,1.0,,
+Gardner - Otter River Road 79711,30,solar,2.5,0.0,,,,solar
+GSPP Boxborough Littleton (MA) BOXBR,30,solar,4.0,0.0,,,,solar
+Holiday Hill Community Wind HHCW1,23,wind,5.0,0.0,,,,wind
+Town of Burrillville Solar CSG X0042,69,solar,3.3,0.0,,,,solar
+Kearsarge Gill GILL,22,solar,2.0,0.0,,,,solar
+Syncarpha Tewksbury Hybrid CSG SYTKS,21,solar,2.8,0.0,,,,solar
+Syncarpha Puddon I Hybrid CSG SYP1S,30,solar,5.0,0.0,,,,solar
+Syncarpha Puddon II Hybrid CSG SYP2S,30,solar,5.0,0.0,,,,solar
+Syncarpha Westminster Hybrid CSG SYWES,30,solar,4.7,0.0,,,,solar
+Syncarpha Leicester Hybrid CSG SYLES,30,solar,2.6,0.0,,,,solar
+Syncarpha Halifax Hybrid CSG SYHAS,28,solar,1.7,0.0,,,,solar
+Syncarpha Millbury Hybrid (CSG) SYMIS,30,solar,5.0,0.0,,,,solar
+Syncarpha Blandford Hybrid CSG SYBLS,23,solar,4.9,0.0,,,,solar
+Syncarpha Northampton Hybrid CSG SYNOS,24,solar,3.6,0.0,,,,solar
+Syncarpha Northbridge I Hybrid(CSG) SYN1S,30,solar,5.0,0.0,,,,solar
+Syncarpha Northbridge II Hybrid CSG SYN2S,30,solar,5.0,0.0,,,,solar
+Goose Pond Solar GPNOR,23,solar,2.0,0.0,,,,solar
+Goose Pond Solar GPSOU,23,solar,2.0,0.0,,,,solar
+"Cronin Road Solar 1, LLC CSG Hybrid CRONI",30,solar,1.5,0.0,,,,solar
+Lane Ave Solar LLC HANRA,30,solar,1.5,0.0,,,,solar
+Ryan Road Solar LLC Hybrid(CSG) ORCHA,30,solar,4.3,0.0,,,,solar
+W. Orange Rd Solar LLC HEYES,22,solar,5.0,0.0,,,,solar
+Wilbur Woods Solar LLC DESMO,22,solar,5.0,0.0,,,,solar
+West Street Solar 1 LLC GRDNR,30,solar,5.0,0.0,,,,solar
+Weaver Wind WEAVR,5,wind,72.6,0.0,,,,wind
+Hopkins Hill CSG HH1,67,solar,3.3,0.0,,,,solar
+Hopkins Hill CSG HH2,67,solar,3.3,0.0,,,,solar
+Hopkinton Phase 2 HTP2,70,solar,2.5,0.0,,,,solar
+VPPSA Project 10 12510,76,thermal,19.0,6.0,11.0,16.0,,
+VPPSA Project 10 12511,76,thermal,19.0,6.0,11.0,16.0,,
+Battle Creek Solar BC1,72,solar,2.2,0.0,,,,solar
+Middleton Solar Park MDL01,21,solar,5.0,0.0,,,,solar
+Brookfield Wire Company BROOK,30,solar,1.4,0.0,,,,solar
+Sherman Solar SHRM,89,solar,1.0,0.0,,,,solar
+Jackson Solar (CT) JACK,89,solar,1.0,0.0,,,,solar
+Sydney Solar SYDN,92,solar,2.0,0.0,,,,solar
+Dickinson Solar (CT) DCKN,92,solar,2.0,0.0,,,,solar
+Becton Dickinson Ground & Roof Top PH1GR,90,solar,1.5,0.0,,,,solar
+Becton Dickinson Ground & Roof Top PH1RF,90,solar,0.5,0.0,,,,solar
+Becton Dickinson Ground & Roof Top PH2RF,90,solar,0.5,0.0,,,,solar
+Plainfield Solar 2 PLFD2,89,solar,1.0,0.0,,,,solar
+Partridge Hill Solar Hybrid PART3,30,solar,2.0,0.0,,,,solar
+Brass Mill Center BMC,88,solar,3.4,0.0,,,,solar
+Natick Mall NM,25,solar,2.7,0.0,,,,solar
+South Windsor Fuel Cell SWFC5,85,thermal,5.0,5.0,10.8,3.2,,
+"Sutton Solar 2, LLC CSG 6004",30,solar,1.0,0.0,,,,solar
+"Granby Solar, LLC CSG 4787",24,solar,3.0,0.0,,,,solar
+Ticket Network South Windsor TNSW,85,solar,1.0,0.0,,,,solar
+Corbin Russwin Phase 3 Berlin CRP3B,85,solar,1.0,0.0,,,,solar
+"GSPP Gilman, LLC GILMA",34,solar,2.1,0.0,,,,solar
+CP Middletown Solar I LLC CPMI1,87,solar,1.0,0.0,,,,solar
+CP Middletown Solar II LLC CPMI2,87,solar,1.0,0.0,,,,solar
+Kearsarge Amesbury Hybrid AMES,21,solar,3.3,0.0,,,,solar
+UB Fuel Cell UBFC1,86,thermal,1.4,5.0,10.8,3.2,,
+Hurteau Solar Project Hybrid HURTU,69,solar,2.0,0.0,,,,solar
+Alicea Solar Project Hybrid CSG ALICA,30,solar,2.0,0.0,,,,solar
+McDougle-Mitchell Solar Project Hybrid C MCDMT,30,solar,4.5,0.0,,,,solar
+Cycz Solar Project CSG Hybrid CYCZ,30,solar,2.0,0.0,,,,solar
+West A&B Solar Project Hybrid CSG WEST,30,solar,2.5,0.0,,,,solar
+Annese Solar Project Hybrid CSG ANNES,30,solar,4.3,0.0,,,,solar
+Randall Solar Project Hybrid RAND,30,solar,5.0,0.0,,,,solar
+Amazon BDL3 Solar Project BLD3,91,solar,1.0,0.0,,,,solar
+Samoset Solar PGR21,7,solar,2.0,0.0,,,,solar
+"St. Joseph's Solar, LLC CSG STJOE",30,solar,1.0,0.0,,,,solar
+"Boutillier Solar, LLC CSG BOUTI",30,solar,2.9,0.0,,,,solar
+"Blair Wire Village Solar, LLC CSG BLAWV",30,solar,1.0,0.0,,,,solar
+"Barton Acres Solar, LLC CSG BARAC",30,solar,1.0,0.0,,,,solar
+MMWEC Simple Cycle Gas Turbine GT1,21,thermal,63.0,5.0,10.8,3.2,,
+"Cherry Valley Solar, LLC CSG CHERV",30,solar,1.0,0.0,,,,solar
+"ISM Solar Dighton 2, LLC CSG DIGHT",19,solar,2.0,0.0,,,,solar
+"Incom Solar, LLC CSG INCOM",30,solar,2.0,0.0,,,,solar
+"JH Solar, LLC CSG JHSOL",30,solar,1.0,0.0,,,,solar
+"Woodchuck Solar, LLC CSG WOODC",30,solar,1.0,0.0,,,,solar
+"Dudley River 3 Solar, LLC CSG DUD3",30,solar,1.0,0.0,,,,solar
+"Dudley River 2 Solar, LLC CSG DUD2",30,solar,1.0,0.0,,,,solar
+"Dudley River Solar, LLC CSG DUD1",30,solar,1.0,0.0,,,,solar
+"Ledeaux Solar, LLC CSG LEDEA",30,solar,1.0,0.0,,,,solar
+"Cohasse Solar, LLC CSG COHAS",30,solar,1.0,0.0,,,,solar
+"Palombo Solar, LLC CSG PALOA",69,solar,2.0,0.0,,,,solar
+"Palombo B Solar, LLC CSG PALOB",30,solar,1.0,0.0,,,,solar
+Nutmeg Solar NUTMG,85,solar,19.6,0.0,,,,solar
+One Patriot TKG00,27,thermal,2.0,5.0,10.8,3.2,,
+Bowden Solar LLC BOWDN,23,solar,2.0,0.0,,,,solar
+Sanford Solar SAS,16,solar,49.4,0.0,,,,solar
+"University Solar, LLC URI",67,solar,24.0,0.0,,,,solar
+Lakeville Solar LV,28,solar,2.7,0.0,,,,solar
+Spencer Solar CSG SPENC,30,solar,2.3,0.0,,,,solar
+Oak Street Solar PV1,23,solar,3.5,0.0,,,,solar
+Cranberry Solar 13440,28,solar,1.0,0.0,,,,solar
+ISM Solar Cranston CSG CR,69,solar,3.1,0.0,,,,solar
+CES Agawam Tuckahoe Solar Hybrid ATPV,23,solar,3.6,0.0,,,,solar
+Partridgeville Hybrid CSG PAR,30,solar,3.3,0.0,,,,solar
+Williamsville Hybrid CSG WIL,30,solar,5.0,0.0,,,,solar
+East Brookfield Main Street Solar LLC CS EBMSS,30,solar,1.0,0.0,,,,solar
+"GD Hopkinton Main I, LLC MAIN1",70,solar,2.6,0.0,,,,solar
+"GD Hopkinton Main I, LLC MAIN2",70,solar,3.9,0.0,,,,solar
+"GD Hopkinton Main I, LLC MAIN3",70,solar,4.1,0.0,,,,solar
+Milo PV - BD Solar 1 LLC MILPV,11,solar,20.0,0.0,,,,solar
+Augusta PV - BD Solar Augusta LLC AUGPV,6,solar,7.2,0.0,,,,solar
+Fairfield PV - BD Solar Fairfield LLC FAIPV,13,solar,5.0,0.0,,,,solar
+Oxford PV - BD Solar Oxford LLC OXFPV,9,solar,9.2,0.0,,,,solar
+Sunpin Blandford SUNBI,23,solar,4.7,0.0,,,,solar
+"Blackhorse Farm Solar, LLC CSG BHF",19,solar,3.8,0.0,,,,solar
+Erving CSG ERVIN,22,solar,1.0,0.0,,,,solar
+Easthampton CSG EASTP,24,solar,2.5,0.0,,,,solar
+Pine Hill PHS01,69,solar,5.0,0.0,,,,solar
+Amaterasu LLC DRC,25,solar,4.6,0.0,,,,solar
+28 Livermore Hill Road Solar 7405,30,solar,5.0,0.0,,,,solar
+Montague Road Solar 3958,24,solar,3.6,0.0,,,,solar
+Fitchburg Renewables 4648,30,solar,4.0,0.0,,,,solar
+SELCO Community Solar SELCO,30,solar,3.0,0.0,,,,solar
+Palmyra PV - BD Solar Palmyra LLC PALPV,13,solar,5.0,0.0,,,,solar
+BD Solar Hancock LLC HANPV,5,solar,7.0,0.0,,,,solar
+Winslow PV - BD Solar 2 LLC WINPV,6,solar,7.0,0.0,,,,solar
+BD Solar Ellsworth LLC ELLPV,5,solar,7.0,0.0,,,,solar
+Pittsfield Solar LLC PSLLC,13,solar,9.9,0.0,,,,solar
+North Providence CPRI2,69,solar,2.0,0.0,,,,solar
+Canton CPMA1,27,solar,5.0,0.0,,,,solar
+Gold Meadow Farms CPRI7,69,solar,16.2,0.0,,,,solar
+Ravenbrook CPMA2,28,solar,5.0,0.0,,,,solar
+Hudson CPMA6,25,solar,5.0,0.0,,,,solar
+A Street 2 CPRI5,69,solar,1.6,0.0,,,,solar
+Berkley CPMA3,19,solar,3.0,0.0,,,,solar
+Kilvert CPRI1,67,solar,4.7,0.0,,,,solar
+A Street 1 CPRI4,69,solar,1.2,0.0,,,,solar
+Carver CPMA4,28,solar,1.5,0.0,,,,solar
+Plainfield Pike CPRI6,69,solar,2.0,0.0,,,,solar
+Chicopee CPMA5,23,solar,2.0,0.0,,,,solar
+Ware Palmer Road Solar LLC CSG WPRS,24,solar,3.0,0.0,,,,solar
+East Brookfield Adams Road Solar LLC CSG EBARS,30,solar,5.0,0.0,,,,solar
+Kenmare - Mansfield Branch Street GEN1,19,solar,1.5,0.0,,,,solar
+"BWC Stony Brook, LLC Hybrid BSBPV",25,solar,1.6,0.0,,,,solar
+ZPD-PT Solar Project 2017-038 Hybrid LLC DRAPV,25,solar,5.0,0.0,,,,solar
+SR North Stonington STONE,92,solar,12.0,0.0,,,,solar
+SR Litchfield LITCH,90,solar,19.8,0.0,,,,solar
+Newton Rumford Landfill 7759A,25,solar,1.7,0.0,,,,solar
+"BWC Muddy Brook, LLC Hybrid MBPV",27,solar,1.0,0.0,,,,solar
+"BWC Lake Lashaway, LLC Hybrid DRAPV",30,solar,4.2,0.0,,,,solar
+ZPD-PT Solar Project 2017-044 LLC CSG DRAPV,30,solar,1.0,0.0,,,,solar
+ZPD-PT Solar Project 2017-023 LLC Hybrid DRAPV,30,solar,2.8,0.0,,,,solar
+ZPD-PT Solar Project 2017-021 LLC Hybrid DRAPV,23,solar,1.0,0.0,,,,solar
+Auburn Solar Project AUB,30,solar,4.9,0.0,,,,solar
+Blair Solar BLAIR,23,solar,1.0,0.0,,,,solar
+Madison Solar (CT) MADIS,23,solar,1.0,0.0,,,,solar
+Few Solar FEW,23,solar,1.0,0.0,,,,solar
+Hadley 3 Solar (North) 3093,24,solar,3.9,0.0,,,,solar
+Hadley 3 Solar (South) 6554,24,solar,2.0,0.0,,,,solar
+Lawrence Brook 280,78,solar,2.2,0.0,,,,solar
+Roger Williams - Melville at Portsmouth MEL,68,solar,3.0,0.0,,,,solar
+"WED Coventry Seven, LLC WED7",67,solar,3.0,0.0,,,,solar
+"GD Glocester White Oak I, LLC GDWH",69,solar,1.8,0.0,,,,solar
+Farmington Solar FNS,4,solar,77.0,0.0,,,,solar
+Plainfield Solar 1 PLFD1,89,solar,1.0,0.0,,,,solar
+Signature Breads Chelsea EG1,25,thermal,1.5,6.0,11.0,16.0,,
+IXYS - Beverly EG1,21,thermal,0.6,6.0,11.0,16.0,,
+IXYS - Beverly NG1,21,thermal,0.7,6.0,8.9,3.2,,
+IXYS - Beverly NG2,21,thermal,0.7,6.0,8.9,3.2,,
+IXYS - Beverly NG3,21,thermal,0.7,6.0,8.9,3.2,,
+Quinebaug Solar QBS,89,solar,49.4,0.0,,,,solar
+ZPD-PT Solar Project 2017-006 LLC Hybrid DRAPV,24,solar,4.0,0.0,,,,solar
+Georges River Energy WEG,14,thermal,8.5,5.0,13.0,2.5,,
+Wilbraham WILBR,23,solar,4.0,0.0,,,,solar
+Elm Street ELM,19,solar,2.8,0.0,,,,solar
+Breckenridge Solar BKS,23,solar,5.0,0.0,,,,solar
+Rounseville Solar ROU,28,solar,2.7,0.0,,,,solar
+Town of Ware - Canadian Tree(CSG) TOW,24,solar,1.4,0.0,,,,solar
+Wilmarth Solar WIL,27,solar,5.0,0.0,,,,solar
+Dresser Hill CSG DRH,30,solar,3.7,0.0,,,,solar
+Golden Solar GOLD,73,solar,2.2,0.0,,,,solar
+"Merrimack Solar Farm, LLC PV1",36,solar,2.4,0.0,,,,solar
+Stamford Health 1,93,thermal,0.4,6.0,11.0,16.0,,
+Stamford Health 13,93,thermal,0.5,6.0,11.0,16.0,,
+Stamford Health 14,93,thermal,0.5,6.0,11.0,16.0,,
+Stamford Health 15,93,thermal,2.5,6.0,11.0,16.0,,
+Stamford Health 16,93,thermal,2.5,6.0,11.0,16.0,,
+Stamford Health 4,93,thermal,0.8,6.0,11.0,16.0,,
+Stamford Health 5,93,thermal,0.8,6.0,11.0,16.0,,
+Stamford Health 7,93,thermal,0.5,6.0,11.0,16.0,,
+Stamford Health FC,93,thermal,2.0,5.0,10.8,3.2,,
+Raboth - Marion Drive RABTH,28,solar,3.5,0.0,,,,solar
+Woodville Solar (CSG) 1,70,solar,4.5,0.0,,,,solar
+Norton NORTN,19,solar,1.4,0.0,,,,solar
+"Smithfield Solar Farm, LLC PV1",69,solar,2.4,0.0,,,,solar
+Wallingford Solar WS,91,solar,16.1,0.0,,,,solar
+Dudley 1,30,solar,3.0,0.0,,,,solar
+Joe Jenny 1,30,solar,1.0,0.0,,,,solar
+Westport Community Solar Garden 1,19,solar,2.0,0.0,,,,solar
+Mendon 1,27,solar,2.6,0.0,,,,solar
+Dover (MA) 1,27,solar,1.0,0.0,,,,solar
+Adirondack A+B Community Solar Garden 1,19,solar,5.0,0.0,,,,solar
+Westport B Community Solar Garden 1,19,solar,4.5,0.0,,,,solar
+"TPE King Solar Holdings1, LLC (CSG) KING1",69,solar,12.7,0.0,,,,solar
+Kearsarge William Way BWW,27,solar,4.4,0.0,,,,solar
+Kearsarge Haverhill HAV,21,solar,2.8,0.0,,,,solar
+Kearsarge Upper Union FUU,27,solar,1.0,0.0,,,,solar
+Kearsarge Montague BD(CSG) MBD,22,solar,2.5,0.0,,,,solar
+Blodgett Solar CSG BLD,25,solar,5.0,0.0,,,,solar
+"Clark Road Solar 1, LLC 10604",30,solar,5.0,0.0,,,,solar
+Acton ACT,16,solar,3.5,0.0,,,,solar
+Naples NAP,3,solar,2.0,0.0,,,,solar
+Fredonia Solar LLC 533,43,solar,1.1,0.0,,,,solar
+"Dunstable Solar 1, LLC DUNST",25,solar,4.5,0.0,,,,solar
+Lincoln ME 1 LIN1,10,solar,4.9,0.0,,,,solar
+Fairhaven MA 2 FHAF,19,solar,2.9,0.0,,,,solar
+Acushnet MA 1 ACNT1,19,solar,1.0,0.0,,,,solar
+Acushnet MA 2 (CSG) ACNT2,19,solar,1.0,0.0,,,,solar
+Dusenberry DSNBR,59,solar,5.0,0.0,,,,solar
+Knapp East (CSG) KNPPE,46,solar,5.0,0.0,,,,solar
+Main Rd Community Solar MAINR,46,solar,5.0,0.0,,,,solar
+Redman North Community Solar RDMNN,51,solar,1.5,0.0,,,,solar
+Glenmere Lake GLNMR,57,solar,2.0,0.0,,,,solar
+Knapp West(CSG) KNPPW,46,solar,5.0,0.0,,,,solar
+Rowe (CSG) RWEAV,42,solar,5.0,0.0,,,,solar
+Redman South Community Solar RDMNS,51,solar,5.0,0.0,,,,solar
+Alton Road Solar 50835,70,solar,13.9,0.0,,,,solar
+Townline Community Solar TWNLN,48,solar,5.0,0.0,,,,solar
+Williams Rd WLMRD,54,solar,4.0,0.0,,,,solar
+West Haydenville PJ Community Solar WHAYD,24,solar,5.0,0.0,,,,solar
+Brookwood Drive Community Solar BRKWD,19,solar,5.0,0.0,,,,solar
+Maple(CSG) MAPLE,27,solar,4.0,0.0,,,,solar
+FDX010.0 FedEx Fuel Cell FDX10,85,thermal,1.0,5.0,10.8,3.2,,
+Old Middleboro Road Solar OLD,28,solar,5.0,0.0,,,,solar
+Kearsarge Westerly WES,70,solar,4.0,0.0,,,,solar
+Kearsarge Fogland TIV,68,solar,2.4,0.0,,,,solar
+Kearsarge East Providence EPRO,69,solar,2.0,0.0,,,,solar
+Three Rivers Solar LLC TRS,23,solar,4.0,0.0,,,,solar
+Billings Road 286,78,solar,1.7,0.0,,,,solar
+ER Salvage Yard 284,78,solar,2.1,0.0,,,,solar
+276 Federal Rd(CSG) 276FP,28,solar,5.0,0.0,,,,solar
+0 Hammond St CSG 0HAMP,28,solar,4.8,0.0,,,,solar
+59 Federal Rd(CSG) 59FPV,28,solar,5.0,0.0,,,,solar
+Park St 628,81,solar,1.8,0.0,,,,solar
+"Torrington Solar One, LLC TORS1",90,solar,2.0,0.0,,,,solar
+"Bristol Solar One, LLC BRIS1",88,solar,3.0,0.0,,,,solar
+"Watertown Solar One, LLC WTRS1",88,solar,2.0,0.0,,,,solar
+UMass Boston 020G,29,thermal,0.4,6.0,11.0,16.0,,
+UMass Boston 030G,29,thermal,0.5,6.0,11.0,16.0,,
+UMass Boston 050G,29,thermal,0.8,6.0,11.0,16.0,,
+UMass Boston 060G,29,thermal,1.6,6.0,11.0,16.0,,
+UMass Boston 080D1,29,thermal,0.3,6.0,11.0,16.0,,
+UMass Boston 080D2,29,thermal,0.5,6.0,11.0,16.0,,
+UMass Boston 080G,29,thermal,0.4,6.0,11.0,16.0,,
+UMass Boston 090G,29,thermal,0.6,6.0,11.0,16.0,,
+UMass Boston 110G,29,thermal,0.2,6.0,11.0,16.0,,
+UMass Boston 120G,29,thermal,0.2,6.0,11.0,16.0,,
+UMass Boston 160G,29,thermal,0.1,6.0,11.0,16.0,,
+UMass Boston 200G,29,thermal,0.1,6.0,11.0,16.0,,
+UMass Boston RHG,29,thermal,0.5,6.0,11.0,16.0,,
+UMass Boston SOL1,29,solar,0.2,0.0,,,,solar
+UMass Boston SOL2,29,solar,0.5,0.0,,,,solar
+UMass Boston WG,29,thermal,0.4,6.0,11.0,16.0,,
+ASD Cotuit MA Solar LLC COT1,17,solar,3.1,0.0,,,,solar
+ASD Wallum MA Solar LLC(CSG) WAL1,69,solar,5.0,0.0,,,,solar
+FedEx Middletown VCP15,85,solar,1.5,0.0,,,,solar
+Enfield Solar One VCP07,85,solar,4.0,0.0,,,,solar
+71 Charlotte Furnace Rd Hybrid(CSG) 71CPV,28,solar,1.0,0.0,,,,solar
+77 Farm to Market Rd Hybrid(CSG) 77FPV,28,solar,5.0,0.0,,,,solar
+160 Tihonet Rd Hybrid(CSG) 160PV,28,solar,5.0,0.0,,,,solar
+299 Farm to Market Rd Hybrid(CSG) 299PV,28,solar,3.0,0.0,,,,solar
+Halifax Solar PV1,28,solar,2.5,0.0,,,,solar
+580 River Solar PV1,30,solar,3.1,0.0,,,,solar
+115 G Fisher 634,28,solar,1.0,0.0,,,,solar
+154 D Fisher 633,28,solar,1.0,0.0,,,,solar
+North Haven Solar One VCP11,91,solar,1.6,0.0,,,,solar
+River Road RIV,13,solar,5.0,0.0,,,,solar
+196 Tremont St(CSG) 196PV,28,solar,1.5,0.0,,,,solar
+"ER Bone Hill Solar, LLC 288",82,solar,1.2,0.0,,,,solar
+Bristol Landfill Solar BL1,66,solar,5.0,0.0,,,,solar
+East Windsor Solar Two VCP05,85,solar,4.0,0.0,,,,solar
+Clinton Solar CLINT,89,solar,1.0,0.0,,,,solar
+UMass PV Lot 49 U49PV,24,solar,0.9,0.0,,,,solar
+UMass PV Lot 22 U22PV,24,solar,2.1,0.0,,,,solar
+"ER Center Road Solar, LLC 287",73,solar,2.1,0.0,,,,solar
+Cranberry Highway Solar LLC PV1,28,solar,2.2,0.0,,,,solar
+"ENGIE 2019 ProjectCo-MA1, LLC PV1",23,solar,5.0,0.0,,,,solar
+Norton LLC 671,19,solar,3.3,0.0,,,,solar
+Holliston LLC 674,25,solar,1.5,0.0,,,,solar
+Medtronic - New Haven 2 MDC04,91,thermal,2.2,5.0,10.8,3.2,,
+Medtronic - New Haven MDC02,91,thermal,2.3,5.0,10.8,3.2,,
+Equinix - Billerica EQX53,25,thermal,1.9,5.0,10.8,3.2,,
+Woburn 673,25,solar,1.3,0.0,,,,solar
+Charlemont A CMS,22,solar,2.5,0.0,,,,solar
+Fairhaven E FHS,22,solar,2.0,0.0,,,,solar
+Barrow Solar BARRO,23,solar,2.0,0.0,,,,solar
+Indian River Hydro 1,23,hydro,0.7,1.5,,,2330.2,
+Indian River Hydro 2,23,hydro,0.7,1.5,,,2330.2,
+Gorham Solar 1 (CSG) GS1,3,solar,5.0,0.0,,,,solar
+MacKinnon Solar MACKN,81,solar,2.2,0.0,,,,solar
+McHenry Solar MCHEN,92,solar,1.0,0.0,,,,solar
+MA CS Uxbridge Community Solar UXBRD,30,solar,4.0,0.0,,,,solar
+BWC Maces Pond LLC RCKPT,7,solar,3.5,0.0,,,,solar
+Howard Lane Solar HOWRD,69,solar,3.0,0.0,,,,solar
+Hartland Solar HART1,13,solar,4.0,0.0,,,,solar
+Unity Solar UNITY,6,solar,5.0,0.0,,,,solar
+"GD Johnson Scituate I, LLC GDJSI",69,solar,4.3,0.0,,,,solar
+"GDIM 1, LLC GDIM1",69,solar,9.6,0.0,,,,solar
+"GDIM 2, LLC GDIM2",69,solar,9.6,0.0,,,,solar
+"GDIM 3, LLC GDIM3",69,solar,9.6,0.0,,,,solar
+"GDIM 4, LLC GDIM4",69,solar,9.6,0.0,,,,solar
+"Green Providence Wind I, LLC GPWI",69,wind,1.5,0.0,,,,wind
+"Green Providence Wind II, LLC GPWII",69,wind,3.0,0.0,,,,wind
+Baldwin (ME) BALD,3,solar,5.0,0.0,,,,solar
+Augusta AUGU,6,solar,2.5,0.0,,,,solar
+Monmouth MON,6,solar,5.0,0.0,,,,solar
+Nolan NOLAN,18,solar,1.0,0.0,,,,solar
+Truck Stop TRUCK,18,solar,2.0,0.0,,,,solar
+Bradford Solar BRADF,21,solar,5.0,0.0,,,,solar
+Whatley Renewables 2684,24,solar,1.0,0.0,,,,solar
+Wachusett Solar 2910,30,solar,2.0,0.0,,,,solar
+ER Sand Hill 289,81,solar,2.2,0.0,,,,solar
+Dartmouth Farms Solar 2132,19,solar,2.0,0.0,,,,solar
+Dartmouth Farms Solar 5138,19,solar,2.3,0.0,,,,solar
+Foster Solar 2481,69,solar,1.1,0.0,,,,solar
+MA-Dighton-A MADIG,19,solar,3.8,0.0,,,,solar
+Brockelman Road Solar 2 15446,30,solar,1.0,0.0,,,,solar
+TES Rowtier NBRIA,30,solar,3.0,0.0,,,,solar
+East Windsor Solar One EWS1,85,solar,5.0,0.0,,,,solar
+Southington Solar One EWS1,85,solar,4.7,0.0,,,,solar
+Faunce Corner Community Solar FCPV,19,solar,1.0,0.0,,,,solar
+Ventura VTRPV,19,solar,1.0,0.0,,,,solar
+Kearsarge Ludlow LLC LUD,23,solar,3.7,0.0,,,,solar
+Kearsarge Acushnet ACUSH,19,solar,1.9,0.0,,,,solar
+Long Plain Solar 3779,24,solar,2.0,0.0,,,,solar
+Settlers Solar 4452,30,solar,5.0,0.0,,,,solar
+Griffin Road Solar 2 4809,30,solar,1.4,0.0,,,,solar
+Woodland Avenue Solar 1 5571,19,solar,5.0,0.0,,,,solar
+RT405 Westerlo Solar 2 7104,41,solar,5.0,0.0,,,,solar
+Webster Solar 2538,30,solar,1.0,0.0,,,,solar
+LR Wheatfield Solar 1 15557,54,solar,5.0,0.0,,,,solar
+Pendleton Solar 1 15889,54,solar,5.0,0.0,,,,solar
+Centech Gas Generator G1,30,thermal,2.5,6.0,8.9,3.2,,
+Cream Street Solar 5324,45,solar,2.0,0.0,,,,solar
+Little Falls Solar 5939,50,solar,2.0,0.0,,,,solar
+Little Falls Solar 1 5779,50,solar,2.0,0.0,,,,solar
+Burlington Solar 1 BS1,88,solar,3.5,0.0,,,,solar
+1639 RT 29 Solar 1 19822,47,solar,4.0,0.0,,,,solar
+1639 RT 29 Solar 2 19823,47,solar,2.5,0.0,,,,solar
+Easton CSG 1 LLC ESTON,2,solar,1.3,0.0,,,,solar
+Limestone CSG 1 LLC LMST1,2,solar,3.8,0.0,,,,solar
+Limestone CSG 2 LLC LMST2,2,solar,1.2,0.0,,,,solar
+Dynamic Corinth (CSG) GEN1,10,solar,5.0,0.0,,,,solar
+Dynamic Madison (CSG) GEN1,13,solar,5.0,0.0,,,,solar
+Kearsarge Smithfield LLC SMITH,69,solar,8.0,0.0,,,,solar
+Kearsarge 100 Sohier Rd SOH,21,solar,2.0,0.0,,,,solar
+Kearsarge West Shore Solar LLC PORT,68,solar,5.0,0.0,,,,solar
+Harmony Solar (ME) HARM,13,solar,4.9,0.0,,,,solar
+Norton Powerhouse 2 GEN3,30,thermal,3.3,5.0,10.8,3.2,,
+Sugar Hill Solar 1 19826,61,solar,5.0,0.0,,,,solar
+3104 Batavia Solar 20205,48,solar,3.0,0.0,,,,solar
+3232 Batavia Solar 20206,48,solar,4.0,0.0,,,,solar
+Niagara Depot Solar 23204,54,solar,3.5,0.0,,,,solar
+Arctaris Saddleback Solar 63233,4,solar,4.9,0.0,,,,solar
+TPE RI WA2 Solar 70824,66,solar,3.4,0.0,,,,solar
+TPE RI WA1 Solar 70825,66,solar,3.5,0.0,,,,solar
+"Generate Colchester Fuel Cells, LLC GCFC",92,thermal,10.0,5.0,10.8,3.2,,
+Marlborough Solar 4942,45,solar,2.0,0.0,,,,solar
+Blacksmith Road Solar 1 18120,17,solar,5.0,0.0,,,,solar
+Electric Avenue Lunenburg Solar 1 20409,30,solar,1.0,0.0,,,,solar
+Harbor Road Solar 1 27582,18,solar,2.0,0.0,,,,solar
+Lenox Renewables 8211,56,solar,3.3,0.0,,,,solar
+Milo CSG 29045,11,solar,4.5,0.0,,,,solar
+Livermore Falls CSG 28911,1,solar,3.3,0.0,,,,solar
+Water Street Solar WATER,6,solar,5.0,0.0,,,,solar
+"AES Pelletier Solar, LLC PELLR",2,solar,4.0,0.0,,,,solar
+"AES Daigle Solar, LLC DGLE",2,solar,5.0,0.0,,,,solar
+CoreSite - Somerville CST00,25,thermal,3.6,5.0,10.8,3.2,,
+Connecticut College CNC00,92,thermal,1.2,5.0,10.8,3.2,,
+Pleasant Street 379,4,solar,3.0,0.0,,,,solar
+South Street - Middlebury 291,71,solar,5.0,0.0,,,,solar
+Treasure Lane Solar 1 TREAS,6,solar,4.5,0.0,,,,solar
+Huxley Solar HUXPV,23,solar,5.0,0.0,,,,solar
+"Beacon Solar, LLC BEAPV",24,solar,5.0,0.0,,,,solar
+Town of Amherst Solar AMHPV,24,solar,2.5,0.0,,,,solar
+Niagara Bottling - Bloomfield NBBRM,85,solar,2.8,0.0,,,,solar
+Lewiston Junction Road Solar LWSJN,1,solar,4.9,0.0,,,,solar
+Webb Road Solar WEBRD,6,solar,4.6,0.0,,,,solar
+Merrill Road Solar MRLRD,1,solar,4.6,0.0,,,,solar
+Lisbon Street Solar LSBST,1,solar,2.0,0.0,,,,solar
+"Gravel Pit Solar, LLC GPS03",85,solar,50.0,0.0,,,,solar
+"Gravel Pit Solar, LLC GPS04",85,solar,70.0,0.0,,,,solar
+Silver Maple SIMA1,10,wind,20.0,0.0,,,,wind
+Brimfield BRIM1,30,solar,1.9,0.0,,,,solar
+WEB Brookfield BROK1,30,solar,3.4,0.0,,,,solar
+3Colton 3COLT,30,solar,3.4,0.0,,,,solar
+BWC Unity Pond LLC BENTN,6,solar,4.5,0.0,,,,solar
+"SCS Harpswell 012903 Brunswick, LLC 11822",12,solar,4.9,0.0,,,,solar
+Caribou CRBOU,2,solar,4.1,0.0,,,,solar
+Loring LRING,2,solar,4.1,0.0,,,,solar
+Manheim New England GRND,19,solar,2.5,0.0,,,,solar
+"Emerald Marshfields, LLC EMAR1",28,solar,1.9,0.0,,,,solar
+"Emerald Gardens PKI, LLC EPKI1",88,solar,0.8,0.0,,,,solar
+"Emerald Gardens PKI, LLC EPKI2",88,solar,0.8,0.0,,,,solar
+Westport Stone & Sand Solar (CSG) WESTP,19,solar,5.0,0.0,,,,solar
+Yale New Haven - New London YNH01,92,thermal,1.8,5.0,10.8,3.2,,
+MA Blackstone 18170,69,solar,4.2,0.0,,,,solar
+ME Augusta 13 York Farm Rd Solar 18196,6,solar,1.0,0.0,,,,solar
+North Kingstown Solar LLC 07948,70,solar,1.9,0.0,,,,solar
+White Rock Road LLC 07367,92,solar,6.5,0.0,,,,solar
+French King Solar LLC 07152,22,solar,5.0,0.0,,,,solar
+Dublin Street LLC DBLNS,15,solar,4.9,0.0,,,,solar
+Richmond Hill 575,8,solar,1.8,0.0,,,,solar
+Athens Ridge 574,13,solar,2.9,0.0,,,,solar
+ME Novel Lighthouse - Huggard Ave Solar HUG,2,solar,2.5,0.0,,,,solar
+ME Novel Lighthouse - Front St. Solar CS FRONT,13,solar,3.2,0.0,,,,solar
+Robin Hollow Solar RSH40,67,solar,40.6,0.0,,,,solar
+Gray Solar GRAY,81,solar,2.2,0.0,,,,solar
+Cenergy - Pulk PUL,1,solar,5.0,0.0,,,,solar
+Cenergy - Richards (CSG) RIC,13,solar,1.0,0.0,,,,solar
+Cenergy - Waterville (CSG) WAT,6,solar,5.0,0.0,,,,solar
+Cenergy - Kiger KIG,13,solar,1.0,0.0,,,,solar
+Cenergy - Wiscasset (CSG) WIS,8,solar,5.0,0.0,,,,solar
+Barefoot Solar BARE1,6,solar,4.3,0.0,,,,solar
+Three Corners Solar 18099,6,solar,110.0,0.0,,,,solar
+Pittsfield Solar (N. Main St) 74474,13,solar,4.9,0.0,,,,solar
+ME Novel Lighthouse - Penobscot CSG PENOB,10,solar,3.0,0.0,,,,solar
+ME Novel Lighthouse - Carrabassett CARRA,4,solar,5.0,0.0,,,,solar
+Dynamic - Wales Leeds Junction Road (CSG) GEN1,1,solar,4.5,0.0,,,,solar
+Dynamic - Norridgewock Martin Stream (CSG) GEN1,13,solar,4.9,0.0,,,,solar
+Dynamic - Leeds Solar (CSG) GEN1,1,solar,4.9,0.0,,,,solar
+Dynamic - Gray Solar GEN1,3,solar,4.9,0.0,,,,solar
+Dynamic - Exeter Solar CSG GEN1,10,solar,4.0,0.0,,,,solar
+Dynamic - Enfield Hammett Road CSG GEN1,10,solar,4.9,0.0,,,,solar
+Dynamic - Glenburn Broadway One (CSG) GEN1,10,solar,4.9,0.0,,,,solar
+15 Glen Harris RD 20261,4,solar,3.6,0.0,,,,solar
+Fort Fairfield FTFAI,2,solar,5.0,0.0,,,,solar
+Broadway Solar (CSG) BRDWY,10,solar,4.6,0.0,,,,solar
+Corkwood Solar (CSG) CORK,10,solar,4.6,0.0,,,,solar
+"GD West Greenwich Nooseneck I, LLC NORTH",67,solar,10.0,0.0,,,,solar
+"GD West Greenwich Nooseneck I, LLC SOUTH",67,solar,10.0,0.0,,,,solar
+"Rhode Island Solar Renewable Energy IV, EAST",68,solar,8.4,0.0,,,,solar
+"Rhode Island Solar Renewable Energy IV, WEST",68,solar,3.4,0.0,,,,solar
+Ring Road 686,28,solar,2.0,0.0,,,,solar
+McAllister Landfill MCLF,68,solar,1.0,0.0,,,,solar
+Tank Farm 4 TF4,68,solar,10.0,0.0,,,,solar
+Ashland Solar PV1,25,solar,4.5,0.0,,,,solar
+Falmouth 2 Solar PV1,17,solar,1.5,0.0,,,,solar
+Oxford Solar PV1,30,solar,4.0,0.0,,,,solar
+Spencer Solar MA PV1,30,solar,2.5,0.0,,,,solar
+Mars Hill 577,2,solar,2.6,0.0,,,,solar
+Our Katahdin 696,10,solar,5.0,0.0,,,,solar
+Pine Hill Westport 702,19,solar,3.3,0.0,,,,solar
+ME - EDFR - Phase I - Bristol BRIST,8,solar,5.0,0.0,,,,solar
+Lilly Lane LIL18,30,solar,1.0,0.0,,,,solar
+401 South 4SPV1,18,solar,0.5,0.0,,,,solar
+5 Berry 5BPV1,27,solar,4.1,0.0,,,,solar
+Nationwide NAT21,25,solar,3.9,0.0,,,,solar
+Upland 703,28,solar,5.0,0.0,,,,solar
+Athens AT01 SC,13,solar,5.0,0.0,,,,solar
+MEVS DOT 109 EAST,6,solar,1.7,0.0,,,,solar
+MEVS DOT 109 WEST,6,solar,0.5,0.0,,,,solar
+CVEC Round 4 Brewster Captn Golf Course 3658,17,solar,0.8,0.0,,,,solar
+Norcap South NOS17,85,solar,2.0,0.0,,,,solar
+Norcap North NON17,85,solar,2.0,0.0,,,,solar
+Sidney SC,6,solar,1.5,0.0,,,,solar
+Standish SC,3,solar,5.0,0.0,,,,solar
+Town House SC,6,solar,5.0,0.0,,,,solar
+Washington WS01 SC,7,solar,4.0,0.0,,,,solar
+Wells (ME) SC,16,solar,4.8,0.0,,,,solar
+ME-EDFR-Phase I-Woolwich WLWCH,12,solar,5.0,0.0,,,,solar
+ME-EDFR-Phase I-Embden EMBDN,13,solar,5.0,0.0,,,,solar
+Park Solar PARK,91,solar,1.0,0.0,,,,solar
+Caterpillar Hill CATER,5,solar,4.9,0.0,,,,solar
+"Freetown MA 1, LLC FREET",19,solar,1.0,0.0,,,,solar
+OSG Solar 1 LLC OSGSO,30,solar,2.5,0.0,,,,solar
+"Seaboard Charlton, LLC CHARL",30,solar,2.0,0.0,,,,solar
+"Seaboard Oxford, LLC OXFOR",30,solar,1.7,0.0,,,,solar
+"Seaboard Sheffield, LLC SEASH",18,solar,2.0,0.0,,,,solar
+"BWC Beech Ridge Brook, LLC SCARB",3,solar,5.0,0.0,,,,solar
+BWC Rams Horn Channel LLC BEVER,21,solar,3.5,0.0,,,,solar
+"Douglas Pike Solar, LLC DOUGP",69,solar,1.8,0.0,,,,solar
+Farmingdale FA01 SC,6,solar,4.9,0.0,,,,solar
+Fryeburg SC,9,solar,4.9,0.0,,,,solar
+Mechanic Street (CSG) SC,2,solar,3.0,0.0,,,,solar
+Missile Street (CSG) SC,2,solar,3.0,0.0,,,,solar
+North Bridgton SC,3,solar,5.0,0.0,,,,solar
+Mainely Solar (Wyman Hill Solar LLC) P5815,9,solar,4.0,0.0,,,,solar
+Clemons Road Solar CLEM,56,solar,2.8,0.0,,,,solar
+Pike Road Solar (NY) PIKE,48,solar,3.0,0.0,,,,solar
+Alexander Road Solar ALEX,48,solar,1.6,0.0,,,,solar
+Exeter Ten (CSG) SC,70,solar,2.8,0.0,,,,solar
+Exeter Mail CSG SC,70,solar,5.0,0.0,,,,solar
+Exeter Renewables 1 EXTR1,70,solar,10.0,0.0,,,,solar
+Powder Hill POW20,85,solar,2.0,0.0,,,,solar
+Platt Hill PLA22,90,solar,2.0,0.0,,,,solar
+BNRG Masardis (CSG) SC,2,solar,5.0,0.0,,,,solar
+BRNG Nicolin (CSG) SC,5,solar,3.3,0.0,,,,solar
+BNRG Norridgewock (CSG) SC,13,solar,2.0,0.0,,,,solar
+BNRG North Anson (CSG) SC,13,solar,2.0,0.0,,,,solar
+Oakland SC,6,solar,5.0,0.0,,,,solar
+Pomham Islander (CSG) SC,69,solar,2.5,0.0,,,,solar
+Quarry SC,16,solar,5.0,0.0,,,,solar
+Ryans Ranch SC,9,solar,5.0,0.0,,,,solar
+Sabattus SB01 SC,1,solar,4.9,0.0,,,,solar
+Sanford CGA SC,16,solar,5.0,0.0,,,,solar
+Sanford -NY SC,16,solar,4.5,0.0,,,,solar
+Shaker SC,3,solar,5.0,0.0,,,,solar
+700 Binnewater 7BPV1,64,solar,1.1,0.0,,,,solar
+665 Scenic Highway SHPV1,17,solar,4.3,0.0,,,,solar
+Farmington FMPV1,4,solar,4.9,0.0,,,,solar
+1 Commercial CM1PV,27,solar,0.5,0.0,,,,solar
+"GSPP 7024 Fox Rd, LLC FOX",55,solar,5.0,0.0,,,,solar
+"GSPP NESV, LLC NESV",19,solar,1.1,0.0,,,,solar
+"GSPP 4643 Twelve Corners Road, LLC TWEL",56,solar,4.7,0.0,,,,solar
+"GSPP 126 Little Bow Rd N, LLC LBN",60,solar,4.8,0.0,,,,solar
+"GSPP 126 Little Bow Rd S, LLC LBS",60,solar,5.0,0.0,,,,solar
+"Saratoga Solar III, LLC SARA3",61,solar,3.5,0.0,,,,solar
+"Saratoga Solar IV, LLC SARA4",61,solar,3.5,0.0,,,,solar
+Pulpit Hill PUL19,24,solar,5.0,0.0,,,,solar
+Sand Road SAN21,90,solar,2.0,0.0,,,,solar
+Norfolk Landfill Solar Project NRFLK,90,solar,4.0,0.0,,,,solar
+Raffia Road Solar Project FLRFT,85,solar,4.0,0.0,,,,solar
+Brewer (CSG) SC,10,solar,5.0,0.0,,,,solar
+Sturbridge Barn STB18,30,solar,1.0,0.0,,,,solar
+Bunce BUN23,90,solar,2.0,0.0,,,,solar
+Monument Valley MON22,18,solar,2.0,0.0,,,,solar
+Sandwich SWI23,17,solar,2.0,0.0,,,,solar
+Dynamic Energy CT STAG P5876,91,solar,1.5,0.0,,,,solar
+Valley Sun Solar PV1,96,solar,3.1,0.0,,,,solar
+French Road Solar PV1,2,solar,2.5,0.0,,,,solar
+Madawaska Solar PV1,96,solar,4.0,0.0,,,,solar
+Caribou Solar PV1,2,solar,5.0,0.0,,,,solar
+Jericho Gravel Solar Farm PV1,74,solar,2.0,0.0,,,,solar
+Jericho Landfill Solar Farm PV1,74,solar,2.0,0.0,,,,solar
+ME Fort Fairfield Solar Plant 22085,2,solar,2.8,0.0,,,,solar
+Moscow 703,13,wind,58.8,0.0,,,,wind
+Ellington - 277 Sadds Mill 10634,85,solar,2.0,0.0,,,,solar
+Oak Leaf Solar XVII Community Solar DOOLI,18,solar,2.32,0.0,,,,solar
+Oak Leaf Solar XVI Community Solar EARHA,18,solar,1.0,0.0,,,,solar
+BWC Jimmie Pond HAMPD,10,solar,5.0,0.0,,,,solar
+ISM Solar Shepherd Acres SHEPH,9,solar,4.0,0.0,,,,solar
+"Southwick Solar, LLC Community Solar SOUTH",23,solar,4.1,0.0,,,,solar
+"Augusta Road Bowdoin Solar, LLC AUGUS",12,solar,3.8,0.0,,,,solar
+"Canton GLC Solar, LLC CANTN",9,solar,3.0,0.0,,,,solar
+"Church Hill Road Augusta Solar, LLC CHURC",6,solar,3.8,0.0,,,,solar
+Houlton Road Solar Farm (CSG) HOLTN,2,solar,2.0,0.0,,,,solar
+Plympton Lake Street Solar LK ST,28,solar,2.4,0.0,,,,solar
+"Mariaville Road Elsworth Solar, LLC MARIA",5,solar,1.6,0.0,,,,solar
+"Plympton Main Street Solar, LLC MN ST",28,solar,5.0,0.0,,,,solar
+"Market Street Gardiner Solar, LLC MKTST",6,solar,3.3,0.0,,,,solar
+"North Nobleboro Road, LLC N NOB",8,solar,2.5,0.0,,,,solar
+"Nutting Ridge Solar, LLC NNTRG",3,solar,4.0,0.0,,,,solar
+"Perkins Road Belfast Solar, LLC PERK",14,solar,4.8,0.0,,,,solar
+"Route 3 China Solar, LLC RT3",6,solar,4.5,0.0,,,,solar
+"Searsmont Road Lincolnville Solar, LLC SEARS",14,solar,4.0,0.0,,,,solar
+Sheridan Road Solar Farm SHDAN,2,solar,3.0,0.0,,,,solar
+Skyway Avenue Solar Farm SKYWY,2,solar,2.5,0.0,,,,solar
+"Ward Solar 1, LLC WARD",28,solar,2.0,0.0,,,,solar
+Amazon BDL4 BDL4,85,solar,3.9,0.0,,,,solar
+Dairy Farm 378,13,solar,4.0,0.0,,,,solar
+Old Frontier Solar III 16501,22,solar,2.0,0.0,,,,solar
+Benz Solar 1 BENZ1,88,solar,1.0,0.0,,,,solar
+Benz Solar 2 BENZ2,88,solar,1.0,0.0,,,,solar
+Downeast Wind DOWNW,15,wind,126.0,0.0,,,,wind
+CP East Hampton I & II Solar EHAMP,87,solar,2.0,0.0,,,,solar
+118 Echo ECOPV,17,solar,1.0,0.0,,,,solar
+Waterboro WBMPV,16,solar,4.9,0.0,,,,solar
+Lebanon CSG LLC LEBAN,16,solar,3.8,0.0,,,,solar
+515 Main Saugus 960,25,solar,1.3,0.0,,,,solar
+Aegean Drive Solar 18253,21,solar,1.8,0.0,,,,solar
+Downing Parkway Solar 961,18,solar,2.3,0.0,,,,solar
+Millbury MA #1092 13998,30,solar,1.0,0.0,,,,solar
+Millis MA 1 11998,27,solar,1.0,0.0,,,,solar
+Rochester MA 2 12998,28,solar,1.0,0.0,,,,solar
+Wendell MA 1 14998,22,solar,1.0,0.0,,,,solar
+Walden Solar Maine V LEEDS,1,solar,20.0,0.0,,,,solar
+ME - Novel (Lighthouse Ph I) Mars Hill MRSHL,2,solar,2.5,0.0,,,,solar
+Central Heating Plant CTG,24,thermal,10.0,5.0,10.8,3.2,,
+Central Heating Plant STG1,24,thermal,2.1,4.0,10.6,3.2,,
+Central Heating Plant STG2,24,thermal,4.0,4.0,10.6,3.2,,
+Stamford Health Tully Health Center FC1,93,thermal,0.7,5.0,10.8,3.2,,
+Stamford Health Tully Health Center G1,93,thermal,0.8,6.0,11.0,16.0,,
+Overlook OVERL,30,solar,4.9,0.0,,,,solar
+Bates College Skowhegan BCSKO,13,solar,5.0,0.0,,,,solar
+Wymans Deblois RWDEB,15,solar,4.9,0.0,,,,solar
+GSPP 409 Ferris Road FERR,60,solar,5.0,0.0,,,,solar
+GSPP 641 Ferris Road East FERRE,60,solar,4.0,0.0,,,,solar
+GSPP 641 Ferris Road West FERRW,60,solar,2.5,0.0,,,,solar
+Randall Road Solar I RAND1,62,solar,3.4,0.0,,,,solar
+Randall Road Solar II RAND2,62,solar,2.3,0.0,,,,solar
+Swaggertown Solar I SWAG1,62,solar,2.8,0.0,,,,solar
+New Marlborough 1,18,solar,5.0,0.0,,,,solar
+Peru (MA) 12,18,solar,3.3,0.0,,,,solar
+Russell (MA) 3,23,solar,3.0,0.0,,,,solar
+Tolland 10,90,solar,5.0,0.0,,,,solar
+Westhampton 11,24,solar,5.0,0.0,,,,solar
+Westport (MA) 13,19,solar,2.5,0.0,,,,solar
+Swaggertown Solar II SWAG2,62,solar,5.0,0.0,,,,solar
+East Windsor EWNDR,85,solar,4.0,0.0,,,,solar
+Partridge Solar PV1,18,solar,4.5,0.0,,,,solar
+Saddleback Solar PV1,18,solar,3.6,0.0,,,,solar
+Glastonbury Solar One GTBRY,85,solar,3.0,0.0,,,,solar
+Skyline Solar PV1,18,solar,4.5,0.0,,,,solar
+Adams Grove Solar PV1,18,solar,5.0,0.0,,,,solar
+Apollo 52,19,solar,2.5,0.0,,,,solar
+ME CDG 004 ME004,10,solar,2.0,0.0,,,,solar
+ME CDG 005 ME005,10,solar,2.0,0.0,,,,solar
+ME - EDF - Phase II - Belfast BLFST,14,solar,5.0,0.0,,,,solar
+Marston Mills Solar PV1,17,solar,5.0,0.0,,,,solar
+Windsor Solar One WNDSR,85,solar,3.0,0.0,,,,solar
+GD Richmond Beaver River I LLC GDBR,70,solar,5.3,0.0,,,,solar
+White Brook Renewables PV WB1,67,solar,4.0,0.0,,,,solar
+Brattleboro (Windham Landfill) 220,83,solar,5.0,0.0,,,,solar
+CTGB Manson Youth GBMYP,91,solar,2.0,0.0,,,,solar
+CTGB Osborn GBOPV,23,solar,1.8,0.0,,,,solar
+CTGB Maloney and Webster GBMWP,91,solar,2.0,0.0,,,,solar
+North Franklin Solar NFRKN,92,solar,5.0,0.0,,,,solar
+MD - EDFR - Phase II - Lewiston LEWIS,1,solar,5.0,0.0,,,,solar
+20 Bedford SP237,28,solar,0.5,0.0,,,,solar
+SP-231 Clifton SP231,10,solar,4.9,0.0,,,,solar
+376 Nash SP149,19,solar,0.5,0.0,,,,solar
+342 Circuit SP148,28,solar,1.0,0.0,,,,solar
+Roosevelt Trail SP336,3,solar,1.0,0.0,,,,solar
+SP-339 Mechanic Falls SP339,1,solar,1.0,0.0,,,,solar
+1519 Crandall Road 14380,68,solar,3.5,0.0,,,,solar
+BWC Mystic River 180,30,solar,1.0,0.0,,,,solar
+BWC Origination 19 155,30,solar,1.0,0.0,,,,solar
+BWC Origination 8 LLC Sturbridge 1 214,30,solar,1.0,0.0,,,,solar
+BWC Origination 8 LLC Sturbridge 2 7643,30,solar,1.0,0.0,,,,solar
+Dudley Landfill Solar LLC 26046,30,solar,1.3,0.0,,,,solar
+Hampden Landfill Solar LLC 24009,23,solar,1.9,0.0,,,,solar
+Manville Hill Road Solar 15834,69,solar,4.5,0.0,,,,solar
+Penobscot Narrows Solar I 22616,5,solar,5.0,0.0,,,,solar
+MEVS Clark LLC 74486,13,solar,5.0,0.0,,,,solar
+Danton XI Solar LLC 100DA,21,solar,1.8,0.0,,,,solar
+NL MA - Copicut COPIC,19,solar,5.0,0.0,,,,solar
+Bilton Solar BILT,23,solar,2.0,0.0,,,,solar
+Ava Solar AVA,24,solar,4.0,0.0,,,,solar
+Mousam River Solar MRS1,16,solar,20.0,0.0,,,,solar
+REDP - Trenton TRENT,5,solar,5.0,0.0,,,,solar
+0 Middle SP108,17,solar,2.5,0.0,,,,solar
+15 Lincoln SP073,27,solar,1.0,0.0,,,,solar
+Broadhead SP136,6,solar,4.9,0.0,,,,solar
+NL MA - Division DIVIS,19,solar,1.0,0.0,,,,solar
+TJA MA Wakeby Road WAKEB,17,solar,5.0,0.0,,,,solar
+MEVS Waterhouse 75503,3,solar,2.0,0.0,,,,solar
+Glendale Hydroelectric Project GEN1,18,hydro,0.2,1.5,,,665.8,
+Glendale Hydroelectric Project GEN2,18,hydro,0.2,1.5,,,665.8,
+Glendale Hydroelectric Project GEN3,18,hydro,0.3,1.5,,,998.6,
+Glendale Hydroelectric Project GEN4,18,hydro,0.2,1.5,,,665.8,
+Glendale Hydroelectric Project GEN5,18,hydro,0.2,1.5,,,665.8,
+Pawtucket Hydroelectric Project GEN1,69,hydro,0.8,1.5,,,2663.0,
+Pawtucket Hydroelectric Project GEN2,69,hydro,0.8,1.5,,,2663.0,
+Wyre Wynd Hydroelectric Project GEN1,92,hydro,2.7,1.5,,,8987.8,
+Wyre Wynd Hydroelectric Project GEN2,92,hydro,0.1,1.5,,,332.9,
+Lisbon CSG LLC LISBO,1,solar,1.0,0.0,,,,solar
+Turner CSG LLC TURNE,1,solar,1.0,0.0,,,,solar
+USS Weld Solar LLC UWELD,4,solar,1.0,0.0,,,,solar
+"Water Line Solar, LLC WATRL",3,solar,1.0,0.0,,,,solar
+"Boundary Line Solar, LLC BOUND",3,solar,1.0,0.0,,,,solar
+Stanley Black & Decker 10679,23,solar,3.0,0.0,,,,solar
+New Britain - 142 Deming Rd 10635,85,solar,1.2,0.0,,,,solar
+Lebanon West Lebanon Solar 1 LW754,16,solar,2.0,0.0,,,,solar
+Berwick Hubbard Solar 1 BH448,39,solar,3.45,0.0,,,,solar
+Blackwater Rd Solar 26056,39,solar,2.0,0.0,,,,solar
+Dudley DUDL,30,solar,3.6,0.0,,,,solar
+Sheffield Hewins HEWIN,90,solar,2.1,0.0,,,,solar
+Kearsarge Southampton SOUTH,63,solar,4.5,0.0,,,,solar
+Kearsarge St Johnsville SJOHN,52,solar,5.0,0.0,,,,solar
+Limestone - (ME) 19332,2,solar,4.0,0.0,,,,solar
+"GSPP 9557 E Rd S, LLC ERDS",60,solar,2.3,0.0,,,,solar
+"GSPP 9605 E Rd N, LLC ERDN",60,solar,2.3,0.0,,,,solar
+"GSPP ROUTE 262, LLC RT262",48,solar,5.0,0.0,,,,solar
+"GSPP Worcester Business Center, LLC WBC",30,solar,1.5,0.0,,,,solar
+"GSPP 1450 Curtiss Rd, LLC CURT",55,solar,3.5,0.0,,,,solar
+"Knights Pond Solar, LLC KNTPD",16,solar,3.9,0.0,,,,solar
+"NRS Bethel Solar, LLC BETHL",9,solar,3.0,0.0,,,,solar
+"RE Gardiner Solar, LLC REGRD",6,solar,3.9,0.0,,,,solar
+"RE Sidney Solar, LLC RESID",6,solar,2.1,0.0,,,,solar
+"Hermon Solar, LLC HERMN",10,solar,5.0,0.0,,,,solar
+"Somerset Solar, LLC (ME) SMRST",13,solar,5.0,0.0,,,,solar
+"Brewer PV, LLC BRWER",10,solar,5.0,0.0,,,,solar
+"South Paris PV, LLC SPRIS",9,solar,5.0,0.0,,,,solar
+"Vassalboro PV, LLC VASSL",6,solar,3.3,0.0,,,,solar
+"Winslow PV, LLC WNSLW",6,solar,4.1,0.0,,,,solar
+"Marshfield Solar, LLC MARSH",15,solar,2.0,0.0,,,,solar
+"Gateway Solar, LLC GTWAY",10,solar,4.0,0.0,,,,solar
+"Oxford Solar, LLC OXFRD",9,solar,1.6,0.0,,,,solar
+"Belfast PV, LLC BLFST",14,solar,2.5,0.0,,,,solar
+"Gardiner A, LLC GARDA",6,solar,4.0,0.0,,,,solar
+"Chester A, LLC CHSTA",4,solar,3.3,0.0,,,,solar
+WSD Coventry COVEN,67,solar,5.0,0.0,,,,solar
+"Maxcy's Mill Solar, LLC MAXCY",6,solar,2.0,0.0,,,,solar
+"Union Street Solar, LLC UNION",10,solar,2.0,0.0,,,,solar
+"Waldoboro Solar, LLC WALDO",6,solar,2.0,0.0,,,,solar
+"Crowley Solar, LLC CRWLY",1,solar,2.0,0.0,,,,solar
+Kearsarge Burrillville BURR,69,solar,3.9,0.0,,,,solar
+Kearsarge KWW LLC KWW,70,solar,3.1,0.0,,,,solar
+"Milk Street Solar, LLC SOLAR",30,solar,2.5,0.0,,,,solar
+"NESG Solar Holding Company 1, LLC SOLAR",30,solar,3.2,0.0,,,,solar
+Lincoln Public Schools LPSPV,25,solar,1.0,0.0,,,,solar

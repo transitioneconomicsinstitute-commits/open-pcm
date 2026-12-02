@@ -1,7 +1,7 @@
 """Generates the SYNTHETIC example case. All numbers are invented for testing;
 they describe no real power system."""
 import os, json, numpy as np, pandas as pd
-O=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','examples','synthetic_4node'); os.makedirs(O,exist_ok=True)
+O=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','open_pcm','examples','synthetic_4node'); os.makedirs(O,exist_ok=True)
 rng=np.random.default_rng(42); h=np.arange(8760); hod=h%24; doy=h//24
 load=0.65+0.2*np.sin((hod-8)/24*2*np.pi).clip(0)+0.1*np.sin((hod-19)/24*2*np.pi).clip(0)+0.05*np.cos((doy-200)/365*2*np.pi)
 load=load*(1+0.02*rng.standard_normal(8760)); load/=load.max()

@@ -1,0 +1,69 @@
+name,node,mw,mwh,efficiency,initial_mwh,vom
+Blenheim Gilboa 1,56,292.0,2920.0,0.78,0,0.0
+Blenheim Gilboa 2,56,293.2,2932.0,0.78,0,0.0
+Blenheim Gilboa 3,56,292.4,2924.0,0.78,0,0.0
+Blenheim Gilboa 4,56,292.9,2929.0,0.78,0,0.0
+Lewiston Niagara 1,40,20.0,200.0,0.78,0,0.0
+Lewiston Niagara 10,40,20.0,200.0,0.78,0,0.0
+Lewiston Niagara 11,40,20.0,200.0,0.78,0,0.0
+Lewiston Niagara 12,40,20.0,200.0,0.78,0,0.0
+Lewiston Niagara 3,40,20.0,200.0,0.78,0,0.0
+Lewiston Niagara 4,40,20.0,200.0,0.78,0,0.0
+Lewiston Niagara 5,40,20.0,200.0,0.78,0,0.0
+Lewiston Niagara 6,40,20.0,200.0,0.78,0,0.0
+Lewiston Niagara 7,40,20.0,200.0,0.78,0,0.0
+Lewiston Niagara 8,40,20.0,200.0,0.78,0,0.0
+Lewiston Niagara 9,40,20.0,200.0,0.78,0,0.0
+Stephentown Spindle SRS1,50,20.0,40.0,0.78,0,0.5
+KCE NY 1 KNY1,54,20.0,40.0,0.85,0,0.5
+East Hampton Energy Storage Center BEH,60,5.0,10.0,0.85,0,0.5
+Montauk Energy Storage Center BME,60,5.0,10.0,0.85,0,0.5
+98th Street Battery Storage Station ESS98,49,1.5,3.0,0.85,0,0.5
+East Pulaski BESS BESS,46,2.0,4.0,0.85,0,0.5
+"Finchville Solar, LLC Hybrid CSG BESS",44,3.0,6.0,0.85,0,0.5
+"RT 52 Walden Solar 1, LLC Hybrid BESS",44,4.0,8.0,0.85,0,0.5
+"Lansing Renewables, LLC 14320",63,3.0,6.0,0.85,0,0.5
+"Hales Mills Solar, LLC 09751",26,3.0,6.0,0.85,0,0.5
+"Owlville Creek Solar 2, LLC 20660",35,3.0,6.0,0.85,0,0.5
+"Owlville Creek Solar, LLC 20660",35,3.0,6.0,0.85,0,0.5
+"Middletown Solar 1, LLC Hybrid CSG BATT",44,1.6,3.2,0.85,0,0.5
+NY3 Battery NY3,52,3.0,6.0,0.85,0,0.5
+Mount Kisco Landfill Solar & Storage CSG KISCB,68,0.5,1.0,0.85,0,0.5
+Blanchard Road 1 Community Solar BR1S,31,5.0,10.0,0.85,0,0.5
+Blanchard Road 2 Community Solar BR2S,31,5.0,10.0,0.85,0,0.5
+NYS Rte 12 Community Solar NR12S,31,5.0,10.0,0.85,0,0.5
+Great Lakes Seaway Community Solar GLSS,31,5.0,10.0,0.85,0,0.5
+Norwich Solar and Energy Storage CSG NRWCB,17,5.0,10.0,0.85,0,0.5
+Mt Pleasant Community Center MPES,68,0.7,1.4,0.85,0,0.5
+Volney II VOLES,46,3.0,6.0,0.85,0,0.5
+Orangeville Storage 65002,69,20.0,40.0,0.85,0,0.5
+Patchogue ESS PAT,60,2.0,4.0,0.85,0,0.5
+Fox Hills Battery Station ESSFH,51,7.5,15.0,0.85,0,0.5
+South Goshen Community Solar BESS,44,4.5,9.0,0.85,0,0.5
+"AE-ESS NWS 1, LLC NWS",49,4.9,9.8,0.85,0,0.5
+NY6 Battery NY6,23,20.0,40.0,0.85,0,0.5
+NY - Mines Press MPBS,68,1.0,2.0,0.85,0,0.5
+Dubois Solar (Hybrid) BAT,44,2.0,4.0,0.85,0,0.5
+Landau II Solar (Hybrid) BAT,64,4.0,8.0,0.85,0,0.5
+Salt Point Solar (Hybrid) BAT,22,2.0,4.0,0.85,0,0.5
+Svenski Solar (Hybrid) BAT,44,2.0,4.0,0.85,0,0.5
+Davis Solar BAT,44,2.0,4.0,0.85,0,0.5
+Cicero Energy Storage 1 LLC CCBA1,42,5.0,10.0,0.85,0,0.5
+Cicero Energy Storage 2 LLC CCBA2,42,5.0,10.0,0.85,0,0.5
+SCH - (2A) 156 Barhydt Rd Glenville 3954B,55,2.5,5.0,0.85,0,0.5
+SCH County - (2B) 4982 Rynex Corners Rd 3595B,55,2.5,5.0,0.85,0,0.5
+Source Power Company - Richland 4725B,46,2.5,5.0,0.85,0,0.5
+White Plains_RFP-Gedney Way Landfill 4072B,68,1.3,2.6,0.85,0,0.5
+FFP - NY Urbanski 5653B,44,4.0,8.0,0.85,0,0.5
+FFP - NY Varano 5654B,44,5.0,10.0,0.85,0,0.5
+White Plains RFP Shapham Place 4075B,68,5.0,10.0,0.85,0,0.5
+"Arthur Kill Energy, LLC ND009",5,5.0,10.0,0.85,0,0.5
+"Empire Clean Energy, LLC ND007",5,5.0,10.0,0.85,0,0.5
+"Empire Clean Energy, LLC ND008",5,5.0,10.0,0.85,0,0.5
+"Gabby Giffords Clean Energy, LLC ND003",51,5.0,10.0,0.85,0,0.5
+"Gabby Giffords Clean Energy, LLC ND004",51,3.0,6.0,0.85,0,0.5
+Gunther ND001,11,1.5,3.0,0.85,0,0.5
+Gunther ND002,11,1.5,3.0,0.85,0,0.5
+Brownsville Energy Storage System ESSBR,32,5.6,11.2,0.85,0,0.5
+55 Drive BESS 55DRI,49,4.62,9.24,0.85,0,0.5
+"Yorktown NY 1, LLC YN01",48,1.5,3.0,0.85,0,0.5

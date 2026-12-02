@@ -1,0 +1,128 @@
+"""Run summary: headline numbers as a dict, and a self-contained HTML report."""
+import html, json
+import numpy as np, pandas as pd
+from .case import num
+
+def marginal_cost(rec):
+    """$/MWh energy cost of a plant: heat rate x fuel + VOM for thermal, VOM otherwise."""
+    if rec.get('type')=='thermal':
+        return num(rec.get('heat_rate'),0)*num(rec.get('fuel_usd_mmbtu'),0)+num(rec.get('vom'),0)
+    return num(rec.get('vom'),0)
+
+def summary(case, result, year):
+    """Headline numbers for one run. Every figure is over the solved hours only."""
+    price=result['price']; gen=result['gen']; use=result['use']
+    cols=[c for c in price.columns if c!='hour']
+    cost={r['name']:marginal_cost(r) for r in case.generators.to_dict('records')}
+    load=float(use.load_MWh.sum()); unserved=float(use.unserved_MWh.sum())
+    by_type=gen.groupby('type').MWh.sum().round(3).to_dict() if len(gen) else {}
+    fuel=float(sum(cost.get(n,0)*m for n,m in zip(gen.name,gen.MWh)))
+    out=dict(year=int(year), mode=result.get('mode'), hours=int(len(price)),
+             load_MWh=round(load,3), unserved_MWh=round(unserved,3),
+             unserved_share=round(unserved/load,6) if load else 0.0,
+             generation_MWh=round(float(gen.MWh.sum()),3), generation_by_type_MWh=by_type,
+             production_cost_usd=round(fuel,2),
+             price_mean_usd_mwh=round(float(price[cols].to_numpy().mean()),3) if cols else None,
+             price_min_usd_mwh=round(float(price[cols].to_numpy().min()),3) if cols else None,
+             price_max_usd_mwh=round(float(price[cols].to_numpy().max()),3) if cols else None,
+             price_by_location=[dict(location=str(c), mean=round(float(price[c].mean()),3),
+                                     min=round(float(price[c].min()),3), max=round(float(price[c].max()),3))
+                                for c in cols])
+    voll=float(case.cfg['voll_usd_mwh'])
+    out['hours_at_voll']=int((price[cols]>=voll-1e-6).any(axis=1).sum()) if cols else 0
+    fl=result.get('flows')
+    if fl is not None and len(fl):
+        h=max(out['hours'],1)
+        out['line_loading']=[dict(name=str(r['name']), MVA=float(r['MVA']),
+            mean_loading=round((float(r['fwd_MWh'])+float(r['rev_MWh']))/h/float(r['MVA']),4) if float(r['MVA'])>0 else None)
+            for r in fl.to_dict('records')]
+    if 'reserve' in result:
+        rv=result['reserve']
+        out['reserve']=dict(requirement_MWh=round(float(rv.requirement_MW.sum()),3),
+                            shortfall_MWh=round(float(rv.shortfall_MW.sum()),3),
+                            price_mean_usd_mw=round(float(rv.price_usd_mw.mean()),3))
+    if 'interchange' in result:
+        ic=result['interchange']
+        out['interchange']=dict(import_MWh=round(float(ic.import_MWh.sum()),3), export_MWh=round(float(ic.export_MWh.sum()),3),
+                                net_cost_usd=round(float(ic.net_cost_usd.sum()),2))
+        out['production_cost_usd']=round(fuel+float(ic.net_cost_usd.sum()),2)
+    if 'storage' in result and len(result['storage']):
+        st=result['storage']
+        out['storage']=dict(charge_MWh=round(float(st.charge_mw.sum()),3), discharge_MWh=round(float(st.discharge_mw.sum()),3))
+    if 'start_cost_usd' in gen.columns:
+        sc=float(gen.start_cost_usd.sum())
+        out['commitment']=dict(starts=int(round(float(gen.starts.sum()))),start_cost_usd=round(sc,2))
+        out['production_cost_usd']=round(out['production_cost_usd']+sc,2)
+    if 'wheeling' in result and len(result['wheeling']):
+        wh=result['wheeling']
+        out['wheeling']=dict(MWh=round(float(wh.MWh.sum()),3),usd=round(float(wh.usd.sum()),2),
+                             by_border=[dict(border=str(r['border']),MWh=round(float(r['MWh']),1),usd=round(float(r['usd']),2)) for r in wh.to_dict('records')])
+    from .regions import rollup
+    rg=rollup(case,result)
+    if rg is not None and len(rg): out['regions']=rg.astype(object).where(pd.notna(rg),None).to_dict('records')
+    meta=result.get('meta') or {}
+    out['status']=meta.get('status','Optimal'); out['flagged']=bool(meta.get('flagged',False))
+    return out
+
+def _table(rows, cols):
+    head=''.join(f'<th>{html.escape(c)}</th>' for c in cols)
+    body=''.join('<tr>'+''.join(f'<td>{html.escape(_fmt(r.get(c)))}</td>' for c in cols)+'</tr>' for r in rows)
+    return f'<table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>'
+
+def _fmt(v):
+    if v is None: return '–'
+    if isinstance(v,float): return f'{v:,.2f}'
+    if isinstance(v,(int,np.integer)): return f'{v:,}'
+    return str(v)
+
+def _chart(result):
+    """Inline SVG of the mean hourly price."""
+    price=result['price']; cols=[c for c in price.columns if c!='hour']
+    if not cols or not len(price): return ''
+    y=price[cols].mean(axis=1).to_numpy(float); n=len(y); W,Hh=720,220
+    lo,hi=min(0.,float(y.min())),float(y.max()) or 1.
+    if hi==lo: hi=lo+1
+    pts=' '.join(f'{(i/(max(n-1,1)))*W:.1f},{Hh-(v-lo)/(hi-lo)*Hh:.1f}' for i,v in enumerate(y))
+    return (f'<svg viewBox="-50 -10 {W+60} {Hh+40}" role="img" aria-label="Mean hourly price">'
+            f'<line x1="0" y1="{Hh}" x2="{W}" y2="{Hh}" class="ax"/><line x1="0" y1="0" x2="0" y2="{Hh}" class="ax"/>'
+            f'<text x="-6" y="6" text-anchor="end">{hi:,.0f}</text><text x="-6" y="{Hh}" text-anchor="end">{lo:,.0f}</text>'
+            f'<text x="{W/2}" y="{Hh+28}" text-anchor="middle">hour ({int(price.hour.iloc[0])}–{int(price.hour.iloc[-1])}), mean price $/MWh</text>'
+            f'<polyline points="{pts}" class="ln"/></svg>')
+
+def html_report(case_name, s, result):
+    head=[('Mode',s['mode']),('Hours',s['hours']),('Status',s['status']+(' (flagged)' if s['flagged'] else '')),
+          ('Load MWh',s['load_MWh']),('Unserved MWh',s['unserved_MWh']),('Generation MWh',s['generation_MWh']),
+          ('Production cost $',s['production_cost_usd']),('Mean price $/MWh',s['price_mean_usd_mwh']),
+          ('Hours at VOLL',s['hours_at_voll'])]
+    for k in ('reserve','interchange','storage','commitment','wheeling'):
+        for kk,v in (s.get(k) or {}).items():
+            if not isinstance(v,list): head.append((f'{k} {kk}',v))
+    kv=''.join(f'<tr><th>{html.escape(k)}</th><td>{html.escape(_fmt(v))}</td></tr>' for k,v in head)
+    gen=result['gen'].copy()
+    gen_rows=gen.to_dict('records')
+    gcols=[c for c in ('name','node','zone','type','MWh','reserve_MWh','starts','hours_on') if c in gen.columns]
+    parts=[f'<h2>Summary</h2><table class="kv">{kv}</table>',
+           f'<h2>Prices</h2>{_chart(result)}'+_table(s['price_by_location'],['location','mean','min','max']),
+           '<h2>Generation</h2>'+_table(gen_rows,gcols)]
+    if s.get('regions'): parts.append('<h2>Regions</h2>'+_table(s['regions'],['region','parent','level','load_MWh','unserved_MWh','generation_MWh','net_position_MWh','price_mean_usd_mwh']))
+    if s.get('wheeling'): parts.append('<h2>Wheeling</h2>'+_table(s['wheeling']['by_border'],['border','MWh','usd']))
+    if s.get('line_loading'): parts.append('<h2>Lines</h2>'+_table(s['line_loading'],['name','MVA','mean_loading']))
+    if 'interchange' in result: parts.append('<h2>Interchange</h2>'+_table(result['interchange'].to_dict('records'),
+        [c for c in ('name','node','zone','import_MWh','export_MWh','net_cost_usd') if c in result['interchange'].columns]))
+    css=('body{font:15px/1.45 system-ui,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#1d2433;background:#fff}'
+         'table{border-collapse:collapse;margin:8px 0 20px;width:100%}th,td{border-bottom:1px solid #dde2ea;padding:4px 8px;text-align:left}'
+         'td{font-variant-numeric:tabular-nums}.kv th{width:40%;font-weight:500}svg{width:100%;height:auto}'
+         'svg text{font-size:12px;fill:#56607a}.ax{stroke:#9aa3b5}.ln{fill:none;stroke:#2c5cc5;stroke-width:1.5}'
+         '@media (prefers-color-scheme:dark){body{background:#151922;color:#e4e8f0}th,td{border-color:#323a4a}.ln{stroke:#7ea6ff}}')
+    title=f'OPEN-PCM run: {case_name} {s["year"]}'
+    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            f'<title>{html.escape(title)}</title><style>{css}</style></head><body><h1>{html.escape(title)}</h1>'
+            + ''.join(parts) + '</body></html>')
+
+def write(case, result, year, out_dir, case_name='case'):
+    """Write summary.json and report.html into out_dir. Returns the summary dict."""
+    import os
+    s=summary(case, result, year)
+    with open(os.path.join(out_dir,f'summary_{year}.json'),'w') as f: json.dump(s,f,indent=1); f.write('\n')
+    with open(os.path.join(out_dir,f'report_{year}.html'),'w',encoding='utf-8') as f: f.write(html_report(case_name,s,result))
+    return s

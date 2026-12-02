@@ -1,0 +1,204 @@
+name,node,mw,mwh,efficiency,initial_mwh,vom
+DeCordova Steam Electric Station BESS,112,260.0,520.0,0.85,0,0.5
+Notrees Windpower Hybrid BATT,237,36.0,72.0,0.85,0,0.5
+Pyron Wind Farm LLC Hybrid PYRBT,199,9.9,19.8,0.85,0,0.5
+Inadale Wind Farm LLC Hybrid INABT,171,9.9,19.8,0.85,0,0.5
+Cameron Wind 1 LLC SABAL,40,16.4,32.8,0.85,0,0.5
+Castle Gap Solar Hybrid BAT1,220,9.9,19.8,0.85,0,0.5
+Rabbit Hill Energy Storage Project 1,235,9.9,19.8,0.85,0,0.5
+"Blue Summit Storage, LLC WBSS",233,30.0,60.0,0.85,0,0.5
+Kingsberry Energy Storage System KBESS,217,1.5,3.0,0.85,0,0.5
+"Roadrunner, LLC Hybrid BA",220,50.0,100.0,0.85,0,0.5
+"High Lonesome Wind Power, LLC Hybrid BA",220,51.0,102.0,0.85,0,0.5
+Commerce ESS BA1,25,10.0,20.0,0.85,0,0.5
+Prospect Storage BESS,29,9.9,19.8,0.85,0,0.5
+2W Permian Solar Project Hybrid 2WPBA,12,40.0,80.0,0.85,0,0.5
+Madero Grid MAD01,109,100.0,200.0,0.85,0,0.5
+Lily Solar Hybrid LILYB,127,50.0,100.0,0.85,0,0.5
+Azure Sky Solar ASKYB,105,91.2,182.4,0.85,0,0.5
+Ignacio Grid Energy Storage System IGN01,109,100.0,200.0,0.85,0,0.5
+"Azure Sky Wind Project, LLC Hybrid ASWBE",214,120.0,240.0,0.85,0,0.5
+Alvin ALVIN,29,9.9,19.8,0.85,0,0.5
+Odessa ODSA,74,9.9,19.8,0.85,0,0.5
+Angleton ANGLE,29,9.9,19.8,0.85,0,0.5
+Brazoria BRAZ,29,9.9,19.8,0.85,0,0.5
+Heights H8S,88,9.9,19.8,0.85,0,0.5
+Magnolia TX MANGO,88,9.9,19.8,0.85,0,0.5
+Bat Cave BC,157,100.0,200.0,0.85,0,0.5
+Dickinson DIKN,88,9.9,19.8,0.85,0,0.5
+Loop 463 LOOP,224,9.9,19.8,0.85,0,0.5
+Lopeno LOPE,204,9.9,19.8,0.85,0,0.5
+North Fork TX NF,235,100.0,200.0,0.85,0,0.5
+Pueblo BA PBL1,159,9.9,19.8,0.85,0,0.5
+Pueblo BA PBL2,159,9.9,19.8,0.85,0,0.5
+Ranchtown RANCH,25,9.9,19.8,0.85,0,0.5
+Sweeny SWNY,29,9.9,19.8,0.85,0,0.5
+Zapata ZPT1,242,9.9,19.8,0.85,0,0.5
+Zapata ZPT2,242,9.9,19.8,0.85,0,0.5
+TX7 Flat Top TX7,186,9.9,19.8,0.85,0,0.5
+TX8 Worsham TX8,186,9.9,19.8,0.85,0,0.5
+TX2 Port Lavaca TX2,38,9.9,19.8,0.85,0,0.5
+Gambit Energy Storage - Angleton Storage 1,29,100.0,200.0,0.85,0,0.5
+Ranchland Wind Storage BA,39,73.0,146.0,0.85,0,0.5
+"Blue Jay Solar I, LLC BLUEJ",97,51.6,103.2,0.85,0,0.5
+Upton County BESS UPT1,60,24.8,49.6,0.85,0,0.5
+Flower Valley I FLRV1,186,9.9,19.8,0.85,0,0.5
+Swoose I SWOO1,227,9.9,19.8,0.85,0,0.5
+Triple Butte I TRBT1,177,7.5,15.0,0.85,0,0.5
+"Roseland Solar Project, LLC ROSEB",78,51.8,103.6,0.85,0,0.5
+Byrd Ranch Storage P1,29,50.0,100.0,0.85,0,0.5
+Noble Solar NBSTG,67,125.0,250.0,0.85,0,0.5
+Cunningham Storage SPUT,116,190.0,380.0,0.85,0,0.5
+Dickens DIKNS,69,200.0,400.0,0.85,0,0.5
+Hydra HYDRA,177,200.0,400.0,0.85,0,0.5
+Paleo PALEO,99,200.0,400.0,0.85,0,0.5
+Pavo PAVO,177,175.0,350.0,0.85,0,0.5
+Tortolas TORTO,29,50.0,100.0,0.85,0,0.5
+Antlia ANTLA,222,70.0,140.0,0.85,0,0.5
+Carina CARNA,172,150.0,300.0,0.85,0,0.5
+Lumina II Solar Project LU2BA,199,160.0,320.0,0.85,0,0.5
+Lumina Solar Project LU1BA,199,160.0,320.0,0.85,0,0.5
+TX10 Hummingbird Storage TX10,67,100.0,200.0,0.85,0,0.5
+TX11 Republic Road Storage TX11,189,50.0,100.0,0.85,0,0.5
+TX12 Silicon Hill Storage TX12,217,100.0,200.0,0.85,0,0.5
+TX13 Endurance Park Storage TX13,199,50.0,100.0,0.85,0,0.5
+TX15 Limousin Oak Storage TX15,97,100.0,200.0,0.85,0,0.5
+TX19 River Valley Storage 1 TX19,235,50.0,100.0,0.85,0,0.5
+TX21 River Valley Storage 2 TX21,235,50.0,100.0,0.85,0,0.5
+TX23 Roughneck Storage TX23,29,50.0,100.0,0.85,0,0.5
+Caterina CATER,70,9.9,19.8,0.85,0,0.5
+Cedarville (TX) CDRVL,227,9.9,19.8,0.85,0,0.5
+Coyote Springs (TX) CYTSP,186,9.9,19.8,0.85,0,0.5
+Farmersville (TX) FRMVL,51,9.9,19.8,0.85,0,0.5
+Faulkner FAULK,186,9.9,19.8,0.85,0,0.5
+Gomez GOMEZ,177,9.9,19.8,0.85,0,0.5
+Holcomb (TX) HOLCO,229,9.9,19.8,0.85,0,0.5
+Junction (TX) JUNCT,132,9.9,19.8,0.85,0,0.5
+Lonestar LNSTR,227,9.9,19.8,0.85,0,0.5
+Olney OLNEY,241,9.9,19.8,0.85,0,0.5
+Rattlesnake (TX) RTLSK,227,9.9,19.8,0.85,0,0.5
+Saddleback BESS2 SDLBK,186,9.9,19.8,0.85,0,0.5
+Screwbean SCRWB,186,9.9,19.8,0.85,0,0.5
+Toyah Power Station TOYAH,186,9.9,19.8,0.85,0,0.5
+Val Verde VALVR,109,9.9,19.8,0.85,0,0.5
+Avila AVILA,177,160.0,320.0,0.85,0,0.5
+Cachi CACHI,98,200.0,400.0,0.85,0,0.5
+House Mountain BA,31,63.0,126.0,0.85,0,0.5
+Flower Valley II BA,186,101.0,202.0,0.85,0,0.5
+Swoose II BA,227,101.0,202.0,0.85,0,0.5
+Crossett Power Management LLC BA,60,203.0,406.0,0.85,0,0.5
+Zier Solar 11023,134,40.4,80.8,0.85,0,0.5
+Revolution 1,60,150.0,300.0,0.85,0,0.5
+St. Gall Energy Storage I SGES1,177,100.0,200.0,0.85,0,0.5
+Tidwell Prairie Storage 1 SGES1,189,200.0,400.0,0.85,0,0.5
+Callisto I Energy Center CALL1,103,200.0,400.0,0.85,0,0.5
+Five Wells Solar Center - Hybrid FWBAT,24,259.0,518.0,0.85,0,0.5
+Shamrock Wind SES,61,100.0,200.0,0.85,0,0.5
+Wolf Tank Storage 1,229,150.0,300.0,0.85,0,0.5
+"Bright Arrow Solar, LLC BASS1",113,103.6,207.2,0.85,0,0.5
+"Brazos Bend BESS, LLC BEND",84,100.0,200.0,0.85,0,0.5
+Hamilton BESS HAMIL,222,9.9,19.8,0.85,0,0.5
+Weil Tract BESS WEILT,172,9.9,19.8,0.85,0,0.5
+Pauline BESS PAULN,108,9.9,19.8,0.85,0,0.5
+Mineral Wells East BESS MNWLE,174,9.9,19.8,0.85,0,0.5
+Lufkin South BESS LUFKS,13,9.9,19.8,0.85,0,0.5
+Judkins BESS JUDKS,74,9.9,19.8,0.85,0,0.5
+Garden City East BESS GRDNE,91,9.9,19.8,0.85,0,0.5
+Falfurrias BESS FALFU,33,9.9,19.8,0.85,0,0.5
+Diboll BESS DIBOL,13,9.9,19.8,0.85,0,0.5
+CISCO BESS CISCO,73,9.9,19.8,0.85,0,0.5
+"Fence Post Solar Hybrid Project, LLC FNCBE",170,70.0,140.0,0.85,0,0.5
+Borden County BESS 1,27,150.0,300.0,0.85,0,0.5
+"GulfStar Power, LLC BESS",230,300.0,600.0,0.85,0,0.5
+"Estonian Solar Project, LLC BESS",66,100.0,200.0,0.85,0,0.5
+Ables Springs Solar & Storage BESS,127,100.0,200.0,0.85,0,0.5
+SMT Mercedes LLC SMTNM,109,10.0,20.0,0.85,0,0.5
+SMT Mission LLC SMTMB,109,10.0,20.0,0.85,0,0.5
+SMT Santa Rosa LLC SMTSR,40,10.0,20.0,0.85,0,0.5
+SMT Alamo LLC SMTAL,109,10.0,20.0,0.85,0,0.5
+SMT Bay City LLC SMTBC,158,10.0,20.0,0.85,0,0.5
+SMT Elsa LLC SMTEL,109,10.0,20.0,0.85,0,0.5
+SMT Los Fresnos LLC SMTLF,40,10.0,20.0,0.85,0,0.5
+SMT Harlingen II LLC SMTH2,40,10.0,20.0,0.85,0,0.5
+SMT Rio Grande I LLC SMTR1,204,10.0,20.0,0.85,0,0.5
+SMT Rio Grande II LLC SMTR2,204,10.0,20.0,0.85,0,0.5
+"Copperhead Solar, LLC CHSTG",78,100.0,200.0,0.85,0,0.5
+"Longbow BESS, LLC LBBES",29,174.0,348.0,0.85,0,0.5
+Rodeo Ranch Energy Storage RODE1,186,300.0,600.0,0.85,0,0.5
+Anemoi Energy Storage ANEM1,109,200.0,400.0,0.85,0,0.5
+Ebony Energy Storage EBON1,54,200.0,400.0,0.85,0,0.5
+Ganado Solar GBA,120,70.5,141.0,0.85,0,0.5
+Pavlov PAVLV,158,9.9,19.8,0.85,0,0.5
+Mainland MLNDB,88,9.9,19.8,0.85,0,0.5
+Russek RUSSK,183,9.9,19.8,0.85,0,0.5
+Sandlake SDLKB,227,9.9,19.8,0.85,0,0.5
+Desert Willow Energy Storage DWES,76,150.0,300.0,0.85,0,0.5
+Al Pastor Battery Storage Plant ALPTR,64,100.3,200.6,0.85,0,0.5
+SMT Ironman Battery Storage Plant SMTIR,29,304.0,608.0,0.85,0,0.5
+Citadel Battery Storage Plant CITDL,103,204.0,408.0,0.85,0,0.5
+Wigeon Whistle Battery Storage Plant WIDWH,51,120.0,240.0,0.85,0,0.5
+Anole Energy Storage AES,63,240.0,480.0,0.85,0,0.5
+Fort Duncan BESS FTDUN,159,102.6,205.2,0.85,0,0.5
+Stampede Solar Hybrid STMPB,113,72.2,144.4,0.85,0,0.5
+Farmersville West FARM,51,9.9,19.8,0.85,0,0.5
+Junction BESS JUTX5,132,9.9,19.8,0.85,0,0.5
+GFTX BESS GFTX,217,125.0,250.0,0.85,0,0.5
+Connolly BESS CNLY,238,125.0,250.0,0.85,0,0.5
+Tynan TYNNB,147,9.9,19.8,0.85,0,0.5
+Burksol Energy Storage BES,69,100.0,200.0,0.85,0,0.5
+Angelo Storage ANGBA,216,100.0,200.0,0.85,0,0.5
+Great Kiskadee Storage GKDBS,109,100.0,200.0,0.85,0,0.5
+St Gall Energy Storage II SGES2,177,100.0,200.0,0.85,0,0.5
+Roadrunner Crossing Energy Storage 7137,39,150.0,300.0,0.85,0,0.5
+Lower Rio Energy Storage LOWR1,109,60.0,120.0,0.85,0,0.5
+"Cartwheel 1 - Storage, LLC CWHBA",113,300.0,600.0,0.85,0,0.5
+Guajillo Energy Storage GUAJ1,229,200.0,400.0,0.85,0,0.5
+Crockett BESS HO241,103,9.5,19.0,0.85,0,0.5
+Century BESS DL805,210,9.5,19.0,0.85,0,0.5
+Liggett Switch DL745,63,9.7,19.4,0.85,0,0.5
+Citrus City BESS MCC01,109,9.9,19.8,0.85,0,0.5
+Rio Grande City BESS 2 RGC01,204,9.9,19.8,0.85,0,0.5
+Hidden Lakes Reliability Project HL001,88,220.0,440.0,0.85,0,0.5
+Chillingham Storage CHILB,24,150.0,300.0,0.85,0,0.5
+Inertia Energy Storage IES,105,13.0,26.0,0.85,0,0.5
+Longhorn Storage LONGH,39,142.1,284.2,0.85,0,0.5
+Bocanova Energy Storage BCNV1,29,150.0,300.0,0.85,0,0.5
+Libra Storage LIBR,98,201.02,402.04,0.85,0,0.5
+Sun Valley Storage SUNVB,110,123.3,246.6,0.85,0,0.5
+Pine Forest Solar I PFBA,85,200.0,400.0,0.85,0,0.5
+Padua 1 12341,25,50.0,100.0,0.85,0,0.5
+Tanzanite Storage TANZ,108,257.8,515.6,0.85,0,0.5
+Sealy BESS WAL,18,200.0,400.0,0.85,0,0.5
+Cross Trails Energy Storage Project ESR1,199,57.0,114.0,0.85,0,0.5
+PP Jaguar BESS LLC ESR1,153,150.0,300.0,0.85,0,0.5
+PP Jaguar BESS LLC ESR2,153,150.0,300.0,0.85,0,0.5
+Regis Continental CONT,204,9.9,19.8,0.85,0,0.5
+Regis Gregory GREG,196,9.9,19.8,0.85,0,0.5
+Regis Palacios PALAC,158,9.9,19.8,0.85,0,0.5
+Regis Carrizo Springs CARRI,70,9.9,19.8,0.85,0,0.5
+Regis Goodwin LLC GOODW,109,9.9,19.8,0.85,0,0.5
+Johnson City BESS JCBAT,26,2.3,4.6,0.85,0,0.5
+Regis Hearn HEARN,172,9.9,19.8,0.85,0,0.5
+Regis Mason MASON,157,9.9,19.8,0.85,0,0.5
+Regis Monte Cristo LLC MONTE,109,9.9,19.8,0.85,0,0.5
+Regis Muenster MUENS,57,9.9,19.8,0.85,0,0.5
+Regis Pirate PIRAT,196,9.9,19.8,0.85,0,0.5
+Regis Falfurrias FALFU,33,9.9,19.8,0.85,0,0.5
+Matta Power Station MPS23,186,10.0,20.0,0.85,0,0.5
+"Sunset Ridge Energy Center, LLC SUNRI",87,9.9,19.8,0.85,0,0.5
+SMT Dallas BESS SMTD1,63,10.0,20.0,0.85,0,0.5
+SME Mission II BESS SMTM2,109,10.0,20.0,0.85,0,0.5
+Dogfish BESS 3008,177,75.0,150.0,0.85,0,0.5
+Snyder BESS 3005,199,10.0,20.0,0.85,0,0.5
+Sweetwater BESS 3006,171,10.0,20.0,0.85,0,0.5
+Blevins Solar & Storage BSBES,153,180.0,360.0,0.85,0,0.5
+Westover BESS 3007,74,10.0,20.0,0.85,0,0.5
+Crosby Clean Energy Center (BESS) CRBA1,103,12.0,24.0,0.85,0,0.5
+Maverick Clean Energy Center (BESS) MABA1,29,12.0,24.0,0.85,0,0.5
+Spencer Clean Energy Center (BESS) SPBA1,103,12.0,24.0,0.85,0,0.5
+Winmil Clean Energy Center (BESS) WIBA1,29,12.0,24.0,0.85,0,0.5
+BESS TX Top Gear - BSHOU002 BSOU2,103,10.0,20.0,0.85,0,0.5
+BESS TX Panda - BSHOU004 BSOU4,103,10.0,20.0,0.85,0,0.5
+Non-PLD US-El Paso - BSSAT004 BS004,74,9.9,19.8,0.85,0,0.5
+Telview ESS TELV1,84,10.0,20.0,0.85,0,0.5
+I-Eye ESS IEYE1,230,10.0,20.0,0.85,0,0.5

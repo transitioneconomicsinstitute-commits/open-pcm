@@ -1,6 +1,37 @@
 # Changelog
 
-## Unreleased
+## 0.7.0 (2026-12-02)
+- Unit commitment (`"unit_commitment": true`): on/off decisions for thermal plants with start costs, minimum output while on, and minimum up and down times, solved as a MIP; prices come from the dispatch with commitment fixed. Results add starts, start cost and hours on.
+- Region hierarchy (`regions.csv`): regions nest to any depth, results roll up by region at every level, and regions can have net export and import limits.
+- Wheeling charges (`wheeling.csv`) on power crossing between regions at any level, reported by border.
+- The converter carries source wheeling charges, a zone → country → pool hierarchy and unit commitment defaults; WAPP, Pakistan and CASA in the library now include them (commitment off by default).
+- The app edits regions and wheeling tables and shows region totals, wheeling by border and plant starts.
+
+## 0.6.0 (2026-12-01)
+- The app (`open-pcm gui`): model library by region, a file explorer to open case folders and workbooks, a grid editor for every table and the settings, save-a-copy into a workspace, runs by period, mode and block, and a results dashboard (generation mix, prices by location, price duration, network map, line loading, energy by source, reserve, plants). It opens in the browser on start.
+- A packaged model library (`open_pcm/library`): WAPP nodal, Liberia nodal, SAPP zonal, Pakistan nodal, Central Asia nodal, Europe zonal, and ERCOT, CAISO, PJM, MISO, SPP, NYISO and ISO-NE at county level, built by `scripts/build_library.py`.
+- `open_pcm.convert`: converters from TEI PRO input folders, liberia-model, sapp-model, europe-validation and the WattView ISO network atlas, plus `reduce_case` to merge buses by a column.
+- Per-bus load shapes (`load_profile` on nodes.csv); zonal runs weight them by peak.
+- Thermal plants may take an availability `profile`.
+- A node spill variable when plants have `min_mw` (or `spill_usd_mwh` is set), so must-run surplus no longer makes a case infeasible.
+- One reference bus per electrical island, so cases with islands solve with valid prices.
+- Interior-point solves now run crossover by default (`crossover=False` on `LP.solve` skips it). Without it HiGHS could report Optimal with prices that were not dual feasible, far above VOLL.
+- Blocks with no storage between them are solved in parallel; the app offers 6-hour, daily, weekly and monthly blocks and picks daily blocks for large models.
+- Results carry hourly generation by type (`generation_hourly_by_type_YEAR.csv`) and hours at each line's limit (`congested_h`).
+- `profiles.csv.gz` is read when `profiles.csv` is absent.
+
+## 0.5.0 (2026-12-01)
+Standalone release: everything needed to run a study on your own data ships in the package.
+- Hydro plants (`type` `hydro`) with an annual energy budget shared by an inflow profile.
+- `min_mw` minimum output for thermal and hydro plants.
+- Upward reserve requirement co-optimised with energy (`reserve_up_frac`, `reserve_up_mw`, `reserve_penalty_usd_mwh`), with per-plant `reserve_mw` and storage participation. Adds `reserve_YEAR.csv` and `reserve_MWh`.
+- Interchange points (`interchange.csv`) that import or export at a fixed or hourly price. Adds `interchange_YEAR.csv`.
+- Every run writes `summary_YEAR.json` and a self-contained `report_YEAR.html`; `--no-report` skips them.
+- Commands: `open-pcm new`, `check`, `to-xlsx`, `from-xlsx`, `gui`, `run`, and `--version`. The old `open-pcm CASE OUT --year Y` form still works.
+- A case can be one `.xlsx` workbook (extra `excel`, openpyxl). `Case('book.xlsx')` reads it directly.
+- The GUI opens your own case folder or workbook by absolute path when bound to loopback.
+- The example moved into the package (`open_pcm/examples`), so a pip install includes it. Package metadata uses an SPDX licence string.
+- User guide in `docs/USER_GUIDE.md`.
 - The GUI chart can show the hourly price at one node (or zone in zonal mode) as well as the mean. The axis now drops below zero when prices go negative.
 
 ## 0.4.2 (2026-11-17)

@@ -1,0 +1,184 @@
+name,node,type,mw,heat_rate,fuel_usd_mmbtu,vom,profile,min_mw,energy_mwh_year
+Ekibastuz GRES-1,84,thermal,4000.0,9.64,8.0,4.0,,2000.0,
+Ekibastuz GRES-2,85,thermal,1000.0,10.59,8.0,4.0,,500.0,
+Aksu,88,thermal,2210.0,10.8,8.0,4.0,,1105.0,
+Topar,290,thermal,773.0,10.8,8.0,4.0,,386.5,
+Zhambyl GRES,92,thermal,1230.0,10.5,8.0,3.0,,430.5,
+Almaty CHP-2,358,thermal,510.0,13.61,8.0,3.0,,255.0,
+Shymkent CHP-3,215,thermal,716.0,10.5,8.0,3.0,,250.6,
+Turkistan power station,136,thermal,926.0,10.5,8.0,3.0,,324.1,
+MAEK 3,121,thermal,855.0,10.5,8.0,3.0,,299.25,
+MAEK 2,121,thermal,685.0,10.5,8.0,3.0,,239.75,
+Bukhtarma,315,hydro,675.0,,,1.5,hydro_KAZ_IRT,,2586297.6
+Shulbinsk,200,hydro,702.0,,,1.5,hydro_KAZ_IRT,,2689749.5
+Ust-Kamenogorsk,371,hydro,367.8,,,1.5,hydro_KAZ_IRT,44.688,1409244.8
+Kapshagai,202,hydro,364.0,,,1.5,hydro_KAZ_ILI,,1281676.0
+Shardara,884,hydro,126.0,,,1.5,hydro_Shardara,,199965.6
+Kazakhstan small hydro,71,hydro,313.69,,,1.5,hydro_KAZ_SMALL,33.879,1104530.1
+Kambarata-2,1199,hydro,360.0,,,1.5,hydro_Kambarata_2,,0.0
+Toktogul,1116,hydro,1200.0,,,1.5,hydro_Toktogul,,1904434.6
+Kurpsai,1135,hydro,800.0,,,1.5,hydro_Kurpsai,,0.0
+Tash-Kumyr,1142,hydro,450.0,,,1.5,hydro_Tash_Kumyr,,0.0
+Shamaldy-Say,1129,hydro,240.0,,,1.5,hydro_Shamaldy_Say,,0.0
+Uch-Kurgan,1131,hydro,180.0,,,1.5,hydro_Uch_Kurgan,,0.0
+At-Bashi,1197,hydro,40.0,,,1.5,hydro_KGZ_ROR,4.86,153262.1
+Bishkek CHP,1121,thermal,666.0,10.8,8.0,4.0,,333.0,
+Osh CHP,1193,thermal,50.0,10.5,8.0,3.0,,17.5,
+Nurek,1408,hydro,3000.0,,,1.5,hydro_Nurek,,4761086.5
+Rogun temporary units 5-6,1410,hydro,400.0,,,1.5,hydro_Rogun,,634811.5
+Baipaza,1447,hydro,600.0,,,1.5,hydro_Baipaza,,0.0
+Sangtuda-1,1425,hydro,670.0,,,1.5,hydro_Sangtuda_1,,1063309.3
+Sangtuda-2,1448,hydro,220.0,,,1.5,hydro_Sangtuda_2,,0.0
+Golovnaya,1413,hydro,240.0,,,1.5,hydro_Golovnaya,,0.0
+Vakhsh small (Perepadnaya 30 + Centralnaya 15),1425,hydro,45.0,,,1.5,hydro_TJK_ROR,6.075,184250.2
+Kayrakkum,1418,hydro,126.0,,,1.5,hydro_Kayrakkum,,199965.6
+Varzob cascade,1421,hydro,25.36,,,1.5,hydro_TJK_ROR,3.424,103835.2
+Dushanbe-2 CHP,1421,thermal,400.0,10.8,8.0,4.0,,200.0,
+Dushanbe-1 CHP,1406,thermal,198.0,10.8,8.0,5.0,,69.3,
+Syrdarya TPP,1748,thermal,3200.0,8.25,8.0,3.0,,1120.0,
+Navoi TPP,1739,thermal,2151.0,8.25,8.0,3.0,,752.85,
+Tashkent TPP,1754,thermal,1780.0,8.25,8.0,3.0,,623.0,
+Surkhandarya power station,1743,thermal,1560.0,9.0,8.0,3.0,,546.0,
+Takhiatash TPP,1882,thermal,730.0,8.25,8.0,3.0,,255.5,
+Turakurgan TPP,1871,thermal,900.0,8.25,8.0,2.8,,360.0,
+Talimarjan TPP,1745,thermal,800.0,8.25,8.0,3.0,,280.0,
+Cengiz Jizzakh CHP,1787,thermal,550.0,7.0,8.0,2.8,,220.0,
+Cengiz Sirdaryo-2,1744,thermal,450.0,7.0,8.0,2.8,,180.0,
+Bukhara power station,1823,thermal,270.0,7.0,8.0,2.8,,108.0,
+Cengiz Tashkent,1754,thermal,240.0,7.0,8.0,2.8,,96.0,
+Cengiz Sirdaryo,1744,thermal,220.0,7.0,8.0,2.8,,88.0,
+Yangiaryk,1813,thermal,174.0,9.0,8.0,3.0,,60.9,
+Bukhara Teploenergo-3,1823,thermal,108.0,9.0,8.0,3.0,,37.8,
+Yunusabad,1746,thermal,100.0,9.0,8.0,3.0,,35.0,
+Uz-Kor Gas Chemical,1746,thermal,97.0,9.0,8.0,3.0,,33.95,
+Mubarek,1879,thermal,60.0,8.25,8.0,3.0,,21.0,
+Novo-Angren TPP,1753,thermal,2100.0,10.8,8.0,4.0,,1050.0,
+Angren TPP,1834,thermal,393.0,10.8,8.0,4.0,,196.5,
+Fergana TPP,1804,thermal,280.0,10.8,8.0,5.0,,98.0,
+Charvak,1824,hydro,666.0,,,1.5,hydro_Charvak,,1056961.2
+Khodjikent,1824,hydro,165.0,,,1.5,hydro_UZB_ROR,20.048,632206.1
+Gazalkent,1824,hydro,120.0,,,1.5,hydro_UZB_ROR,14.58,459786.2
+Farkhad,1845,hydro,127.0,,,1.5,hydro_Farkhad,,0.0
+Tavak,1827,hydro,70.0,,,1.5,hydro_UZB_ROR,8.505,268208.6
+Akkavak,1827,hydro,39.0,,,1.5,hydro_UZB_ROR,4.739,149430.5
+Andijan HPP,1839,hydro,140.0,,,1.5,hydro_Andijan,,222184.0
+Uzbekistan other hydro balance (TAS),1746,hydro,443.25,,,1.5,hydro_UZB_ROR,53.855,1698335.4
+Uzbekistan other hydro balance (FER),1816,hydro,443.25,,,1.5,hydro_UZB_ROR,53.855,1698335.4
+Uzbekistan other hydro balance (SOG),1742,hydro,443.25,,,1.5,hydro_UZB_ROR,53.855,1698335.4
+Uzbekistan other hydro balance (SUR),1743,hydro,443.25,,,1.5,hydro_UZB_ROR,53.855,1698335.4
+Mary CCGT,1525,thermal,1574.0,7.0,8.0,2.8,,629.6,
+Turkmenistan other plants (MAR),1525,thermal,1879.2,9.0,8.0,3.0,,657.72,
+Turkmenistan other plants (AHA),1529,thermal,1342.3,9.0,8.0,3.0,,469.805,
+Turkmenistan other plants (BAL),1523,thermal,805.4,9.0,8.0,3.0,,281.89,
+Turkmenistan other plants (TBS),1537,thermal,536.9,9.0,8.0,3.0,,187.915,
+Turkmenistan other plants (FAR),1531,thermal,536.9,9.0,8.0,3.0,,187.915,
+Turkmenistan other plants (DAS),1524,thermal,268.5,9.0,8.0,3.0,,93.975,
+Naghlu,9,hydro,100.0,,,1.5,hydro_AFG_HYD,13.5,409444.8
+Afghanistan other hydro,6,hydro,154.0,,,1.5,hydro_AFG_HYD,20.79,630545.0
+Afghanistan thermal,6,thermal,312.0,9.8,8.0,8.5,,93.6,
+Nur Navoi solar,1776,solar,100.0,,,0.0,PV_001,,
+Masdar Samarkand solar,1783,solar,220.0,,,0.0,PV_002,,
+Masdar Jizzakh solar,1819,solar,220.0,,,0.0,PV_003,,
+Masdar Sherabad solar,2073,solar,457.0,,,0.0,PV_004,,
+Masdar Bukhara solar,1823,solar,250.0,,,0.0,PV_005,,
+Zarafshan wind (Masdar),1774,wind,500.0,,,0.0,WD_001,,
+Uzbekistan wind balance (SAR),1741,wind,135.0,,,0.0,WD_028,,
+Uzbekistan wind balance (DJA),1757,wind,135.0,,,0.0,WD_028,,
+Uzbekistan wind balance (KAR),1735,wind,90.0,,,0.0,WD_026,,
+Uzbekistan wind balance (NAV),1739,wind,90.0,,,0.0,WD_026,,
+Uzbekistan small-scale solar (TAS),1746,solar,246.38,,,0.0,PV_006,,
+Uzbekistan small-scale solar (FER),1816,solar,246.38,,,0.0,PV_007,,
+Uzbekistan small-scale solar (SOG),1742,solar,246.38,,,0.0,PV_008,,
+Uzbekistan small-scale solar (NAV),1739,solar,246.38,,,0.0,PV_009,,
+Uzbekistan small-scale solar (BUK),1823,solar,246.38,,,0.0,PV_005,,
+Uzbekistan small-scale solar (SUR),1743,solar,246.38,,,0.0,PV_010,,
+Uzbekistan small-scale solar (KAR),1735,solar,246.38,,,0.0,PV_011,,
+Uzbekistan small-scale solar (ZAF),1873,solar,246.38,,,0.0,PV_012,,
+Burnoye Solar-1,294,solar,50.0,,,0.0,PV_013,,
+SES Saran,129,solar,100.0,,,0.0,PV_014,,
+M-KAT solar,92,solar,64.0,,,0.0,PV_015,,
+Nomad solar,179,solar,64.0,,,0.0,PV_016,,
+Zhanatas wind,348,wind,100.0,,,0.0,WD_006,,
+Kazakhstan solar balance (ALA),106,solar,73.57,,,0.0,PV_017,,
+Kazakhstan solar balance (SHU),81,solar,73.57,,,0.0,PV_018,,
+Kazakhstan solar balance (ZHA),92,solar,73.57,,,0.0,PV_015,,
+Kazakhstan solar balance (SHY),82,solar,73.57,,,0.0,PV_019,,
+Kazakhstan solar balance (ORT),125,solar,73.57,,,0.0,PV_020,,
+Kazakhstan solar balance (KYZ),120,solar,73.57,,,0.0,PV_021,,
+Kazakhstan solar balance (TAL),93,solar,73.57,,,0.0,PV_022,,
+Kazakhstan wind balance (AST),73,wind,212.96,,,0.0,WD_022,,
+Kazakhstan wind balance (NUR),78,wind,212.96,,,0.0,WD_022,,
+Kazakhstan wind balance (SHU),81,wind,212.96,,,0.0,WD_017,,
+Kazakhstan wind balance (ZHA),92,wind,141.97,,,0.0,WD_006,,
+Kazakhstan wind balance (TAL),93,wind,141.97,,,0.0,WD_023,,
+Kazakhstan wind balance (ULK),83,wind,141.97,,,0.0,WD_021,,
+Kazakhstan wind balance (ATY),128,wind,212.96,,,0.0,WD_020,,
+Kazakhstan wind balance (KOS),77,wind,141.97,,,0.0,WD_024,,
+СЭС Акадыр (OSM w864295614),316,solar,50.0,,,0.0,PV_023,,
+Гүлшат күн электр станциясы (OSM w864295615),887,solar,40.0,,,0.0,PV_024,,
+Задарья-1 (OSM w976557690),177,solar,14.0,,,0.0,PV_025,,
+Zhalgyz Tobe Solar Plant (OSM w1021212310),275,solar,30.0,,,0.0,PV_026,,
+Kapshagay Solar Plant (OSM w1021212318),363,solar,100.0,,,0.0,PV_027,,
+СЭС «Кентау» (OSM w1073944078),144,solar,50.0,,,0.0,PV_028,,
+Nura Solar Farm (OSM w1244505020),342,solar,100.0,,,0.0,PV_029,,
+Shu Solar Plant (OSM w1245780378),154,solar,100.0,,,0.0,PV_030,,
+Balkhash Solar PV Park (OSM w1377329701),181,solar,100.0,,,0.0,PV_031,,
+Qorday Wind Farm (OSM w670401286),922,wind,51.6,,,0.0,WD_017,,
+Fort-Şevçenko wind farm (OSM w1054469775),237,wind,43.2,,,0.0,WD_018,,
+Ereymentau wind farm (OSM r9249912),343,wind,45.1,,,0.0,WD_019,,
+Ветряная электростанция Тайман (OSM r13673983),752,wind,52.0,,,0.0,WD_020,,
+Badamsha 1 Wind Farm (OSM r14072906),446,wind,49.4,,,0.0,WD_021,,
+Arshalynsky wind farm (OSM r14072937),637,wind,45.0,,,0.0,WD_022,,
+Nurly wind farm (OSM r14072944),553,wind,5.0,,,0.0,WD_023,,
+Ybyrai wind farm (OSM r18989187),530,wind,50.0,,,0.0,WD_024,,
+Unnamed wind plant (OSM r18989260),531,wind,48.0,,,0.0,WD_025,,
+Chirchiq QES 200MW (OSM w106222337),1746,solar,149.09,,,0.0,PV_032,,
+Nurabad solar power plant (OSM w1037046839),1876,solar,74.54,,,0.0,PV_033,,
+"""Chupanata"" solar power plant (OSM w1117582151)",1795,solar,22.36,,,0.0,PV_034,,
+Buxoro QES 500MW (OSM w1335759467),1781,solar,372.72,,,0.0,PV_035,,
+Bog'don QES 500 MW (OSM w1353938021),1820,solar,372.72,,,0.0,PV_036,,
+Nishon 500 MWh Solar farm (OSM w1355022771),1780,solar,372.72,,,0.0,PV_037,,
+Pap solar power plant 500 MW (OSM w1355024249),1821,solar,372.72,,,0.0,PV_038,,
+Sazag'on QES 100MW (OSM w1355127893),1843,solar,74.54,,,0.0,PV_039,,
+Nawai Hybrid Solar Power Plant 300MW (OSM w1553982827),1777,solar,223.63,,,0.0,PV_040,,
+Bash Wind Farm 500MW (OSM r18624736),1750,wind,500.0,,,0.0,WD_026,,
+Dzhankeldi Wind Farm 500MW (OSM r18624737),1749,wind,500.0,,,0.0,WD_027,,
+Karatau Wind Farm 100MW (OSM r18624741),2067,wind,100.0,,,0.0,WD_028,,
+Jizzakh wind farm (OSM r21404778),1877,wind,250.0,,,0.0,WD_029,,
+Kazakhstan other gas: w298991420 (OSM w298991420),440,thermal,86.4,8.61,8.0,3.0,,30.24,
+Kazakhstan other gas: Жанажолская ГТЭС (OSM w317308105),967,thermal,166.9,8.61,8.0,3.0,,58.415,
+Kazakhstan other gas: ГТЭС-45 (OSM w317308475),567,thermal,158.9,8.61,8.0,3.0,,55.615,
+Kazakhstan other gas: Ақтөбе ЖЭО (OSM w321774487),976,thermal,87.4,8.61,8.0,3.0,,30.59,
+Kazakhstan other gas: Атырау жылу электр орталығы (OSM w332522696),886,thermal,411.2,8.61,8.0,3.0,,143.92,
+Kazakhstan other gas: Kumkol Oil Field Gas Power Plant (OSM w946672238),249,thermal,101.3,8.61,8.0,3.0,,35.455,
+Kazakhstan other gas: Газотурбинная электростанция Карабатан (OSM w1007515532),356,thermal,307.9,8.61,8.0,3.0,,107.765,
+Almaty CHP-2 gas (new),358,thermal,556.0,10.5,8.0,3.0,,194.6,
+Karaganda CHP-3,306,thermal,670.0,13.61,8.0,4.0,,335.0,
+Pavlodar CHP-3,679,thermal,555.0,13.61,8.0,4.0,,277.5,
+Petropavlovsk CHP-2,292,thermal,541.0,13.61,8.0,4.0,,270.5,
+Astana CHP-2,881,thermal,600.0,13.61,8.0,4.0,,300.0,
+Karaganda CHP-2 (ArcelorMittal/Qarmet),479,thermal,435.0,13.61,8.0,4.0,,217.5,
+Ust-Kamenogorsk CHP,498,thermal,372.5,13.61,8.0,4.0,,186.25,
+Pavlodar CHP-1,678,thermal,350.0,13.61,8.0,4.0,,175.0,
+Rudny CHP,748,thermal,267.0,13.61,8.0,4.0,,133.5,
+Stepnogorsk CHP,844,thermal,180.0,13.61,8.0,4.0,,90.0,
+Almaty CHP-3,347,thermal,173.0,13.61,8.0,4.0,,86.5,
+Zhezkazgan CHP,335,thermal,152.0,13.61,8.0,4.0,,76.0,
+Almaty CHP-1,1032,thermal,145.0,13.61,8.0,4.0,,72.5,
+Balkhash CHP,648,thermal,115.0,13.61,8.0,4.0,,57.5,
+Pavlodar CHP-2,679,thermal,110.0,13.61,8.0,4.0,,55.0,
+Karaganda GRES-1,137,thermal,84.0,13.61,8.0,4.0,,42.0,
+Sogrinsk CHP,606,thermal,75.0,13.61,8.0,4.0,,37.5,
+Taraz CHP,986,thermal,60.0,13.61,8.0,4.0,,30.0,
+Ridder CHP,442,thermal,59.0,13.61,8.0,4.0,,29.5,
+Astana CHP-1,935,thermal,22.0,13.61,8.0,4.0,,11.0,
+Kentau CHP-5,458,thermal,13.0,13.61,8.0,4.0,,6.5,
+Ekibastuz CHP,488,thermal,12.0,13.61,8.0,4.0,,6.0,
+Kazakhstan other coal residual (NUR),78,thermal,63.3,13.61,8.0,4.0,,31.65,
+Kazakhstan other coal residual (AST),73,thermal,63.3,13.61,8.0,4.0,,31.65,
+Kazakhstan other coal residual (PAV),127,thermal,63.3,13.61,8.0,4.0,,31.65,
+Kazakhstan other coal residual (UST),90,thermal,63.3,13.61,8.0,4.0,,31.65,
+Kazakhstan other coal residual (KOS),77,thermal,63.3,13.61,8.0,4.0,,31.65,
+Takhiatash CCGT-1,2090,thermal,250.0,8.25,8.0,3.0,,87.5,
+RU import North,2139,hydro,1500.0,,,76.4,hydro_RUS_IMP_N,,3885498.0
+RU import West,2140,hydro,600.0,,,76.4,hydro_RUS_IMP_W,,753710.4

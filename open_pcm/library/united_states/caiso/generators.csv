@@ -1,0 +1,2352 @@
+name,node,type,mw,vom,energy_mwh_year,heat_rate,fuel_usd_mmbtu,profile
+Rollins 1P,42,hydro,12.1,1.5,40278.5,,,
+Volta 2 1,56,hydro,0.9,1.5,2995.9,,,
+Alta Powerhouse 1,42,hydro,1.0,1.5,3328.8,,,
+Angels 1,17,hydro,0.7,1.5,2330.2,,,
+Balch 1 1,21,hydro,31.0,1.5,103192.8,,,
+Balch 2 2,21,hydro,52.5,1.5,174762.0,,,
+Balch 2 3,21,hydro,52.5,1.5,174762.0,,,
+Belden 1,43,hydro,125.0,1.5,416100.0,,,
+Bucks Creek H1,43,hydro,32.5,1.5,108186.0,,,
+Butt Valley 1,43,hydro,41.0,1.5,136480.8,,,
+Caribou 1 1,43,hydro,25.0,1.5,83220.0,,,
+Caribou 1 2,43,hydro,25.0,1.5,83220.0,,,
+Caribou 1 3,43,hydro,25.0,1.5,83220.0,,,
+Caribou 2 4,43,hydro,60.0,1.5,199728.0,,,
+Caribou 2 5,43,hydro,60.0,1.5,199728.0,,,
+Chili Bar 1,20,hydro,7.0,1.5,23301.6,,,
+Coleman PH 1,56,hydro,13.0,1.5,43274.4,,,
+Cresta 1,16,hydro,35.0,1.5,116508.0,,,
+De Sabla 1,16,hydro,18.5,1.5,61582.8,,,
+Deer Creek PH 1,40,hydro,5.7,1.5,18974.2,,,
+Drum 1 1,42,hydro,13.2,1.5,43940.2,,,
+Drum 1 2,42,hydro,13.2,1.5,43940.2,,,
+Drum 1 3,42,hydro,13.2,1.5,43940.2,,,
+Drum 1 4,42,hydro,14.4,1.5,47934.7,,,
+Drum 2 5,42,hydro,49.5,1.5,164775.6,,,
+Dutch Flat 1,42,hydro,22.0,1.5,73233.6,,,
+El Dorado 1,20,hydro,10.4,1.5,34619.5,,,
+El Dorado 2,20,hydro,10.4,1.5,34619.5,,,
+Electra 1,15,hydro,30.7,1.5,102194.2,,,
+Electra 2,15,hydro,30.7,1.5,102194.2,,,
+Electra 3,15,hydro,36.6,1.5,121834.1,,,
+Haas H1,21,hydro,72.0,1.5,239673.6,,,
+Haas H2,21,hydro,72.0,1.5,239673.6,,,
+Halsey 1,42,hydro,11.0,1.5,36616.8,,,
+Hat Creek 1 1,56,hydro,8.5,1.5,28294.8,,,
+Hat Creek 2 1,56,hydro,8.5,1.5,28294.8,,,
+Humboldt Bay IC1,23,thermal,16.3,6.0,,8.9,3.2,
+Humboldt Bay IC10,23,thermal,16.3,6.0,,8.9,3.2,
+Humboldt Bay IC2,23,thermal,16.3,6.0,,8.9,3.2,
+Humboldt Bay IC3,23,thermal,16.3,6.0,,8.9,3.2,
+Humboldt Bay IC4,23,thermal,16.3,6.0,,8.9,3.2,
+Humboldt Bay IC5,23,thermal,16.3,6.0,,8.9,3.2,
+Humboldt Bay IC6,23,thermal,16.3,6.0,,8.9,3.2,
+Humboldt Bay IC7,23,thermal,16.3,6.0,,8.9,3.2,
+Humboldt Bay IC8,23,thermal,16.3,6.0,,8.9,3.2,
+Humboldt Bay IC9,23,thermal,16.7,6.0,,8.9,3.2,
+James B Black 1,56,hydro,86.0,1.5,286276.8,,,
+James B Black 2,56,hydro,86.0,1.5,286276.8,,,
+Kings River PH H1,21,hydro,52.0,1.5,173097.6,,,
+Merced Falls 1,35,hydro,3.5,1.5,11650.8,,,
+Dynegy Moss Landing Power Plant Hybrid CT1A,38,thermal,165.0,2.5,,6.9,3.2,
+Dynegy Moss Landing Power Plant Hybrid CT1B,38,thermal,165.0,2.5,,6.9,3.2,
+Dynegy Moss Landing Power Plant Hybrid CT2A,38,thermal,165.0,2.5,,6.9,3.2,
+Dynegy Moss Landing Power Plant Hybrid CT2B,38,thermal,165.0,2.5,,6.9,3.2,
+Dynegy Moss Landing Power Plant Hybrid ST1,38,thermal,180.0,2.5,,6.9,3.2,
+Dynegy Moss Landing Power Plant Hybrid ST2,38,thermal,180.0,2.5,,6.9,3.2,
+Murphys 1,17,hydro,1.3,1.5,4327.4,,,
+Narrows PH 1,40,hydro,12.0,1.5,39945.6,,,
+Phoenix 1,65,hydro,2.0,1.5,6657.6,,,
+Pit 1 H1,56,hydro,30.5,1.5,101528.4,,,
+Pit 1 H2,56,hydro,30.5,1.5,101528.4,,,
+Pit 3 H1,56,hydro,23.3,1.5,77561.0,,,
+Pit 3 H2,56,hydro,23.3,1.5,77561.0,,,
+Pit 3 H3,56,hydro,23.3,1.5,77561.0,,,
+Pit 4 1,56,hydro,47.5,1.5,158118.0,,,
+Pit 4 2,56,hydro,47.5,1.5,158118.0,,,
+Pit 5 H1,56,hydro,40.0,1.5,133152.0,,,
+Pit 5 H2,56,hydro,40.0,1.5,133152.0,,,
+Pit 5 H3,56,hydro,40.0,1.5,133152.0,,,
+Pit 5 H4,56,hydro,40.0,1.5,133152.0,,,
+Pit 6 H1,56,hydro,40.0,1.5,133152.0,,,
+Pit 6 H2,56,hydro,40.0,1.5,133152.0,,,
+Pit 7 H1,56,hydro,56.0,1.5,186412.8,,,
+Pit 7 H2,56,hydro,57.0,1.5,189741.6,,,
+Poe 1,16,hydro,60.0,1.5,199728.0,,,
+Poe 2,16,hydro,60.0,1.5,199728.0,,,
+Rock Creek H1,43,hydro,63.0,1.5,209714.4,,,
+Rock Creek H2,43,hydro,63.0,1.5,209714.4,,,
+Salt Springs 1,15,hydro,11.0,1.5,36616.8,,,
+Salt Springs 2,15,hydro,33.0,1.5,109850.4,,,
+South 1,62,hydro,7.0,1.5,23301.6,,,
+Spaulding 1 1,40,hydro,7.0,1.5,23301.6,,,
+Spaulding 3 1,40,hydro,5.8,1.5,19307.0,,,
+Spring Gap 1,65,hydro,7.0,1.5,23301.6,,,
+Stanislaus HC1,65,hydro,91.0,1.5,302920.8,,,
+Geysers Unit 5-20 U11,59,thermal,68.0,3.0,,0.0,0.0,
+Geysers Unit 5-20 U12,59,thermal,51.0,3.0,,0.0,0.0,
+Geysers Unit 5-20 U13,59,thermal,65.0,3.0,,0.0,0.0,
+Geysers Unit 5-20 U14,59,thermal,60.0,3.0,,0.0,0.0,
+Geysers Unit 5-20 U16,59,thermal,60.0,3.0,,0.0,0.0,
+Geysers Unit 5-20 U17,59,thermal,60.0,3.0,,0.0,0.0,
+Geysers Unit 5-20 U18,59,thermal,60.0,3.0,,0.0,0.0,
+Geysers Unit 5-20 U20,59,thermal,50.0,3.0,,0.0,0.0,
+Geysers Unit 5-20 U5,59,thermal,45.0,3.0,,0.0,0.0,
+Geysers Unit 5-20 U6,59,thermal,45.0,3.0,,0.0,0.0,
+Geysers Unit 5-20 U7,59,thermal,40.0,3.0,,0.0,0.0,
+Geysers Unit 5-20 U8,59,thermal,40.0,3.0,,0.0,0.0,
+Tiger Creek H1,15,hydro,29.0,1.5,96535.2,,,
+Tiger Creek H2,15,hydro,29.0,1.5,96535.2,,,
+Volta 1 1,56,hydro,9.0,1.5,29959.2,,,
+West Point PH 1,15,hydro,14.5,1.5,48267.6,,,
+Wise 1,42,hydro,14.0,1.5,46603.2,,,
+Wise 2,42,hydro,3.2,1.5,10652.2,,,
+AES Alamitos LLC 3,30,thermal,327.0,4.0,,10.6,3.2,
+AES Alamitos LLC 4,30,thermal,335.0,4.0,,10.6,3.2,
+AES Alamitos LLC 5,30,thermal,480.0,4.0,,10.6,3.2,
+Big Creek 1 1,21,hydro,19.8,1.5,65910.2,,,
+Big Creek 1 2,21,hydro,15.8,1.5,52595.0,,,
+Big Creek 1 3,21,hydro,21.6,1.5,71902.1,,,
+Big Creek 1 4,21,hydro,31.2,1.5,103858.6,,,
+Big Creek 2 3,21,hydro,15.8,1.5,52595.0,,,
+Big Creek 2 4,21,hydro,15.8,1.5,52595.0,,,
+Big Creek 2 5,21,hydro,17.5,1.5,58254.0,,,
+Big Creek 2 6,21,hydro,17.5,1.5,58254.0,,,
+Big Creek 3 1,21,hydro,34.0,1.5,113179.2,,,
+Big Creek 3 2,21,hydro,34.0,1.5,113179.2,,,
+Big Creek 3 3,21,hydro,33.0,1.5,109850.4,,,
+Big Creek 3 4,21,hydro,36.0,1.5,119836.8,,,
+Big Creek 3 5,21,hydro,36.5,1.5,121501.2,,,
+Big Creek 4 1,31,hydro,50.0,1.5,166440.0,,,
+Big Creek 4 2,31,hydro,50.0,1.5,166440.0,,,
+Big Creek 8 1,21,hydro,25.8,1.5,85883.0,,,
+Big Creek 2A 1,21,hydro,50.0,1.5,166440.0,,,
+Bishop Creek 2 1,25,hydro,2.5,1.5,8322.0,,,
+Bishop Creek 2 2,25,hydro,2.5,1.5,8322.0,,,
+Bishop Creek 2 3,25,hydro,2.3,1.5,7656.2,,,
+Bishop Creek 3 1,25,hydro,2.8,1.5,9320.6,,,
+Bishop Creek 3 2,25,hydro,2.8,1.5,9320.6,,,
+Bishop Creek 3 3,25,hydro,2.8,1.5,9320.6,,,
+Bishop Creek 4 1,25,hydro,1.0,1.5,3328.8,,,
+Bishop Creek 4 2,25,hydro,1.0,1.5,3328.8,,,
+Bishop Creek 4 3,25,hydro,2.0,1.5,6657.6,,,
+Bishop Creek 4 4,25,hydro,2.2,1.5,7323.4,,,
+Bishop Creek 4 5,25,hydro,2.0,1.5,6657.6,,,
+Bishop Creek 5 1,25,hydro,2.0,1.5,6657.6,,,
+Bishop Creek 5 2,25,hydro,1.8,1.5,5991.8,,,
+Bishop Creek 6 1,25,hydro,1.6,1.5,5326.1,,,
+AES Huntington Beach LLC 2,41,thermal,225.8,4.0,,10.6,3.2,
+Kaweah 2 2,64,hydro,1.8,1.5,5991.8,,,
+Kern River 3 1,26,hydro,20.5,1.5,68240.4,,,
+Kern River 3 2,26,hydro,19.7,1.5,65577.4,,,
+Kern River 1 1,26,hydro,6.6,1.5,21970.1,,,
+Kern River 1 2,26,hydro,6.6,1.5,21970.1,,,
+Kern River 1 3,26,hydro,6.6,1.5,21970.1,,,
+Kern River 1 4,26,hydro,6.6,1.5,21970.1,,,
+Long Beach Generation CT1,30,thermal,65.0,5.0,,10.8,3.2,
+Long Beach Generation CT2,30,thermal,65.0,5.0,,10.8,3.2,
+Long Beach Generation CT3,30,thermal,65.0,5.0,,10.8,3.2,
+Long Beach Generation CT4,30,thermal,65.0,5.0,,10.8,3.2,
+Lundy 1,37,hydro,1.5,1.5,4993.2,,,
+Lundy 2,37,hydro,1.5,1.5,4993.2,,,
+Mammoth Pool 1,31,hydro,95.0,1.5,316236.0,,,
+Mammoth Pool 2,31,hydro,95.0,1.5,316236.0,,,
+Ormond Beach 1,66,thermal,741.0,4.0,,10.6,3.2,
+Ormond Beach 2,66,thermal,750.0,4.0,,10.6,3.2,
+Poole 1,37,hydro,11.3,1.5,37615.4,,,
+Portal 1,21,hydro,10.8,1.5,35951.0,,,
+Rush Creek 1,37,hydro,5.9,1.5,19639.9,,,
+Rush Creek 2,37,hydro,5.5,1.5,18308.4,,,
+Mountainview Generating Station MV3A,47,thermal,156.0,2.5,,6.9,3.2,
+Mountainview Generating Station MV3B,47,thermal,156.0,2.5,,6.9,3.2,
+Mountainview Generating Station MV3C,47,thermal,197.0,2.5,,6.9,3.2,
+Mountainview Generating Station MV4A,47,thermal,156.0,2.5,,6.9,3.2,
+Mountainview Generating Station MV4B,47,thermal,156.0,2.5,,6.9,3.2,
+Mountainview Generating Station MV4C,47,thermal,197.0,2.5,,6.9,3.2,
+Pardee 1,15,hydro,8.9,1.5,29626.3,,,
+Pardee 2,15,hydro,8.9,1.5,29626.3,,,
+Pardee 3,15,hydro,9.9,1.5,32955.1,,,
+Dion R Holm 1,65,hydro,90.13,1.5,300024.7,,,
+Dion R Holm 2,65,hydro,90.13,1.5,300024.7,,,
+Moccasin 1,65,hydro,51.75,1.5,172265.4,,,
+Moccasin 2,65,hydro,51.75,1.5,172265.4,,,
+R C Kirkwood 1,65,hydro,45.41,1.5,151160.8,,,
+R C Kirkwood 2,65,hydro,44.27,1.5,147366.0,,,
+R C Kirkwood 3,65,hydro,42.0,1.5,139809.6,,,
+Castaic 7,30,hydro,51.5,1.5,171433.2,,,
+Control Gorge 1,25,hydro,37.5,1.5,124830.0,,,
+Haiwee 1,25,hydro,2.5,1.5,8322.0,,,
+Haiwee 2,25,hydro,2.5,1.5,8322.0,,,
+Haynes 1,30,thermal,222.0,4.0,,10.6,3.2,
+Haynes 10,30,thermal,162.5,2.5,,6.9,3.2,
+Haynes 11,30,thermal,99.2,5.0,,10.8,3.2,
+Haynes 12,30,thermal,99.2,5.0,,10.8,3.2,
+Haynes 13,30,thermal,99.2,5.0,,10.8,3.2,
+Haynes 14,30,thermal,99.2,5.0,,10.8,3.2,
+Haynes 15,30,thermal,99.2,5.0,,10.8,3.2,
+Haynes 16,30,thermal,99.2,5.0,,10.8,3.2,
+Haynes 2,30,thermal,222.0,4.0,,10.6,3.2,
+Haynes 8,30,thermal,235.0,2.5,,6.9,3.2,
+Haynes 9,30,thermal,162.5,2.5,,6.9,3.2,
+Middle Gorge 1,37,hydro,37.5,1.5,124830.0,,,
+Pleasant Valley Hydro 1,25,hydro,2.7,1.5,8987.8,,,
+Upper Gorge 1,37,hydro,36.5,1.5,121501.2,,,
+Exchequer 1,33,hydro,94.5,1.5,314571.6,,,
+McSwain 1,33,hydro,9.0,1.5,29959.2,,,
+Chicago Park 2P,42,hydro,44.0,1.5,146467.2,,,
+Dutch Flat 2 3P,42,hydro,27.3,1.5,90876.2,,,
+Beardsley 1,65,hydro,11.0,1.5,36616.8,,,
+Donnells H1,65,hydro,72.0,1.5,239673.6,,,
+Tulloch 1,17,hydro,9.0,1.5,29959.2,,,
+Tulloch 2,17,hydro,10.0,1.5,33288.0,,,
+Tulloch 3,17,hydro,6.5,1.5,21637.2,,,
+Forbestown 1,16,hydro,37.5,1.5,124830.0,,,
+Kelly Ridge 1,16,hydro,10.0,1.5,33288.0,,,
+Woodleaf 1,16,hydro,60.0,1.5,199728.0,,,
+Glenarm GT1,30,thermal,22.0,5.0,,10.8,3.2,
+Glenarm GT2,30,thermal,22.0,5.0,,10.8,3.2,
+Glenarm GT3,30,thermal,47.2,5.0,,10.8,3.2,
+Glenarm GT4,30,thermal,47.2,5.0,,10.8,3.2,
+Glenarm GT5,30,thermal,68.0,2.5,,6.9,3.2,
+Glenarm ST1,30,thermal,16.0,2.5,,6.9,3.2,
+French Meadows 1,42,hydro,16.0,1.5,53260.8,,,
+Middle Fork 1,42,hydro,66.0,1.5,219700.8,,,
+Middle Fork 2,42,hydro,66.0,1.5,219700.8,,,
+Oxbow (CA) 1,42,hydro,6.0,1.5,19972.8,,,
+Ralston 1,42,hydro,86.0,1.5,286276.8,,,
+Parker 1,35,hydro,2.7,1.5,8987.8,,,
+Camino H1,20,hydro,78.9,1.5,262642.3,,,
+Camino H2,20,hydro,77.0,1.5,256317.6,,,
+Jaybird H1,20,hydro,78.1,1.5,259979.3,,,
+Jaybird H2,20,hydro,78.1,1.5,259979.3,,,
+Loon Lake H1,20,hydro,74.1,1.5,246664.1,,,
+Robbs Peak 1,20,hydro,25.5,1.5,84884.4,,,
+White Rock/Slab Creek H1,20,hydro,108.0,1.5,359510.4,,,
+White Rock/Slab Creek H2,20,hydro,133.0,1.5,442730.4,,,
+White Rock/Slab Creek H3,20,hydro,2.7,1.5,8987.8,,,
+Devil Canyon 1,47,hydro,57.0,1.5,189741.6,,,
+Devil Canyon 2,47,hydro,57.0,1.5,189741.6,,,
+Devil Canyon 3,47,hydro,74.0,1.5,246331.2,,,
+Devil Canyon 4,47,hydro,74.0,1.5,246331.2,,,
+Edward C Hyatt 1,16,hydro,135.3,1.5,450386.6,,,
+Edward C Hyatt 3,16,hydro,135.3,1.5,450386.6,,,
+Edward C Hyatt 5,16,hydro,135.3,1.5,450386.6,,,
+Thermalito 1,16,hydro,32.6,1.5,108518.9,,,
+Judge F Carr 1,56,hydro,88.7,1.5,295264.6,,,
+Judge F Carr 2,56,hydro,88.7,1.5,295264.6,,,
+Keswick 1,56,hydro,39.0,1.5,129823.2,,,
+Keswick 2,56,hydro,39.0,1.5,129823.2,,,
+Keswick 3,56,hydro,39.0,1.5,129823.2,,,
+Shasta 1,56,hydro,142.0,1.5,472689.6,,,
+Shasta 2,56,hydro,142.0,1.5,472689.6,,,
+Shasta 3,56,hydro,142.0,1.5,472689.6,,,
+Shasta 4,56,hydro,142.0,1.5,472689.6,,,
+Shasta 5,56,hydro,142.0,1.5,472689.6,,,
+Shasta S1,56,hydro,2.0,1.5,6657.6,,,
+Shasta S2,56,hydro,2.0,1.5,6657.6,,,
+Parker Dam 1,47,hydro,30.0,1.5,99864.0,,,
+Parker Dam 2,47,hydro,30.0,1.5,99864.0,,,
+Parker Dam 3,47,hydro,30.0,1.5,99864.0,,,
+Parker Dam 4,47,hydro,30.0,1.5,99864.0,,,
+Spring Creek 1,56,hydro,90.0,1.5,299592.0,,,
+Spring Creek 2,56,hydro,90.0,1.5,299592.0,,,
+Colgate 1,68,hydro,176.7,1.5,588199.0,,,
+Colgate 2,68,hydro,175.7,1.5,584870.2,,,
+Narrows 2 1,40,hydro,55.0,1.5,183084.0,,,
+Bear Valley HC1,48,hydro,0.7,1.5,2330.2,,,
+Bear Valley HC2,48,hydro,0.7,1.5,2330.2,,,
+Temescal 1,44,hydro,2.8,1.5,9320.6,,,
+Corona 1,44,hydro,2.8,1.5,9320.6,,,
+Perris 1,44,hydro,7.9,1.5,26297.5,,,
+Rio Hondo 1,30,hydro,1.9,1.5,6324.7,,,
+Coyote Creek 1,41,hydro,3.1,1.5,10319.3,,,
+Red Mountain 1,48,hydro,5.9,1.5,19639.9,,,
+Valley View 1,41,hydro,4.1,1.5,13648.1,,,
+Sonoma California Geothermal 1,59,thermal,50.0,3.0,,0.0,0.0,
+Sacramento Municipal Util Dist 1,42,hydro,7.2,1.5,23967.4,,,
+Jones Fork 1,20,hydro,10.0,1.5,33288.0,,,
+Camanche 1,50,hydro,3.5,1.5,11650.8,,,
+Camanche 2,50,hydro,3.5,1.5,11650.8,,,
+Camanche 3,50,hydro,3.5,1.5,11650.8,,,
+Newcastle 1,42,hydro,11.5,1.5,38281.2,,,
+Kerckhoff 2 1,21,hydro,155.0,1.5,515964.0,,,
+Toadtown 1,16,hydro,1.5,1.5,4993.2,,,
+Etiwanda 1,47,hydro,23.9,1.5,79558.3,,,
+Moccasin Low Head Hydro Project 1,65,hydro,1.5,1.5,4993.2,,,
+Sly Creek 1,16,hydro,12.1,1.5,40278.5,,,
+Scott Flat 7P,40,hydro,0.9,1.5,2995.9,,,
+Combie South 1,40,hydro,0.5,1.5,1664.4,,,
+Combie South 2,40,hydro,0.5,1.5,1664.4,,,
+Combie South 3,40,hydro,0.5,1.5,1664.4,,,
+Alamo 1,30,hydro,17.0,1.5,56589.6,,,
+Diablo Canyon 1,51,thermal,1122.0,2.5,,10.4,0.7,
+Diablo Canyon 2,51,thermal,1118.0,2.5,,10.4,0.7,
+New Melones 1,17,hydro,191.0,1.5,635800.8,,,
+New Melones 2,17,hydro,191.0,1.5,635800.8,,,
+W E Warne 1,30,hydro,38.0,1.5,126494.4,,,
+W E Warne 2,30,hydro,38.0,1.5,126494.4,,,
+Dynegy Oakland Power Plant GEN1,13,thermal,55.0,6.0,,11.0,16.0,
+Dynegy Oakland Power Plant GEN3,13,thermal,55.0,6.0,,11.0,16.0,
+Azusa 1,30,hydro,2.0,1.5,6657.6,,,
+San Francisquito 1 1A,30,hydro,27.0,1.5,89877.6,,,
+San Francisquito 1 3,30,hydro,11.0,1.5,36616.8,,,
+San Francisquito 1 4,30,hydro,12.0,1.5,39945.6,,,
+San Francisquito 1 6,30,hydro,27.0,1.5,89877.6,,,
+San Francisquito 2 2,30,hydro,14.4,1.5,47934.7,,,
+San Francisquito 2 3,30,hydro,16.0,1.5,53260.8,,,
+Kings Beach KB1,42,thermal,2.0,6.0,,11.0,16.0,
+Kings Beach KB2,42,thermal,2.0,6.0,,11.0,16.0,
+Kings Beach KB3,42,thermal,2.0,6.0,,11.0,16.0,
+Kings Beach KB4,42,thermal,2.0,6.0,,11.0,16.0,
+Kings Beach KB5,42,thermal,2.0,6.0,,11.0,16.0,
+Kings Beach KB6,42,thermal,2.0,6.0,,11.0,16.0,
+Union Valley 1,20,hydro,38.6,1.5,128491.7,,,
+Lake Mathews 1,44,hydro,4.9,1.5,16311.1,,,
+Foothill Feeder 1,30,hydro,7.1,1.5,23634.5,,,
+Foothill Feeder 2,30,hydro,4.5,1.5,14979.6,,,
+San Dimas 1,30,hydro,9.9,1.5,32955.1,,,
+Yorba Linda 1,41,hydro,5.1,1.5,16976.9,,,
+Pebbly Beach Generating Station Hybrid 10,30,thermal,1.1,6.0,,11.0,16.0,
+Pebbly Beach Generating Station Hybrid 12,30,thermal,1.6,6.0,,11.0,16.0,
+Pebbly Beach Generating Station Hybrid 14,30,thermal,1.4,6.0,,11.0,16.0,
+Pebbly Beach Generating Station Hybrid 15,30,thermal,2.8,6.0,,11.0,16.0,
+Pebbly Beach Generating Station Hybrid 7,30,thermal,1.0,6.0,,11.0,16.0,
+Pebbly Beach Generating Station Hybrid MT01,30,thermal,0.1,6.0,,11.0,16.0,
+Pebbly Beach Generating Station Hybrid MT02,30,thermal,0.1,6.0,,11.0,16.0,
+Pebbly Beach Generating Station Hybrid MT04,30,thermal,0.1,6.0,,11.0,16.0,
+Pebbly Beach Generating Station Hybrid MT05,30,thermal,0.1,6.0,,11.0,16.0,
+Pebbly Beach Generating Station Hybrid MT07,30,thermal,0.1,6.0,,11.0,16.0,
+Pebbly Beach Generating Station Hybrid MT08,30,thermal,0.1,6.0,,11.0,16.0,
+Pebbly Beach Generating Station Hybrid MT09,30,thermal,0.1,6.0,,11.0,16.0,
+Pebbly Beach Generating Station Hybrid MT10,30,thermal,0.1,6.0,,11.0,16.0,
+Pebbly Beach Generating Station Hybrid MT11,30,thermal,0.1,6.0,,11.0,16.0,
+Pebbly Beach Generating Station Hybrid MT14,30,thermal,0.1,6.0,,11.0,16.0,
+Pebbly Beach Generating Station Hybrid MT15,30,thermal,0.1,6.0,,11.0,16.0,
+Pebbly Beach Generating Station Hybrid MT17,30,thermal,0.1,6.0,,11.0,16.0,
+Pebbly Beach Generating Station Hybrid MT19,30,thermal,0.1,6.0,,11.0,16.0,
+Pebbly Beach Generating Station Hybrid MT20,30,thermal,0.1,6.0,,11.0,16.0,
+Pebbly Beach Generating Station Hybrid MT21,30,thermal,0.1,6.0,,11.0,16.0,
+Pebbly Beach Generating Station Hybrid MT23,30,thermal,0.1,6.0,,11.0,16.0,
+Pebbly Beach Generating Station Hybrid MT24,30,thermal,0.1,6.0,,11.0,16.0,
+Pebbly Beach Generating Station Hybrid MT25,30,thermal,0.1,6.0,,11.0,16.0,
+Stampede 1,57,hydro,3.0,1.5,9986.4,,,
+Stampede 2,57,hydro,0.6,1.5,1997.3,,,
+Mojave Siphon 1,47,hydro,10.8,1.5,35951.0,,,
+Mojave Siphon 2,47,hydro,10.8,1.5,35951.0,,,
+Mojave Siphon 3,47,hydro,10.8,1.5,35951.0,,,
+Thermalito Diverson Dam TD1,16,hydro,3.0,1.5,9986.4,,,
+Stony Gorge 1,22,hydro,2.5,1.5,8322.0,,,
+Stony Gorge 2,22,hydro,2.5,1.5,8322.0,,,
+Whiskeytown 1,56,hydro,3.5,1.5,11650.8,,,
+Black Butte 1,62,hydro,6.1,1.5,20305.7,,,
+Gianera 1,54,thermal,24.8,5.0,,10.8,3.2,
+Gianera 2,54,thermal,24.8,5.0,,10.8,3.2,
+Redding Power 1,56,thermal,16.0,5.0,,10.8,3.2,
+Redding Power 2,56,thermal,23.0,5.0,,10.8,3.2,
+Redding Power 3,56,thermal,23.0,5.0,,10.8,3.2,
+Redding Power 4,56,thermal,27.0,2.5,,6.9,3.2,
+Redding Power 5,56,thermal,41.0,2.5,,6.9,3.2,
+Redding Power 6,56,thermal,41.0,2.5,,6.9,3.2,
+Grizzly NA1,43,hydro,17.7,1.5,58919.8,,,
+Geothermal 1 1,59,thermal,30.0,3.0,,0.0,0.0,
+Geothermal 1 2,59,thermal,30.0,3.0,,0.0,0.0,
+Geothermal 2 4,59,thermal,40.0,3.0,,0.0,0.0,
+Combustion Turbine Project No 2 NA1,50,thermal,49.3,5.0,,10.8,3.2,
+Alameda 1,13,thermal,24.9,5.0,,10.8,3.2,
+Alameda 2,13,thermal,24.9,5.0,,10.8,3.2,
+Lake Mendocino G1,34,hydro,1.0,1.5,3328.8,,,
+Lake Mendocino G2,34,hydro,2.5,1.5,8322.0,,,
+Deadwood Creek 1,16,hydro,1.9,1.5,6324.7,,,
+Solano Wind 2,58,wind,24.0,0.0,,,,wind
+Solano Wind 2B,58,wind,63.0,0.0,,,,wind
+Solano Wind 3,58,wind,126.0,0.0,,,,wind
+Solano Wind 4,58,wind,85.5,0.0,,,,wind
+Monticello Dam 1,67,hydro,5.0,1.5,16644.0,,,
+Monticello Dam 2,67,hydro,5.0,1.5,16644.0,,,
+Monticello Dam 3,67,hydro,1.5,1.5,4993.2,,,
+Pine Flat 1,21,hydro,55.0,1.5,183084.0,,,
+Pine Flat 2,21,hydro,55.0,1.5,183084.0,,,
+Pine Flat 3,21,hydro,55.0,1.5,183084.0,,,
+Diamond Valley Lake 10,44,hydro,3.3,1.5,10985.0,,,
+Diamond Valley Lake 11,44,hydro,3.3,1.5,10985.0,,,
+Diamond Valley Lake 12,44,hydro,3.3,1.5,10985.0,,,
+Diamond Valley Lake 2,44,hydro,3.3,1.5,10985.0,,,
+Diamond Valley Lake 3,44,hydro,3.3,1.5,10985.0,,,
+Diamond Valley Lake 4,44,hydro,3.3,1.5,10985.0,,,
+Diamond Valley Lake 6,44,hydro,3.3,1.5,10985.0,,,
+Diamond Valley Lake 7,44,hydro,3.3,1.5,10985.0,,,
+Diamond Valley Lake 8,44,hydro,3.3,1.5,10985.0,,,
+Ellwood 01,53,thermal,54.0,5.0,,10.8,3.2,
+Encina Water Pollution Control EG10,48,thermal,0.8,5.0,,13.0,1.0,
+Encina Water Pollution Control EG20,48,thermal,0.8,5.0,,13.0,1.0,
+Encina Water Pollution Control EG30,48,thermal,0.8,5.0,,13.0,1.0,
+Encina Water Pollution Control EG40,48,thermal,0.8,5.0,,13.0,1.0,
+Gilroy Power Plant GEN1,54,thermal,72.0,2.5,,6.9,3.2,
+Gilroy Power Plant GEN2,54,thermal,29.0,2.5,,6.9,3.2,
+Kaweah Delta District Hospital KDHT1,64,thermal,3.5,5.0,,10.8,3.2,
+Total Energy Facilities G2,30,thermal,8.0,5.0,,13.0,1.0,
+Total Energy Facilities G3,30,thermal,8.0,5.0,,13.0,1.0,
+Total Energy Facilities GEN1,30,thermal,8.0,5.0,,13.0,1.0,
+Total Energy Facilities GEN4,30,thermal,7.4,5.0,,13.0,1.0,
+Grossmont Hospital GEN3,48,thermal,4.2,5.0,,10.8,3.2,
+Gosselin Hydro Plant GEN1,23,hydro,0.09,1.5,299.6,,,
+Gosselin Hydro Plant GEN2,23,hydro,0.09,1.5,299.6,,,
+Isabella Hydro Project GEN1,26,hydro,5.9,1.5,19639.9,,,
+Isabella Hydro Project GEN2,26,hydro,5.9,1.5,19639.9,,,
+Sierra Pacific Lincoln Facility GEN4,42,thermal,17.5,5.0,,13.0,2.5,
+Fresno Cogen Partners GEN3,21,thermal,18.6,5.0,,10.8,3.2,
+Fresno Cogen Partners GEN4,21,thermal,52.2,5.0,,10.8,3.2,
+Carson Cogeneration GEN1,30,thermal,41.3,2.5,,6.9,3.2,
+Carson Cogeneration GEN2,30,thermal,8.0,2.5,,6.9,3.2,
+Childrens Hospital 1711,48,thermal,4.8,5.0,,10.8,3.2,
+Tehachapi Wind Resource I EXIS,26,wind,8.7,0.0,,,,wind
+Loma Linda University Cogen GEN1,47,thermal,4.8,5.0,,10.8,3.2,
+Loma Linda University Cogen GEN2,47,thermal,4.8,5.0,,10.8,3.2,
+El Segundo Cogen GEN1,30,thermal,38.7,2.5,,6.9,3.2,
+El Segundo Cogen GEN2,30,thermal,38.7,2.5,,6.9,3.2,
+El Segundo Cogen GEN5,30,thermal,39.2,2.5,,6.9,3.2,
+El Segundo Cogen GEN6,30,thermal,9.1,2.5,,6.9,3.2,
+El Segundo Cogen GEN7,30,thermal,40.7,2.5,,6.9,3.2,
+El Segundo Cogen GEN8,30,thermal,5.2,2.5,,6.9,3.2,
+Haypress LGEN,57,hydro,5.0,1.5,16644.0,,,
+Haypress UGEN,57,hydro,5.0,1.5,16644.0,,,
+California Institute of Technology GEN6,30,thermal,9.0,2.5,,6.9,3.2,
+California Institute of Technology GEN7,30,thermal,2.1,2.5,,6.9,3.2,
+Big Creek Water Works BCHY,23,hydro,4.8,1.5,15978.2,,,
+King City Power Plant GTG,38,thermal,80.0,2.5,,6.9,3.2,
+King City Power Plant STG,38,thermal,35.0,2.5,,6.9,3.2,
+Marathon Bay Area Cogen TG1,19,thermal,35.0,2.5,,6.9,3.2,
+Marathon Bay Area Cogen TG2,19,thermal,35.0,2.5,,6.9,3.2,
+Marathon Bay Area Cogen TG3,19,thermal,33.5,2.5,,6.9,3.2,
+Greenleaf 2 Power Plant GEN1,61,thermal,49.5,5.0,,10.8,3.2,
+Greenleaf 1 CTGA,61,thermal,30.0,5.0,,10.8,3.2,
+Greenleaf 1 CTGB,61,thermal,30.0,5.0,,10.8,3.2,
+Sycamore Energy LLC 1A,48,thermal,1.2,6.0,,11.5,1.0,
+Sycamore Energy LLC 2A,48,thermal,1.2,6.0,,11.5,1.0,
+Sycamore Energy LLC 3,48,thermal,2.8,6.0,,11.5,1.0,
+Kingsburg Cogen GEN1,21,thermal,22.0,2.5,,6.9,3.2,
+Kingsburg Cogen GEN2,21,thermal,11.8,2.5,,6.9,3.2,
+New-Indy Ontario Mill GEN2,47,thermal,14.7,5.0,,10.8,3.2,
+New-Indy Ontario Mill GEN3,47,thermal,14.7,5.0,,10.8,3.2,
+Sunray 2 SUN2,47,solar,20.0,0.0,,,,solar
+Sunray 3 SUN3,47,solar,13.8,0.0,,,,solar
+"Lockhart Solar PV, LLC LOC1",47,solar,85.0,0.0,,,,solar
+Muck Valley Hydroelectric GEN1,29,hydro,29.9,1.5,99531.1,,,
+Puente Hills Energy Recovery GEN1,30,thermal,45.0,6.0,,11.5,1.0,
+Mammoth G3 T101,37,thermal,3.3,3.0,,0.0,0.0,
+Mammoth G3 T102,37,thermal,3.3,3.0,,0.0,0.0,
+Mammoth G3 T103,37,thermal,3.3,3.0,,0.0,0.0,
+Mammoth G1 GEN1,37,thermal,3.3,3.0,,0.0,0.0,
+Mammoth G1 GEN2,37,thermal,3.3,3.0,,0.0,0.0,
+Mammoth G2 1,37,thermal,3.3,3.0,,0.0,0.0,
+Mammoth G2 2,37,thermal,3.3,3.0,,0.0,0.0,
+Mammoth G2 3,37,thermal,3.3,3.0,,0.0,0.0,
+Kern River Cogeneration GTAG,26,thermal,72.0,5.0,,10.8,3.2,
+Kern River Cogeneration GTBG,26,thermal,72.0,5.0,,10.8,3.2,
+Kern River Cogeneration GTCG,26,thermal,72.0,5.0,,10.8,3.2,
+Kern River Cogeneration GTDG,26,thermal,72.0,5.0,,10.8,3.2,
+San Jose Cogeneration GEN1,54,thermal,5.6,5.0,,10.8,3.2,
+Cameron Ridge LLC EXIS,26,wind,59.6,0.0,,,,wind
+Ridgetop Energy LLC WGN1,26,wind,29.0,0.0,,,,wind
+Bear Mountain Limited GEN1,26,thermal,46.0,5.0,,10.8,3.2,
+Badger Creek Limited GEN1,26,thermal,46.0,5.0,,10.8,3.2,
+Burney Forest Products GEN1,56,thermal,31.0,5.0,,13.0,2.5,
+Collins Pine Project GEN5,43,thermal,5.0,5.0,,13.0,2.5,
+Argus Cogen Plant TG8,47,thermal,25.0,4.5,,10.4,2.2,
+Argus Cogen Plant TG9,47,thermal,25.0,4.5,,10.4,2.2,
+Burney Creek GEN1,56,hydro,3.0,1.5,9986.4,,,
+Cove Hydroelectric GEN1,56,hydro,5.0,1.5,16644.0,,,
+Lost Creek I GEN1,29,hydro,1.1,1.5,3661.7,,,
+Ponderosa Bailey Creek GEN1,56,hydro,1.1,1.5,3661.7,,,
+Karen Avenue Wind Farm WND,44,wind,11.7,0.0,,,,wind
+Kyocera International Inc.(San Diego) 0287,48,thermal,1.7,6.0,,8.9,3.2,
+Marina Landfill Gas U1C06,38,thermal,1.6,6.0,,11.5,1.0,
+Marina Landfill Gas U2J18,38,thermal,1.1,6.0,,11.5,1.0,
+Marina Landfill Gas U3J17,38,thermal,1.0,6.0,,11.5,1.0,
+Marina Landfill Gas U4J16,38,thermal,1.2,6.0,,11.5,1.0,
+Rio Bravo Rocklin GEN1,42,thermal,24.4,5.0,,13.0,2.5,
+E F Oxnard Energy Facility GTG,66,thermal,48.5,5.0,,10.8,3.2,
+HL Power GEN1,29,thermal,30.0,5.0,,13.0,2.5,
+Woodland Biomass Power Ltd GEN1,67,thermal,25.0,5.0,,13.0,2.5,
+Coso Finance Partners GEN1,25,thermal,27.5,3.0,,0.0,0.0,
+Coso Finance Partners GEN2,25,thermal,27.0,3.0,,0.0,0.0,
+Coso Finance Partners GEN3,25,thermal,26.7,3.0,,0.0,0.0,
+Coso Power Developers GEN4,25,thermal,30.0,3.0,,0.0,0.0,
+Coso Power Developers GEN5,25,thermal,23.4,3.0,,0.0,0.0,
+Coso Power Developers GEN6,25,thermal,26.9,3.0,,0.0,0.0,
+Coso Energy Developers GEN7,25,thermal,21.8,3.0,,0.0,0.0,
+Coso Energy Developers GEN8,25,thermal,22.5,3.0,,0.0,0.0,
+Coso Energy Developers GEN9,25,thermal,23.5,3.0,,0.0,0.0,
+Bidwell Ditch Project GEN1,29,hydro,1.8,1.5,5991.8,,,
+Roaring Creek Water Power GEN1,56,hydro,2.0,1.5,6657.6,,,
+Hatchet Creek Project GEN1,56,hydro,6.8,1.5,22635.8,,,
+Chalk Cliff Limited GEN1,26,thermal,46.0,5.0,,10.8,3.2,
+Humboldt Sawmill Company GEN1,23,thermal,13.0,5.0,,13.0,2.5,
+Humboldt Sawmill Company GEN2,23,thermal,13.0,5.0,,13.0,2.5,
+San Diego State University GEN2,48,thermal,4.5,2.5,,6.9,3.2,
+San Diego State University GEN3,48,thermal,4.5,2.5,,6.9,3.2,
+San Diego State University GEN4,48,thermal,2.1,2.5,,6.9,3.2,
+San Diego State University GEN5,48,solar,0.1,0.0,,,,solar
+San Diego State University GEN6,48,solar,0.3,0.0,,,,solar
+San Diego State University GEN7,48,solar,0.3,0.0,,,,solar
+San Diego State University GEN8,48,solar,0.1,0.0,,,,solar
+University of California Santa Cruz 003,55,thermal,4.4,5.0,,10.8,3.2,
+University of California Santa Cruz 004,55,solar,0.2,0.0,,,,solar
+University of California Santa Cruz 246,55,solar,1.8,0.0,,,,solar
+Calistoga Power Plant UNT1,59,thermal,50.0,3.0,,0.0,0.0,
+Calistoga Power Plant UNT2,59,thermal,50.0,3.0,,0.0,0.0,
+Santa Felicia Dam UNT1,66,hydro,0.2,1.5,665.8,,,
+Santa Felicia Dam UNT2,66,hydro,1.1,1.5,3661.7,,,
+Sierra Pacific Burney Facility GEN1,56,thermal,18.9,5.0,,13.0,2.5,
+Sierra Pacific Quincy Facility GEN3,43,thermal,24.0,5.0,,13.0,2.5,
+US Borax GEN1,26,thermal,39.0,5.0,,10.8,3.2,
+Phillips 66 Rodeo Refinery GENA,19,thermal,15.3,5.0,,10.8,3.2,
+Phillips 66 Rodeo Refinery GENB,19,thermal,15.4,5.0,,10.8,3.2,
+Phillips 66 Rodeo Refinery GENC,19,thermal,14.9,5.0,,10.8,3.2,
+Sycamore Cogeneration GTAG,26,thermal,75.0,5.0,,10.8,3.2,
+Sycamore Cogeneration GTBG,26,thermal,75.0,5.0,,10.8,3.2,
+Sycamore Cogeneration GTCG,26,thermal,75.0,5.0,,10.8,3.2,
+Sycamore Cogeneration GTDG,26,thermal,75.0,5.0,,10.8,3.2,
+Bear Creek (CA) GEN1,56,hydro,3.0,1.5,9986.4,,,
+Berry Cogen GEN1,26,thermal,35.0,5.0,,10.8,3.2,
+Olsen GEN1,56,hydro,4.8,1.5,15978.2,,,
+Watson Cogeneration GN91,30,thermal,82.0,2.5,,6.9,3.2,
+Watson Cogeneration GN92,30,thermal,82.0,2.5,,6.9,3.2,
+Watson Cogeneration GN93,30,thermal,82.0,2.5,,6.9,3.2,
+Watson Cogeneration GN94,30,thermal,82.0,2.5,,6.9,3.2,
+Watson Cogeneration GN95,30,thermal,35.0,2.5,,6.9,3.2,
+Watson Cogeneration GN96,30,thermal,35.0,2.5,,6.9,3.2,
+Frankenheimer Power Plant U1,60,hydro,4.0,1.5,13315.2,,,
+Nelson Creek 1296,56,hydro,0.5,1.5,1664.4,,,
+Oxnard Wastewater Treatment Plant 7610,66,thermal,0.4,5.0,,13.0,1.0,
+Oxnard Wastewater Treatment Plant 7710,66,thermal,0.4,5.0,,13.0,1.0,
+Oxnard Wastewater Treatment Plant 7810,66,thermal,0.4,5.0,,13.0,1.0,
+San Antonio Regional Hospital 2074,47,thermal,0.9,6.0,,8.9,3.2,
+San Antonio Regional Hospital 2075,47,thermal,0.9,6.0,,8.9,3.2,
+San Antonio Regional Hospital 2076,47,thermal,0.9,6.0,,8.9,3.2,
+San Gorgonio Farms Wind Farm WGEN,44,wind,31.0,0.0,,,,wind
+Wadham Energy GEN1,18,thermal,26.5,5.0,,13.0,1.0,
+AltaGas Ripon Energy Inc. GEN1,50,thermal,46.1,5.0,,10.8,3.2,
+Site 980 65 GEN1,31,hydro,2.1,1.5,6990.5,,,
+Forks of Butte Hydro Project GEN1,16,hydro,14.5,1.5,48267.6,,,
+Nacimiento Hydro Project 1,38,hydro,3.7,1.5,12316.6,,,
+Nacimiento Hydro Project 2,38,hydro,0.3,1.5,998.6,,,
+East Portal Generator GEN1,66,hydro,1.2,1.5,3994.6,,,
+Friant Hydro Facility FR1,21,hydro,20.0,1.5,66576.0,,,
+Friant Hydro Facility M1,21,hydro,9.8,1.5,32622.2,,,
+Friant Hydro Facility RO1,21,hydro,2.3,1.5,7656.2,,,
+Friant Hydro Facility RO2,21,hydro,7.3,1.5,24300.2,,,
+Sand Bar Power Plant GEN1,65,hydro,15.6,1.5,51929.3,,,
+Oxnard GEN1,66,thermal,22.4,5.0,,10.8,3.2,
+Oxnard GEN2,66,thermal,48.5,5.0,,10.8,3.2,
+Gas Utilization Facility 1,48,thermal,2.3,5.0,,13.0,1.0,
+Gas Utilization Facility 2,48,thermal,2.3,5.0,,13.0,1.0,
+Double C Generation Limited Partnership DC1,26,thermal,23.0,5.0,,10.8,3.2,
+Double C Generation Limited Partnership DC2,26,thermal,23.0,5.0,,10.8,3.2,
+Kern Front Limited KF1,26,thermal,23.0,5.0,,10.8,3.2,
+Kern Front Limited KF2,26,thermal,23.0,5.0,,10.8,3.2,
+High Sierra Limited HS1,26,thermal,23.0,5.0,,10.8,3.2,
+High Sierra Limited HS2,26,thermal,23.0,5.0,,10.8,3.2,
+Victory Garden (Tehachapi) 15SLE,26,wind,1.5,0.0,,,,wind
+Victory Garden (Tehachapi) WGNS,26,wind,17.3,0.0,,,,wind
+Painted Hills Wind Park PHW,44,wind,46.8,0.0,,,,wind
+Mesa Wind Power LLC MWD1,44,wind,30.0,0.0,,,,wind
+Sky River Wind Energy Center SRW1,26,wind,60.2,0.0,,,,wind
+SRI International Cogen Project GEN1,52,thermal,5.6,5.0,,10.8,3.2,
+Harbor Cogen GEN1,30,thermal,80.8,2.5,,6.9,3.2,
+Harbor Cogen ST1,30,thermal,9.9,2.5,,6.9,3.2,
+Harbor Cogen ST2,30,thermal,11.0,2.5,,6.9,3.2,
+Bowman GEN1,57,hydro,3.6,1.5,11983.7,,,
+Salka Cabazon Wind WGNS,44,wind,38.9,0.0,,,,wind
+Edom Hills Project 1 LLC 1,44,wind,20.0,0.0,,,,wind
+Pacific-Ultrapower Chinese Station GEN1,65,thermal,18.0,5.0,,13.0,2.5,
+Altamont Gas Recovery GEN1,13,thermal,2.9,6.0,,11.5,1.0,
+Altamont Gas Recovery GEN2,13,thermal,2.9,6.0,,11.5,1.0,
+Saint Johns Health Center 01,30,thermal,1.0,5.0,,10.8,3.2,
+McKittrick Limited GEN1,26,thermal,46.0,5.0,,10.8,3.2,
+Berry Cogen Tanne Hills 18 GEN1,26,thermal,8.0,5.0,,10.8,3.2,
+Berry Cogen Tanne Hills 18 GEN2,26,thermal,8.0,5.0,,10.8,3.2,
+"Torrance Refining Company, LLC EXP1",30,thermal,7.5,5.0,,11.0,4.0,
+"Torrance Refining Company, LLC GTG1",30,thermal,22.5,5.0,,10.8,3.2,
+Municipal Cogen Plant GEN1A,44,thermal,1.2,6.0,,8.9,3.2,
+San Gorgonio Westwinds II LLC GEN1,44,wind,43.4,0.0,,,,wind
+Plant No 1 Orange County GEN1,41,thermal,2.4,5.0,,13.0,1.0,
+Plant No 1 Orange County GEN2,41,thermal,2.4,5.0,,13.0,1.0,
+Plant No 1 Orange County GEN3,41,thermal,2.4,5.0,,13.0,1.0,
+Agnews Power Plant GEN1,54,thermal,21.0,2.5,,6.9,3.2,
+Agnews Power Plant GEN2,54,thermal,7.0,2.5,,6.9,3.2,
+Coalinga Cogeneration Facility GEN1,21,thermal,3.2,5.0,,10.8,3.2,
+Coalinga Cogeneration Facility GEN2,21,thermal,3.2,5.0,,10.8,3.2,
+Southeast Kern River Cogen GTG1,26,thermal,20.8,5.0,,10.8,3.2,
+South Belridge Cogeneration Facility GEN1,26,thermal,19.0,5.0,,10.8,3.2,
+South Belridge Cogeneration Facility GEN2,26,thermal,19.0,5.0,,10.8,3.2,
+South Belridge Cogeneration Facility GEN3,26,thermal,19.0,5.0,,10.8,3.2,
+Oak Creek Energy Systems I GEN1,26,wind,3.5,0.0,,,,wind
+Oak Creek Energy Systems I GEN2,26,wind,4.2,0.0,,,,wind
+Oak Creek Energy Systems I GEN3,26,wind,23.1,0.0,,,,wind
+Oak Creek Energy Systems I GEN4,26,wind,3.7,0.0,,,,wind
+New Hogan Power Plant GEN1,17,hydro,1.9,1.5,6324.7,,,
+New Hogan Power Plant GEN2,17,hydro,0.9,1.5,2995.9,,,
+East Winds Project GEN1,44,wind,3.0,0.0,,,,wind
+Mojave 16/17/18 GEN1,26,wind,88.5,0.0,,,,wind
+Nove Power Plant GEN1,19,thermal,1.0,6.0,,11.5,1.0,
+Nove Power Plant GEN2,19,thermal,1.0,6.0,,11.5,1.0,
+Nove Power Plant GEN3,19,thermal,1.0,6.0,,11.5,1.0,
+PE Berkeley GEN1,13,thermal,22.0,2.5,,6.9,3.2,
+PE Berkeley GEN2,13,thermal,2.0,2.5,,6.9,3.2,
+CamChino Leasing LLC GEN1,47,thermal,22.5,2.5,,6.9,3.2,
+CamChino Leasing LLC GEN2,47,thermal,6.5,2.5,,6.9,3.2,
+CSUCI Site Authority GEN1,66,thermal,21.5,2.5,,6.9,3.2,
+CSUCI Site Authority GEN2,66,thermal,6.8,2.5,,6.9,3.2,
+Salinas River Cogeneration K100,38,thermal,33.0,5.0,,10.8,3.2,
+Wheelabrator Shasta GEN1,56,thermal,18.8,5.0,,13.0,2.5,
+Wheelabrator Shasta GEN2,56,thermal,18.8,5.0,,13.0,2.5,
+Wheelabrator Shasta GEN3,56,thermal,18.8,5.0,,13.0,2.5,
+Rock Creek LP GEN1,20,hydro,1.5,1.5,4993.2,,,
+Rock Creek LP GEN2,20,hydro,1.5,1.5,4993.2,,,
+Naval Hospital Medical Center 4TG,48,thermal,4.4,5.0,,10.8,3.2,
+Solano County Cogen Plant 3163,58,thermal,1.0,6.0,,8.9,3.2,
+Solano County Cogen Plant 3164,58,thermal,0.4,6.0,,8.9,3.2,
+Solano County Cogen Plant 3165,58,thermal,1.4,6.0,,8.9,3.2,
+Dixie Valley GEN1,1,thermal,56.0,3.0,,0.0,0.0,
+Dixie Valley GEN2,1,thermal,2.5,3.0,,0.0,0.0,
+Martinez Sulfuric Acid Regeneration Plt GEN1,19,thermal,4.0,5.0,,11.0,4.0,
+Dominguez Plant GEN1,30,thermal,3.5,5.0,,11.0,4.0,
+McKittrick Cogen UNIT1,26,thermal,4.8,5.0,,10.8,3.2,
+McKittrick Cogen UNIT2,26,thermal,4.8,5.0,,10.8,3.2,
+Lost Hills Cogeneration Plant GEN5,26,thermal,2.7,5.0,,10.8,3.2,
+Lost Hills Cogeneration Plant GEN6,26,thermal,2.7,5.0,,10.8,3.2,
+Cymric 31X Cogen TG1,26,thermal,2.7,5.0,,10.8,3.2,
+Cymric 31X Cogen TG2,26,thermal,2.7,5.0,,10.8,3.2,
+Cymric 6Z Cogen TG1,26,thermal,2.7,5.0,,10.8,3.2,
+Cymric 6Z Cogen TG2,26,thermal,2.7,5.0,,10.8,3.2,
+Taft 26C Cogen TG1,26,thermal,2.7,5.0,,10.8,3.2,
+Taft 26C Cogen TG2,26,thermal,2.7,5.0,,10.8,3.2,
+Taft 26C Cogen TG3,26,thermal,2.7,5.0,,10.8,3.2,
+Taft 26C Cogen TG4,26,thermal,2.7,5.0,,10.8,3.2,
+Coalinga 25D Cogen TG1,21,thermal,2.7,5.0,,10.8,3.2,
+Coalinga 25D Cogen TG2,21,thermal,2.7,5.0,,10.8,3.2,
+Coalinga 25D Cogen TG3,21,thermal,2.7,5.0,,10.8,3.2,
+Coalinga 25D Cogen TG4,21,thermal,2.7,5.0,,10.8,3.2,
+Berry Placerita Cogen GEN1,30,thermal,20.0,5.0,,10.8,3.2,
+Berry Placerita Cogen GEN2,30,thermal,20.0,5.0,,10.8,3.2,
+Plant No 2 Orange County GEN1,41,thermal,2.7,5.0,,13.0,1.0,
+Plant No 2 Orange County GEN2,41,thermal,2.7,5.0,,13.0,1.0,
+Plant No 2 Orange County GEN3,41,thermal,2.7,5.0,,13.0,1.0,
+Plant No 2 Orange County GEN4,41,thermal,2.7,5.0,,13.0,1.0,
+Plant No 2 Orange County GEN5,41,thermal,2.7,5.0,,13.0,1.0,
+Plant No 2 Orange County GEN6,41,thermal,0.9,5.0,,11.0,4.0,
+Cymric 36W Cogen GEN1,26,thermal,2.7,5.0,,10.8,3.2,
+Cymric 36W Cogen GEN2,26,thermal,2.7,5.0,,10.8,3.2,
+Cymric 36W Cogen GEN3,26,thermal,2.7,5.0,,10.8,3.2,
+Cymric 36W Cogen GEN4,26,thermal,2.7,5.0,,10.8,3.2,
+Kern River Eastridge Cogen 101A,26,thermal,20.8,5.0,,10.8,3.2,
+Kern River Eastridge Cogen 101B,26,thermal,20.8,5.0,,10.8,3.2,
+Richmond Cogen GEN1,19,thermal,50.0,2.5,,6.9,3.2,
+Richmond Cogen GEN2,19,thermal,50.0,2.5,,6.9,3.2,
+Richmond Cogen GEN5,19,thermal,30.4,2.5,,6.9,3.2,
+Richmond Cogen GEN6,19,thermal,17.9,5.0,,11.0,4.0,
+Mojave 3/4/5 GEN1,26,wind,67.0,0.0,,,,wind
+CP Kelco San Diego Plant GEN1,48,thermal,9.2,5.0,,10.8,3.2,
+CP Kelco San Diego Plant GEN2,48,thermal,9.3,5.0,,10.8,3.2,
+Aidlin Geothermal Power Plant GEN1,59,thermal,9.0,3.0,,0.0,0.0,
+Aidlin Geothermal Power Plant GEN2,59,thermal,9.0,3.0,,0.0,0.0,
+85 A MON1,26,wind,21.3,0.0,,,,wind
+85 B MON2,26,wind,25.2,0.0,,,,wind
+Midway Sunset Cogen A,26,thermal,73.0,5.0,,10.8,3.2,
+Midway Sunset Cogen B,26,thermal,73.0,5.0,,10.8,3.2,
+Midway Sunset Cogen C,26,thermal,73.0,5.0,,10.8,3.2,
+Yuba City Cogen Partners GEN1,61,thermal,49.9,5.0,,10.8,3.2,
+MM West Covina GEN2,30,thermal,5.4,6.0,,11.5,1.0,
+San Gabriel Hydro Project U1,30,hydro,3.7,1.5,12316.6,,,
+San Gabriel Hydro Project U2,30,hydro,1.1,1.5,3661.7,,,
+Stockton Biomass STG,50,thermal,45.0,5.0,,13.0,2.5,
+Warm Springs Hydro Project 3385,59,hydro,1.2,1.5,3994.6,,,
+Biola University Hybrid EG-1H,30,thermal,1.5,6.0,,8.9,3.2,
+Biola University Hybrid EG-2H,30,thermal,1.5,6.0,,8.9,3.2,
+Biola University Hybrid EG3,30,thermal,1.0,6.0,,8.9,3.2,
+Coram Energy LLC (ECT) GEWE,26,wind,7.5,0.0,,,,wind
+Coram Energy LLC GEWE,26,wind,3.0,0.0,,,,wind
+Coram Energy LLC (4.5MW) GEWE,26,wind,4.5,0.0,,,,wind
+Three Forks Water Power Project 1,23,hydro,1.2,1.5,3994.6,,,
+Terminus Hydroelectric Project GEN1,64,hydro,20.0,1.5,66576.0,,,
+Western Power & Steam Inc CTG,26,thermal,19.6,5.0,,10.8,3.2,
+Welport Lease Project TI,26,thermal,4.0,5.0,,10.8,3.2,
+Dome Project T1,26,thermal,2.5,5.0,,10.8,3.2,
+Dome Project T2,26,thermal,2.5,5.0,,10.8,3.2,
+EDF Renewable Windfarm V Inc GEN2,58,wind,15.5,0.0,,,,wind
+San Gorgonio Windplant WPP1993 GEN11,44,wind,49.5,0.0,,,,wind
+"Oroville Cogeneration, LLC GEN1",16,thermal,1.1,6.0,,8.9,3.2,
+"Oroville Cogeneration, LLC GEN2",16,thermal,1.1,6.0,,8.9,3.2,
+"Oroville Cogeneration, LLC GEN3",16,thermal,1.1,6.0,,8.9,3.2,
+"Oroville Cogeneration, LLC GEN4",16,thermal,1.1,6.0,,8.9,3.2,
+"Oroville Cogeneration, LLC GEN5",16,thermal,1.1,6.0,,8.9,3.2,
+"Oroville Cogeneration, LLC GEN6",16,thermal,1.1,6.0,,8.9,3.2,
+"Oroville Cogeneration, LLC GEN7",16,thermal,1.1,6.0,,8.9,3.2,
+Sierra Pacific Sonora GEN3,65,thermal,6.0,5.0,,13.0,2.5,
+Spicer Meadow Project GEN1,65,hydro,2.5,1.5,8322.0,,,
+Spicer Meadow Project GEN2,65,hydro,2.5,1.5,8322.0,,,
+Spicer Meadow Project GEN3,65,hydro,0.5,1.5,1664.4,,,
+Collierville Powerhouse GEN1,17,hydro,126.5,1.5,421093.2,,,
+Collierville Powerhouse GEN2,17,hydro,126.5,1.5,421093.2,,,
+MM Yolo Power 1,67,thermal,0.5,6.0,,11.5,1.0,
+MM Yolo Power 2,67,thermal,0.5,6.0,,11.5,1.0,
+MM Yolo Power 3,67,thermal,0.5,6.0,,11.5,1.0,
+MM Yolo Power 4,67,thermal,0.9,6.0,,11.5,1.0,
+MM Yolo Power 5,67,thermal,0.9,6.0,,11.5,1.0,
+TPC Windfarms LLC EXIS,26,wind,28.7,0.0,,,,wind
+Difwind Farms Ltd VI EXIS,26,wind,25.3,0.0,,,,wind
+Goal Line LP CTG,48,thermal,40.0,2.5,,6.9,3.2,
+Goal Line LP STG,48,thermal,9.4,2.5,,6.9,3.2,
+Coram Tehachapi VW1,26,wind,6.5,0.0,,,,wind
+Live Oak Limited GEN1,26,thermal,46.0,5.0,,10.8,3.2,
+Saint Agnes Medical Center 9911,21,thermal,2.7,5.0,,10.8,3.2,
+Saint Agnes Medical Center 9929,21,thermal,2.7,5.0,,10.8,3.2,
+Tehachapi Wind Resource II EXI2,26,wind,8.58,0.0,,,,wind
+Tehachapi Wind Resource II EXIS,26,wind,0.26,0.0,,,,wind
+Tehachapi Wind Resource II PLAN,26,wind,11.22,0.0,,,,wind
+Martinez Refining GTG1,19,thermal,40.0,2.5,,6.9,3.2,
+Martinez Refining GTG2,19,thermal,40.0,2.5,,6.9,3.2,
+Martinez Refining STG1,19,thermal,20.0,5.0,,10.8,3.2,
+Ridgetop WGN1,26,wind,46.9,0.0,,,,wind
+Richard J Donovan Correctional Facility 03,48,thermal,2.2,5.0,,10.8,3.2,
+Monterey One Water EG1,38,thermal,0.6,5.0,,13.0,1.0,
+Monterey One Water EG2,38,thermal,0.6,5.0,,13.0,1.0,
+Monterey One Water EG3,38,thermal,0.6,5.0,,13.0,1.0,
+Montgomery Creek Hydro GEN1,56,hydro,2.6,1.5,8654.9,,,
+Desert Star Energy Center ED01,2,thermal,140.0,2.5,,6.9,3.2,
+Desert Star Energy Center ED03,2,thermal,170.0,2.5,,6.9,3.2,
+Crockett Cogen Project GE1,19,thermal,247.0,2.5,,6.9,3.2,
+MM San Diego-Miramar UNT1,48,thermal,1.6,6.0,,11.5,1.0,
+MM San Diego-Miramar UNT2,48,thermal,1.6,6.0,,11.5,1.0,
+MM San Diego-Miramar UNT3,48,thermal,1.6,6.0,,11.5,1.0,
+MM San Diego-Miramar UNT4,48,thermal,1.6,6.0,,11.5,1.0,
+Sutter Energy Center CT01,61,thermal,168.0,2.5,,6.9,3.2,
+Sutter Energy Center CT02,61,thermal,168.0,2.5,,6.9,3.2,
+Sutter Energy Center ST01,61,thermal,192.0,2.5,,6.9,3.2,
+La Paloma Generating Plant GEN1,26,thermal,253.0,2.5,,6.9,3.2,
+La Paloma Generating Plant GEN2,26,thermal,252.0,2.5,,6.9,3.2,
+La Paloma Generating Plant GEN3,26,thermal,252.0,2.5,,6.9,3.2,
+La Paloma Generating Plant GEN4,26,thermal,253.0,2.5,,6.9,3.2,
+MM Lopez Energy UNT1,30,thermal,2.7,6.0,,11.5,1.0,
+Sunrise Power LLC STG,26,thermal,245.0,2.5,,6.9,3.2,
+Sunrise Power LLC X718,26,thermal,158.0,2.5,,6.9,3.2,
+Sunrise Power LLC X719,26,thermal,158.0,2.5,,6.9,3.2,
+Aera San Ardo Cogen Facility UN-B,38,thermal,2.8,5.0,,10.8,3.2,
+Los Medanos Energy Center CTG1,19,thermal,170.0,2.5,,6.9,3.2,
+Los Medanos Energy Center CTG2,19,thermal,170.0,2.5,,6.9,3.2,
+Los Medanos Energy Center STG3,19,thermal,219.0,2.5,,6.9,3.2,
+Blythe Energy Inc CT1,44,thermal,156.5,2.5,,6.9,3.2,
+Blythe Energy Inc CT2,44,thermal,156.5,2.5,,6.9,3.2,
+Blythe Energy Inc ST1,44,thermal,201.0,2.5,,6.9,3.2,
+Delta Energy Center CTG1,19,thermal,184.0,2.5,,6.9,3.2,
+Delta Energy Center CTG2,19,thermal,183.0,2.5,,6.9,3.2,
+Delta Energy Center CTG3,19,thermal,183.0,2.5,,6.9,3.2,
+Delta Energy Center STG1,19,thermal,292.0,2.5,,6.9,3.2,
+Phoenix Wind Power LLC GEN1,44,wind,2.1,0.0,,,,wind
+Otay Mesa Generating Project 1-01,48,thermal,159.29,2.5,,6.9,3.2,
+Otay Mesa Generating Project 1-02,48,thermal,156.58,2.5,,6.9,3.2,
+Otay Mesa Generating Project 1-03,48,thermal,276.85,2.5,,6.9,3.2,
+Metcalf Energy Center CTG1,54,thermal,170.0,2.5,,6.9,3.2,
+Metcalf Energy Center CTG2,54,thermal,170.0,2.5,,6.9,3.2,
+Metcalf Energy Center STG1,54,thermal,217.0,2.5,,6.9,3.2,
+Elk Hills Power LLC CTG1,26,thermal,156.0,2.5,,6.9,3.2,
+Elk Hills Power LLC CTG2,26,thermal,156.0,2.5,,6.9,3.2,
+Elk Hills Power LLC STG,26,thermal,213.0,2.5,,6.9,3.2,
+CalPeak Power Vaca Dixon Peaker Plant CPP1,58,thermal,48.0,5.0,,10.8,3.2,
+CalPeak Power Panoche Peaker Plant CPP2,21,thermal,48.0,5.0,,10.8,3.2,
+Border Hybrid Energy Center CPP4,48,thermal,48.0,5.0,,10.8,3.2,
+Cuyamaca Peak Energy Plant CPP6,48,thermal,48.7,5.0,,10.8,3.2,
+CalPeak Power Enterprise Peaker Plant CPP7,48,thermal,48.0,5.0,,10.8,3.2,
+High Desert Power Plant CTG1,47,thermal,189.8,2.5,,6.9,3.2,
+High Desert Power Plant CTG2,47,thermal,187.7,2.5,,6.9,3.2,
+High Desert Power Plant CTG3,47,thermal,189.5,2.5,,6.9,3.2,
+High Desert Power Plant STG1,47,thermal,322.2,2.5,,6.9,3.2,
+Escondido Energy Center CTG1,48,thermal,54.0,5.0,,10.8,3.2,
+Chula Vista Energy Center GEN1,48,thermal,37.2,5.0,,10.8,3.2,
+Indigo Energy Facility CTG1,44,thermal,46.7,5.0,,10.8,3.2,
+Indigo Energy Facility CTG2,44,thermal,47.6,5.0,,10.8,3.2,
+Indigo Energy Facility CTG3,44,thermal,48.2,5.0,,10.8,3.2,
+Larkspur Energy Facility CTG1,48,thermal,45.6,5.0,,10.8,3.2,
+Larkspur Energy Facility CTG2,48,thermal,46.0,5.0,,10.8,3.2,
+Creed Energy Center CT1,58,thermal,48.0,5.0,,10.8,3.2,
+Lambie Energy Center CT1,58,thermal,46.0,5.0,,10.8,3.2,
+Goose Haven Energy Center CT1,58,thermal,48.0,5.0,,10.8,3.2,
+"Pastoria Energy Facility, LLC CT01",26,thermal,172.0,2.5,,6.9,3.2,
+"Pastoria Energy Facility, LLC CT02",26,thermal,172.0,2.5,,6.9,3.2,
+"Pastoria Energy Facility, LLC CT04",26,thermal,165.0,2.5,,6.9,3.2,
+"Pastoria Energy Facility, LLC ST03",26,thermal,165.0,2.5,,6.9,3.2,
+"Pastoria Energy Facility, LLC ST05",26,thermal,83.0,2.5,,6.9,3.2,
+Hanford Energy Park Peaker HEP1,27,thermal,45.9,5.0,,10.8,3.2,
+Hanford Energy Park Peaker HEP2,27,thermal,45.9,5.0,,10.8,3.2,
+Mountain View I & II MVWR,44,wind,70.9,0.0,,,,wind
+Los Esteros Critical Energy Center CAG5,54,thermal,108.0,2.5,,6.9,3.2,
+Los Esteros Critical Energy Center CTG1,54,thermal,49.0,2.5,,6.9,3.2,
+Los Esteros Critical Energy Center CTG2,54,thermal,47.0,2.5,,6.9,3.2,
+Los Esteros Critical Energy Center CTG3,54,thermal,49.0,2.5,,6.9,3.2,
+Los Esteros Critical Energy Center CTG4,54,thermal,47.0,2.5,,6.9,3.2,
+Sonoma Central Landfill Phase I P-11,59,thermal,0.7,6.0,,11.5,1.0,
+Sonoma Central Landfill Phase I P-12,59,thermal,0.7,6.0,,11.5,1.0,
+Sonoma Central Landfill Phase I P-13,59,thermal,0.7,6.0,,11.5,1.0,
+Sonoma Central Landfill Phase I P-14,59,thermal,0.7,6.0,,11.5,1.0,
+Sonoma Central Landfill Phase II P-21,59,thermal,0.7,6.0,,11.5,1.0,
+Sonoma Central Landfill Phase II P-22,59,thermal,0.7,6.0,,11.5,1.0,
+Sonoma Central Landfill Phase II P-23,59,thermal,0.7,6.0,,11.5,1.0,
+Sonoma Central Landfill Phase II P-24,59,thermal,0.7,6.0,,11.5,1.0,
+Henrietta Peaker HPP1,27,thermal,46.3,5.0,,10.8,3.2,
+Henrietta Peaker HPP2,27,thermal,46.1,5.0,,10.8,3.2,
+Gilroy Peaking Energy Center S3,54,thermal,48.0,5.0,,10.8,3.2,
+Gilroy Peaking Energy Center S4,54,thermal,48.0,5.0,,10.8,3.2,
+Gilroy Peaking Energy Center S5,54,thermal,48.0,5.0,,10.8,3.2,
+King City Peaking CTG1,38,thermal,44.0,5.0,,10.8,3.2,
+Yuba City Energy Center CTG1,61,thermal,47.0,5.0,,10.8,3.2,
+Feather River Energy Center CTG1,61,thermal,48.0,5.0,,10.8,3.2,
+Valero Refinery Cogeneration Unit 1 GT 1,58,thermal,45.4,5.0,,10.8,3.2,
+Wolfskill Energy Center CTG1,58,thermal,47.0,5.0,,10.8,3.2,
+Wellhead Power Panoche 8,21,thermal,56.7,5.0,,10.8,3.2,
+Sonoma Central Landfill Phase III P-31,59,thermal,0.7,6.0,,11.5,1.0,
+Sonoma Central Landfill Phase III P-32,59,thermal,0.7,6.0,,11.5,1.0,
+Tracy Combined Cycle Power Plant TCC1,50,thermal,156.2,2.5,,6.9,3.2,
+Tracy Combined Cycle Power Plant TPP1,50,thermal,82.1,2.5,,6.9,3.2,
+Tracy Combined Cycle Power Plant TPP2,50,thermal,81.8,2.5,,6.9,3.2,
+Century Generating Facility C1,47,thermal,9.5,5.0,,10.8,3.2,
+Century Generating Facility C2,47,thermal,9.5,5.0,,10.8,3.2,
+Century Generating Facility C3,47,thermal,9.5,5.0,,10.8,3.2,
+Century Generating Facility C4,47,thermal,9.5,5.0,,10.8,3.2,
+Drews Generating Facility D1,47,thermal,9.5,5.0,,10.8,3.2,
+Drews Generating Facility D2,47,thermal,9.5,5.0,,10.8,3.2,
+Drews Generating Facility D3,47,thermal,9.5,5.0,,10.8,3.2,
+Drews Generating Facility D4,47,thermal,9.5,5.0,,10.8,3.2,
+Agua Mansa Power Plant AMP1,47,thermal,40.0,5.0,,10.8,3.2,
+Riverview Energy Center CTG1,19,thermal,47.0,5.0,,10.8,3.2,
+Palomar Energy CTG1,48,thermal,179.6,2.5,,6.9,3.2,
+Palomar Energy CTG2,48,thermal,179.8,2.5,,6.9,3.2,
+Palomar Energy STG,48,thermal,222.0,2.5,,6.9,3.2,
+Cabazon Wind Partners V-47,44,wind,41.0,0.0,,,,wind
+Whitewater Hill Wind Partners 1,44,wind,61.5,0.0,,,,wind
+Donald Von Raesfeld Power Plant CTG1,54,thermal,50.0,2.5,,6.9,3.2,
+Donald Von Raesfeld Power Plant CTG2,54,thermal,50.0,2.5,,6.9,3.2,
+Donald Von Raesfeld Power Plant STG,54,thermal,47.8,2.5,,6.9,3.2,
+WWTP Power Generation Station GEN1,13,thermal,2.0,5.0,,13.0,1.0,
+WWTP Power Generation Station GEN2,13,thermal,2.0,5.0,,13.0,1.0,
+WWTP Power Generation Station GEN3,13,thermal,2.0,5.0,,13.0,1.0,
+H. Gonzales G1,30,thermal,5.4,5.0,,10.8,3.2,
+H. Gonzales G2,30,thermal,5.4,5.0,,10.8,3.2,
+Malburg M1,30,thermal,44.0,2.5,,6.9,3.2,
+Malburg M2,30,thermal,44.0,2.5,,6.9,3.2,
+Malburg M3,30,thermal,51.0,2.5,,6.9,3.2,
+THUMS GEN1,30,thermal,45.0,5.0,,10.8,3.2,
+High Winds LLC 1,58,wind,145.8,0.0,,,,wind
+High Winds LLC 2,58,wind,16.2,0.0,,,,wind
+SJ/SC WPCP EG4,54,thermal,3.2,6.0,,8.9,3.2,
+SJ/SC WPCP EG5,54,thermal,3.2,6.0,,8.9,3.2,
+SJ/SC WPCP EG6,54,thermal,3.2,6.0,,8.9,3.2,
+SJ/SC WPCP EG7,54,thermal,3.2,6.0,,8.9,3.2,
+Blacksand Generating Facility D182,41,thermal,2.5,5.0,,10.8,3.2,
+Blacksand Generating Facility D189,41,thermal,3.0,5.0,,10.8,3.2,
+Blacksand Generating Facility D190,41,thermal,0.3,5.0,,10.8,3.2,
+Blacksand Generating Facility D191,41,thermal,0.8,5.0,,10.8,3.2,
+Blacksand Generating Facility D192,41,thermal,0.8,5.0,,10.8,3.2,
+Mountain View III V47,44,wind,22.4,0.0,,,,wind
+Springville Hydroelectric 4152,66,hydro,1.0,1.5,3328.8,,,
+Regional Wastewater Control Facility 0301,50,thermal,1.0,5.0,,13.0,1.0,
+Regional Wastewater Control Facility 0401,50,thermal,1.0,5.0,,13.0,1.0,
+Regional Wastewater Control Facility 0601,50,thermal,3.0,6.0,,11.0,16.0,
+Riverside Energy Resource Center 1,44,thermal,50.0,5.0,,10.8,3.2,
+Riverside Energy Resource Center 2,44,thermal,50.0,5.0,,10.8,3.2,
+Riverside Energy Resource Center 3,44,thermal,48.0,5.0,,10.8,3.2,
+Riverside Energy Resource Center 4,44,thermal,48.0,5.0,,10.8,3.2,
+Springs Generating Station 1,44,thermal,10.0,5.0,,10.8,3.2,
+Springs Generating Station 2,44,thermal,10.0,5.0,,10.8,3.2,
+Springs Generating Station 3,44,thermal,10.0,5.0,,10.8,3.2,
+Springs Generating Station 4,44,thermal,10.0,5.0,,10.8,3.2,
+Red Bluff IC1,62,thermal,2.8,6.0,,8.9,3.2,
+Red Bluff IC10,62,thermal,2.8,6.0,,8.9,3.2,
+Red Bluff IC11,62,thermal,2.8,6.0,,8.9,3.2,
+Red Bluff IC12,62,thermal,2.8,6.0,,8.9,3.2,
+Red Bluff IC13,62,thermal,2.8,6.0,,8.9,3.2,
+Red Bluff IC14,62,thermal,2.8,6.0,,8.9,3.2,
+Red Bluff IC15,62,thermal,2.8,6.0,,8.9,3.2,
+Red Bluff IC16,62,thermal,2.8,6.0,,8.9,3.2,
+Red Bluff IC2,62,thermal,2.8,6.0,,8.9,3.2,
+Red Bluff IC3,62,thermal,2.8,6.0,,8.9,3.2,
+Red Bluff IC4,62,thermal,2.8,6.0,,8.9,3.2,
+Red Bluff IC5,62,thermal,2.8,6.0,,8.9,3.2,
+Red Bluff IC6,62,thermal,2.8,6.0,,8.9,3.2,
+Red Bluff IC7,62,thermal,2.8,6.0,,8.9,3.2,
+Red Bluff IC8,62,thermal,2.8,6.0,,8.9,3.2,
+Red Bluff IC9,62,thermal,2.8,6.0,,8.9,3.2,
+Chowchilla II IC1,31,thermal,3.1,6.0,,8.9,3.2,
+Chowchilla II IC10,31,thermal,3.1,6.0,,8.9,3.2,
+Chowchilla II IC11,31,thermal,3.1,6.0,,8.9,3.2,
+Chowchilla II IC12,31,thermal,3.1,6.0,,8.9,3.2,
+Chowchilla II IC13,31,thermal,3.1,6.0,,8.9,3.2,
+Chowchilla II IC14,31,thermal,3.1,6.0,,8.9,3.2,
+Chowchilla II IC15,31,thermal,3.1,6.0,,8.9,3.2,
+Chowchilla II IC16,31,thermal,3.1,6.0,,8.9,3.2,
+Chowchilla II IC2,31,thermal,3.1,6.0,,8.9,3.2,
+Chowchilla II IC3,31,thermal,3.1,6.0,,8.9,3.2,
+Chowchilla II IC4,31,thermal,3.1,6.0,,8.9,3.2,
+Chowchilla II IC5,31,thermal,3.1,6.0,,8.9,3.2,
+Chowchilla II IC6,31,thermal,3.1,6.0,,8.9,3.2,
+Chowchilla II IC7,31,thermal,3.1,6.0,,8.9,3.2,
+Chowchilla II IC8,31,thermal,3.1,6.0,,8.9,3.2,
+Chowchilla II IC9,31,thermal,3.1,6.0,,8.9,3.2,
+Miramar Energy Facility 1,48,thermal,47.0,5.0,,10.8,3.2,
+Miramar Energy Facility 2,48,thermal,47.0,5.0,,10.8,3.2,
+Malaga Power LLC GT-1,21,thermal,48.0,5.0,,10.8,3.2,
+Malaga Power LLC GT-2,21,thermal,48.0,5.0,,10.8,3.2,
+Diablo Winds LLC VEST,13,wind,18.0,0.0,,,,wind
+Helzel & Schwarzhoff 86 WGNS,26,wind,2.4,0.0,,,,wind
+ZCO WGNS,26,wind,1.6,0.0,,,,wind
+Kumeyaay Wind 1,48,wind,50.0,0.0,,,,wind
+Oasis Wind 1,26,wind,60.3,0.0,,,,wind
+Bear Valley Power Plant ICE1,47,thermal,1.2,6.0,,8.9,3.2,
+Bear Valley Power Plant ICE2,47,thermal,1.2,6.0,,8.9,3.2,
+Bear Valley Power Plant ICE3,47,thermal,1.2,6.0,,8.9,3.2,
+Bear Valley Power Plant ICE4,47,thermal,1.2,6.0,,8.9,3.2,
+Bear Valley Power Plant ICE5,47,thermal,1.2,6.0,,8.9,3.2,
+Bear Valley Power Plant ICE6,47,thermal,1.2,6.0,,8.9,3.2,
+Bear Valley Power Plant ICE7,47,thermal,1.2,6.0,,8.9,3.2,
+Clearwater Power Plant CT1,44,thermal,21.0,2.5,,6.9,3.2,
+Clearwater Power Plant ST1,44,thermal,7.0,2.5,,6.9,3.2,
+Shiloh I Wind Project 1,58,wind,150.0,0.0,,,,wind
+Ameresco Santa Cruz Energy Unit1,55,thermal,1.0,6.0,,11.5,1.0,
+Ameresco Santa Cruz Energy Unit2,55,thermal,1.0,6.0,,11.5,1.0,
+Ameresco Santa Cruz Energy Unit3,55,thermal,1.0,6.0,,11.5,1.0,
+Pine Tree Wind Power Project 1,26,wind,135.0,0.0,,,,wind
+Buena Vista Energy LLC 1,19,wind,38.0,0.0,,,,wind
+Russell City Energy Center CTG1,13,thermal,182.0,2.5,,6.9,3.2,
+Russell City Energy Center CTG2,13,thermal,182.0,2.5,,6.9,3.2,
+Russell City Energy Center STG1,13,thermal,241.0,2.5,,6.9,3.2,
+McGrath Peaker 1,66,thermal,49.0,5.0,,10.8,3.2,
+Grapeland Hybrid 1,47,thermal,46.0,5.0,,10.8,3.2,
+Mira Loma Peaker 1,47,thermal,49.0,5.0,,10.8,3.2,
+Barre Peaker 1,41,thermal,49.0,5.0,,10.8,3.2,
+Center Hybrid 1,30,thermal,47.0,5.0,,10.8,3.2,
+Gateway Generating Station A,19,thermal,177.0,2.5,,6.9,3.2,
+Gateway Generating Station B,19,thermal,177.0,2.5,,6.9,3.2,
+Gateway Generating Station C,19,thermal,209.4,2.5,,6.9,3.2,
+Colusa Generating Station A,18,thermal,167.0,2.5,,6.9,3.2,
+Colusa Generating Station B,18,thermal,167.0,2.5,,6.9,3.2,
+Colusa Generating Station C,18,thermal,306.0,2.5,,6.9,3.2,
+Terra-Gen VG Wind LLC WGNS,26,wind,7.4,0.0,,,,wind
+Midway Peaking LLC 1,21,thermal,55.6,5.0,,10.8,3.2,
+Midway Peaking LLC 2,21,thermal,55.6,5.0,,10.8,3.2,
+Hatchet Ridge Wind Project 1,56,wind,101.2,0.0,,,,wind
+CalRenew-1 CR1,21,solar,5.0,0.0,,,,solar
+Dillon Wind LLC 1,44,wind,45.0,0.0,,,,wind
+Panoche Energy Center 1,21,thermal,97.0,5.0,,10.8,3.2,
+Panoche Energy Center 2,21,thermal,97.0,5.0,,10.8,3.2,
+Panoche Energy Center 3,21,thermal,97.0,5.0,,10.8,3.2,
+Panoche Energy Center 4,21,thermal,97.0,5.0,,10.8,3.2,
+CSU Fresno Solar Project 1,21,solar,0.5,0.0,,,,solar
+CSU Fresno Solar Project 2,21,solar,0.5,0.0,,,,solar
+ELACC Photovoltaic Power Facility PV1,30,solar,0.4,0.0,,,,solar
+ELACC Photovoltaic Power Facility PV2,30,solar,0.4,0.0,,,,solar
+Bolthouse S&P and Rowen Farms Solar 1,30,solar,0.3,0.0,,,,solar
+Bolthouse S&P and Rowen Farms Solar 2,30,solar,0.3,0.0,,,,solar
+Bolthouse S&P and Rowen Farms Solar 3,30,solar,0.3,0.0,,,,solar
+Bolthouse S&P and Rowen Farms Solar 4,30,solar,0.3,0.0,,,,solar
+Shiloh Wind Project 2 LLC TBD,58,wind,150.0,0.0,,,,wind
+Ameresco Ox Mountain 1,52,thermal,1.8,6.0,,11.5,1.0,
+Ameresco Ox Mountain 2,52,thermal,1.8,6.0,,11.5,1.0,
+Ameresco Ox Mountain 3,52,thermal,1.8,6.0,,11.5,1.0,
+Ameresco Ox Mountain 4,52,thermal,1.8,6.0,,11.5,1.0,
+Ameresco Ox Mountain 5,52,thermal,1.8,6.0,,11.5,1.0,
+Ameresco Ox Mountain 6,52,thermal,1.8,6.0,,11.5,1.0,
+Ameresco Keller Canyon 1,19,thermal,1.8,6.0,,11.5,1.0,
+Ameresco Keller Canyon 2,19,thermal,1.8,6.0,,11.5,1.0,
+Gap Pacific Distribution Center 1,21,solar,0.3,0.0,,,,solar
+Gap Pacific Distribution Center 2,21,solar,0.3,0.0,,,,solar
+Gap Pacific Distribution Center 3,21,solar,0.3,0.0,,,,solar
+Gap Pacific Distribution Center 4,21,solar,0.3,0.0,,,,solar
+Orange Grove Peaking Facility CTG1,48,thermal,49.1,5.0,,10.8,3.2,
+Orange Grove Peaking Facility CTG2,48,thermal,49.1,5.0,,10.8,3.2,
+"Imperial Valley Solar, LLC 1",24,solar,91.89,0.0,,,,solar
+"Imperial Valley Solar, LLC 1A",24,solar,58.8,0.0,,,,solar
+"Imperial Valley Solar, LLC 1B",24,solar,21.42,0.0,,,,solar
+Solar Blythe LLC 1,44,solar,21.0,0.0,,,,solar
+CM10 PV01,2,solar,10.0,0.0,,,,solar
+El Cajon Energy Center GEN1,48,thermal,60.5,5.0,,10.8,3.2,
+SunEdison Walgreens Moreno Valley 1,44,solar,0.9,0.0,,,,solar
+Mariani Packing Vacaville Solar 1,58,solar,0.9,0.0,,,,solar
+Walgreens Woodland Distribution Center 1,67,solar,0.9,0.0,,,,solar
+SunEdison Ironwood State Prison 1,44,solar,0.9,0.0,,,,solar
+SunEdison Procter & Gamble Oxnard 1,66,solar,0.8,0.0,,,,solar
+Kohls San Bernardino Solar Facility 1,47,solar,0.9,0.0,,,,solar
+SunEdison Anheuser Busch Fairfield 1,58,solar,0.9,0.0,,,,solar
+Chuckawalla Valley State Prison 1,44,solar,0.9,0.0,,,,solar
+SunEdison Walmart Apple Valley DC 1,47,solar,0.9,0.0,,,,solar
+Canyon Power Plant CPP2,41,thermal,48.0,5.0,,10.8,3.2,
+Canyon Power Plant CPP3,41,thermal,48.0,5.0,,10.8,3.2,
+Canyon Power Plant CPP4,41,thermal,49.4,5.0,,10.8,3.2,
+Vaca Dixon Solar Station 1,58,solar,2.0,0.0,,,,solar
+Ivanpah 2 ST1,47,solar,133.4,0.0,,,,solar
+Ivanpah 1 ST1,47,solar,126.0,0.0,,,,solar
+Ivanpah 3 ST1,47,solar,133.4,0.0,,,,solar
+Santa Maria LFG Power Plant EN01,53,thermal,1.0,6.0,,11.5,1.0,
+J&A-Santa Maria II LLC 1,53,thermal,1.4,6.0,,11.5,1.0,
+Whittier LFG Power Plant #1 EN01,30,thermal,1.0,6.0,,11.5,1.0,
+Whittier LFG Power Plant #1 EN02,30,thermal,1.0,6.0,,11.5,1.0,
+UCI Facilities Management Central Plant CTG1,41,thermal,13.5,2.5,,6.9,3.2,
+UCI Facilities Management Central Plant STG1,41,thermal,5.5,2.5,,6.9,3.2,
+G2 Energy Ostrom Road LLC 359,68,thermal,1.8,6.0,,11.5,1.0,
+G2 Energy Ostrom Road LLC 361,68,thermal,1.5,6.0,,11.5,1.0,
+Calabasas Gas to Energy Facility GEN1,30,thermal,3.3,6.0,,11.5,1.0,
+Calabasas Gas to Energy Facility GEN3,30,thermal,3.3,6.0,,11.5,1.0,
+FPL Energy Montezuma Winds LLC S2.3,58,wind,36.8,0.0,,,,wind
+CM48 PV02,2,solar,8.0,0.0,,,,solar
+CM48 PV03,2,solar,10.0,0.0,,,,solar
+CM48 PV04,2,solar,10.0,0.0,,,,solar
+CM48 PV05,2,solar,10.0,0.0,,,,solar
+CM48 PV06,2,solar,10.0,0.0,,,,solar
+Marsh Landing Generating Station 1,19,thermal,191.9,5.0,,10.8,3.2,
+Marsh Landing Generating Station 2,19,thermal,191.1,5.0,,10.8,3.2,
+Marsh Landing Generating Station 3,19,thermal,190.4,5.0,,10.8,3.2,
+Marsh Landing Generating Station 4,19,thermal,191.8,5.0,,10.8,3.2,
+Alta Wind Energy Center I AW01,26,wind,150.0,0.0,,,,wind
+Alta Wind Energy Center II AW02,26,wind,150.0,0.0,,,,wind
+Alta Wind Energy Center III AW03,26,wind,150.0,0.0,,,,wind
+Alta Wind Energy Center IV AW04,26,wind,102.0,0.0,,,,wind
+Alta Wind Energy Center V AW05,26,wind,168.0,0.0,,,,wind
+Alpine Solar 1,30,solar,66.0,0.0,,,,solar
+Garnet Wind Energy Center 1,44,wind,6.5,0.0,,,,wind
+Adelanto Solar Project 1,47,solar,6.8,0.0,,,,solar
+Pine Tree Solar Project 1,26,solar,8.5,0.0,,,,solar
+Mojave Solar Project MSP1,47,solar,137.5,0.0,,,,solar
+Mojave Solar Project MSP2,47,solar,137.5,0.0,,,,solar
+Panoche Valley Solar Farm 1,21,solar,140.0,0.0,,,,solar
+Avenal Park 1,27,solar,6.0,0.0,,,,solar
+Sun City Project LLC 1,27,solar,20.0,0.0,,,,solar
+Sand Drag LLC 1,27,solar,19.0,0.0,,,,solar
+Agua Caliente Solar Project AGU1,10,solar,90.7,0.0,,,,solar
+Agua Caliente Solar Project AGU2,10,solar,136.0,0.0,,,,solar
+Agua Caliente Solar Project AGU3,10,solar,121.0,0.0,,,,solar
+AV Solar Ranch One AVSR,30,solar,241.5,0.0,,,,solar
+Genesis Solar Energy Project GEN01,44,solar,125.0,0.0,,,,solar
+Genesis Solar Energy Project GEN02,44,solar,125.0,0.0,,,,solar
+Yolo County Solar Project 1,67,solar,1.0,0.0,,,,solar
+California Valley Solar Ranch HPR2,51,solar,32.3,0.0,,,,solar
+California Valley Solar Ranch HPR2A,51,solar,21.0,0.0,,,,solar
+California Valley Solar Ranch HPR2B,51,solar,86.5,0.0,,,,solar
+California Valley Solar Ranch HPR2C,51,solar,70.0,0.0,,,,solar
+California Valley Solar Ranch HPR2D,51,solar,40.0,0.0,,,,solar
+Solar Photovoltaic Project #42 S42A,64,solar,0.5,0.0,,,,solar
+Solar Photovoltaic Project #42 S42B,64,solar,0.5,0.0,,,,solar
+Solar Photovoltaic Project #42 S42C,64,solar,0.5,0.0,,,,solar
+Solar Photovoltaic Project #42 S42D,64,solar,0.5,0.0,,,,solar
+Solar Photovoltaic Project #42 S42E,64,solar,0.5,0.0,,,,solar
+Solar Photovoltaic Project #42 S42F,64,solar,0.5,0.0,,,,solar
+Solar Photovoltaic Project #42 S42G,64,solar,0.5,0.0,,,,solar
+Solar Photovoltaic Project #42 S42H,64,solar,0.5,0.0,,,,solar
+Solar Photovoltaic Project #42 S42I,64,solar,0.5,0.0,,,,solar
+Solar Photovoltaic Project #42 S42J,64,solar,0.5,0.0,,,,solar
+Solar Borrego I SB1,48,solar,26.0,0.0,,,,solar
+Mountain View IV 1,44,wind,49.0,0.0,,,,wind
+Caltech Central CL00,30,thermal,0.1,5.0,,10.8,3.2,
+Caltech Central CL01,30,thermal,0.1,5.0,,10.8,3.2,
+Caltech Central CL02,30,thermal,0.1,5.0,,10.8,3.2,
+Caltech Central CL03,30,thermal,0.1,5.0,,10.8,3.2,
+Caltech Central CL04,30,thermal,0.1,5.0,,10.8,3.2,
+Caltech Central CL05,30,thermal,0.1,5.0,,10.8,3.2,
+Caltech Central CL06,30,thermal,0.1,5.0,,10.8,3.2,
+Caltech Central CL07,30,thermal,0.1,5.0,,10.8,3.2,
+Caltech Central CL08,30,thermal,0.1,5.0,,10.8,3.2,
+Caltech Central CL09,30,thermal,0.1,5.0,,10.8,3.2,
+Caltech Central CL10,30,thermal,0.1,5.0,,10.8,3.2,
+"Sentinel Energy Center, LLC CTG1",44,thermal,100.0,5.0,,10.8,3.2,
+"Sentinel Energy Center, LLC CTG2",44,thermal,100.0,5.0,,10.8,3.2,
+"Sentinel Energy Center, LLC CTG3",44,thermal,100.0,5.0,,10.8,3.2,
+"Sentinel Energy Center, LLC CTG4",44,thermal,100.0,5.0,,10.8,3.2,
+"Sentinel Energy Center, LLC CTG5",44,thermal,100.0,5.0,,10.8,3.2,
+"Sentinel Energy Center, LLC CTG6",44,thermal,100.0,5.0,,10.8,3.2,
+"Sentinel Energy Center, LLC CTG7",44,thermal,100.0,5.0,,10.8,3.2,
+"Sentinel Energy Center, LLC CTG8",44,thermal,100.0,5.0,,10.8,3.2,
+Mariposa Energy Project CTG1,13,thermal,49.9,5.0,,10.8,3.2,
+Mariposa Energy Project CTG2,13,thermal,49.9,5.0,,10.8,3.2,
+Mariposa Energy Project CTG3,13,thermal,49.9,5.0,,10.8,3.2,
+Mariposa Energy Project CTG4,13,thermal,49.9,5.0,,10.8,3.2,
+Manzana Wind LLC GEN1,26,wind,189.0,0.0,,,,wind
+Imperial Solar Energy Center South 56819,24,solar,128.9,0.0,,,,solar
+Imperial Solar Energy Center West 56819,24,solar,148.7,0.0,,,,solar
+Stroud Solar Station 1,21,solar,20.0,0.0,,,,solar
+Five Points Solar Station 1,21,solar,15.0,0.0,,,,solar
+Westside Solar Station 1,21,solar,15.0,0.0,,,,solar
+FRV SI Transport Solar LP SEIM,45,solar,1.0,0.0,,,,solar
+Ocotillo Express LLC WTG,48,wind,265.4,0.0,,,,wind
+Walnut Creek Energy Park GT1,30,thermal,100.1,5.0,,10.8,3.2,
+Walnut Creek Energy Park GT2,30,thermal,100.1,5.0,,10.8,3.2,
+Walnut Creek Energy Park GT3,30,thermal,100.1,5.0,,10.8,3.2,
+Walnut Creek Energy Park GT4,30,thermal,100.1,5.0,,10.8,3.2,
+Walnut Creek Energy Park GT5,30,thermal,100.1,5.0,,10.8,3.2,
+Giffen 1,21,solar,10.0,0.0,,,,solar
+Cantua Solar Station 1,21,solar,20.0,0.0,,,,solar
+Huron Solar Station 1,21,solar,20.0,0.0,,,,solar
+Pio Pico Energy Center CTG1,48,thermal,106.0,5.0,,10.8,3.2,
+Pio Pico Energy Center CTG2,48,thermal,106.0,5.0,,10.8,3.2,
+Pio Pico Energy Center CTG3,48,thermal,106.0,5.0,,10.8,3.2,
+Sunnyvale City of WPCP S-14,54,thermal,0.8,5.0,,13.0,1.0,
+Sunnyvale City of WPCP S-15,54,thermal,0.8,5.0,,13.0,1.0,
+Sunset Reservoir North Basin 1,49,solar,4.5,0.0,,,,solar
+Algonquin Power Sanger LLC CTG,21,thermal,49.0,2.5,,6.9,3.2,
+Algonquin Power Sanger LLC STG2,21,thermal,12.5,2.5,,6.9,3.2,
+CCCSD Wastewater Treatment Plnt S188,19,thermal,3.0,5.0,,10.8,3.2,
+Robert O Schulz Solar Farm 1,60,solar,1.1,0.0,,,,solar
+Robert O Schulz Solar Farm 2,60,solar,0.66,0.0,,,,solar
+Broadridge Cogen CG1,20,thermal,2.1,6.0,,8.9,3.2,
+Broadridge Cogen CG2,20,thermal,2.1,6.0,,8.9,3.2,
+Broadridge Cogen PV1,20,solar,0.3,0.0,,,,solar
+Broadridge Cogen PV2,20,solar,0.5,0.0,,,,solar
+University of California San Diego Hybri NT2,48,thermal,13.5,2.5,,6.9,3.2,
+University of California San Diego Hybri ST1,48,thermal,13.5,2.5,,6.9,3.2,
+University of California San Diego Hybri STG,48,thermal,3.0,2.5,,6.9,3.2,
+Oxnard Paper Mill 1,66,thermal,29.0,5.0,,10.8,3.2,
+Shiloh III Wind Project LLC 1,58,wind,102.5,0.0,,,,wind
+Teichert Materials-Teichert Vernalis WTG1,50,wind,1.0,0.0,,,,wind
+Rising Tree Wind Farm GEN1,26,wind,79.2,0.0,,,,wind
+Foundation ST WTG1,50,wind,2.0,0.0,,,,wind
+Regulus Solar Project FRV4,26,solar,60.0,0.0,,,,solar
+Adobe Solar FRV3,26,solar,20.0,0.0,,,,solar
+"Temescal Canyon RV, LLC 1",44,solar,1.5,0.0,,,,solar
+City of Madera WWTP 1,31,solar,1.0,0.0,,,,solar
+"Staples La Mirada, CA 1",30,solar,0.9,0.0,,,,solar
+Topaz Solar Farm TPZ1,51,solar,129.8,0.0,,,,solar
+Topaz Solar Farm TPZ2,51,solar,151.2,0.0,,,,solar
+Topaz Solar Farm TPZ3,51,solar,102.1,0.0,,,,solar
+Topaz Solar Farm TPZ4,51,solar,90.3,0.0,,,,solar
+Topaz Solar Farm TPZ5,51,solar,112.5,0.0,,,,solar
+Power Generation Station (PGS) 2 1,13,thermal,3.8,5.0,,13.0,1.0,
+Vasco Winds 1,19,wind,78.2,0.0,,,,wind
+Montezuma Wind II 1,58,wind,78.2,0.0,,,,wind
+Signal Hill West Unit 1,30,thermal,5.7,5.0,,10.8,3.2,
+Mesquite Solar 1 1,8,solar,16.0,0.0,,,,solar
+Mesquite Solar 1 10,8,solar,12.0,0.0,,,,solar
+Mesquite Solar 1 11,8,solar,16.0,0.0,,,,solar
+Mesquite Solar 1 12,8,solar,16.0,0.0,,,,solar
+Mesquite Solar 1 2,8,solar,16.0,0.0,,,,solar
+Mesquite Solar 1 3,8,solar,10.0,0.0,,,,solar
+Mesquite Solar 1 4,8,solar,16.0,0.0,,,,solar
+Mesquite Solar 1 5,8,solar,16.0,0.0,,,,solar
+Mesquite Solar 1 6,8,solar,8.0,0.0,,,,solar
+Mesquite Solar 1 7,8,solar,16.0,0.0,,,,solar
+Mesquite Solar 1 8,8,solar,12.0,0.0,,,,solar
+Mesquite Solar 1 9,8,solar,16.0,0.0,,,,solar
+Catalina Solar LLC INV,26,solar,110.0,0.0,,,,solar
+Watkins Manufacturing Co. GEN1,48,thermal,1.0,6.0,,8.9,3.2,
+Watkins Manufacturing Co. GEN2,48,thermal,1.0,6.0,,8.9,3.2,
+North Palm Springs 4A 1,44,solar,4.0,0.0,,,,solar
+Shiloh IV Wind Project LLC 1,58,wind,102.5,0.0,,,,wind
+North Palm Springs 1A 1,44,solar,2.4,0.0,,,,solar
+Pacific Wind LLC 1,26,wind,140.0,0.0,,,,wind
+Naval Air Weapons Station China Lake 1,26,solar,11.1,0.0,,,,solar
+Ameresco Butte County 1,16,thermal,2.0,6.0,,11.5,1.0,
+Palo Verde College 1,44,solar,1.0,0.0,,,,solar
+Windstar 1 WGNS,26,wind,120.0,0.0,,,,wind
+Foundation AB WTG1,58,wind,1.5,0.0,,,,wind
+Foundation IE WTG1,47,wind,1.0,0.0,,,,wind
+Golden Springs Building C-1 1,30,solar,1.2,0.0,,,,solar
+Golden Springs Building D 1,30,solar,1.3,0.0,,,,solar
+Franklin Templeton San Mateo FRK00,52,thermal,1.0,5.0,,10.8,3.2,
+Dinuba Wastewater Treatment Plant DSPV,64,solar,1.0,0.0,,,,solar
+Heliocentric 1,30,solar,1.3,0.0,,,,solar
+Mustang Hills LLC AW06,26,wind,150.0,0.0,,,,wind
+Pinyon Pine I AW07,26,wind,168.0,0.0,,,,wind
+Alta Wind VIII AW08,26,wind,150.0,0.0,,,,wind
+L-8 Solar Project TSM,30,solar,1.3,0.0,,,,solar
+Pinyon Pine II AW09,26,wind,132.0,0.0,,,,wind
+ISH Solar Hospital SDMC 1,48,solar,1.0,0.0,,,,solar
+ISH Solar Hospital Downey 1,30,solar,1.1,0.0,,,,solar
+Univ of California San Diego Solar SGU1,48,solar,1.0,0.0,,,,solar
+Industry MetroLink PV 1 1,30,solar,1.5,0.0,,,,solar
+Castle Rock Vineyards SOLAR,64,solar,1.0,0.0,,,,solar
+Santa Cruz Energy UNT1,55,thermal,1.5,6.0,,11.5,1.0,
+Guernsey Solar Station 1,27,solar,20.0,0.0,,,,solar
+Gates Solar Station 1,21,solar,20.0,0.0,,,,solar
+Improvement Dst No. 4 ID4,26,solar,1.1,0.0,,,,solar
+El Segundo Energy Center LLC 5,30,thermal,195.0,2.5,,6.9,3.2,
+El Segundo Energy Center LLC 6,30,thermal,60.0,2.5,,6.9,3.2,
+El Segundo Energy Center LLC 7,30,thermal,195.0,2.5,,6.9,3.2,
+El Segundo Energy Center LLC 8,30,thermal,60.0,2.5,,6.9,3.2,
+San Antonio West Solar Rooftop CHNO,47,solar,1.5,0.0,,,,solar
+Tule Wind LLC 1,48,wind,143.0,0.0,,,,wind
+Desert Green Solar Farm LLC 1,48,solar,6.3,0.0,,,,solar
+Brookfield Tehachapi 1 BT1,26,wind,102.0,0.0,,,,wind
+Butte College Main Campus Solar SOL1,16,solar,4.1,0.0,,,,solar
+SF Southeast Cogen Plant COGEN,49,thermal,1.5,5.0,,13.0,1.0,
+High Sierra Cogeneration Plant ENG1,29,thermal,2.8,6.0,,8.9,3.2,
+High Sierra Cogeneration Plant ENG2,29,thermal,2.8,6.0,,8.9,3.2,
+Lodi Energy Center CT1,50,thermal,178.0,2.5,,6.9,3.2,
+Lodi Energy Center ST1,50,thermal,95.0,2.5,,6.9,3.2,
+Meridian Vineyards PV-1,51,solar,0.5,0.0,,,,solar
+Meridian Vineyards PV-2,51,solar,0.6,0.0,,,,solar
+Lincoln Landfill GEN 5,42,thermal,0.8,6.0,,11.5,1.0,
+Lincoln Landfill GEN 6,42,thermal,0.8,6.0,,11.5,1.0,
+Lincoln Landfill GEN1,42,thermal,0.8,6.0,,11.5,1.0,
+Lincoln Landfill GEN2,42,thermal,0.8,6.0,,11.5,1.0,
+Lincoln Landfill GEN3,42,thermal,0.8,6.0,,11.5,1.0,
+Lincoln Landfill GEN4,42,thermal,0.8,6.0,,11.5,1.0,
+"Desert Sunlight 300, LLC DSL1",44,solar,40.3,0.0,,,,solar
+"Desert Sunlight 300, LLC DSL10",44,solar,30.2,0.0,,,,solar
+"Desert Sunlight 300, LLC DSL11",44,solar,20.2,0.0,,,,solar
+"Desert Sunlight 300, LLC DSL2",44,solar,40.3,0.0,,,,solar
+"Desert Sunlight 300, LLC DSL3",44,solar,40.3,0.0,,,,solar
+"Desert Sunlight 300, LLC DSL4",44,solar,30.2,0.0,,,,solar
+"Desert Sunlight 300, LLC DSL5",44,solar,25.2,0.0,,,,solar
+"Desert Sunlight 300, LLC DSL6",44,solar,25.2,0.0,,,,solar
+"Desert Sunlight 300, LLC DSL7",44,solar,20.2,0.0,,,,solar
+"Desert Sunlight 300, LLC DSL8",44,solar,18.9,0.0,,,,solar
+"Desert Sunlight 300, LLC DSL9",44,solar,22.7,0.0,,,,solar
+Alpaugh North SPS,64,solar,20.0,0.0,,,,solar
+Alpaugh 50 SPS50,64,solar,50.0,0.0,,,,solar
+Brea Expansion Plant G1,41,thermal,6.8,6.0,,11.5,1.0,
+Brea Expansion Plant G2,41,thermal,6.8,6.0,,11.5,1.0,
+Brea Expansion Plant G3,41,thermal,6.8,6.0,,11.5,1.0,
+Brea Expansion Plant G4,41,thermal,6.8,6.0,,11.5,1.0,
+Brea Expansion Plant G5,41,thermal,10.0,6.0,,11.5,1.0,
+Copper Mountain Solar 2 PV01,2,solar,30.0,0.0,,,,solar
+Copper Mountain Solar 2 PV02,2,solar,30.0,0.0,,,,solar
+Copper Mountain Solar 2 PV03,2,solar,34.0,0.0,,,,solar
+Copper Mountain Solar 2 PV04,2,solar,30.0,0.0,,,,solar
+Copper Mountain Solar 2 PV05,2,solar,30.0,0.0,,,,solar
+IKEA Tejon 345 PV,26,solar,1.5,0.0,,,,solar
+Nickel 1 Solar Facility 1,26,solar,1.5,0.0,,,,solar
+Axium Modesto Solar 1,60,solar,25.0,0.0,,,,solar
+SEPV 1 SEPV,30,solar,2.0,0.0,,,,solar
+SEPV 2 SEPV,47,solar,2.0,0.0,,,,solar
+Edwards Air Force Base 1,26,solar,1.0,0.0,,,,solar
+Edwards Air Force Base 2,26,solar,1.0,0.0,,,,solar
+Edwards Air Force Base 3,26,solar,1.0,0.0,,,,solar
+Kern Oil & Refining Co 5900,26,thermal,4.9,5.0,,10.8,3.2,
+Foundation Cemex River Plant WTG1,47,wind,1.6,0.0,,,,wind
+Foundation Cemex River Plant WTG2,47,wind,1.6,0.0,,,,wind
+Foundation Cemex BMQ WTG1,47,wind,1.5,0.0,,,,wind
+Foundation Cemex BMQ WTG2,47,wind,1.5,0.0,,,,wind
+Foundation Superior Farms WTG1,58,wind,1.0,0.0,,,,wind
+Foundation Wal-Mart Red Bluff WTG1,62,wind,1.0,0.0,,,,wind
+Foundation Cemex Madison WTG1,67,wind,1.0,0.0,,,,wind
+Foundation RRM WTG1,44,wind,1.0,0.0,,,,wind
+Foundation RRM WTG2,44,wind,1.0,0.0,,,,wind
+Foundation NWNA WTG1,44,wind,1.6,0.0,,,,wind
+Foundation NWNA WTG2,44,wind,1.6,0.0,,,,wind
+Foundation NWNA WTG3,44,wind,1.9,0.0,,,,wind
+La Joya Del Sol JDS1,21,solar,1.5,0.0,,,,solar
+Delano Energy Center GEN1,26,thermal,60.5,5.0,,10.8,3.2,
+Kaiser Downey KRSO1,30,thermal,0.2,5.0,,10.8,3.2,
+Kaiser Downey KRSO2,30,thermal,0.2,5.0,,10.8,3.2,
+Kaiser Downey KRSO3,30,thermal,0.2,5.0,,10.8,3.2,
+Kaiser Downey KRSO4,30,thermal,0.2,5.0,,10.8,3.2,
+Kaiser Downey KRSO5,30,thermal,0.2,5.0,,10.8,3.2,
+Kaiser Ontario KSRO1,47,thermal,0.2,5.0,,10.8,3.2,
+Kaiser Ontario KSRO2,47,thermal,0.2,5.0,,10.8,3.2,
+Kaiser Ontario KSRO3,47,thermal,0.2,5.0,,10.8,3.2,
+Kaiser Ontario KSRO4,47,thermal,0.2,5.0,,10.8,3.2,
+Kaiser Ontario KSRO5,47,thermal,0.2,5.0,,10.8,3.2,
+RE Kansas South LLC KS,27,solar,20.0,0.0,,,,solar
+TA-High Desert LLC TAHD,30,solar,20.0,0.0,,,,solar
+North Sky River Energy LLC GEN1,26,wind,162.0,0.0,,,,wind
+Energy Center TURB1,47,thermal,0.3,5.0,,10.8,3.2,
+Energy Center TURB2,47,thermal,0.3,5.0,,10.8,3.2,
+Energy Center TURB3,47,thermal,0.3,5.0,,10.8,3.2,
+CSUF Trigeneration 1,41,thermal,4.3,5.0,,10.8,3.2,
+CSUF Trigeneration CPAC,41,solar,0.3,0.0,,,,solar
+CSUF Trigeneration KHS,41,solar,0.3,0.0,,,,solar
+CSUF Trigeneration NPS,41,solar,2.0,0.0,,,,solar
+CSUF Trigeneration PS4,41,solar,0.3,0.0,,,,solar
+CSUF Trigeneration PS5,41,solar,0.4,0.0,,,,solar
+CSUF Trigeneration SCPS,41,solar,1.0,0.0,,,,solar
+Parnassus Central Utility Plant GTG1,49,thermal,5.2,2.5,,6.9,3.2,
+Parnassus Central Utility Plant GTG2,49,thermal,5.5,2.5,,6.9,3.2,
+Parnassus Central Utility Plant STG1,49,thermal,1.8,2.5,,6.9,3.2,
+RE Victor Phelan Solar One LLC VPS1,47,solar,20.0,0.0,,,,solar
+Grassland 3&4 Solar Project INV3,67,solar,2.0,0.0,,,,solar
+West Gates Solar Station 1,21,solar,10.0,0.0,,,,solar
+Grassland 1&2 Solar Project INV4,67,solar,2.0,0.0,,,,solar
+Hoag Hospital Cogen Plant 1,41,thermal,1.2,6.0,,8.9,3.2,
+Hoag Hospital Cogen Plant 2,41,thermal,1.2,6.0,,8.9,3.2,
+Hoag Hospital Cogen Plant 3,41,thermal,1.2,6.0,,8.9,3.2,
+SEPV9 Power Plant SPV9,47,solar,8.5,0.0,,,,solar
+Tahquitz High School TAHQ,44,solar,1.0,0.0,,,,solar
+Wagner Wind LLC GEN1,44,wind,6.0,0.0,,,,wind
+SEPV 8 SPV8,47,solar,11.8,0.0,,,,solar
+West Valley High School Solar WEST,44,solar,0.9,0.0,,,,solar
+C&H Sugar Plant TG3,19,thermal,5.0,5.0,,11.0,4.0,
+C&H Sugar Plant TG4,19,thermal,5.0,5.0,,11.0,4.0,
+Venable Solar 1 VNPV,44,solar,1.5,0.0,,,,solar
+Venable Solar 2 VSPV,44,solar,1.5,0.0,,,,solar
+Xilinx San Jose XLX01,54,thermal,1.0,5.0,,10.8,3.2,
+Life Technologies Carlsbad LFT,48,thermal,1.0,5.0,,10.8,3.2,
+Kingsburg Solar 1,21,solar,1.5,0.0,,,,solar
+Kingsburg Solar 2,21,solar,1.5,0.0,,,,solar
+Kingsburg Solar 3,21,solar,0.7,0.0,,,,solar
+Exeter Solar 1,64,solar,1.0,0.0,,,,solar
+Exeter Solar 2,64,solar,1.0,0.0,,,,solar
+Exeter Solar 3,64,solar,1.5,0.0,,,,solar
+Ivanhoe Solar 1,64,solar,1.5,0.0,,,,solar
+Ivanhoe Solar 2,64,solar,0.5,0.0,,,,solar
+Ivanhoe Solar 3,64,solar,1.5,0.0,,,,solar
+Lindsay Solar 1,64,solar,1.5,0.0,,,,solar
+Lindsay Solar 3,64,solar,1.5,0.0,,,,solar
+Lindsay Solar 4,64,solar,1.0,0.0,,,,solar
+Porterville Solar 1,64,solar,1.0,0.0,,,,solar
+Porterville Solar 2,64,solar,1.0,0.0,,,,solar
+Porterville Solar 5,64,solar,1.5,0.0,,,,solar
+G2 Energy Hay Rd 362,58,thermal,1.5,6.0,,11.5,1.0,
+Radiance Solar 4 1,30,solar,1.5,0.0,,,,solar
+Radiance Solar 5 1,30,solar,1.5,0.0,,,,solar
+Atwell Island 1,64,solar,17.4,0.0,,,,solar
+Gridley Main GEN1,16,solar,1.0,0.0,,,,solar
+Gridley Main Two GEN1,16,solar,2.5,0.0,,,,solar
+White River Solar WRCA,64,solar,20.0,0.0,,,,solar
+Corcoran Solar CSCA,27,solar,20.0,0.0,,,,solar
+Oakley Solar Project 1,19,solar,1.5,0.0,,,,solar
+Cold Canyon 1 W3998,51,thermal,1.5,6.0,,11.5,1.0,
+Solar Star 1 AVS1,26,solar,38.0,0.0,,,,solar
+Solar Star 1 SS11,26,solar,52.6,0.0,,,,solar
+Solar Star 1 SS12,26,solar,52.6,0.0,,,,solar
+Solar Star 1 SS13,26,solar,57.0,0.0,,,,solar
+Solar Star 1 SS14,26,solar,32.2,0.0,,,,solar
+Solar Star 1 SS15,26,solar,14.6,0.0,,,,solar
+Solar Star 1 SS16,26,solar,62.9,0.0,,,,solar
+Solar Star 2 AVS2,26,solar,19.0,0.0,,,,solar
+Solar Star 2 SS21,26,solar,59.0,0.0,,,,solar
+Solar Star 2 SS22,26,solar,55.0,0.0,,,,solar
+Solar Star 2 SS23,26,solar,47.0,0.0,,,,solar
+Solar Star 2 SS24,26,solar,43.0,0.0,,,,solar
+Solar Star 2 SS25,26,solar,52.0,0.0,,,,solar
+Alta Wind X AW10,26,wind,138.0,0.0,,,,wind
+Alta Wind XI AW11,26,wind,90.0,0.0,,,,wind
+Ameresco Johnson Canyon ENG1,38,thermal,1.4,6.0,,11.5,1.0,
+Lone Valley Solar Park I LLC CP1,47,solar,10.0,0.0,,,,solar
+Victor Dry Farm Ranch A 1,47,solar,5.0,0.0,,,,solar
+Victor Dry Farm Ranch B 1,47,solar,5.0,0.0,,,,solar
+Sunshine Gas Producers 1,30,thermal,4.0,6.0,,11.5,1.0,
+Sunshine Gas Producers 2,30,thermal,4.0,6.0,,11.5,1.0,
+Sunshine Gas Producers 3,30,thermal,4.0,6.0,,11.5,1.0,
+Sunshine Gas Producers 4,30,thermal,4.0,6.0,,11.5,1.0,
+Sunshine Gas Producers 5,30,thermal,4.0,6.0,,11.5,1.0,
+Centinela Solar Energy CSE1,24,solar,33.4,0.0,,,,solar
+Centinela Solar Energy CSE2,24,solar,25.6,0.0,,,,solar
+Centinela Solar Energy CSE3,24,solar,33.4,0.0,,,,solar
+Centinela Solar Energy CSE4,24,solar,33.4,0.0,,,,solar
+Centinela Solar Energy CSE5,24,solar,18.6,0.0,,,,solar
+Centinela Solar Energy CSE6,24,solar,25.6,0.0,,,,solar
+Glass House Camarillo Cultivation COG1,66,thermal,4.4,6.0,,8.9,3.2,
+Glass House Camarillo Cultivation COG2,66,thermal,4.4,6.0,,8.9,3.2,
+Glass House Camarillo Cultivation COG3,66,thermal,4.4,6.0,,8.9,3.2,
+Ameresco Vasco Road ENG1,13,thermal,2.1,6.0,,11.5,1.0,
+Ameresco Vasco Road ENG2,13,thermal,2.1,6.0,,11.5,1.0,
+Ameresco San Joaquin ENG1,50,thermal,2.1,6.0,,11.5,1.0,
+Ameresco San Joaquin ENG2,50,thermal,2.1,6.0,,11.5,1.0,
+Ameresco Forward ENG1,50,thermal,2.1,6.0,,11.5,1.0,
+Ameresco Forward ENG2,50,thermal,2.1,6.0,,11.5,1.0,
+Arrache 4006 1,30,solar,1.0,0.0,,,,solar
+Arrache 4006 2,30,solar,1.0,0.0,,,,solar
+Arrache 4013 1,30,solar,1.5,0.0,,,,solar
+Arrache 8083 1,30,solar,1.5,0.0,,,,solar
+Arrache 8083 2,30,solar,1.5,0.0,,,,solar
+Arrache 8083 3,30,solar,1.0,0.0,,,,solar
+Nunn 1,47,solar,1.0,0.0,,,,solar
+Rutan 1,30,solar,1.5,0.0,,,,solar
+Rutan 2,30,solar,1.5,0.0,,,,solar
+Rutan 3,30,solar,1.0,0.0,,,,solar
+Vinam 1,30,solar,1.5,0.0,,,,solar
+Ma 1,30,solar,1.5,0.0,,,,solar
+Horn 1,30,solar,1.5,0.0,,,,solar
+Watts 3115 1,30,solar,1.5,0.0,,,,solar
+Watts 3115 2,30,solar,0.5,0.0,,,,solar
+McCoy Solar Energy Project Hybrid 1,44,solar,41.9,0.0,,,,solar
+McCoy Solar Energy Project Hybrid BLK2,44,solar,21.0,0.0,,,,solar
+McCoy Solar Energy Project Hybrid BLK3,44,solar,39.6,0.0,,,,solar
+McCoy Solar Energy Project Hybrid BLK4,44,solar,31.4,0.0,,,,solar
+McCoy Solar Energy Project Hybrid BLK5,44,solar,31.4,0.0,,,,solar
+McCoy Solar Energy Project Hybrid BLK6,44,solar,26.9,0.0,,,,solar
+McCoy Solar Energy Project Hybrid BLK7,44,solar,41.9,0.0,,,,solar
+McCoy Solar Energy Project Hybrid BLK8,44,solar,36.5,0.0,,,,solar
+Campo Verde Solar CVS1,24,solar,139.0,0.0,,,,solar
+RE Rosamond One LLC RONE,26,solar,20.0,0.0,,,,solar
+RE Rosamond Two LLC RTWO,26,solar,20.0,0.0,,,,solar
+RE Rio Grande Solar LLC RIO,26,solar,5.0,0.0,,,,solar
+RE Columbia 3 LLC COL3,26,solar,10.0,0.0,,,,solar
+Chuckawalla Solar 0937,44,solar,4.0,0.0,,,,solar
+Bear Creek Solar (Lodi) PV3,50,solar,1.5,0.0,,,,solar
+Vintner Solar PV4,51,solar,1.5,0.0,,,,solar
+Kettleman Solar Project PV5,50,solar,1.0,0.0,,,,solar
+Ironwood Solar LLC 0937,44,solar,4.0,0.0,,,,solar
+Desert Hot Springs Solar DHCA,44,solar,2.2,0.0,,,,solar
+Madera Community Hospital 1,31,solar,1.0,0.0,,,,solar
+City of Hayward WWTP 1,13,solar,1.6,0.0,,,,solar
+City of Hayward WWTP COGEN,13,thermal,1.1,5.0,,13.0,1.0,
+Garnet Solar Generation Station I LLC WDT44,44,solar,4.0,0.0,,,,solar
+"Desert Sunlight 250, LLC DSL12",44,solar,39.1,0.0,,,,solar
+"Desert Sunlight 250, LLC DSL13",44,solar,39.1,0.0,,,,solar
+"Desert Sunlight 250, LLC DSL14",44,solar,26.5,0.0,,,,solar
+"Desert Sunlight 250, LLC DSL15",44,solar,13.9,0.0,,,,solar
+"Desert Sunlight 250, LLC DSL16",44,solar,22.7,0.0,,,,solar
+"Desert Sunlight 250, LLC DSL17",44,solar,29.0,0.0,,,,solar
+"Desert Sunlight 250, LLC DSL18",44,solar,29.0,0.0,,,,solar
+"Desert Sunlight 250, LLC DSL19",44,solar,25.2,0.0,,,,solar
+"Desert Sunlight 250, LLC DSL20",44,solar,25.2,0.0,,,,solar
+Sonora 1 SON1,65,solar,1.5,0.0,,,,solar
+Oltmans SCE at Champagne 1,47,solar,1.0,0.0,,,,solar
+Oltmans SCE at Jurupa 1,47,solar,1.5,0.0,,,,solar
+Sierra Nevada Brewing Co Hybrid COGN,16,thermal,1.7,5.0,,10.8,3.2,
+Sierra Nevada Brewing Co Hybrid SOLR,16,solar,1.4,0.0,,,,solar
+Cascade Solar 1,47,solar,18.5,0.0,,,,solar
+Solar Gen 2 Solar Facility ALHM,24,solar,50.0,0.0,,,,solar
+Solar Gen 2 Solar Facility ARK,24,solar,50.0,0.0,,,,solar
+Solar Gen 2 Solar Facility SONR,24,solar,50.0,0.0,,,,solar
+One Market Plaza 1,49,thermal,0.5,6.0,,8.9,3.2,
+One Market Plaza 2,49,thermal,0.5,6.0,,8.9,3.2,
+One Market Plaza 3,49,thermal,0.5,6.0,,8.9,3.2,
+Industry Solar Power Generation Station ISP1,47,solar,1.5,0.0,,,,solar
+Navajo Solar Power Generation Station 1 NSP1,47,solar,1.5,0.0,,,,solar
+Powhatan Solar Power Generation Station 1,47,solar,1.5,0.0,,,,solar
+Otoe Solar Power Generation Station 1 LL 1,47,solar,1.5,0.0,,,,solar
+Westlands Solar PV Farm WSF1,21,solar,18.0,0.0,,,,solar
+Transamerica Pyramid 1,49,thermal,0.5,6.0,,8.9,3.2,
+Transamerica Pyramid 2,49,thermal,0.5,6.0,,8.9,3.2,
+Santa Rita Jail Hybrid SRFC2,13,thermal,1.2,5.0,,10.8,3.2,
+Santa Rita Jail Hybrid SRPV2,13,solar,1.0,0.0,,,,solar
+Santa Rita Jail Hybrid SRPV3,13,solar,0.5,0.0,,,,solar
+Western Antelope Blue Sky Ranch A WABSA,30,solar,19.0,0.0,,,,solar
+Western Antelope Dry Ranch WADR,30,solar,10.0,0.0,,,,solar
+Monterey Regional Water Pollution Contro 1,38,solar,1.0,0.0,,,,solar
+Lancaster Baptist Church 1,30,solar,1.0,0.0,,,,solar
+Tulare 1 and 2 1,64,solar,1.5,0.0,,,,solar
+Tulare 1 and 2 2,64,solar,1.5,0.0,,,,solar
+Silver State Solar Power South BLK1,2,solar,26.4,0.0,,,,solar
+Silver State Solar Power South BLK2,2,solar,27.9,0.0,,,,solar
+Silver State Solar Power South BLK3,2,solar,37.2,0.0,,,,solar
+Silver State Solar Power South BLK4,2,solar,35.7,0.0,,,,solar
+Silver State Solar Power South BLK5,2,solar,35.0,0.0,,,,solar
+Silver State Solar Power South BLK6,2,solar,36.6,0.0,,,,solar
+Silver State Solar Power South BLK7,2,solar,35.0,0.0,,,,solar
+Silver State Solar Power South BLK8,2,solar,26.3,0.0,,,,solar
+Stateline Solar STL,2,solar,76.0,0.0,,,,solar
+Stateline Solar STL2,2,solar,34.0,0.0,,,,solar
+Stateline Solar STL3,2,solar,38.0,0.0,,,,solar
+Stateline Solar STL4,2,solar,38.0,0.0,,,,solar
+Stateline Solar STL5,2,solar,38.0,0.0,,,,solar
+Stateline Solar STL6,2,solar,38.0,0.0,,,,solar
+Stateline Solar STL7,2,solar,38.0,0.0,,,,solar
+Mira Loma D960,47,solar,1.0,0.0,,,,solar
+Mira Loma D9611,47,solar,1.5,0.0,,,,solar
+Mira Loma D9612,47,solar,0.5,0.0,,,,solar
+ABEC Bidart-Old River LLC GEN 1,26,thermal,0.9,5.0,,13.0,1.0,
+ABEC Bidart-Old River LLC GEN 2,26,thermal,0.9,5.0,,13.0,1.0,
+Lost Hills/Blackwell BLKW,26,solar,12.0,0.0,,,,solar
+Lost Hills/Blackwell LTHL,26,solar,20.0,0.0,,,,solar
+North Star Solar NSTR,21,solar,60.0,0.0,,,,solar
+Orion Solar I PV1,26,solar,12.0,0.0,,,,solar
+Orion Solar II ORION,26,solar,8.0,0.0,,,,solar
+North Bay Solar 1 NBWT,58,solar,1.0,0.0,,,,solar
+Lancaster Dry Farm Ranch B LDFRB,30,solar,5.0,0.0,,,,solar
+Rodeo Solar C2 RSC2,30,solar,1.5,0.0,,,,solar
+Rodeo Solar D2 RSD2,30,solar,1.5,0.0,,,,solar
+Summer Solar A2 SSA2,30,solar,1.5,0.0,,,,solar
+Summer Solar B2 SSB2,30,solar,1.5,0.0,,,,solar
+Summer Solar C2 SSC2,30,solar,1.5,0.0,,,,solar
+Summer Solar D2 SSD2,30,solar,1.0,0.0,,,,solar
+Summer North Solar UE2,30,solar,1.5,0.0,,,,solar
+Summer North Solar UF2,30,solar,2.0,0.0,,,,solar
+Summer North Solar UG2,30,solar,1.5,0.0,,,,solar
+Summer North Solar UH2,30,solar,1.5,0.0,,,,solar
+Expressway Solar A EXSA,47,solar,2.0,0.0,,,,solar
+Expressway Solar B EXSB,47,solar,2.0,0.0,,,,solar
+Expressway Solar C2 EXSC2,47,solar,1.5,0.0,,,,solar
+Shasta Solar Farm GENA,56,solar,1.5,0.0,,,,solar
+Shasta Solar Farm GENB,56,solar,1.5,0.0,,,,solar
+Redcrest Solar Farm PV-1,26,solar,16.0,0.0,,,,solar
+ASTI ASTI,59,solar,1.2,0.0,,,,solar
+Beringer BERI,39,solar,1.4,0.0,,,,solar
+Valley Center 1 VC1,48,solar,2.5,0.0,,,,solar
+Valley Center 2 VC2,48,solar,5.0,0.0,,,,solar
+Ramona 1 RAM1,48,solar,2.0,0.0,,,,solar
+Ramona 2 RAM2,48,solar,5.0,0.0,,,,solar
+Santa Fe Springs Rooftop Solar BLDG M 1,30,solar,1.8,0.0,,,,solar
+Santa Fe Springs Rooftop Solar BLDG H 1,30,solar,1.5,0.0,,,,solar
+MCAGCC Cogen Plant CG1,47,thermal,7.0,5.0,,10.8,3.2,
+MCAGCC Cogen Plant CG100,47,thermal,4.6,5.0,,10.8,3.2,
+MCAGCC Cogen Plant CG200,47,thermal,4.6,5.0,,10.8,3.2,
+2081 Terzian Solar Project 2081,21,solar,1.2,0.0,,,,solar
+2127 Harris Solar Project 2127,61,solar,1.3,0.0,,,,solar
+2097 Helton Solar Project 2097,35,solar,1.5,0.0,,,,solar
+Cloverdale Solar I TBD,59,solar,1.5,0.0,,,,solar
+Laguna Water Reclamation Facility S200,59,thermal,1.1,5.0,,13.0,1.0,
+Laguna Water Reclamation Facility S201,59,thermal,1.1,5.0,,13.0,1.0,
+Laguna Water Reclamation Facility S202,59,thermal,1.1,5.0,,13.0,1.0,
+Laguna Water Reclamation Facility S203,59,thermal,1.1,5.0,,13.0,1.0,
+Las Virgenes Municipal Water District PV,30,solar,1.0,0.0,,,,solar
+White River Solar 2 W2CA,64,solar,19.8,0.0,,,,solar
+Henrietta Solar Project PV1,27,solar,100.0,0.0,,,,solar
+RE Camelot LLC 1,26,solar,45.0,0.0,,,,solar
+"RE Adams East, LLC 1",21,solar,19.0,0.0,,,,solar
+"RE Kansas Solar, LLC 1",27,solar,20.0,0.0,,,,solar
+"RE Old River One, LLC 1",26,solar,20.0,0.0,,,,solar
+"RE Columbia Two, LLC 1",26,solar,15.0,0.0,,,,solar
+"RE Kent South, LLC 1",27,solar,20.0,0.0,,,,solar
+Carlsbad Energy Center CEC 6,48,thermal,105.5,5.0,,10.8,3.2,
+Carlsbad Energy Center CEC 7,48,thermal,105.5,5.0,,10.8,3.2,
+Carlsbad Energy Center CEC 8,48,thermal,105.5,5.0,,10.8,3.2,
+Carlsbad Energy Center CEC 9,48,thermal,105.5,5.0,,10.8,3.2,
+Carlsbad Energy Center CEC10,48,thermal,105.5,5.0,,10.8,3.2,
+Woodmere Solar Farm PV1,26,solar,15.0,0.0,,,,solar
+Hayworth Solar PV1,26,solar,26.0,0.0,,,,solar
+"Cottonwood Solar, LLC (Goose Lake) GEN1",26,solar,12.0,0.0,,,,solar
+"Cottonwood Solar, LLC (City of Corcoran) GEN 1",27,solar,12.0,0.0,,,,solar
+Division 1 GEN 1,30,solar,1.5,0.0,,,,solar
+Division 2 GEN 1,30,solar,1.0,0.0,,,,solar
+Division 3 GEN1,30,solar,1.0,0.0,,,,solar
+Kettering Solar 1 PV1,30,solar,1.0,0.0,,,,solar
+Kettering Solar 2 PV1,30,solar,1.0,0.0,,,,solar
+Enerparc CA1 LLC ECA11,46,solar,1.5,0.0,,,,solar
+CSD 2- Freedom High 57449,19,solar,0.9,0.0,,,,solar
+CSD 2 - Heritage High 57449,19,solar,1.3,0.0,,,,solar
+EAFB - North Base 57449,26,solar,1.0,0.0,,,,solar
+EAFB - South Base 57449,26,solar,1.0,0.0,,,,solar
+SDCCD - Miramar 57449,48,solar,1.0,0.0,,,,solar
+SDCWA - Twin Oaks 57449,48,solar,1.0,0.0,,,,solar
+RE Mustang LLC PV1,27,solar,100.0,0.0,,,,solar
+Lancaster Solar 1 LS1,30,solar,1.5,0.0,,,,solar
+Lancaster Solar 2 LS2,30,solar,1.5,0.0,,,,solar
+Hesperia 10-94,47,solar,1.5,0.0,,,,solar
+"CID Solar, LLC PV1",27,solar,20.0,0.0,,,,solar
+Farmersville PV1,64,solar,1.5,0.0,,,,solar
+Farmersville PV2,64,solar,1.5,0.0,,,,solar
+Farmersville PV3,64,solar,1.5,0.0,,,,solar
+Porterville 6 and 7 PV1,64,solar,1.5,0.0,,,,solar
+Porterville 6 and 7 PV2,64,solar,1.5,0.0,,,,solar
+Rising Tree Wind Farm II GEN1,26,wind,19.8,0.0,,,,wind
+Rising Tree Wind Farm III GEN1,26,wind,99.0,0.0,,,,wind
+Lone Valley Solar Park II LLC CPII,47,solar,20.0,0.0,,,,solar
+Rio Bravo Solar 1 LLC PV1,26,solar,19.5,0.0,,,,solar
+Rio Bravo Solar II LLC PV1,26,solar,19.5,0.0,,,,solar
+Wildwood Solar II PV1,26,solar,14.7,0.0,,,,solar
+Lancaster Little Rock LLRC,30,solar,5.0,0.0,,,,solar
+Merced Solar LLC PV8,35,solar,1.5,0.0,,,,solar
+Mission Solar LLC PV9,35,solar,1.5,0.0,,,,solar
+Hollister Solar LLC PV10,46,solar,1.5,0.0,,,,solar
+Victor Mesa Linda B2 VMLB2,47,solar,1.6,0.0,,,,solar
+Victor Mesa Linda C2 VMLC2,47,solar,1.6,0.0,,,,solar
+Victor Mesa Linda D2 VMLD2,47,solar,1.6,0.0,,,,solar
+Victor Mesa Linda E2 VMLE2,47,solar,1.6,0.0,,,,solar
+SEPV Palmdale East PALME,30,solar,9.0,0.0,,,,solar
+Life Technologies - Pleasanton LFT01,13,thermal,1.0,5.0,,10.8,3.2,
+Kellogg's - San Jose KLG00,54,thermal,1.0,5.0,,10.8,3.2,
+California PV Energy at ISD WWTP W4236,19,solar,1.0,0.0,,,,solar
+Waste Mangement Redwood LFGTE RED1,32,thermal,2.0,6.0,,11.5,1.0,
+Waste Mangement Redwood LFGTE RED2,32,thermal,2.0,6.0,,11.5,1.0,
+Hanford 1 and 2 HAN1,27,solar,1.5,0.0,,,,solar
+Hanford 1 and 2 HAN2,27,solar,1.5,0.0,,,,solar
+Beacon Solar Plant Site 5 BEAC5,26,solar,37.8,0.0,,,,solar
+Beacon Solar Plant Site 2 BEAC2,26,solar,47.3,0.0,,,,solar
+Hecate Energy Beacon Solar 1 BEAC1,26,solar,51.0,0.0,,,,solar
+Hecate Energy Beacon Solar 3 BEAC3,26,solar,51.0,0.0,,,,solar
+Hecate Energy Beacon Solar 4 BEAC4,26,solar,47.0,0.0,,,,solar
+Pumpjack Solar I GEN1,26,solar,20.0,0.0,,,,solar
+Golden Acorn Casino GAC1,48,wind,1.0,0.0,,,,wind
+City of Soledad Water Reclamation SOL1,38,wind,1.0,0.0,,,,wind
+Taylor Farms TAY1,38,wind,1.0,0.0,,,,wind
+Anheuser-Busch #2 ANB2,58,wind,1.6,0.0,,,,wind
+"Catalina Solar 2, LLC INV-1",26,solar,18.0,0.0,,,,solar
+Quinto Solar PV Project SSC13,35,solar,105.1,0.0,,,,solar
+SCE-Snowline-Duncan Road (North) 10400,47,solar,1.5,0.0,,,,solar
+SCE-Snowline-Duncan Road (South) 11113,47,solar,1.0,0.0,,,,solar
+"Wildwood Solar I, LLC WLD1",26,solar,19.5,0.0,,,,solar
+City of Tulare Water Facility MM26,64,thermal,2.8,5.0,,10.8,3.2,
+City of Tulare Water Facility MM27,64,thermal,2.8,5.0,,13.0,1.0,
+City of Tulare Water Facility SC500,64,solar,1.0,0.0,,,,solar
+City of Tulare Water Facility SOLAR,64,solar,2.2,0.0,,,,solar
+Diamond Valley Solar Project PV11,44,solar,1.3,0.0,,,,solar
+Shafter Solar LLC 1,26,solar,20.0,0.0,,,,solar
+"Madelyn Solar, LLC SNL17",47,solar,1.0,0.0,,,,solar
+"Rudy Solar, LLC SNL19",47,solar,1.5,0.0,,,,solar
+"Mitchell Solar, LLC SNL18",47,solar,1.5,0.0,,,,solar
+Algonquin SKIC20 Solar LLC SKI20,26,solar,20.0,0.0,,,,solar
+Corcoran Solar 2 C2CA,27,solar,19.8,0.0,,,,solar
+Atwell Island West Solar AWCA,64,solar,20.0,0.0,,,,solar
+Anaheim Solar Energy Plant PV1,41,solar,2.0,0.0,,,,solar
+SCE-Snowline-White Road (South) 11111,47,solar,1.5,0.0,,,,solar
+SCE-Snowline-White Road (North) 10401,47,solar,1.5,0.0,,,,solar
+SCE-Snowline-White Rd (Central) 10402,47,solar,1.5,0.0,,,,solar
+Baker Creek Hydroelectric GENE1,23,hydro,1.4,1.5,4660.3,,,
+Baker Creek Hydroelectric GENE2,23,hydro,0.1,1.5,332.9,,,
+Sierra Solar Greenworks SSG1,30,solar,18.0,0.0,,,,solar
+"Adelanto Solar II, LLC SAS",47,solar,7.0,0.0,,,,solar
+"Adelanto Solar, LLC SAS",47,solar,20.0,0.0,,,,solar
+"TA-Acacia, LLC WAS1",30,solar,20.0,0.0,,,,solar
+W Plant W-TG1,48,thermal,4.0,5.0,,10.8,3.2,
+"Bowerman Power LFG, LLC GEN01",41,thermal,3.4,6.0,,11.5,1.0,
+"Bowerman Power LFG, LLC GEN02",41,thermal,3.4,6.0,,11.5,1.0,
+"Bowerman Power LFG, LLC GEN03",41,thermal,3.4,6.0,,11.5,1.0,
+"Bowerman Power LFG, LLC GEN04",41,thermal,3.4,6.0,,11.5,1.0,
+"Bowerman Power LFG, LLC GEN05",41,thermal,3.4,6.0,,11.5,1.0,
+"Bowerman Power LFG, LLC GEN06",41,thermal,3.4,6.0,,11.5,1.0,
+"Bowerman Power LFG, LLC GEN07",41,thermal,3.4,6.0,,11.5,1.0,
+Alamo Solar ALAMO,47,solar,20.0,0.0,,,,solar
+Apple Campus 2 PV AC2PV,54,solar,12.4,0.0,,,,solar
+Giffen Solar Park FRGSP,21,solar,20.0,0.0,,,,solar
+Five Points Solar Park FRFSP,21,solar,60.0,0.0,,,,solar
+Blackwell Solar Park FRBSP,26,solar,20.0,0.0,,,,solar
+Wright Solar Park FRWSP,35,solar,200.0,0.0,,,,solar
+Solar Oasis LLC OASIS,30,solar,20.0,0.0,,,,solar
+Borden Solar Farm BRDN,31,solar,50.0,0.0,,,,solar
+Springbok Solar Farm 1 SB1,26,solar,105.0,0.0,,,,solar
+Coronus Adelanto West 1 AWI,47,solar,1.5,0.0,,,,solar
+Coronus Adelanto West 2 AW2,47,solar,1.5,0.0,,,,solar
+Park Meridian #1 1,44,solar,1.5,0.0,,,,solar
+Rancho Cucamonga Dist #1 2,47,solar,1.8,0.0,,,,solar
+Terra Francesco 3,47,solar,1.5,0.0,,,,solar
+Putah Creek Solar Farm PCSF,67,solar,2.0,0.0,,,,solar
+Vega Solar VEGA1,35,solar,20.0,0.0,,,,solar
+Apple Campus 2 Fuel Cell AC2FC,54,thermal,4.0,6.0,,11.5,1.0,
+"Colton Solar One, LLC CS001",47,solar,2.5,0.0,,,,solar
+"Colton Solar Two, LLC CS002",47,solar,1.0,0.0,,,,solar
+Tropico Solar PV Plant GEN1,64,solar,13.0,0.0,,,,solar
+Nicolis Solar PV Plant GEN1,64,solar,19.0,0.0,,,,solar
+"Maricopa West Solar PV, LLC MWS",26,solar,20.0,0.0,,,,solar
+"AP North Lake I, LP APNLI",44,solar,18.5,0.0,,,,solar
+Kettleman Solar -Centaurus KS,27,solar,20.0,0.0,,,,solar
+Coronal Lost Hills CLH,26,solar,20.0,0.0,,,,solar
+SPI Anderson 2 GEN1,56,thermal,27.2,5.0,,13.0,2.5,
+Sun Harvest Solar NDP1 NDP1,35,solar,1.5,0.0,,,,solar
+"Cottonwood Solar, LLC Cottonwood Carport 1",32,solar,1.0,0.0,,,,solar
+SEPV 18 SPV18,30,solar,2.0,0.0,,,,solar
+Aspiration G ASPRG,21,solar,9.0,0.0,,,,solar
+Citizen B CSB,21,solar,5.0,0.0,,,,solar
+Lancaster WAD B LWADB,30,solar,3.0,0.0,,,,solar
+SEPV Mojave West SPVMW,26,solar,20.0,0.0,,,,solar
+DSH (CA) - Coalinga State Hospital 1,21,solar,2.0,0.0,,,,solar
+CDCR (CA) - Pleasant Valley State Prison 1,21,solar,1.2,0.0,,,,solar
+Maxim MXM00,54,thermal,1.0,5.0,,10.8,3.2,
+Pixar - Emeryville PXR00,13,thermal,1.0,5.0,,10.8,3.2,
+"Copper Mountain Solar 4, LLC PV01",2,solar,51.8,0.0,,,,solar
+"Copper Mountain Solar 4, LLC PV02",2,solar,41.8,0.0,,,,solar
+Sunshine Valley Solar GEN01,5,solar,103.5,0.0,,,,solar
+Springbok Solar Farm 2 SB2,26,solar,155.0,0.0,,,,solar
+Kingbird A Solar LLC GEN01,26,solar,20.0,0.0,,,,solar
+"Little Bear Solar 1, LLC GEN01",21,solar,40.0,0.0,,,,solar
+Desert Quartzite GEN01,44,solar,300.0,0.0,,,,solar
+UC Davis South Campus UCD1,67,solar,13.0,0.0,,,,solar
+Riverside RWQCP Fuel Cell MB20,44,thermal,1.4,5.0,,13.0,1.0,
+Windhub Solar A LLC GEN01,26,solar,20.0,0.0,,,,solar
+North Rosamond Solar LLC GEN01,26,solar,151.1,0.0,,,,solar
+Corcoran Solar 3 C3CA,27,solar,20.0,0.0,,,,solar
+Oro Loma ORCA,21,solar,20.0,0.0,,,,solar
+SunE- E Philadelphia Ontario 12307,47,solar,1.0,0.0,,,,solar
+RE Tranquillity TQ,21,solar,200.0,0.0,,,,solar
+"Great Valley Solar Portfolio Holdings, L GVS2",21,solar,60.0,0.0,,,,solar
+"Great Valley Solar Portfolio Holdings, L GVS3",21,solar,20.0,0.0,,,,solar
+"Great Valley Solar Portfolio Holdings, L GVS4",21,solar,20.0,0.0,,,,solar
+"Great Valley Solar Portfolio Holdings, L TQ8",21,solar,102.5,0.0,,,,solar
+Morgan Lancaster 1 ML1,30,solar,1.5,0.0,,,,solar
+Bakersfield 111 BF111,26,solar,1.4,0.0,,,,solar
+Potrero Hills Energy Producers 1,58,thermal,1.6,6.0,,11.5,1.0,
+Potrero Hills Energy Producers 2,58,thermal,1.6,6.0,,11.5,1.0,
+Potrero Hills Energy Producers 3,58,thermal,1.6,6.0,,11.5,1.0,
+Potrero Hills Energy Producers 4,58,thermal,1.6,6.0,,11.5,1.0,
+Potrero Hills Energy Producers 5,58,thermal,1.6,6.0,,11.5,1.0,
+Western Antelope Blue Sky B WABSB,30,solar,19.0,0.0,,,,solar
+North Lancaster Ranch NLR,30,solar,18.0,0.0,,,,solar
+Central Antelope Dry Ranch C CADRC,30,solar,17.0,0.0,,,,solar
+Elevation Solar C ELVSC,30,solar,39.0,0.0,,,,solar
+RE Astoria ASTR1,26,solar,100.0,0.0,,,,solar
+RE Astoria 2 ASTR2,26,solar,75.0,0.0,,,,solar
+"Adapture CA2, LLC ECA22",22,solar,1.5,0.0,,,,solar
+"Columbia Solar Energy, LLC GEN1",19,solar,19.2,0.0,,,,solar
+Morelos del Sol MORLS,26,solar,15.0,0.0,,,,solar
+Little Rock Pham Solar PV1,30,solar,3.0,0.0,,,,solar
+Adera Solar ADERA,31,solar,19.0,0.0,,,,solar
+SunE Rochester RCHTR,47,solar,1.0,0.0,,,,solar
+"CA Flats Solar 130, LLC GEN01",51,solar,130.0,0.0,,,,solar
+"CA Flats Solar 150, LLC GEN01",51,solar,150.0,0.0,,,,solar
+Tequesquite Landfill Solar PV Project RPU1,44,solar,7.3,0.0,,,,solar
+Frontier Solar LLC FTRS,60,solar,20.0,0.0,,,,solar
+"Cuyama Solar, LLC GEN01",53,solar,40.0,0.0,,,,solar
+Golden Hills Wind GE,13,wind,85.9,0.0,,,,wind
+Lindberg FIeld Solar SDIA2,48,solar,1.7,0.0,,,,solar
+Lindberg FIeld Solar SDIAA,48,solar,0.5,0.0,,,,solar
+Lindberg FIeld Solar SDIAB,48,solar,0.5,0.0,,,,solar
+CED Avenal AVCA,27,solar,15.8,0.0,,,,solar
+CED Ducor 1 DU1CA,64,solar,20.0,0.0,,,,solar
+CED Ducor 2 DU2CA,64,solar,20.0,0.0,,,,solar
+CED Ducor 3 DU3CA,64,solar,15.0,0.0,,,,solar
+CED Ducor 4 DU4CA,64,solar,20.0,0.0,,,,solar
+Fresno Solar PV-S,21,solar,1.5,0.0,,,,solar
+Fresno Solar PV-W,21,solar,1.5,0.0,,,,solar
+AVS Lancaster 1 PV1,30,solar,3.7,0.0,,,,solar
+US-TOPCO (Soccer Center) PV1,30,solar,3.0,0.0,,,,solar
+"Kingbird B Solar, LLC GEN01",26,solar,20.0,0.0,,,,solar
+"Blythe Solar II, LLC BLCK4",44,solar,33.2,0.0,,,,solar
+"Blythe Solar II, LLC BLCK5",44,solar,33.9,0.0,,,,solar
+"Blythe Solar II, LLC BLCK6",44,solar,32.0,0.0,,,,solar
+"Blythe Solar II, LLC BLCK7",44,solar,32.1,0.0,,,,solar
+"Blythe Solar 110, LLC BLCK1",44,solar,38.7,0.0,,,,solar
+"Blythe Solar 110, LLC BLCK2",44,solar,36.3,0.0,,,,solar
+"Blythe Solar 110, LLC BLCK3",44,solar,34.8,0.0,,,,solar
+"Blythe Solar III, LLC Hybrid BLSL3",44,solar,136.8,0.0,,,,solar
+"Blythe Solar IV, LLC BLS4A",44,solar,68.7,0.0,,,,solar
+"Blythe Solar IV, LLC BLS4B",44,solar,68.7,0.0,,,,solar
+Lemoore 1 LEPV1,27,solar,1.5,0.0,,,,solar
+Building F BLDGF,30,solar,1.3,0.0,,,,solar
+Building G BLDGG,30,solar,1.2,0.0,,,,solar
+Buidling L BLDG1,30,solar,1.0,0.0,,,,solar
+Dulles DULLE,44,solar,2.0,0.0,,,,solar
+Freeway Springs FSPRI,30,solar,2.0,0.0,,,,solar
+Solverde 1 SOLV1,30,solar,81.0,0.0,,,,solar
+Antelope DSR 1 DSR1,30,solar,48.0,0.0,,,,solar
+Antelope DSR 2 DSR2,30,solar,5.0,0.0,,,,solar
+Whitethorn Solar LLC GEN1,13,solar,3.3,0.0,,,,solar
+Zero Waste Energy Development Co LLC ZWED1,54,thermal,0.6,5.0,,13.0,1.0,
+Zero Waste Energy Development Co LLC ZWED2,54,thermal,0.6,5.0,,13.0,1.0,
+Equinix San Jose EQXOO,54,thermal,1.0,5.0,,10.8,3.2,
+Intel Santa Clara NTL00,54,thermal,1.0,5.0,,10.8,3.2,
+Genentech-Oceanside Hybrid PV1,48,solar,4.5,0.0,,,,solar
+RE Garland PV2,26,solar,180.0,0.0,,,,solar
+"Algonquin SKIC 10 Solar, LLC SKI10",26,solar,10.0,0.0,,,,solar
+Silicon Valley Clean Water CGN,52,thermal,1.2,5.0,,13.0,1.0,
+Weymouth Solar Plant 1,30,solar,2.0,0.0,,,,solar
+Weymouth Solar Plant 2,30,solar,1.0,0.0,,,,solar
+Westside Solar Power PV1 WSPV1,27,solar,2.0,0.0,,,,solar
+Antelope Big Sky Ranch ABSR,30,solar,19.0,0.0,,,,solar
+Summer Solar LLC SUMSL,30,solar,19.0,0.0,,,,solar
+Central Antelope Dry Ranch B LLC CADRB,30,solar,3.0,0.0,,,,solar
+"Mesquite Solar 2, LLC 1",8,solar,100.0,0.0,,,,solar
+"Mesquite Solar 3, LLC 1",8,solar,150.0,0.0,,,,solar
+"Portal Ridge Solar B, LLC GEN01",30,solar,20.0,0.0,,,,solar
+"Portal Ridge Solar C, LLC GEN01",30,solar,11.4,0.0,,,,solar
+"Willow Spring Solar, LLC GEN01",26,solar,107.9,0.0,,,,solar
+Santa Rita Jail Fuel Cell MB-18,13,thermal,1.4,5.0,,10.8,3.2,
+RE Garland A PV1,26,solar,20.0,0.0,,,,solar
+RE Barren Ridge 1 REBR1,26,solar,60.0,0.0,,,,solar
+Munro Valley Solar MUN,25,solar,4.0,0.0,,,,solar
+RCWD PV Project RCWD,44,solar,3.9,0.0,,,,solar
+CA Dept of Public Health at Richmond PV1,19,solar,2.2,0.0,,,,solar
+E&B Resources PVEB,26,solar,1.0,0.0,,,,solar
+Corcoran PVCR,27,solar,1.1,0.0,,,,solar
+Waterman Turnout Hydroelectric WTHF,47,hydro,1.0,1.5,3328.8,,,
+"Bayshore Solar B, LLC BSHRB",30,solar,20.0,0.0,,,,solar
+"Bayshore Solar C, LLC BSHRC",30,solar,20.0,0.0,,,,solar
+"Bayshore Solar A, LLC BSHRA",30,solar,20.0,0.0,,,,solar
+"Longboat Solar, LLC PV1",47,solar,20.0,0.0,,,,solar
+Redwood 4 Solar Farm RW4SF,26,solar,20.0,0.0,,,,solar
+Springbok 3 Solar Farm Hybrid SB3SF,26,solar,90.0,0.0,,,,solar
+Valley Center PV1,48,solar,2.3,0.0,,,,solar
+NLP Granger PV1,48,solar,3.0,0.0,,,,solar
+Solar Blythe 2 PV1,44,solar,20.0,0.0,,,,solar
+White Wing Solar GEN01,10,solar,179.0,0.0,,,,solar
+"Golden Fields Solar I, LLC RS1",26,solar,54.0,0.0,,,,solar
+"Solar Star California, XLI, LLC RS1",26,solar,54.0,0.0,,,,solar
+Voyager Wind I VYGR1,26,wind,131.1,0.0,,,,wind
+San Joaquin Solar SJ1A,21,solar,18.5,0.0,,,,solar
+San Joaquin Solar SJ1B,21,solar,1.5,0.0,,,,solar
+Stanton Energy Reliability Center Hybrid GT1,41,thermal,70.5,5.0,,10.8,3.2,
+Stanton Energy Reliability Center Hybrid GT2,41,thermal,70.5,5.0,,10.8,3.2,
+"American Kings Solar, LLC GEN01",27,solar,128.0,0.0,,,,solar
+"PVN Milliken, LLC PV",47,solar,3.0,0.0,,,,solar
+SunAnza ANZA1,44,solar,2.0,0.0,,,,solar
+SunAnza ANZA2,44,solar,1.4,0.0,,,,solar
+Cloverdale Solar Center ECA02,59,solar,1.0,0.0,,,,solar
+"Sun Streams, LLC GEN01",8,solar,160.0,0.0,,,,solar
+Genentech Vacaville Meter #1 PV1,58,solar,3.8,0.0,,,,solar
+Genentech Vacaville Meter #1 PV2,58,solar,2.3,0.0,,,,solar
+"Solar Star California, XLIV, LLC PB1",30,solar,9.5,0.0,,,,solar
+Verwey-Hanford Dairy Digester #1 00003,27,thermal,1.0,5.0,,13.0,1.0,
+Jacumba Solar Farm Q644A,48,solar,20.0,0.0,,,,solar
+Whitney Point Solar WS532,21,solar,20.0,0.0,,,,solar
+CSUF State College PV1,41,solar,1.0,0.0,,,,solar
+CSUF Nutwood Solar PV1,41,solar,1.9,0.0,,,,solar
+NextEra Westside PV WS526,21,solar,20.0,0.0,,,,solar
+Lindberg Field Solar 2 PV1,48,solar,1.9,0.0,,,,solar
+Ramona Solar Energy 1,48,solar,3.7,0.0,,,,solar
+SCDA Solar 1 SCAIR,45,solar,7.0,0.0,,,,solar
+Marin Clean Energy Solar One MCES1,19,solar,10.5,0.0,,,,solar
+Foundation CDCR LAC WTG1,30,wind,1.9,0.0,,,,wind
+Foundation Scheid Vineyards WTG1,38,wind,1.9,0.0,,,,wind
+Manteca Land PV MANT1,50,solar,1.0,0.0,,,,solar
+Delano Land 1 DELA1,26,solar,1.0,0.0,,,,solar
+Bakersfield PV 1 BAKE1,26,solar,5.3,0.0,,,,solar
+Bakersfield Industrial PV 1 BIND1,26,solar,1.0,0.0,,,,solar
+AT&T Holger AT057,54,thermal,1.3,5.0,,10.8,3.2,
+AT&T Anaheim AT058,41,thermal,1.3,5.0,,10.8,3.2,
+"Eland Solar & Storage Center, Phase 1 Hy 68SF8",26,solar,200.0,0.0,,,,solar
+"Eland Solar & Storage Center, Phase 2 Hy 69SV8",26,solar,200.0,0.0,,,,solar
+Mount Signal Solar Farm V MTSG3,24,solar,252.3,0.0,,,,solar
+Green Beanworks C PV GBWXC,30,solar,3.0,0.0,,,,solar
+Green Beanworks D PV GBWXD,30,solar,3.0,0.0,,,,solar
+Golden Hills North Wind Energy Center 1,13,wind,46.0,0.0,,,,wind
+USPS PV USPS1,30,solar,7.4,0.0,,,,solar
+Antelope Expansion 2 ANTX2,30,solar,105.0,0.0,,,,solar
+Antelope DSR 3 ADSR3,30,solar,20.0,0.0,,,,solar
+Green Beanworks B PV GBWXB,30,solar,3.0,0.0,,,,solar
+Mount Signal Solar Farm II IVS2,24,solar,153.5,0.0,,,,solar
+One Ten Partners PV OTP,30,solar,2.0,0.0,,,,solar
+Merced 1 PV MRCD1,35,solar,3.0,0.0,,,,solar
+Madera 1 PV MDRA1,31,solar,1.5,0.0,,,,solar
+Foundation California Training Facility WTG1,38,wind,1.8,0.0,,,,wind
+Foundation Mann Packing WTG1,38,wind,1.8,0.0,,,,wind
+Foundation SaIinas Valley State Prison WTG1,38,wind,1.8,0.0,,,,wind
+Gaskell West 1 Solar Facility PV1,26,solar,20.0,0.0,,,,solar
+RE Gaskell West 2 LLC PV2,26,solar,45.0,0.0,,,,solar
+RE Gaskell West 3 LLC PV3,26,solar,20.0,0.0,,,,solar
+RE Gaskell West 4 LLC PV4,26,solar,20.0,0.0,,,,solar
+RE Gaskell West 5 LLC PV5,26,solar,20.0,0.0,,,,solar
+Vandenberg Solar Project VBERG,53,solar,25.3,0.0,,,,solar
+ABEC #2 dba West-Star Dairy GEN1,26,thermal,1.0,5.0,,13.0,1.0,
+ABEC #3 dba Lakeview Dairy GEN1,26,thermal,1.0,5.0,,13.0,1.0,
+ABEC #4 dba CE&S Dairy GEN1,26,thermal,1.0,5.0,,13.0,1.0,
+Voyager Wind II VYGR2,26,wind,128.7,0.0,,,,wind
+Voyager Wind III VYGR3,26,wind,43.2,0.0,,,,wind
+Voyager Wind IV VYGR4,26,wind,21.6,0.0,,,,wind
+Stenner Creek Solar CPOLY,51,solar,4.5,0.0,,,,solar
+CDCR (CA) - Solano State Prison SOLSP,58,solar,1.1,0.0,,,,solar
+CDCR (CA) - Corcoran State Prison CORSP,27,solar,5.0,0.0,,,,solar
+CDCR (CA) - Wasco State Prison WASCO,26,solar,1.5,0.0,,,,solar
+Kilroy Solar KILRO,48,solar,1.1,0.0,,,,solar
+Wistaria Ranch Solar WICA,24,solar,100.0,0.0,,,,solar
+SunSelect1 1,26,thermal,3.3,6.0,,8.9,3.2,
+SunSelect1 2,26,thermal,3.3,6.0,,8.9,3.2,
+Stage Gulch Solar 5001,59,solar,0.8,0.0,,,,solar
+Lavio Solar 5002,59,solar,1.0,0.0,,,,solar
+RPUWD Scheuer Well Solar Project RPU2,47,solar,3.0,0.0,,,,solar
+Soboba Community Solar Project SCSP1,44,solar,0.9,0.0,,,,solar
+Soboba Community Solar Project SCSP2,44,solar,0.8,0.0,,,,solar
+SeaWorld Aquatica 10276,48,solar,1.1,0.0,,,,solar
+Tulare BioMAT Fuel Cell MM27,64,thermal,2.8,5.0,,13.0,1.0,
+National Raisin CR1,21,solar,0.9,0.0,,,,solar
+National Raisin CR2,21,solar,0.8,0.0,,,,solar
+National Raisin CR3,21,solar,0.5,0.0,,,,solar
+National Raisin CR4,21,solar,0.3,0.0,,,,solar
+Pacific Ethanol Madera Solar Array PV,31,solar,3.9,0.0,,,,solar
+Gavilan Community College Solar Project GDCPV,54,solar,1.2,0.0,,,,solar
+UC Merced Solar Hybrid UCMPV,35,solar,4.3,0.0,,,,solar
+San Pablo Raceway SPRWY,30,solar,100.0,0.0,,,,solar
+Mustang Two M2BAR,27,solar,50.0,0.0,,,,solar
+Mustang Two M2WHI,27,solar,100.0,0.0,,,,solar
+UC Riverside Lots 30 & 32 UCRIV,44,solar,3.5,0.0,,,,solar
+Stanford Campus Solar STANF,54,solar,3.3,0.0,,,,solar
+CSU Long Beach Lots 7 & 14 CSULB,30,solar,3.3,0.0,,,,solar
+Santa Rosa Junior College Petaluma Solar SRJCP,59,solar,1.1,0.0,,,,solar
+Lancaster LANC,30,solar,3.0,0.0,,,,solar
+Blue Shld Of Cal- El Dorado Hlls Mtr B PV1,20,solar,2.1,0.0,,,,solar
+Strauss Wind Farm ST-CA,53,wind,95.3,0.0,,,,wind
+AES Alamitos Energy Center 1A,30,thermal,194.0,2.5,,6.9,3.2,
+AES Alamitos Energy Center 1B,30,thermal,194.0,2.5,,6.9,3.2,
+AES Alamitos Energy Center 1S,30,thermal,215.0,2.5,,6.9,3.2,
+AES Huntington Beach Energy Project 1A,41,thermal,205.0,2.5,,6.9,3.2,
+AES Huntington Beach Energy Project 1B,41,thermal,205.0,2.5,,6.9,3.2,
+AES Huntington Beach Energy Project 1S,41,thermal,220.0,2.5,,6.9,3.2,
+Chaffey College Rancho Cucamonga Campus SOLAR,47,solar,4.0,0.0,,,,solar
+Berry NMW Cogens 21Z,26,thermal,5.0,5.0,,10.8,3.2,
+Berry NMW Cogens PF,26,thermal,5.0,5.0,,10.8,3.2,
+"Desert Harvest, LLC DH001",44,solar,80.0,0.0,,,,solar
+"Maverick Solar, LLC MAV01",44,solar,125.0,0.0,,,,solar
+County of San Diego SBRC SBRC,48,solar,1.3,0.0,,,,solar
+Target Woodland Solar Project TWSP,67,solar,1.8,0.0,,,,solar
+Liberty HS Solar Project LHSSP,26,solar,1.2,0.0,,,,solar
+Frontier HS Solar Project FHSSP,26,solar,1.4,0.0,,,,solar
+"Valentine Solar, LLC VAL01",26,solar,111.2,0.0,,,,solar
+Antelope Expansion 1B ANE1B,30,solar,17.0,0.0,,,,solar
+Verwey-Hanford Dairy Digester #2 4,27,thermal,1.0,5.0,,13.0,1.0,
+Verwey-Hanford Dairy Digester #3 4,27,thermal,1.0,5.0,,13.0,1.0,
+Ratkovich Alhambra RAT00,30,thermal,1.0,5.0,,10.8,3.2,
+Micro Santa Clara SMC01,54,thermal,3.0,5.0,,10.8,3.2,
+Little Bear 3 GEN01,21,solar,20.0,0.0,,,,solar
+Little Bear 4 GEN01,21,solar,50.0,0.0,,,,solar
+Little Bear 5 GEN01,21,solar,50.0,0.0,,,,solar
+Almond ALMND,27,solar,19.9,0.0,,,,solar
+Aquamarine AQUAM,27,solar,250.0,0.0,,,,solar
+ATT Kelvin ATT56,41,thermal,1.0,5.0,,10.8,3.2,
+FLEX Gibraltar FLX01,54,thermal,1.5,5.0,,10.8,3.2,
+Preferred Freezer San Leandro SLPV1,13,solar,2.0,0.0,,,,solar
+PFMG Solar Grossmont Helix LLC HELIX,48,solar,1.2,0.0,,,,solar
+SFDK Solar SFDK,58,solar,6.3,0.0,,,,solar
+Foundation Dole Fresh Vegetables WTG1,38,wind,2.8,0.0,,,,wind
+Foundation Dole Fresh Vegetables WTG2,38,wind,2.8,0.0,,,,wind
+HL Solar (Lassen) HLS,29,solar,7.6,0.0,,,,solar
+Equinix Caspian Dr. Fuel Cell EQX1A,54,thermal,2.0,5.0,,10.8,3.2,
+Equinix Caspian Dr. Fuel Cell EQX1B,54,thermal,2.8,5.0,,10.8,3.2,
+Antelope Expansion 3A ANX3A,30,solar,15.0,0.0,,,,solar
+Antelope Expansion 3B ANX3B,30,solar,5.0,0.0,,,,solar
+American Canyon Solar RPNPA,58,solar,1.0,0.0,,,,solar
+American Canyon Solar RPNPB,58,solar,1.0,0.0,,,,solar
+American Canyon Solar RPNPC,58,solar,1.0,0.0,,,,solar
+Malech Solar Farm MFARM,54,solar,3.1,0.0,,,,solar
+Hellyer Solar Farm HFARM,54,solar,2.2,0.0,,,,solar
+Guadalupe Solar Farm GFARM,54,solar,1.7,0.0,,,,solar
+Mission College Blvd. Fuel Cell NTL3A,54,thermal,2.4,5.0,,10.8,3.2,
+Mission College Blvd. Fuel Cell NTL3B,54,thermal,2.6,5.0,,10.8,3.2,
+Kaiser East La Palma Ave. Fuel Cell KR059,41,thermal,2.2,5.0,,10.8,3.2,
+Kaiser Deer Valley Rd. Fuel Cell KSR24,19,thermal,1.4,5.0,,10.8,3.2,
+Kaiser Owens Dr. Fuel Cell KSR23,13,thermal,1.0,5.0,,10.8,3.2,
+Kaiser Napa Valley Corporate Dr Fuel Cel KS18A,39,thermal,2.5,5.0,,10.8,3.2,
+Kaiser Napa Valley Corporate Dr Fuel Cel KS18B,39,thermal,2.3,5.0,,10.8,3.2,
+Equinix Great Oaks Blvd. Fuel Cell EQ14A,54,thermal,2.4,5.0,,10.8,3.2,
+Equinix Great Oaks Blvd. Fuel Cell EQ14B,54,thermal,2.1,5.0,,10.8,3.2,
+Equinix Lundy Ave. Fuel Cell EQ13A,54,thermal,1.8,5.0,,10.8,3.2,
+Equinix Lundy Ave. Fuel Cell EQ13B,54,thermal,2.0,5.0,,10.8,3.2,
+Equinix Lundy Ave. Fuel Cell EQX05,54,thermal,1.1,5.0,,10.8,3.2,
+Equinix Douglas St. Fuel Cell EQX09,30,thermal,1.0,5.0,,10.8,3.2,
+Equinix Douglas St. Fuel Cell EQX95,30,thermal,1.0,5.0,,10.8,3.2,
+Equinix Maple Ave. Fuel Cell EQX08,30,thermal,2.0,5.0,,10.8,3.2,
+"Solar Star Palo Alto I, LLC SSPAI",54,solar,1.3,0.0,,,,solar
+Shelter Creek Condominiums Solar SCC01,52,solar,2.4,0.0,,,,solar
+Windsor Floating Solar WUS15,59,solar,1.5,0.0,,,,solar
+Grossmont HS Solar Project GHSP,48,solar,1.3,0.0,,,,solar
+SCCCD - Clovis Community College 232,21,solar,1.2,0.0,,,,solar
+CalCity Solar 1 CALTR,26,solar,3.0,0.0,,,,solar
+SCCCD - Fresno Community College 231,21,solar,2.2,0.0,,,,solar
+Reedley Community College Solar 234,21,solar,2.6,0.0,,,,solar
+Eagle Creek EGCRK,26,solar,3.0,0.0,,,,solar
+Santa Barbara ReSource Center G100,53,thermal,1.4,6.0,,11.5,1.0,
+Santa Barbara ReSource Center G200,53,thermal,1.4,6.0,,11.5,1.0,
+Santa Barbara ReSource Center SBAD1,53,thermal,1.1,5.0,,13.0,1.0,
+Santa Barbara ReSource Center SBAD2,53,thermal,1.1,5.0,,13.0,1.0,
+Santa Barbara ReSource Center SOLAR,53,solar,0.8,0.0,,,,solar
+Drew Solar LLC DS,24,solar,100.0,0.0,,,,solar
+Bio-Rad BIORD,19,solar,2.4,0.0,,,,solar
+Corcoran Irrigation District HLS,27,solar,2.0,0.0,,,,solar
+Athos Solar Project IPAT1,44,solar,250.0,0.0,,,,solar
+Alticor Inc - Solar Project AISP,41,solar,1.1,0.0,,,,solar
+Medline Ind. Phase 2 Tracy MIP2T,50,solar,1.0,0.0,,,,solar
+Niagara Bottling Stockton NBS,50,solar,1.0,0.0,,,,solar
+Phelan Pinon Hills CSD Solar PPHS,30,solar,1.1,0.0,,,,solar
+SCV Water - Gladbach Water Treatment Plant Phases I and II CA135,30,solar,4.5,0.0,,,,solar
+IOS II-LAX9 IOSII,47,solar,3.7,0.0,,,,solar
+Sierra Pacific Industries (2042-RD) GEN1,62,solar,8.4,0.0,,,,solar
+DGS Wasco State Prison 1122,26,solar,2.3,0.0,,,,solar
+DGS Central California Womens Facility 1122,31,solar,2.0,0.0,,,,solar
+Fresno Bullard High School Hybrid 903,21,solar,1.2,0.0,,,,solar
+Fresno Hoover High School Hybrid 291,21,solar,1.2,0.0,,,,solar
+Fresno Sunnyside High School Hybrid 1122,21,solar,1.5,0.0,,,,solar
+"Central CA Fuel Cell 1, LLC CCFC1",64,thermal,2.8,5.0,,10.8,3.2,
+Sun Streams 2 GEN01,8,solar,150.0,0.0,,,,solar
+RE-VFO LLC INV1,64,solar,0.5,0.0,,,,solar
+RE-VFO LLC INV2,64,solar,0.5,0.0,,,,solar
+Point Wind PW1,26,wind,64.5,0.0,,,,wind
+D'Arrigo Brothers - Phase 4 DA04,38,solar,1.7,0.0,,,,solar
+CD4 OEC1,37,thermal,29.6,3.0,,0.0,0.0,
+PSREC/SIAD Solar SIAD,29,solar,2.4,0.0,,,,solar
+Camino Solar Hybrid CSPV1,26,solar,44.0,0.0,,,,solar
+Walnut Unified School District Walnut HS PV1,30,solar,1.8,0.0,,,,solar
+Moonlight Packing - Phase 2 MLO2,21,solar,1.4,0.0,,,,solar
+California City CACTY,26,solar,1.9,0.0,,,,solar
+Lafayette 2 - Internal Services Dept GEN1,30,solar,1.9,0.0,,,,solar
+Chevron - Lost Hills Hybrid GEN1,26,solar,30.0,0.0,,,,solar
+Illumina Way SD ILM01,48,thermal,3.5,5.0,,10.8,3.2,
+ATT North Watney ATT35,58,thermal,2.0,5.0,,10.8,3.2,
+Lafayette 2 - MLK Jr. Hospital (MLK) GEN1,30,solar,1.7,0.0,,,,solar
+Tracy 210 CTC13,13,thermal,2.6,5.0,,10.8,3.2,
+North Kern State Prison Phase II 5812,26,solar,4.0,0.0,,,,solar
+AGT000 Stevens Creek Fuel Cell AGT0A,54,thermal,1.2,5.0,,10.8,3.2,
+AGT000 Stevens Creek Fuel Cell AGT0B,54,thermal,1.0,5.0,,10.8,3.2,
+CST001 McCarthy Fuel Cell CST1A,54,thermal,0.9,5.0,,10.8,3.2,
+CST001 McCarthy Fuel Cell CST1B,54,thermal,0.3,5.0,,10.8,3.2,
+EQX010 Great Oaks Fuel Cell EQ10A,54,thermal,1.2,5.0,,10.8,3.2,
+EQX010 Great Oaks Fuel Cell EQ10B,54,thermal,1.2,5.0,,10.8,3.2,
+EQX011 Duane Fuel Cell EQ11A,54,thermal,2.0,5.0,,10.8,3.2,
+EQX011 Duane Fuel Cell EQ11B,54,thermal,1.4,5.0,,10.8,3.2,
+EQX011 Duane Fuel Cell EQ11C,54,thermal,1.8,5.0,,10.8,3.2,
+EQX015 Great Oaks Fuel Cell EQ15A,54,thermal,2.0,5.0,,10.8,3.2,
+EQX015 Great Oaks Fuel Cell EQ15B,54,thermal,2.0,5.0,,10.8,3.2,
+JSR000 N Mathilda Fuel Cell JSR00,54,thermal,1.1,5.0,,10.8,3.2,
+KSR028 Merced Fuel Cell KSR28,13,thermal,2.0,5.0,,10.8,3.2,
+GEN005 Antibody Fuel Cell GEN05,48,thermal,2.5,5.0,,10.8,3.2,
+SCU000 El Camino Real Fuel Cell SCU00,54,thermal,1.5,5.0,,10.8,3.2,
+KSR053 Cantara Fuel Cell KSR53,30,thermal,1.6,5.0,,10.8,3.2,
+TLR000 Hansen Fuel Cell TLR0A,38,thermal,1.0,5.0,,10.8,3.2,
+TLR000 Hansen Fuel Cell TLR0B,38,thermal,1.5,5.0,,10.8,3.2,
+TLR000 Hansen Fuel Cell TLR0C,38,thermal,0.5,5.0,,10.8,3.2,
+Slate Hybrid SL3EC,27,solar,67.5,0.0,,,,solar
+Slate Hybrid SLATE,27,solar,50.5,0.0,,,,solar
+Slate Hybrid SLPWR,27,solar,26.0,0.0,,,,solar
+Slate Hybrid SLSTN,27,solar,63.0,0.0,,,,solar
+Slate Hybrid SLSVC,27,solar,93.0,0.0,,,,solar
+Kroger La Habra KROLH,41,solar,1.2,0.0,,,,solar
+Soscol Ferry Solar SSCLC,39,solar,1.0,0.0,,,,solar
+Soscol Ferry Solar SSCLD,39,solar,1.0,0.0,,,,solar
+Silveira Ranch Road Solar SILVA,32,solar,1.0,0.0,,,,solar
+Silveira Ranch Road Solar SILVB,32,solar,1.0,0.0,,,,solar
+Silveira Ranch Road Solar SILVC,32,solar,1.0,0.0,,,,solar
+Solar Blue SBLUE,27,solar,250.0,0.0,,,,solar
+Chestnut CHNUT,27,solar,150.6,0.0,,,,solar
+"Golden Field Solar III, LLC RCTR",26,solar,192.0,0.0,,,,solar
+Camp San Luis Obispo CPSLO,51,solar,1.2,0.0,,,,solar
+Kern Valley SP KRNVL,26,solar,3.0,0.0,,,,solar
+Vacaville Hospital 6701,58,solar,1.4,0.0,,,,solar
+Titan Solar 1 (CA) TITN1,48,solar,70.0,0.0,,,,solar
+Central 40 CEN40,60,solar,40.0,0.0,,,,solar
+Oasis Alta OA1,26,wind,14.4,0.0,,,,wind
+DGS Valley State Prison 579,31,solar,2.3,0.0,,,,solar
+Rialto - High School 10136,47,solar,0.9,0.0,,,,solar
+FTF-PackingShed FTF02,64,solar,1.0,0.0,,,,solar
+Firebaugh-CCS-PV-1 MWF01,21,solar,1.0,0.0,,,,solar
+Toyota Long Beach Trigen MMR-1,30,thermal,2.2,5.0,,13.0,1.0,
+SB Water Reclamation Fuel Cell MB19,47,thermal,1.4,5.0,,13.0,1.0,
+San Diego - EMDF at San Diego EMDF,48,solar,2.9,0.0,,,,solar
+San Diego - NCRC at Vista NCRC,48,solar,1.8,0.0,,,,solar
+Wonderful Orchards - New Columbia WOC,31,solar,5.0,0.0,,,,solar
+Desert Harvest II LLC DH002,44,solar,70.0,0.0,,,,solar
+"Maverick Solar 4, LLC MAV02",44,solar,100.0,0.0,,,,solar
+"Maverick Solar 6, LLC MAV03",44,solar,100.0,0.0,,,,solar
+"Maverick Solar 7, LLC MAV05",44,solar,132.0,0.0,,,,solar
+Still Water Power 4,27,thermal,1.0,5.0,,13.0,1.0,
+"Fifth Standard Solar PV, LLC (Hybrid) FTHSS",21,solar,150.0,0.0,,,,solar
+Bellefield Solar and Energy Storage Farm 50LWA,26,solar,500.0,0.0,,,,solar
+Wonderful Orchards - Westside WOC,26,solar,5.0,0.0,,,,solar
+Wonderful Orchards - Belridge WOC,26,solar,5.0,0.0,,,,solar
+Las Virgenes 298,30,solar,3.0,0.0,,,,solar
+"ESCA-LL-COLTON, LLC COLT1",47,solar,2.6,0.0,,,,solar
+"SE Athos II, LLC IPAT2",44,solar,200.0,0.0,,,,solar
+"Dissigno Healdsburg FPV, LLC HLDBG",59,solar,3.0,0.0,,,,solar
+Coachella Hills Wind CHW,44,wind,61.2,0.0,,,,wind
+Summit Winds DYER,13,wind,46.2,0.0,,,,wind
+Summit Winds FRICK,13,wind,10.0,0.0,,,,wind
+Tranquillity ID TRANQ,21,solar,1.3,0.0,,,,solar
+Firestone Walker Brewery - Phase 1 FWBP1,51,solar,1.6,0.0,,,,solar
+EMWD - Perris Valley RWRF EMSJN,44,solar,3.4,0.0,,,,solar
+EMWD - San Jacinto RWRF NEM EMSJN,44,solar,1.3,0.0,,,,solar
+EMWD - Sun City RWRF EMSUN,44,solar,1.5,0.0,,,,solar
+EMWD - San Jacinto RES BCT EMRES,44,solar,4.2,0.0,,,,solar
+CSU San Jose State University CSUSJ,54,solar,1.7,0.0,,,,solar
+El Dorado County ELDCO,20,solar,1.5,0.0,,,,solar
+California State Univ at Channel Islands CSUCI,66,solar,3.7,0.0,,,,solar
+EMWD - Moreno Valley RWRF EMMOR,44,solar,2.4,0.0,,,,solar
+Amazon - Stockton - Roof (SCK1) - (CA) 19001,50,solar,2.6,0.0,,,,solar
+Vallecitos Water District VALLE,48,solar,1.4,0.0,,,,solar
+Byron Highway Solar BYHWY,19,solar,5.0,0.0,,,,solar
+Arlington Energy Center II AEC1,44,solar,100.0,0.0,,,,solar
+Arlington Energy Center II AEC2,44,solar,133.0,0.0,,,,solar
+Resurgence Solar GEN1,47,solar,90.0,0.0,,,,solar
+CA Institute for Women CIW,47,solar,1.0,0.0,,,,solar
+Atascadero State Hospital ATASC,51,solar,1.1,0.0,,,,solar
+Arlington Energy Center III AEC3,44,solar,131.0,0.0,,,,solar
+Broadway 2 - UC Riverside GEN1,44,solar,3.0,0.0,,,,solar
+Prologis L.P PLDPL,13,solar,3.0,0.0,,,,solar
+County of San Diego COC Hybrid PV,48,solar,1.7,0.0,,,,solar
+SEPV Sierra 2,30,solar,3.0,0.0,,,,solar
+Diamond H Dairy Power GEN1,31,thermal,1.0,5.0,,13.0,1.0,
+Diamond H Dairy Power GEN2,31,thermal,1.0,5.0,,13.0,1.0,
+Hudson - High Desert Hybrid GEN1,47,solar,100.0,0.0,,,,solar
+"Rabbitbrush Solar, LLC GEN01",26,solar,100.0,0.0,,,,solar
+Rexford Solar Farm 20SD8,64,solar,300.0,0.0,,,,solar
+Lake Herman 359,58,solar,5.0,0.0,,,,solar
+Van der Hoek Solar Array/ Dairy VDH,21,solar,3.0,0.0,,,,solar
+"El Dorado Solar, LLC 390",20,solar,1.5,0.0,,,,solar
+Amazon PSP1 267,44,solar,3.8,0.0,,,,solar
+Redwood Coast Airport Microgrid RCAM1,23,solar,1.8,0.0,,,,solar
+Catalina Express CATAL,30,solar,1.0,0.0,,,,solar
+Marina South MARIN,30,solar,1.0,0.0,,,,solar
+Daggett 2 DAGGP,47,solar,182.0,0.0,,,,solar
+Daggett 3 DAGGP,47,solar,300.0,0.0,,,,solar
+Deer Creek 2 392,20,solar,1.3,0.0,,,,solar
+Chaparral Springs CHAPS,26,solar,102.0,0.0,,,,solar
+Chaparral Springs GEN01,26,solar,72.0,0.0,,,,solar
+Edwards Sanborn E3 PV,26,solar,27.1,0.0,,,,solar
+Edwards Sanborn E1A PV,26,solar,149.3,0.0,,,,solar
+Edwards Sanborn E2 PV,26,solar,137.8,0.0,,,,solar
+Scarlet Solar (CA) GEN01,21,solar,200.0,0.0,,,,solar
+Luciana TSC,64,solar,55.8,0.0,,,,solar
+Trona Solar III 71466,47,solar,2.0,0.0,,,,solar
+Edwards Sanborn S3 PV,26,solar,37.7,0.0,,,,solar
+Edwards Sanborn S1 PV,26,solar,44.6,0.0,,,,solar
+"BigBeau Solar, LLC BB1PV",26,solar,70.0,0.0,,,,solar
+"BigBeau Solar, LLC BB2PV",26,solar,58.0,0.0,,,,solar
+SSI West Riverside Landfill LLC WERL,44,solar,2.5,0.0,,,,solar
+Blythe Mesa Solar II IPBMS,44,solar,223.6,0.0,,,,solar
+Fremont CA AutoFactory RF67,13,solar,0.3,0.0,,,,solar
+Foothill Sanitary Landfill - Solar Array 05452,17,solar,3.5,0.0,,,,solar
+IGS KSBD 293,47,solar,4.3,0.0,,,,solar
+CA - DGS RFP - RJ Donovan State Prison 15111,47,solar,2.0,0.0,,,,solar
+CA-DGS-California Correctional Inst 15111,26,solar,4.0,0.0,,,,solar
+Fremont - Kato Rd PV1,13,solar,0.5,0.0,,,,solar
+Fremont - Kato Rd PV2,13,solar,0.9,0.0,,,,solar
+University of the Pacific PV1,50,solar,4.5,0.0,,,,solar
+Five H Farms Solar Array FHF,31,solar,1.1,0.0,,,,solar
+Van der Kooi Dairy Solar Array VDK,27,solar,1.5,0.0,,,,solar
+Donaghy-Stockton DSPV1,50,solar,1.1,0.0,,,,solar
+CSP Los Angeles CSLPA,30,solar,2.3,0.0,,,,solar
+Broadway 3 - UC Merced 1 GEN1,35,solar,1.0,0.0,,,,solar
+Broadway 3 - UCSB Lot 38 GEN1,53,solar,1.0,0.0,,,,solar
+Broadway 4 - Target Shafter GEN1,26,solar,1.6,0.0,,,,solar
+West Village Solar - Array 1Community So WVSA1,58,solar,1.0,0.0,,,,solar
+West Village Solar - Array 2 Community S WVSA2,58,solar,1.0,0.0,,,,solar
+University of San Diego USD00,48,thermal,1.0,5.0,,10.8,3.2,
+CalTech - Pasadena (PPA) CLT05,30,thermal,1.0,5.0,,10.8,3.2,
+SCC - San Jose SCC02,54,thermal,1.0,5.0,,10.8,3.2,
+Keysight - Santa Rosa KST00,59,thermal,4.5,5.0,,10.8,3.2,
+DirecTV - Los Angeles DTV02,30,thermal,1.0,5.0,,10.8,3.2,
+AT&T - Redwood City ATT95,52,thermal,1.0,5.0,,10.8,3.2,
+AT&T - Gardena ATT26,30,thermal,1.0,5.0,,10.8,3.2,
+AT&T - Hawthorne ATT58,30,thermal,1.0,5.0,,10.8,3.2,
+AT&T - Hayward ATA17,13,thermal,1.0,5.0,,10.8,3.2,
+Enloe Medical - Chico ENL00,16,thermal,1.7,5.0,,10.8,3.2,
+Comcast - Universal City CMC04,30,thermal,1.0,5.0,,10.8,3.2,
+OK Produce Fresno Carport OKPVC,21,solar,2.0,0.0,,,,solar
+Chambers 4 - Eastvale LGB3 GEN1,47,solar,2.4,0.0,,,,solar
+Chambers 4 - Redland LGB4 GEN1,47,solar,1.9,0.0,,,,solar
+Chambers 4 - Riverside LGB6 GEN1,44,solar,2.4,0.0,,,,solar
+Chambers 4 - Rialto LGB8 GEN1,47,solar,2.2,0.0,,,,solar
+Chambers 4 - Eastvale DCA2 GEN1,47,solar,1.5,0.0,,,,solar
+Chambers 4 - San Bernardino SNA7 GEN1,47,solar,2.0,0.0,,,,solar
+Wonderful Huller & Shelling WHS01,26,solar,1.5,0.0,,,,solar
+Wonderful Lost Hills WLH01,26,solar,16.7,0.0,,,,solar
+AT&T - San Diego Trade Street ATA02,48,thermal,1.0,5.0,,10.8,3.2,
+CalTech - Pasadena Wilson Ave CLT30,30,thermal,2.2,5.0,,10.8,3.2,
+Danell Bros Inc 12585,27,solar,2.6,0.0,,,,solar
+CA - Ventura Co CCD - Moorpark College 17024,66,solar,2.6,0.0,,,,solar
+Lincoln WWTF Hybrid PV,42,solar,2.8,0.0,,,,solar
+Bodega Avenue Solar LLC 003-A,59,solar,1.0,0.0,,,,solar
+Bodega Avenue Solar LLC 003-B,59,solar,1.0,0.0,,,,solar
+Gilead Oceanside Solar Project GOSSP,48,solar,1.4,0.0,,,,solar
+Gilead Foster City Solar Project GFCS1,52,solar,0.9,0.0,,,,solar
+Gilead Foster City Solar Project GFCS2,52,solar,0.1,0.0,,,,solar
+CA-Ventura Co CCD-Oxnard College Canopy 19032,66,solar,1.5,0.0,,,,solar
+"Lerdo Detention Facility - Solar 2, 3 LDF2",26,solar,3.0,0.0,,,,solar
+"Lerdo Detention Facility - Solar 2, 3 LDF3",26,solar,2.1,0.0,,,,solar
+Sealed Air Madera Solar Project SAMSP,31,solar,3.0,0.0,,,,solar
+Graniterock Quarry GRWQ,46,solar,4.4,0.0,,,,solar
+Verizon Comms Garage Top Solar Project VCGSP,54,solar,2.3,0.0,,,,solar
+Sierra Pacific Chinese Camp GEN 1,65,solar,3.6,0.0,,,,solar
+Abel Road Bioenergy BMORC,18,thermal,3.0,5.0,,13.0,1.0,
+CA-DGS-California Men's Colony 14057,51,solar,2.2,0.0,,,,solar
+CA-DGS- RFP-Correctional Training Fac 14069,38,solar,1.6,0.0,,,,solar
+CA-DGS RFP-Salinas Valley State Prison 14068,38,solar,3.3,0.0,,,,solar
+CA-DGS RFP-Pleasant Valley State Prison 15112,21,solar,2.0,0.0,,,,solar
+CA-Ventura County CCD-Ventura College 17024,66,solar,2.5,0.0,,,,solar
+CA - Fresno County - Juvenile Hall 17031,21,solar,2.8,0.0,,,,solar
+Amazon Bakersfield 1 Solar Project ABFSP,26,solar,4.2,0.0,,,,solar
+Calibrant Bakersfield LLC BAKER,26,solar,1.3,0.0,,,,solar
+Google Moffett Park Solar Project GMSP1,54,solar,0.9,0.0,,,,solar
+Google Moffett Park Solar Project GMSP2,54,solar,0.7,0.0,,,,solar
+Gilead Sciences La Verne Rooftop Solar GSRSP,30,solar,1.6,0.0,,,,solar
+West Valley Mission CCD Solar Project WVMSP,54,solar,2.5,0.0,,,,solar
+Orange Coast College PH2 Solar Project OCCSP,41,solar,3.0,0.0,,,,solar
+CA - Madera USD - Madera South HS 19009,31,solar,1.2,0.0,,,,solar
+CA - Amazon - SMF6 20031,45,solar,2.6,0.0,,,,solar
+BBARWA 3998G,47,solar,1.2,0.0,,,,solar
+BBARWA P3998,47,solar,0.7,0.0,,,,solar
+Niagara Bottling - Rialto NBRIA,47,solar,4.2,0.0,,,,solar
+Sandrini Solar 200 GEN01,26,solar,200.0,0.0,,,,solar
+Sandrini Solar 100 GEN02,26,solar,100.0,0.0,,,,solar
+Edwards Sanborn E1B PV,26,solar,154.4,0.0,,,,solar
+Edwards Sanborn E4 PV,26,solar,148.9,0.0,,,,solar
+Edwards Sanborn E5 PV,26,solar,68.0,0.0,,,,solar
+Edwards Sanborn S4 PV,26,solar,41.2,0.0,,,,solar
+POM Juice Solar PJS,64,solar,1.5,0.0,,,,solar
+POM Beverage Solar PBS,64,solar,1.7,0.0,,,,solar
+Oberon Solar Project OBIPV,44,solar,250.0,0.0,,,,solar
+Oberon II Solar Project OBIIP,44,solar,250.0,0.0,,,,solar
+"Canal Energy S23, LLC 21536",27,solar,4.1,0.0,,,,solar
+Victory Pass VCTPV,44,solar,200.0,0.0,,,,solar
+Arica Solar ARCPV,44,solar,263.0,0.0,,,,solar
+Dover Dairy 13856,27,solar,1.1,0.0,,,,solar
+Ventura Solar SOLAR,66,solar,2.9,0.0,,,,solar
+Wonderful Nursery WN01,26,solar,2.3,0.0,,,,solar
+Ocotillo Wells OWS,48,solar,50.0,0.0,,,,solar
+"Mesquite Solar 4, LLC MS4",8,solar,52.5,0.0,,,,solar
+"Java Solar, LLC JAVA",27,solar,13.5,0.0,,,,solar
+Sheep Creek Community Solar Farm 1,47,solar,3.0,0.0,,,,solar
+Grossmont-Cuyamaca-Cuyamaca Col. Solar & 18009,48,solar,1.4,0.0,,,,solar
+IGS SBD1 457,47,solar,2.6,0.0,,,,solar
+IGS SBD2 457,47,solar,2.5,0.0,,,,solar
+Putah Creek Solar Farm North PCEF,67,solar,2.9,0.0,,,,solar
+Kaiser - Harbor City KSR48,30,thermal,2.1,5.0,,10.8,3.2,
+San Diego Community College SDC01,48,thermal,1.0,5.0,,10.8,3.2,
+Life Technologies - Fremont TMF06,13,thermal,1.3,5.0,,10.8,3.2,
+Kaiser - LA KSR40,30,thermal,4.5,5.0,,10.8,3.2,
+Kaiser - Woodland Hills KSR55,30,thermal,3.1,5.0,,10.8,3.2,
+AM Wind Repower 63235,44,wind,27.0,0.0,,,,wind
+POM Plant 1 POMP1,21,solar,2.2,0.0,,,,solar
+POM Plant 2 POMP2,21,solar,1.3,0.0,,,,solar
+Lake Elsinore Canopies - Lakeside HS LSHS,44,solar,1.0,0.0,,,,solar
+Proxima PRXMA,60,solar,190.0,0.0,,,,solar
+Wonderful Firebaugh WFB01,31,solar,5.4,0.0,,,,solar
+Wonderful Kings WFK01,26,solar,3.2,0.0,,,,solar
+Anheuser Busch - Fairfield ANB00,58,thermal,2.6,5.0,,10.8,3.2,
+Redlands Community Hospital RCH00,47,thermal,1.1,5.0,,10.8,3.2,
+Taylor Farms - Schilling Place TLR01,38,thermal,1.0,5.0,,10.8,3.2,
+"Blue Skies Solar, LLC 43580",26,solar,1.0,0.0,,,,solar
+Clovis High School PV1,21,solar,1.0,0.0,,,,solar
+Clovis East High School PV1,21,solar,1.0,0.0,,,,solar
+Clovis North High School PV1,21,solar,1.0,0.0,,,,solar
+San Manuel Central Plant Cogens CGEN1,47,thermal,2.5,6.0,,8.9,3.2,
+San Manuel Central Plant Cogens CGEN2,47,thermal,2.5,6.0,,8.9,3.2,
+CA Jurupa Valley 3251 De Forest Circle 18268,44,solar,4.5,0.0,,,,solar
+Henry Miller RD HMRD1,35,solar,1.5,0.0,,,,solar
+West Tambo Clean Power II WEST2,35,solar,2.0,0.0,,,,solar
+CA Manteca 730 Spreckels Ave 18259,50,solar,1.5,0.0,,,,solar
+BCE Los Alamitos 2 BCE21,41,solar,10.0,0.0,,,,solar
+BCE Los Alamitos 1 BCE11,41,solar,10.0,0.0,,,,solar
+Baldy Mesa Solar & Storage BLDMS,47,solar,150.0,0.0,,,,solar
+IGS OXR1 454,66,solar,4.8,0.0,,,,solar
+Resurgence Solar II GEN1,47,solar,48.0,0.0,,,,solar
+9150 Hermosa Solar GM VSPRC,47,solar,1.3,0.0,,,,solar
+McFarland A Solar and Storage MCFRA,10,solar,200.0,0.0,,,,solar
+McFarland B Solar and Storage MCFRB,10,solar,300.0,0.0,,,,solar
+Enchanted Rock Lodi LODI,50,thermal,48.0,6.0,,8.9,3.2,
+City of Rosamond (CA) ROSA,26,solar,1.0,0.0,,,,solar
+Kings CSG 3 LLC Community Solar KING3,27,solar,3.0,0.0,,,,solar
+Visalia CSG LLC VISAL,64,solar,3.0,0.0,,,,solar
+Tulare CSG LLC TULAR,64,solar,3.0,0.0,,,,solar
+Lockhart Solar PV II LOC2,47,solar,75.0,0.0,,,,solar
+Wheeler Ridge WHRPV,26,solar,4.5,0.0,,,,solar
+Crystal Farms Local Solar CRYPV,21,solar,3.5,0.0,,,,solar
+Fresno Community Solar FREPV,21,solar,10.0,0.0,,,,solar
+Lost Hills Oilfield P4721,26,solar,1.9,0.0,,,,solar
+Estrella Solar & Storage ESPV,30,solar,56.0,0.0,,,,solar
+Raceway Solar & Storage RCWYS,26,solar,125.0,0.0,,,,solar
+Agriculture Capital - Legacy Packing P4376,64,solar,1.6,0.0,,,,solar
+Bishop Ranch - BR 1-Y 4087,19,solar,0.7,0.0,,,,solar
+Bishop Ranch - BR 1-Y 4087G,19,solar,0.2,0.0,,,,solar
+Bishop Ranch - BR 1-Y 4087R,19,solar,0.2,0.0,,,,solar
+Bishop Ranch - BR 8-P 4976,19,solar,1.0,0.0,,,,solar
+Vulcan San Emidio Solar 15612,26,solar,1.4,0.0,,,,solar
+SEPV Cuyama Hybrid CUYA2,53,solar,1.6,0.0,,,,solar
+Avenue 26 Solar A26P1,31,solar,2.6,0.0,,,,solar
+Avenue 26 Solar A26P2,31,solar,5.0,0.0,,,,solar
+East Cleveland Road Solar ECLE,35,solar,3.0,0.0,,,,solar
+Blackjack Solar BJK01,38,solar,3.9,0.0,,,,solar
+Baldy Mesa 2_Silver Peak Hybrid SPKPV,47,solar,50.0,0.0,,,,solar
+"SF Azalea, LLC AZAL",26,solar,60.0,0.0,,,,solar
+"VS BC Pacific Gateway, LLC VSPRC",30,solar,1.3,0.0,,,,solar
+Scarlet II Hybrid GEN03,21,solar,200.0,0.0,,,,solar
+CPA 2132 E Dominguez PE901,30,solar,1.0,0.0,,,,solar
+CPA Wilmington 1 PE001,30,solar,1.8,0.0,,,,solar
+Cawelo Water District Solar 15612,26,solar,2.5,0.0,,,,solar
+"Sunny Cow Solar, LLC 93311",26,solar,2.0,0.0,,,,solar
+Elkhorn Dairy ELKHO,64,solar,0.9,0.0,,,,solar
+"Northern Orchard Solar PV, LLC NO1",26,solar,150.0,0.0,,,,solar
+IPC 25 Solar CV525,13,solar,2.4,0.0,,,,solar
+"Case Vander Eyk, Jr Dairy Solar CEYK",64,solar,1.1,0.0,,,,solar
+Paulsell PSLPV,60,solar,20.0,0.0,,,,solar
+Bear Creek Solar (Orinda) EBMUD,19,solar,5.0,0.0,,,,solar
+Amazon SAN3 Solar Project ASSP,48,solar,4.6,0.0,,,,solar
+Cabrillo College 19038,55,solar,2.4,0.0,,,,solar
+Bishop Ranch - BR 15-DD 4657C,19,solar,0.4,0.0,,,,solar
+Bishop Ranch - BR 15-DD 4657R,19,solar,0.2,0.0,,,,solar
+Bishop Ranch - BR 2600 4146C,19,solar,0.5,0.0,,,,solar
+Bishop Ranch - BR 2600 4147R,19,solar,1.2,0.0,,,,solar
+Dos Palos Clean Power DOSP,35,solar,3.0,0.0,,,,solar
+Foster Clean Power A FOSTA,23,solar,3.0,0.0,,,,solar
+Hat Creek Bioenergy HAT01,56,thermal,3.0,5.0,,13.0,2.5,
+Tejon Castac Water District Solar 17180,26,solar,1.3,0.0,,,,solar
+Double J Dairy Array DBL-J,64,solar,4.0,0.0,,,,solar
+Union Sanitary District Cogen CG101,13,thermal,0.9,5.0,,13.0,1.0,
+Union Sanitary District Cogen CG102,13,thermal,0.9,5.0,,13.0,1.0,
+Grossmont College 19064,48,solar,2.6,0.0,,,,solar
+Lone Oak LNOAK,64,solar,2.9,0.0,,,,solar
+RB Inyokern Solar WDAT 1203 (CSG) INYO1,26,solar,19.9,0.0,,,,solar
+RB Inyokern Solar WDAT 1281 (CSG) INYO2,26,solar,11.9,0.0,,,,solar
+Zonneveld Oak Grove 17444,21,solar,1.5,0.0,,,,solar
+River Ranch Dairy 18821,27,solar,4.0,0.0,,,,solar
+Rio Vista Solar 30200,58,solar,2.7,0.0,,,,solar
+Bishop Ranch BR 1-X 4057C,19,solar,0.6,0.0,,,,solar
+Bishop Ranch BR 1-X 4057R,19,solar,0.3,0.0,,,,solar
+Highway 43 1887-WD HWY43,26,solar,2.3,0.0,,,,solar
+Nachtigall 1836-WD NACHT,26,solar,4.6,0.0,,,,solar
+Terry 1818-WD TERRY,26,solar,4.6,0.0,,,,solar
+Kern Sunset 1886-WD WEEDP,26,solar,2.4,0.0,,,,solar
+Rosamond South 1 RS1,26,solar,140.0,0.0,,,,solar
+Open Sky Ranch Inc OPSKY,21,solar,1.7,0.0,,,,solar
+City of Atwater NEM PV1,35,solar,1.5,0.0,,,,solar
+Corcoran Irrigation District Floating So CIDFL,27,solar,3.1,0.0,,,,solar
+Dixie Creek Dairy Solar DXCRK,64,solar,2.9,0.0,,,,solar
+Costa View Farms 64544,31,solar,5.0,0.0,,,,solar
+Luna Valley LVPV,21,solar,200.0,0.0,,,,solar
+Delta Electronics Fremont PV1,13,solar,0.6,0.0,,,,solar
+Delta Electronics Fremont PV4,13,solar,0.4,0.0,,,,solar
+Foster Clean Power B FOSTB,23,solar,4.0,0.0,,,,solar
+TWC TWC,64,solar,1.2,0.0,,,,solar
+Paso Robles - Municipal Airport 10221,51,solar,3.0,0.0,,,,solar
+Harris Farms Solar Facility HF1,21,solar,1.3,0.0,,,,solar
+Wonderful Orchards - West Valley WOWV,26,solar,3.0,0.0,,,,solar
+City of Long Beach Airport Lot A & B COLBA,30,solar,1.2,0.0,,,,solar
+Hollister Wastewater Facility HOLWF,46,solar,1.0,0.0,,,,solar
+BCE Seal Beach SBPV1,41,solar,11.5,0.0,,,,solar
+Lemoore West LEW1,27,solar,7.9,0.0,,,,solar
+KDC Solar Madera LLC VSPRC,31,solar,10.0,0.0,,,,solar
+CA- US Foods- Livermore USFL,13,solar,1.2,0.0,,,,solar
+Allied Potato 19073,26,solar,1.2,0.0,,,,solar
+Mountain View Ind Park 1-sline001 IE001,47,solar,1.1,0.0,,,,solar
+North Kern 2 NK2PV,26,solar,2.5,0.0,,,,solar
+North Kern 1 NK1PV,26,solar,2.5,0.0,,,,solar
+South County Detention Center Solar PV1,64,solar,1.1,0.0,,,,solar
+North Juvenile Detention Center Solar PV1,64,solar,1.1,0.0,,,,solar
+Government Plaza Solar PV1,64,solar,1.1,0.0,,,,solar
+Tulare Akers Professional Center PV1,64,solar,1.0,0.0,,,,solar
+Bob Wiley Detention Center PV1,64,solar,1.8,0.0,,,,solar
+Civic Center East PV1,64,solar,1.5,0.0,,,,solar
+CA OXNARD 2600 Sakioka Dr 18249,66,solar,1.6,0.0,,,,solar
+CA OXNARD 2600 Sakioka Dr 21387,66,solar,1.6,0.0,,,,solar
+Wheeler Ridge 2 WR2PV,26,solar,5.0,0.0,,,,solar
+Sutter Santa Rosa Solar 693,59,solar,1.3,0.0,,,,solar
+Ellis Creek Solar 17188,59,solar,4.0,0.0,,,,solar
+Open Sky Dairy 18880,21,solar,1.7,0.0,,,,solar
+JD Foods - JD Foods JDF,21,solar,1.5,0.0,,,,solar
+Bishop Ranch - BR 8-O 4975C,19,solar,1.0,0.0,,,,solar
+Bishop Ranch - BR 8-Q 4977C,19,solar,0.7,0.0,,,,solar
+Bishop Ranch - BR 15-AA 4654C,19,solar,0.5,0.0,,,,solar
+Bishop Ranch - BR 15-AA 4654R,19,solar,0.2,0.0,,,,solar
+Bishop Ranch - BR 15-CC 4656C,19,solar,0.5,0.0,,,,solar
+Bishop Ranch - BR 15-CC 4656R,19,solar,0.2,0.0,,,,solar
+Pivot Energy PPA 22 PPA22,64,solar,1.3,0.0,,,,solar
+Blue Moon Farms BMOON,64,solar,0.9,0.0,,,,solar
+Tipton 1 - (CA) TIP1S,64,solar,4.2,0.0,,,,solar
+Tipton 2 - (CA) TIP2S,64,solar,2.1,0.0,,,,solar
+Visalia Solar UPSV1,64,solar,2.5,0.0,,,,solar
+"Community Solar Utica 1, LLC UTICA",27,solar,3.0,0.0,,,,solar
+North Kern 3 NK3PV,26,solar,5.0,0.0,,,,solar
+Central San CESAN,19,solar,1.8,0.0,,,,solar
+Kern Del Oro KDORO,26,solar,1.2,0.0,,,,solar
+Sutter Home Winery GIR SHGIR,39,solar,1.1,0.0,,,,solar
+Sutter Home Winery TCC SHTCC,51,solar,1.1,0.0,,,,solar
+Avalon Dairy 18904,26,solar,3.1,0.0,,,,solar
+Oaks HOA 10616,15,solar,1.0,0.0,,,,solar
+Superior Almond Hulling 23864,21,solar,2.1,0.0,,,,solar
+Chatsworth Industrial Center 1-SLLAX601 LA601,30,solar,1.1,0.0,,,,solar
+Tracy 18 - SLCVA418 CV418,50,solar,1.5,0.0,,,,solar
+Lockheed Martin Palmdale Solar PV 1MW,30,solar,0.5,0.0,,,,solar
+Lockheed Martin Palmdale Solar PV 20MW,30,solar,19.5,0.0,,,,solar
+Dos Palos Cooperative Gin P1001,35,solar,0.9,0.0,,,,solar
+Google Bayhill Solar PV and Microgrid GBHPV,52,solar,0.9,0.0,,,,solar
+Godinho Dairy Digester GEN1,35,thermal,1.0,5.0,,13.0,1.0,
+Godinho Dairy Digester GEN2,35,thermal,1.0,5.0,,13.0,1.0,
+Da Silva Dairy P1002,50,solar,0.9,0.0,,,,solar
+CalPortland Company Mojave Wind CPCC1,26,wind,23.5,0.0,,,,wind
+Edwards Sanborn 1C S5,26,solar,46.0,0.0,,,,solar
+Edwards Sanborn 1C S6,26,solar,102.0,0.0,,,,solar
+P66 Rodeo Solar P66RS,19,solar,30.2,0.0,,,,solar
+Visalia - (CA) VISS,64,solar,4.2,0.0,,,,solar
+AVI Bakersfield BAK,26,solar,2.2,0.0,,,,solar
+Sun Pacific - Lerdo SPL,26,solar,2.9,0.0,,,,solar
+Thermo Fisher Pleasanton TFPPV,13,solar,1.9,0.0,,,,solar
+Sutter Home Winery Westside SHWST,50,solar,2.3,0.0,,,,solar
+"CA - Fresno, City of - SE Surface WTP 19064",21,solar,3.0,0.0,,,,solar
+Fresno-Clovis RWRF 19064,21,solar,14.2,0.0,,,,solar
+Amazon Visalia (FAT2) SP410,64,solar,3.5,0.0,,,,solar
+KP Ontario Vineyard Solar 24477,47,solar,1.7,0.0,,,,solar
+"GreenStruxure BBU004, LLC SOLAR",30,solar,1.6,0.0,,,,solar
+"GreenStruxure REP009, LLC GEN",30,thermal,1.4,6.0,,8.9,3.2,
+CFF Rice Mill Solar Plant CFPV1,18,solar,3.5,0.0,,,,solar
+Palm Springs DAC PV PSPV1,44,solar,0.5,0.0,,,,solar
+Calistoga Resilency Center CRCFC,39,thermal,8.0,5.0,,11.0,4.0,
+Las Positas College LPC1,13,solar,2.3,0.0,,,,solar
+San Diego Sockers 16C,48,solar,0.6,0.0,,,,solar
+Amazon - SAN5 10689,48,solar,2.9,0.0,,,,solar
+Legoland CA Phase I 10617,48,solar,1.4,0.0,,,,solar
+Morongo CRS 1 MCRS1,44,solar,3.0,0.0,,,,solar
+Lakeside Pipeline 25812,27,solar,4.1,0.0,,,,solar
+Merced Pipeline 24813,35,solar,4.1,0.0,,,,solar
+Five Points Pipeline 26818,21,solar,4.1,0.0,,,,solar
+Wingmaster WINGM,26,solar,1.5,0.0,,,,solar
+Wonderful Citrus - Delano HALOS,26,solar,2.8,0.0,,,,solar
+"AEDG CA I, LLC LOST",26,solar,2.2,0.0,,,,solar
+Riverside Community College RCCPV,44,solar,2.1,0.0,,,,solar
+Kern Co Sheriff KSPV,26,solar,0.8,0.0,,,,solar
+San Francisco Bay Coffee SOLAR,42,solar,1.0,0.0,,,,solar
+Niagara Bottling Ontario PHI NBOPA,47,solar,2.7,0.0,,,,solar
+1875 West Street Solar SOLAR,64,solar,2.0,0.0,,,,solar
+"OWC Energy Holdings, LLC 29",21,solar,2.0,0.0,,,,solar

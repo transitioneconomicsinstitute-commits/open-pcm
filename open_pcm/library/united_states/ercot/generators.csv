@@ -1,0 +1,1933 @@
+name,node,type,mw,vom,heat_rate,fuel_usd_mmbtu,energy_mwh_year,profile
+Limestone 1,145,thermal,831.0,4.5,10.4,2.2,,
+Limestone 2,145,thermal,857.0,4.5,10.4,2.2,,
+Lewisville 1,67,hydro,2.0,1.5,,,6657.6,
+Eagle Pass 1,159,hydro,2.0,1.5,,,6657.6,
+Eagle Pass 2,159,hydro,2.0,1.5,,,6657.6,
+Eagle Pass 3,159,hydro,2.0,1.5,,,6657.6,
+Laredo 4,229,thermal,90.1,5.0,10.8,3.2,,
+Laredo 5,229,thermal,87.3,5.0,10.8,3.2,,
+Nueces Bay 7,172,thermal,319.0,2.5,6.9,3.2,,
+Nueces Bay 8,172,thermal,157.0,2.5,6.9,3.2,,
+Nueces Bay 9,172,thermal,157.0,2.5,6.9,3.2,,
+Victoria 5,224,thermal,128.0,2.5,6.9,3.2,,
+Victoria 7,224,thermal,160.0,2.5,6.9,3.2,,
+Lake Hubbard 1,63,thermal,392.0,4.0,10.6,3.2,,
+Lake Hubbard 2,63,thermal,523.0,4.0,10.6,3.2,,
+Mountain Creek 6,63,thermal,122.0,4.0,10.6,3.2,,
+Mountain Creek 7,63,thermal,118.0,4.0,10.6,3.2,,
+Mountain Creek 8,63,thermal,568.0,4.0,10.6,3.2,,
+Cedar Bayou 1,44,thermal,746.0,4.0,10.6,3.2,,
+Cedar Bayou 2,44,thermal,749.0,4.0,10.6,3.2,,
+Greens Bayou 73,103,thermal,57.0,5.0,10.8,3.2,,
+Greens Bayou 74,103,thermal,53.0,5.0,10.8,3.2,,
+Greens Bayou 81,103,thermal,53.0,5.0,10.8,3.2,,
+Greens Bayou 82,103,thermal,47.0,5.0,10.8,3.2,,
+Greens Bayou 83,103,thermal,61.0,5.0,10.8,3.2,,
+Greens Bayou 84,103,thermal,56.0,5.0,10.8,3.2,,
+T H Wharton 3,103,thermal,110.0,2.5,6.9,3.2,,
+T H Wharton 31,103,thermal,54.0,2.5,6.9,3.2,,
+T H Wharton 32,103,thermal,54.0,2.5,6.9,3.2,,
+T H Wharton 33,103,thermal,54.0,2.5,6.9,3.2,,
+T H Wharton 34,103,thermal,54.0,2.5,6.9,3.2,,
+T H Wharton 4,103,thermal,110.0,2.5,6.9,3.2,,
+T H Wharton 41,103,thermal,54.0,2.5,6.9,3.2,,
+T H Wharton 42,103,thermal,54.0,2.5,6.9,3.2,,
+T H Wharton 43,103,thermal,54.0,2.5,6.9,3.2,,
+T H Wharton 44,103,thermal,54.0,2.5,6.9,3.2,,
+T H Wharton 51,103,thermal,56.0,5.0,10.8,3.2,,
+T H Wharton 52,103,thermal,56.0,5.0,10.8,3.2,,
+T H Wharton 53,103,thermal,56.0,5.0,10.8,3.2,,
+T H Wharton 54,103,thermal,56.0,5.0,10.8,3.2,,
+T H Wharton 55,103,thermal,56.0,5.0,10.8,3.2,,
+T H Wharton 56,103,thermal,56.0,5.0,10.8,3.2,,
+T H Wharton GT1,103,thermal,14.0,5.0,10.8,3.2,,
+W A Parish 1,84,thermal,169.0,4.0,10.6,3.2,,
+W A Parish 2,84,thermal,169.0,4.0,10.6,3.2,,
+W A Parish 3,84,thermal,240.0,4.0,10.6,3.2,,
+W A Parish 4,84,thermal,527.0,4.0,10.6,3.2,,
+W A Parish 5,84,thermal,664.0,4.5,10.4,2.2,,
+W A Parish 6,84,thermal,663.0,4.5,10.4,2.2,,
+W A Parish 7,84,thermal,577.0,4.5,10.4,2.2,,
+W A Parish 8,84,thermal,610.0,4.5,10.4,2.2,,
+W A Parish GT1,84,thermal,13.0,5.0,10.8,3.2,,
+Graham 1,241,thermal,239.0,4.0,10.6,3.2,,
+Graham 2,241,thermal,395.0,4.0,10.6,3.2,,
+Handley 3,210,thermal,375.0,4.0,10.6,3.2,,
+Handley 4,210,thermal,435.0,4.0,10.6,3.2,,
+Handley 5,210,thermal,435.0,4.0,10.6,3.2,,
+Morgan Creek CT1,165,thermal,66.0,6.0,11.0,16.0,,
+Morgan Creek CT2,165,thermal,65.0,6.0,11.0,16.0,,
+Morgan Creek CT3,165,thermal,65.0,6.0,11.0,16.0,,
+Morgan Creek CT4,165,thermal,67.0,6.0,11.0,16.0,,
+Morgan Creek CT5,165,thermal,67.0,6.0,11.0,16.0,,
+Morgan Creek CT6,165,thermal,67.0,6.0,11.0,16.0,,
+Permian Basin CT1,227,thermal,63.0,5.0,10.8,3.2,,
+Permian Basin CT2,227,thermal,64.0,5.0,10.8,3.2,,
+Permian Basin CT3,227,thermal,64.0,5.0,10.8,3.2,,
+Permian Basin CT4,227,thermal,64.0,5.0,10.8,3.2,,
+Permian Basin CT5,227,thermal,65.0,5.0,10.8,3.2,,
+Stryker Creek D1,45,thermal,2.0,6.0,11.0,16.0,,
+Stryker Creek D2,45,thermal,2.0,6.0,11.0,16.0,,
+Stryker Creek D3,45,thermal,2.0,6.0,11.0,16.0,,
+Stryker Creek D4,45,thermal,2.0,6.0,11.0,16.0,,
+Stryker Creek D5,45,thermal,2.0,6.0,11.0,16.0,,
+Stryker Creek ST1,45,thermal,170.0,4.0,10.6,3.2,,
+Stryker Creek ST2,45,thermal,502.0,4.0,10.6,3.2,,
+Trinidad (TX) 6,108,thermal,236.0,4.0,10.6,3.2,,
+Trinidad (TX) D1,108,thermal,2.0,6.0,11.0,16.0,,
+Trinidad (TX) D2,108,thermal,2.0,6.0,11.0,16.0,,
+Decker Creek GT1,217,thermal,52.0,5.0,10.8,3.2,,
+Decker Creek GT2,217,thermal,52.0,5.0,10.8,3.2,,
+Decker Creek GT3,217,thermal,52.0,5.0,10.8,3.2,,
+Decker Creek GT4,217,thermal,52.0,5.0,10.8,3.2,,
+Silas Ray 10,40,thermal,45.0,5.0,10.8,3.2,,
+Silas Ray 6,40,thermal,20.0,2.5,6.9,3.2,,
+Silas Ray 9,40,thermal,42.0,2.5,6.9,3.2,,
+Bryan (TX) 7,30,thermal,21.0,5.0,10.8,3.2,,
+Ray Olinger 1,51,thermal,75.0,4.0,10.6,3.2,,
+Ray Olinger 2,51,thermal,107.0,4.0,10.6,3.2,,
+Ray Olinger 3,51,thermal,138.0,4.0,10.6,3.2,,
+Ray Olinger 4,51,thermal,75.0,5.0,10.8,3.2,,
+Dunlap TP 1 1,98,hydro,1.8,1.5,,,5991.8,
+Dunlap TP 1 2,98,hydro,1.8,1.5,,,5991.8,
+Austin 1,217,hydro,8.2,1.5,,,27296.2,
+Austin 2,217,hydro,8.8,1.5,,,29293.4,
+Buchanan Dam (TX) 1,148,hydro,18.3,1.5,,,60917.0,
+Buchanan Dam (TX) 2,148,hydro,18.3,1.5,,,60917.0,
+Buchanan Dam (TX) 3,148,hydro,18.3,1.5,,,60917.0,
+Granite Shoals 1,36,hydro,27.0,1.5,,,89877.6,
+Granite Shoals 2,36,hydro,27.0,1.5,,,89877.6,
+Inks 1,148,hydro,13.8,1.5,,,45937.4,
+Marble Falls 1,36,hydro,19.8,1.5,,,65910.2,
+Marble Falls 2,36,hydro,19.8,1.5,,,65910.2,
+Marshall Ford 1,217,hydro,36.0,1.5,,,119836.8,
+Marshall Ford 2,217,hydro,36.0,1.5,,,119836.8,
+Marshall Ford 3,217,hydro,36.0,1.5,,,119836.8,
+Sim Gideon 1,21,thermal,136.0,4.0,10.6,3.2,,
+Sim Gideon 2,21,thermal,136.0,4.0,10.6,3.2,,
+Sim Gideon 3,21,thermal,335.0,4.0,10.6,3.2,,
+Leon Creek CGT1,25,thermal,46.0,5.0,10.8,3.2,,
+Leon Creek CGT2,25,thermal,46.0,5.0,10.8,3.2,,
+Leon Creek CGT3,25,thermal,46.0,5.0,10.8,3.2,,
+Leon Creek CGT4,25,thermal,46.0,5.0,10.8,3.2,,
+O W Sommers 1,25,thermal,420.0,4.0,10.6,3.2,,
+O W Sommers 2,25,thermal,410.0,4.0,10.6,3.2,,
+V H Braunig 5,25,thermal,48.0,5.0,10.8,3.2,,
+V H Braunig 6,25,thermal,48.0,5.0,10.8,3.2,,
+V H Braunig 7,25,thermal,48.0,5.0,10.8,3.2,,
+V H Braunig 8,25,thermal,47.0,5.0,10.8,3.2,,
+R W Miller 2,174,thermal,118.0,4.0,10.6,3.2,,
+R W Miller 3,174,thermal,195.0,4.0,10.6,3.2,,
+R W Miller 4,174,thermal,104.0,5.0,10.8,3.2,,
+R W Miller 5,174,thermal,104.0,5.0,10.8,3.2,,
+Pearsall 10A,87,thermal,8.4,6.0,8.9,3.2,,
+Pearsall 11A,87,thermal,8.4,6.0,8.9,3.2,,
+Pearsall 12A,87,thermal,8.4,6.0,8.9,3.2,,
+Pearsall 13A,87,thermal,8.4,6.0,8.9,3.2,,
+Pearsall 14A,87,thermal,8.4,6.0,8.9,3.2,,
+Pearsall 15A,87,thermal,8.4,6.0,8.9,3.2,,
+Pearsall 16A,87,thermal,8.4,6.0,8.9,3.2,,
+Pearsall 17A,87,thermal,8.4,6.0,8.9,3.2,,
+Pearsall 18A,87,thermal,8.4,6.0,8.9,3.2,,
+Pearsall 19A,87,thermal,8.4,6.0,8.9,3.2,,
+Pearsall 1A,87,thermal,8.4,6.0,8.9,3.2,,
+Pearsall 20A,87,thermal,8.4,6.0,8.9,3.2,,
+Pearsall 21A,87,thermal,8.4,6.0,8.9,3.2,,
+Pearsall 22A,87,thermal,8.4,6.0,8.9,3.2,,
+Pearsall 23A,87,thermal,8.4,6.0,8.9,3.2,,
+Pearsall 24A,87,thermal,8.4,6.0,8.9,3.2,,
+Pearsall 2A,87,thermal,8.4,6.0,8.9,3.2,,
+Pearsall 3A,87,thermal,8.4,6.0,8.9,3.2,,
+Pearsall 4A,87,thermal,8.4,6.0,8.9,3.2,,
+Pearsall 5A,87,thermal,8.4,6.0,8.9,3.2,,
+Pearsall 6A,87,thermal,8.4,6.0,8.9,3.2,,
+Pearsall 7A,87,thermal,8.4,6.0,8.9,3.2,,
+Pearsall 8A,87,thermal,8.4,6.0,8.9,3.2,,
+Pearsall 9A,87,thermal,8.4,6.0,8.9,3.2,,
+Sam Rayburn 10,224,thermal,37.0,2.5,6.9,3.2,,
+Sam Rayburn 4,224,thermal,0.9,6.0,11.0,16.0,,
+Sam Rayburn 5,224,thermal,0.9,6.0,11.0,16.0,,
+Sam Rayburn 7,224,thermal,49.0,2.5,6.9,3.2,,
+Sam Rayburn 8,224,thermal,49.0,2.5,6.9,3.2,,
+Sam Rayburn 9,224,thermal,48.0,2.5,6.9,3.2,,
+Powerlane Plant EP,116,thermal,8.2,6.0,8.9,3.2,,
+Powerlane Plant EP2,116,thermal,8.2,6.0,8.9,3.2,,
+Powerlane Plant EP3,116,thermal,8.2,6.0,8.9,3.2,,
+Powerlane Plant ST1,116,thermal,18.0,4.0,10.6,3.2,,
+Powerlane Plant ST2,116,thermal,23.0,6.0,11.0,16.0,,
+Powerlane Plant ST3,116,thermal,41.0,6.0,11.0,16.0,,
+Spencer 4,67,thermal,61.0,4.0,10.6,3.2,,
+Spencer 5,67,thermal,61.0,4.0,10.6,3.2,,
+Thomas C Ferguson CT-1,148,thermal,168.0,2.5,6.9,3.2,,
+Thomas C Ferguson CT-2,148,thermal,168.0,2.5,6.9,3.2,,
+Thomas C Ferguson STG,148,thermal,180.0,2.5,6.9,3.2,,
+Barney M Davis 1,172,thermal,292.0,4.0,10.6,3.2,,
+Barney M Davis 2,172,thermal,319.0,2.5,6.9,3.2,,
+Barney M Davis 3,172,thermal,157.0,2.5,6.9,3.2,,
+Barney M Davis 4,172,thermal,157.0,2.5,6.9,3.2,,
+Amistad Dam & Power 1,222,hydro,29.0,1.5,,,96535.2,
+Amistad Dam & Power 2,222,hydro,29.0,1.5,,,96535.2,
+Comanche Peak 1,203,thermal,1205.0,2.5,10.4,0.7,,
+Comanche Peak 2,203,thermal,1195.0,2.5,10.4,0.7,,
+Martin Lake 1,192,thermal,815.0,4.5,10.4,2.2,,
+Martin Lake 2,192,thermal,820.0,4.5,10.4,2.2,,
+Martin Lake 3,192,thermal,820.0,4.5,10.4,2.2,,
+Coleto Creek 1,92,thermal,655.0,4.5,10.4,2.2,,
+Fayette Power Project 1,80,thermal,590.0,4.5,10.4,2.2,,
+Fayette Power Project 2,80,thermal,590.0,4.5,10.4,2.2,,
+Fayette Power Project 3,80,thermal,435.0,4.5,10.4,2.2,,
+Oak Grove (TX) OG1,189,thermal,855.0,4.5,10.4,2.2,,
+Oak Grove (TX) OG2,189,thermal,855.0,4.5,10.4,2.2,,
+San Miguel 1,17,thermal,391.0,4.5,10.4,2.2,,
+Dansby 1,30,thermal,110.0,4.0,10.6,3.2,,
+Dansby 2,30,thermal,47.1,5.0,10.8,3.2,,
+Dansby 3,30,thermal,47.1,5.0,10.8,3.2,,
+South Texas Project 1,158,thermal,1300.0,2.5,10.4,0.7,,
+South Texas Project 2,158,thermal,1280.0,2.5,10.4,0.7,,
+Falcon Dam & Power 1,204,hydro,10.5,1.5,,,34952.4,
+Falcon Dam & Power 2,204,hydro,10.0,1.5,,,33288.0,
+Falcon Dam & Power 3,204,hydro,10.0,1.5,,,33288.0,
+Whitney 1,28,hydro,21.0,1.5,,,69904.8,
+Whitney 2,28,hydro,21.0,1.5,,,69904.8,
+Denison 1,95,hydro,50.0,1.5,,,166440.0,
+Denison 2,95,hydro,50.0,1.5,,,166440.0,
+Major Oak Power 1,189,thermal,152.0,4.5,10.4,2.2,,
+Major Oak Power 2,189,thermal,153.0,4.5,10.4,2.2,,
+J K Spruce 1,25,thermal,560.0,4.5,10.4,2.2,,
+J K Spruce 2,25,thermal,785.0,4.5,10.4,2.2,,
+San Jacinto Steam Electric Station 1,103,thermal,80.0,5.0,10.8,3.2,,
+San Jacinto Steam Electric Station 2,103,thermal,80.0,5.0,10.8,3.2,,
+Arthur Von Rosenberg 1,25,thermal,165.0,2.5,6.9,3.2,,
+Arthur Von Rosenberg 2,25,thermal,165.0,2.5,6.9,3.2,,
+Arthur Von Rosenberg 3,25,thermal,190.0,2.5,6.9,3.2,,
+Sand Hill 5A,217,thermal,161.0,2.5,6.9,3.2,,
+Sand Hill 5C,217,thermal,151.0,2.5,6.9,3.2,,
+Sand Hill SH1,217,thermal,47.3,5.0,10.8,3.2,,
+Sand Hill SH2,217,thermal,47.3,5.0,10.8,3.2,,
+Sand Hill SH3,217,thermal,47.3,5.0,10.8,3.2,,
+Sand Hill SH4,217,thermal,47.3,5.0,10.8,3.2,,
+Sand Hill SH6,217,thermal,47.3,5.0,10.8,3.2,,
+Sand Hill SH7,217,thermal,47.3,5.0,10.8,3.2,,
+DeCordova Steam Electric Station CT1,112,thermal,69.0,5.0,10.8,3.2,,
+DeCordova Steam Electric Station CT2,112,thermal,68.0,5.0,10.8,3.2,,
+DeCordova Steam Electric Station CT3,112,thermal,68.0,5.0,10.8,3.2,,
+DeCordova Steam Electric Station CT4,112,thermal,69.0,5.0,10.8,3.2,,
+Power Island GEN1,29,thermal,30.0,5.0,10.8,3.2,,
+Power Island GEN2,29,thermal,40.0,5.0,10.8,3.2,,
+Power Island GEN3,29,thermal,40.0,5.0,10.8,3.2,,
+Seadrift Coke LP GEN1,38,thermal,7.6,5.0,11.0,4.0,,
+Ticona Polymers Inc GEN5,135,thermal,32.5,5.0,10.8,3.2,,
+Enterprise Products Operating GEN3,103,thermal,3.0,5.0,10.8,3.2,,
+Enterprise Products Operating GEN4,103,thermal,3.0,5.0,10.8,3.2,,
+Enterprise Products Operating GEN5,103,thermal,3.0,5.0,10.8,3.2,,
+Enterprise Products Operating GEN6,103,thermal,3.0,5.0,10.8,3.2,,
+Enterprise Products Operating GEN7,103,thermal,3.0,5.0,10.8,3.2,,
+Enterprise Products Operating GEN8,103,thermal,3.0,5.0,10.8,3.2,,
+Bayou Cogen Plant GT1,103,thermal,75.0,5.0,10.8,3.2,,
+Bayou Cogen Plant GT2,103,thermal,75.0,5.0,10.8,3.2,,
+Bayou Cogen Plant GT3,103,thermal,75.0,5.0,10.8,3.2,,
+Bayou Cogen Plant GT4,103,thermal,75.0,5.0,10.8,3.2,,
+Ascend Performance Materials Texas Inc. GEN1,29,thermal,5.2,4.0,10.6,3.2,,
+Ascend Performance Materials Texas Inc. GEN4,29,thermal,42.5,4.0,10.6,3.2,,
+ExxonMobil Baytown Refinery GT38,103,thermal,31.0,5.0,10.8,3.2,,
+ExxonMobil Baytown Refinery GT41,103,thermal,18.0,5.0,10.8,3.2,,
+ExxonMobil Baytown Refinery GT42,103,thermal,18.0,5.0,10.8,3.2,,
+ExxonMobil Baytown Refinery GT43,103,thermal,18.0,5.0,10.8,3.2,,
+ExxonMobil Baytown Refinery GT44,103,thermal,18.0,5.0,10.8,3.2,,
+ExxonMobil Baytown Refinery GT45,103,thermal,31.0,5.0,10.8,3.2,,
+ExxonMobil Baytown Refinery ST34,103,thermal,7.5,5.0,11.0,4.0,,
+Formosa Utility Venture Ltd 3ST1,38,thermal,38.0,2.5,6.9,3.2,,
+Formosa Utility Venture Ltd 3TBG1,38,thermal,97.0,2.5,6.9,3.2,,
+Formosa Utility Venture Ltd 3TBG2,38,thermal,97.0,2.5,6.9,3.2,,
+Formosa Utility Venture Ltd BO3,38,thermal,32.0,2.5,6.9,3.2,,
+Formosa Utility Venture Ltd ST1,38,thermal,28.5,2.5,6.9,3.2,,
+Formosa Utility Venture Ltd ST2,38,thermal,58.0,2.5,6.9,3.2,,
+Formosa Utility Venture Ltd ST3,38,thermal,47.3,2.5,6.9,3.2,,
+Formosa Utility Venture Ltd TBG1,38,thermal,72.0,2.5,6.9,3.2,,
+Formosa Utility Venture Ltd TBG2,38,thermal,72.0,2.5,6.9,3.2,,
+Formosa Utility Venture Ltd TBG3,38,thermal,72.0,2.5,6.9,3.2,,
+Formosa Utility Venture Ltd TBG4,38,thermal,72.0,2.5,6.9,3.2,,
+Formosa Utility Venture Ltd TBG5,38,thermal,72.0,2.5,6.9,3.2,,
+Formosa Utility Venture Ltd TBG6,38,thermal,72.0,2.5,6.9,3.2,,
+ExxonMobil Baytown Turbine GEN1,103,thermal,29.0,5.0,10.8,3.2,,
+ExxonMobil Baytown Turbine GEN2,103,thermal,29.0,5.0,10.8,3.2,,
+ExxonMobil Baytown Turbine GEN3,103,thermal,29.0,5.0,10.8,3.2,,
+ExxonMobil Baytown Turbine GEN4,103,thermal,78.0,5.0,10.8,3.2,,
+ExxonMobil Baytown Turbine GEN5,103,thermal,140.0,5.0,10.8,3.2,,
+Victoria Texas Plant GEN1,224,thermal,75.0,5.0,10.8,3.2,,
+Corpus Refinery FR6,172,thermal,32.0,5.0,10.8,3.2,,
+Corpus Refinery SOLAR,172,solar,27.5,0.0,,,,solar
+Houston Chemical Complex Battleground GT1,103,thermal,66.0,2.5,6.9,3.2,,
+Houston Chemical Complex Battleground GT2,103,thermal,66.0,2.5,6.9,3.2,,
+Houston Chemical Complex Battleground GT3,103,thermal,69.0,2.5,6.9,3.2,,
+Houston Chemical Complex Battleground ST,103,thermal,62.0,2.5,6.9,3.2,,
+Rice University GEN2,103,thermal,3.8,5.0,10.8,3.2,,
+Paris Energy Center GEN1,137,thermal,76.0,2.5,6.9,3.2,,
+Paris Energy Center GEN2,137,thermal,76.0,2.5,6.9,3.2,,
+Paris Energy Center GEN3,137,thermal,87.0,2.5,6.9,3.2,,
+Hal C Weaver Power Plant GEN7,217,thermal,27.6,2.5,6.9,3.2,,
+Hal C Weaver Power Plant GEN8,217,thermal,46.5,2.5,6.9,3.2,,
+Hal C Weaver Power Plant GEN9,217,thermal,26.1,2.5,6.9,3.2,,
+Valero Refinery Corpus Christi West PRU,172,thermal,12.0,5.0,11.0,4.0,,
+Valero Refinery Corpus Christi West TG1,172,thermal,26.6,5.0,10.5,3.0,,
+Valero Refinery Corpus Christi West TG2,172,thermal,26.6,5.0,10.5,3.0,,
+Signal Hill Generating LLC GTA,232,thermal,19.7,2.5,6.9,3.2,,
+Signal Hill Generating LLC GTB,232,thermal,19.7,2.5,6.9,3.2,,
+Signal Hill Generating LLC GTC,232,thermal,19.7,2.5,6.9,3.2,,
+Signal Hill Generating LLC STD,232,thermal,17.0,2.5,6.9,3.2,,
+Texas Gulf Sulphur GEN1,230,thermal,75.0,5.0,10.8,3.2,,
+Union Carbide Seadrift Cogen GE10,38,thermal,15.0,4.0,10.6,3.2,,
+Union Carbide Seadrift Cogen GE11,38,thermal,30.0,5.0,10.8,3.2,,
+Union Carbide Seadrift Cogen GEN5,38,thermal,15.0,4.0,10.6,3.2,,
+Union Carbide Seadrift Cogen GEN6,38,thermal,30.0,5.0,10.8,3.2,,
+Union Carbide Seadrift Cogen GEN8,38,thermal,30.0,5.0,10.8,3.2,,
+Union Carbide Seadrift Cogen GEN9,38,thermal,15.0,4.0,10.6,3.2,,
+Union Carbide Seadrift Cogen IGT,38,thermal,12.0,5.0,10.8,3.2,,
+Texas City Plant Union Carbide STG,88,thermal,25.83,5.0,11.0,4.0,,
+Texas Petrochemicals TG2,103,thermal,35.0,4.0,10.6,3.2,,
+Shell Deer Park GEN2,103,thermal,45.0,5.0,11.0,4.0,,
+Shell Deer Park GEN4,103,thermal,75.0,5.0,10.8,3.2,,
+Shell Deer Park GEN5,103,thermal,78.0,5.0,10.8,3.2,,
+BP Chemicals Green Lake Plant TG2,38,thermal,15.0,5.0,11.0,4.0,,
+BP Chemicals Green Lake Plant TG3,38,thermal,23.8,5.0,11.0,4.0,,
+Corpus Christi GEN1,172,thermal,33.0,5.0,10.8,3.2,,
+"Odyssey Energy Altura Cogen, LLC GEN1",103,thermal,60.0,2.5,6.9,3.2,,
+"Odyssey Energy Altura Cogen, LLC GEN2",103,thermal,61.0,2.5,6.9,3.2,,
+"Odyssey Energy Altura Cogen, LLC GEN3",103,thermal,62.0,2.5,6.9,3.2,,
+"Odyssey Energy Altura Cogen, LLC GEN4",103,thermal,62.5,2.5,6.9,3.2,,
+"Odyssey Energy Altura Cogen, LLC GEN5",103,thermal,61.5,2.5,6.9,3.2,,
+"Odyssey Energy Altura Cogen, LLC GEN6",103,thermal,118.0,2.5,6.9,3.2,,
+"Odyssey Energy Altura Cogen, LLC GEN7",103,thermal,60.0,2.5,6.9,3.2,,
+Houston Plant GEN1,103,thermal,6.0,5.0,11.0,4.0,,
+Houston Plant GEN2,103,thermal,1.5,5.0,11.0,4.0,,
+Texas City Power Plant GEN1,88,thermal,142.0,2.5,6.9,3.2,,
+Texas City Power Plant GEN2,88,thermal,92.0,2.5,6.9,3.2,,
+Texas City Power Plant GEN3,88,thermal,92.0,2.5,6.9,3.2,,
+Texas City Power Plant GEN4,88,thermal,92.0,2.5,6.9,3.2,,
+Freeport Energy G-61,29,thermal,68.3,2.5,6.9,3.2,,
+Freeport Energy G-63,29,thermal,68.3,2.5,6.9,3.2,,
+Freeport Energy G-65,29,thermal,95.2,2.5,6.9,3.2,,
+Freeport Energy G-67,29,thermal,95.6,2.5,6.9,3.2,,
+Power Station 4 GEN1,88,thermal,69.0,2.5,6.9,3.2,,
+Power Station 4 GEN2,88,thermal,69.0,2.5,6.9,3.2,,
+C R Wing Cogen Plant GEN1,115,thermal,84.9,5.0,10.8,3.2,,
+C R Wing Cogen Plant GEN2,115,thermal,84.9,5.0,10.8,3.2,,
+Westhollow Technology Center 1,103,thermal,3.7,5.0,10.8,3.2,,
+Village Creek Water Reclamation Facility TG1,210,thermal,4.2,5.0,10.8,3.2,,
+Village Creek Water Reclamation Facility TG2,210,thermal,4.2,5.0,10.8,3.2,,
+Oyster Creek Unit VIII G81,29,thermal,73.0,2.5,6.9,3.2,,
+Oyster Creek Unit VIII G82,29,thermal,73.0,2.5,6.9,3.2,,
+Oyster Creek Unit VIII G83,29,thermal,73.0,2.5,6.9,3.2,,
+Oyster Creek Unit VIII G84,29,thermal,160.0,2.5,6.9,3.2,,
+Johnson County GT-1,124,thermal,174.0,2.5,6.9,3.2,,
+Johnson County ST-1,124,thermal,104.0,2.5,6.9,3.2,,
+Big Spring Wind Power Facility WIND,115,wind,34.3,0.0,,,,wind
+Sweeny Cogen Facility GEN1,29,thermal,109.0,5.0,10.8,3.2,,
+Sweeny Cogen Facility GEN2,29,thermal,109.0,5.0,10.8,3.2,,
+Sweeny Cogen Facility GEN3,29,thermal,109.0,5.0,10.8,3.2,,
+Sweeny Cogen Facility GEN4,29,thermal,109.0,5.0,10.8,3.2,,
+Pasadena Cogeneration CTG1,103,thermal,167.0,2.5,6.9,3.2,,
+Pasadena Cogeneration CTG2,103,thermal,171.0,2.5,6.9,3.2,,
+Pasadena Cogeneration CTG3,103,thermal,171.0,2.5,6.9,3.2,,
+Pasadena Cogeneration STG1,103,thermal,71.0,2.5,6.9,3.2,,
+Pasadena Cogeneration STG2,103,thermal,166.0,2.5,6.9,3.2,,
+Jameson Gas Processing Plant 620,49,thermal,0.4,6.0,8.9,3.2,,
+Jameson Gas Processing Plant 621,49,thermal,0.4,6.0,8.9,3.2,,
+Jameson Gas Processing Plant 622,49,thermal,0.5,6.0,8.9,3.2,,
+Jameson Gas Processing Plant GN410,49,thermal,0.5,6.0,8.9,3.2,,
+Bridgeport Gas Processing Plant 14,238,thermal,0.8,6.0,8.9,3.2,,
+Bridgeport Gas Processing Plant 15,238,thermal,0.8,6.0,8.9,3.2,,
+Bridgeport Gas Processing Plant 16,238,thermal,0.8,6.0,8.9,3.2,,
+Bridgeport Gas Processing Plant 17,238,thermal,0.8,6.0,8.9,3.2,,
+Bridgeport Gas Processing Plant 2723,238,thermal,0.8,6.0,8.9,3.2,,
+Bridgeport Gas Processing Plant 654,238,thermal,0.8,6.0,8.9,3.2,,
+Bridgeport Gas Processing Plant 655,238,thermal,0.8,6.0,8.9,3.2,,
+Bridgeport Gas Processing Plant 656,238,thermal,0.8,6.0,8.9,3.2,,
+Bridgeport Gas Processing Plant 657,238,thermal,0.8,6.0,8.9,3.2,,
+Bridgeport Gas Processing Plant 658,238,thermal,0.8,6.0,8.9,3.2,,
+Bridgeport Gas Processing Plant 666,238,thermal,0.8,6.0,8.9,3.2,,
+Bridgeport Gas Processing Plant 667,238,thermal,0.8,6.0,8.9,3.2,,
+Bridgeport Gas Processing Plant 671,238,thermal,0.8,6.0,8.9,3.2,,
+Tenaska Frontier Generation Station GTG1,97,thermal,155.0,2.5,6.9,3.2,,
+Tenaska Frontier Generation Station GTG2,97,thermal,155.0,2.5,6.9,3.2,,
+Tenaska Frontier Generation Station GTG3,97,thermal,155.0,2.5,6.9,3.2,,
+Tenaska Frontier Generation Station STG1,97,thermal,395.0,2.5,6.9,3.2,,
+Gregory Power Plant GT1A,196,thermal,141.0,2.5,6.9,3.2,,
+Gregory Power Plant GT1B,196,thermal,140.0,2.5,6.9,3.2,,
+Gregory Power Plant STG,196,thermal,85.0,2.5,6.9,3.2,,
+Midlothian Energy Facility STK1,76,thermal,270.0,2.5,6.9,3.2,,
+Midlothian Energy Facility STK2,76,thermal,270.0,2.5,6.9,3.2,,
+Midlothian Energy Facility STK3,76,thermal,270.0,2.5,6.9,3.2,,
+Midlothian Energy Facility STK4,76,thermal,270.0,2.5,6.9,3.2,,
+Midlothian Energy Facility STK5,76,thermal,270.0,2.5,6.9,3.2,,
+Midlothian Energy Facility STK6,76,thermal,270.0,2.5,6.9,3.2,,
+Lamar Power Project CTG1,137,thermal,158.0,2.5,6.9,3.2,,
+Lamar Power Project CTG2,137,thermal,150.0,2.5,6.9,3.2,,
+Lamar Power Project CTG3,137,thermal,160.0,2.5,6.9,3.2,,
+Lamar Power Project CTG4,137,thermal,168.0,2.5,6.9,3.2,,
+Lamar Power Project STG1,137,thermal,204.0,2.5,6.9,3.2,,
+Lamar Power Project STG2,137,thermal,204.0,2.5,6.9,3.2,,
+Frontera Energy Center GEN1,109,thermal,177.0,2.5,6.9,3.2,,
+Frontera Energy Center GEN2,109,thermal,177.0,2.5,6.9,3.2,,
+Frontera Energy Center GEN3,109,thermal,181.0,2.5,6.9,3.2,,
+Magic Valley Generating Station CTG1,109,thermal,215.0,2.5,6.9,3.2,,
+Magic Valley Generating Station CTG2,109,thermal,215.0,2.5,6.9,3.2,,
+Magic Valley Generating Station STG,109,thermal,237.0,2.5,6.9,3.2,,
+Tenaska Gateway Generating Station GTG1,192,thermal,157.0,2.5,6.9,3.2,,
+Tenaska Gateway Generating Station GTG2,192,thermal,150.0,2.5,6.9,3.2,,
+Tenaska Gateway Generating Station GTG3,192,thermal,138.0,2.5,6.9,3.2,,
+Tenaska Gateway Generating Station STG1,192,thermal,381.0,2.5,6.9,3.2,,
+Rio Nogales Power Project CTG1,98,thermal,165.5,2.5,6.9,3.2,,
+Rio Nogales Power Project CTG2,98,thermal,165.5,2.5,6.9,3.2,,
+Rio Nogales Power Project CTG3,98,thermal,165.5,2.5,6.9,3.2,,
+Rio Nogales Power Project STG1,98,thermal,303.0,2.5,6.9,3.2,,
+Wolf Hollow I LP CTG1,112,thermal,245.0,2.5,6.9,3.2,,
+Wolf Hollow I LP CTG2,112,thermal,240.0,2.5,6.9,3.2,,
+Wolf Hollow I LP ST,112,thermal,271.0,2.5,6.9,3.2,,
+Hays Energy Project U1,106,thermal,234.0,2.5,6.9,3.2,,
+Hays Energy Project U2,106,thermal,232.0,2.5,6.9,3.2,,
+Hays Energy Project U3,106,thermal,231.0,2.5,6.9,3.2,,
+Hays Energy Project U4,106,thermal,234.0,2.5,6.9,3.2,,
+Guadalupe Generating Station CTG1,98,thermal,153.0,2.5,6.9,3.2,,
+Guadalupe Generating Station CTG2,98,thermal,153.0,2.5,6.9,3.2,,
+Guadalupe Generating Station CTG3,98,thermal,153.0,2.5,6.9,3.2,,
+Guadalupe Generating Station CTG4,98,thermal,153.0,2.5,6.9,3.2,,
+Guadalupe Generating Station STG1,98,thermal,196.0,2.5,6.9,3.2,,
+Guadalupe Generating Station STG2,98,thermal,197.0,2.5,6.9,3.2,,
+Lost Pines 1 Power Project CTA,21,thermal,169.0,2.5,6.9,3.2,,
+Lost Pines 1 Power Project CTB,21,thermal,169.0,2.5,6.9,3.2,,
+Lost Pines 1 Power Project ST,21,thermal,172.0,2.5,6.9,3.2,,
+Bastrop Energy Center 0001,21,thermal,171.0,2.5,6.9,3.2,,
+Bastrop Energy Center 0002,21,thermal,171.0,2.5,6.9,3.2,,
+Bastrop Energy Center 0003,21,thermal,233.0,2.5,6.9,3.2,,
+Thad Hill Energy Center GT-1,28,thermal,158.0,2.5,6.9,3.2,,
+Thad Hill Energy Center GT-2,28,thermal,158.0,2.5,6.9,3.2,,
+Thad Hill Energy Center GT-3,28,thermal,157.0,2.5,6.9,3.2,,
+Thad Hill Energy Center ST-4,28,thermal,82.0,2.5,6.9,3.2,,
+Thad Hill Energy Center ST-5,28,thermal,208.0,2.5,6.9,3.2,,
+Channelview Cogeneration Plant GT1,103,thermal,161.7,2.5,6.9,3.2,,
+Channelview Cogeneration Plant GT2,103,thermal,155.4,2.5,6.9,3.2,,
+Channelview Cogeneration Plant GT3,103,thermal,155.9,2.5,6.9,3.2,,
+Channelview Cogeneration Plant GT4,103,thermal,156.8,2.5,6.9,3.2,,
+Channelview Cogeneration Plant ST1,103,thermal,131.2,2.5,6.9,3.2,,
+Corpus Christi Energy Center CT1,172,thermal,173.0,2.5,6.9,3.2,,
+Corpus Christi Energy Center CT2,172,thermal,173.0,2.5,6.9,3.2,,
+Corpus Christi Energy Center ST1,172,thermal,160.0,2.5,6.9,3.2,,
+Odessa-Ector Power Plant CTG1,74,thermal,166.7,2.5,6.9,3.2,,
+Odessa-Ector Power Plant CTG2,74,thermal,158.2,2.5,6.9,3.2,,
+Odessa-Ector Power Plant CTG3,74,thermal,166.7,2.5,6.9,3.2,,
+Odessa-Ector Power Plant CTG4,74,thermal,158.2,2.5,6.9,3.2,,
+Odessa-Ector Power Plant STG1,74,thermal,206.0,2.5,6.9,3.2,,
+Odessa-Ector Power Plant STG2,74,thermal,206.0,2.5,6.9,3.2,,
+Ennis Power Company LLC GT1,76,thermal,245.1,2.5,6.9,3.2,,
+Ennis Power Company LLC ST1,76,thermal,114.4,2.5,6.9,3.2,,
+Freestone Energy Center GT1,86,thermal,167.0,2.5,6.9,3.2,,
+Freestone Energy Center GT2,86,thermal,167.0,2.5,6.9,3.2,,
+Freestone Energy Center GT3,86,thermal,167.0,2.5,6.9,3.2,,
+Freestone Energy Center GT4,86,thermal,167.0,2.5,6.9,3.2,,
+Freestone Energy Center ST3,86,thermal,182.0,2.5,6.9,3.2,,
+Freestone Energy Center ST6,86,thermal,182.0,2.5,6.9,3.2,,
+Jack County CT1,119,thermal,165.0,2.5,6.9,3.2,,
+Jack County CT2,119,thermal,165.0,2.5,6.9,3.2,,
+Jack County CT3,119,thermal,165.0,2.5,6.9,3.2,,
+Jack County CT4,119,thermal,165.0,2.5,6.9,3.2,,
+Jack County ST1,119,thermal,290.5,2.5,6.9,3.2,,
+Jack County ST2,119,thermal,290.5,2.5,6.9,3.2,,
+Channel Energy Center LLC CTG1,103,thermal,173.0,2.5,6.9,3.2,,
+Channel Energy Center LLC CTG2,103,thermal,173.0,2.5,6.9,3.2,,
+Channel Energy Center LLC CTG3,103,thermal,173.0,2.5,6.9,3.2,,
+Channel Energy Center LLC ST-1,103,thermal,241.0,2.5,6.9,3.2,,
+BASF Freeport Works GEN1,29,thermal,75.0,5.0,10.8,3.2,,
+BASF Freeport Works GEN2,29,thermal,11.7,5.0,11.0,4.0,,
+Ingleside Cogeneration CTG1,196,thermal,155.0,2.5,6.9,3.2,,
+Ingleside Cogeneration CTG2,196,thermal,155.0,2.5,6.9,3.2,,
+Ingleside Cogeneration STG,196,thermal,150.0,2.5,6.9,3.2,,
+Wise County Power LLC GT1,238,thermal,245.0,2.5,6.9,3.2,,
+Wise County Power LLC GT2,238,thermal,245.0,2.5,6.9,3.2,,
+Wise County Power LLC ST1,238,thermal,245.0,2.5,6.9,3.2,,
+Baytown Energy Center CTG1,44,thermal,198.0,2.5,6.9,3.2,,
+Baytown Energy Center CTG2,44,thermal,198.0,2.5,6.9,3.2,,
+Baytown Energy Center CTG3,44,thermal,198.0,2.5,6.9,3.2,,
+Baytown Energy Center STG1,44,thermal,258.0,2.5,6.9,3.2,,
+Exelon LaPorte Generating Station GT1,103,thermal,36.0,5.0,10.8,3.2,,
+Exelon LaPorte Generating Station GT2,103,thermal,36.0,5.0,10.8,3.2,,
+Exelon LaPorte Generating Station GT3,103,thermal,36.0,5.0,10.8,3.2,,
+Exelon LaPorte Generating Station GT4,103,thermal,36.0,5.0,10.8,3.2,,
+Deer Park Energy Center CTG1,103,thermal,182.0,2.5,6.9,3.2,,
+Deer Park Energy Center CTG2,103,thermal,182.0,2.5,6.9,3.2,,
+Deer Park Energy Center CTG3,103,thermal,182.0,2.5,6.9,3.2,,
+Deer Park Energy Center CTG4,103,thermal,182.0,2.5,6.9,3.2,,
+Deer Park Energy Center CTG6,103,thermal,182.0,2.5,6.9,3.2,,
+Deer Park Energy Center STG1,103,thermal,282.0,2.5,6.9,3.2,,
+Green Power 2 ST1,88,thermal,75.0,2.5,6.9,3.2,,
+Green Power 2 TR1,88,thermal,158.0,2.5,6.9,3.2,,
+Green Power 2 TR2,88,thermal,158.0,2.5,6.9,3.2,,
+Green Power 2 TR3,88,thermal,158.0,2.5,6.9,3.2,,
+Forney Energy Center ST1,127,thermal,406.0,2.5,6.9,3.2,,
+Forney Energy Center ST2,127,thermal,406.0,2.5,6.9,3.2,,
+Forney Energy Center U1,127,thermal,165.0,2.5,6.9,3.2,,
+Forney Energy Center U2,127,thermal,157.0,2.5,6.9,3.2,,
+Forney Energy Center U3,127,thermal,157.0,2.5,6.9,3.2,,
+Forney Energy Center U4,127,thermal,165.0,2.5,6.9,3.2,,
+Forney Energy Center U5,127,thermal,157.0,2.5,6.9,3.2,,
+Forney Energy Center U6,127,thermal,157.0,2.5,6.9,3.2,,
+Kiamichi Energy Facility CTG1,9,thermal,148.0,2.5,6.9,3.2,,
+Kiamichi Energy Facility CTG2,9,thermal,153.0,2.5,6.9,3.2,,
+Kiamichi Energy Facility CTG3,9,thermal,150.0,2.5,6.9,3.2,,
+Kiamichi Energy Facility CTG4,9,thermal,152.0,2.5,6.9,3.2,,
+Kiamichi Energy Facility STG1,9,thermal,310.0,2.5,6.9,3.2,,
+Kiamichi Energy Facility STG2,9,thermal,311.0,2.5,6.9,3.2,,
+Hidalgo Energy Center CTG1,109,thermal,159.0,2.5,6.9,3.2,,
+Hidalgo Energy Center CTG2,109,thermal,159.0,2.5,6.9,3.2,,
+Hidalgo Energy Center STG1,109,thermal,177.0,2.5,6.9,3.2,,
+King Mountain Wind Ranch 1 EXIS,220,wind,278.0,0.0,,,,wind
+Nacogdoches Power STG4,169,thermal,100.0,5.0,13.0,2.5,,
+NWP Indian Mesa Wind Farm NWP2,177,wind,82.5,0.0,,,,wind
+Woodward Mountain II 01,177,wind,78.0,0.0,,,,wind
+Woodward Mountain I 01,177,wind,82.0,0.0,,,,wind
+Trent Wind Farm WTG1,171,wind,152.0,0.0,,,,wind
+Desert Sky 1,177,wind,167.7,0.0,,,,wind
+Brazos Wind Farm GEN1,27,wind,182.4,0.0,,,,wind
+Freeport Energy Center CTG1,29,thermal,169.4,2.5,6.9,3.2,,
+Freeport Energy Center STG1,29,thermal,50.0,2.5,6.9,3.2,,
+Sweetwater Wind 1 LLC SW1,171,wind,37.5,0.0,,,,wind
+Sweetwater Wind 2 LLC SW2,171,wind,98.8,0.0,,,,wind
+EG178 Facility CT02,199,thermal,42.0,2.5,6.9,3.2,,
+EG178 Facility CTG1,199,thermal,42.0,2.5,6.9,3.2,,
+EG178 Facility STG,199,thermal,16.0,2.5,6.9,3.2,,
+Buffalo Gap Wind Farm 1,211,wind,120.6,0.0,,,,wind
+Callahan Divide Wind Energy Center 1,211,wind,114.0,0.0,,,,wind
+Horse Hollow Wind Energy Center 1,211,wind,213.0,0.0,,,,wind
+Horse Hollow Wind Energy Center 2,211,wind,223.5,0.0,,,,wind
+Horse Hollow Wind Energy Center 3,211,wind,299.0,0.0,,,,wind
+Sweetwater Wind 3 LLC SW3,171,wind,144.0,0.0,,,,wind
+Sweetwater Wind 4 LLC SW4,171,wind,241.0,0.0,,,,wind
+Quail Run Energy Center CT1A,74,thermal,70.0,2.5,6.9,3.2,,
+Quail Run Energy Center CT1B,74,thermal,70.0,2.5,6.9,3.2,,
+Quail Run Energy Center CT2A,74,thermal,68.0,2.5,6.9,3.2,,
+Quail Run Energy Center CT2B,74,thermal,68.0,2.5,6.9,3.2,,
+Quail Run Energy Center ST1,74,thermal,98.1,2.5,6.9,3.2,,
+Quail Run Energy Center ST2,74,thermal,98.1,2.5,6.9,3.2,,
+Colorado Bend Energy Center CT1A,230,thermal,85.0,2.5,6.9,3.2,,
+Colorado Bend Energy Center CT1B,230,thermal,85.0,2.5,6.9,3.2,,
+Colorado Bend Energy Center CT2A,230,thermal,85.0,2.5,6.9,3.2,,
+Colorado Bend Energy Center CT2B,230,thermal,85.0,2.5,6.9,3.2,,
+Colorado Bend Energy Center CT4A,230,thermal,31.0,5.0,10.8,3.2,,
+Colorado Bend Energy Center CT4B,230,thermal,31.0,5.0,10.8,3.2,,
+Colorado Bend Energy Center ST1,230,thermal,103.0,2.5,6.9,3.2,,
+Colorado Bend Energy Center ST2,230,thermal,103.0,2.5,6.9,3.2,,
+Sweetwater Wind 5 SW5,171,wind,80.5,0.0,,,,wind
+Robert Mueller Energy Center CT1,217,thermal,3.7,5.0,10.8,3.2,,
+Forest Creek Wind Farm LLC 1,206,wind,124.2,0.0,,,,wind
+Mesquite Wind Power LLC 1,200,wind,200.0,0.0,,,,wind
+Post Wind Farm LP 1,27,wind,84.0,0.0,,,,wind
+Sand Bluff Wind Farm 2,91,wind,89.5,0.0,,,,wind
+Post Oak Wind LLC 1,211,wind,200.0,0.0,,,,wind
+Buffalo Gap 2 Wind Farm 1,171,wind,232.5,0.0,,,,wind
+Scurry County Wind LP SCW,199,wind,130.5,0.0,,,,wind
+Austin Gas Recovery GEN1,217,thermal,1.6,6.0,11.5,1.0,,
+Austin Gas Recovery GEN2,217,thermal,1.6,6.0,11.5,1.0,,
+Austin Gas Recovery GEN3,217,thermal,1.6,6.0,11.5,1.0,,
+Champion Wind Farm LLC CH1,171,wind,126.5,0.0,,,,wind
+Roscoe Wind Farm LLC RO1,165,wind,209.0,0.0,,,,wind
+Buffalo Gap 3 Wind Farm GEN1,211,wind,170.2,0.0,,,,wind
+Stanton Wind Energy LLC 1,156,wind,120.0,0.0,,,,wind
+South Trent Wind Farm 1,171,wind,101.2,0.0,,,,wind
+Pattern Gulf Wind 1,129,wind,283.2,0.0,,,,wind
+Whirlwind Energy Center WEC,82,wind,57.0,0.0,,,,wind
+Winchester Power Park CGT1,80,thermal,44.0,5.0,10.8,3.2,,
+Winchester Power Park CGT2,80,thermal,44.0,5.0,10.8,3.2,,
+Winchester Power Park CGT3,80,thermal,44.0,5.0,10.8,3.2,,
+Winchester Power Park CGT4,80,thermal,44.0,5.0,10.8,3.2,,
+CFB Power Plant G2101,38,thermal,143.1,4.0,10.6,3.2,,
+CFB Power Plant G2201,38,thermal,143.1,4.0,10.6,3.2,,
+Goat Wind LP 1,206,wind,80.0,0.0,,,,wind
+Goat Wind LP 2,206,wind,69.6,0.0,,,,wind
+Capricorn Ridge Wind LLC 1,206,wind,149.5,0.0,,,,wind
+Capricorn Ridge Wind LLC 2,206,wind,214.5,0.0,,,,wind
+Capricorn Ridge Wind LLC 3,206,wind,186.0,0.0,,,,wind
+Capricorn Ridge Wind LLC 4,206,wind,112.5,0.0,,,,wind
+Silver Star I Wind Power Project 1,77,wind,52.8,0.0,,,,wind
+McAdoo Wind Energy LLC 1,69,wind,150.0,0.0,,,,wind
+Turkey Track Wind Energy LLC 1,171,wind,169.5,0.0,,,,wind
+Scurry County Wind II 1,199,wind,120.0,0.0,,,,wind
+Gunsight Mountain Wind Energy LLC 1,115,wind,120.0,0.0,,,,wind
+Elbow Creek Wind Project LLC 1,115,wind,121.9,0.0,,,,wind
+Penascal Wind Power LLC 1,129,wind,201.6,0.0,,,,wind
+Cedar Bayou 4 4,44,thermal,178.0,2.5,6.9,3.2,,
+Cedar Bayou 4 41,44,thermal,163.0,2.5,6.9,3.2,,
+Cedar Bayou 4 42,44,thermal,163.0,2.5,6.9,3.2,,
+Hackberry Wind Farm HWFG1,200,wind,162.3,0.0,,,,wind
+Panther Creek Wind Farm I 1,115,wind,153.9,0.0,,,,wind
+Panther Creek Wind Farm II 1,91,wind,124.7,0.0,,,,wind
+Bull Creek Wind 001,27,wind,180.0,0.0,,,,wind
+Ocotillo Windpower OWF,115,wind,58.8,0.0,,,,wind
+Notrees Windpower Hybrid GE,237,wind,60.0,0.0,,,,wind
+Notrees Windpower Hybrid VESTA,237,wind,92.5,0.0,,,,wind
+Panther Creek Wind Farm Three 1,206,wind,231.5,0.0,,,,wind
+Pyron Wind Farm LLC Hybrid 1,199,wind,249.0,0.0,,,,wind
+Papalote Creek I LLC 1,196,wind,180.0,0.0,,,,wind
+Inadale Wind Farm LLC Hybrid 1,171,wind,197.0,0.0,,,,wind
+Westside Landfill Gas Recovery GEN1,176,thermal,1.6,6.0,11.5,1.0,,
+Westside Landfill Gas Recovery GEN2,176,thermal,1.6,6.0,11.5,1.0,,
+Penascal II Wind Project LLC 1,129,wind,201.6,0.0,,,,wind
+Langford Wind Power 1,216,wind,150.0,0.0,,,,wind
+Barton Chapel Wind Farm BC,119,wind,120.0,0.0,,,,wind
+Farmers Branch Renewable Energy Facility GEN1,67,thermal,1.6,6.0,11.5,1.0,,
+Farmers Branch Renewable Energy Facility GEN2,67,thermal,1.6,6.0,11.5,1.0,,
+Mesquite Creek LFGTE Project GEN1,54,thermal,1.6,6.0,11.5,1.0,,
+Mesquite Creek LFGTE Project GEN2,54,thermal,1.6,6.0,11.5,1.0,,
+Blue Wing Solar Energy Generation 1,25,solar,13.5,0.0,,,,solar
+Papalote Creek II LLC 1,196,wind,200.1,0.0,,,,wind
+Cedro Hill Wind LLC 1,229,wind,150.0,0.0,,,,wind
+Cedro Hill Wind LLC 2,229,wind,150.0,0.0,,,,wind
+Loraine Windpark Project LLC LWG1,165,wind,73.5,0.0,,,,wind
+Loraine Windpark Project LLC LWG2,165,wind,75.0,0.0,,,,wind
+Mont Belvieu Cogeneration Unit GT01,44,thermal,12.3,5.0,10.8,3.2,,
+Sherbino II 1,177,wind,132.0,0.0,,,,wind
+TECO CHP-1 CHP1,103,thermal,47.0,5.0,10.8,3.2,,
+TECO CHP-1 GTG2,103,thermal,50.0,5.0,10.8,3.2,,
+Trinity Hills 1,241,wind,198.0,0.0,,,,wind
+Hidalgo Wind Farm LLC GEN1,109,wind,250.0,0.0,,,,wind
+East Blackland Solar Project 1 PSF,217,solar,144.0,0.0,,,,solar
+Webberville Solar Project AES1,217,solar,30.0,0.0,,,,solar
+Los Vientos Wind 1A 1,234,wind,200.0,0.0,,,,wind
+Los Vientos Wind 1B 1,234,wind,201.6,0.0,,,,wind
+Magic Valley Wind Farm I LLC MV1,234,wind,203.0,0.0,,,,wind
+Baffin Wind 1,129,wind,188.0,0.0,,,,wind
+Bobcat Bluff Wind Project LLC GEN1,15,wind,161.0,0.0,,,,wind
+Senate Wind LLC GEN1,119,wind,150.0,0.0,,,,wind
+Stephens Ranch Wind Energy LLC 1,27,wind,211.0,0.0,,,,wind
+Stephens Ranch Wind Energy LLC 2,27,wind,165.0,0.0,,,,wind
+"Anacacho Wind Farm, LLC ANA",134,wind,99.8,0.0,,,,wind
+Temple Power Station CTG-1,24,thermal,232.0,2.5,6.9,3.2,,
+Temple Power Station CTG-2,24,thermal,232.0,2.5,6.9,3.2,,
+Temple Power Station CTG-3,24,thermal,232.0,2.5,6.9,3.2,,
+Temple Power Station CTG-4,24,thermal,232.0,2.5,6.9,3.2,,
+Temple Power Station STG-1,24,thermal,326.0,2.5,6.9,3.2,,
+Temple Power Station STG-2,24,thermal,326.0,2.5,6.9,3.2,,
+Rayburn Energy Station LLC CTG-1,95,thermal,199.0,2.5,6.9,3.2,,
+Rayburn Energy Station LLC CTG-2,95,thermal,199.0,2.5,6.9,3.2,,
+Rayburn Energy Station LLC STG-1,95,thermal,287.0,2.5,6.9,3.2,,
+SunE CPS3 LLC 1,25,solar,5.6,0.0,,,,solar
+SunE CPS3 LLC 2,25,solar,5.0,0.0,,,,solar
+Whitetail 1,229,wind,92.3,0.0,,,,wind
+SunE CPS2 LLC 1,25,solar,9.9,0.0,,,,solar
+Mozart Wind Farm 1,130,wind,30.0,0.0,,,,wind
+SunE CPS1 LLC 1,25,solar,9.9,0.0,,,,solar
+Wolf Ridge Wind 1,57,wind,112.5,0.0,,,,wind
+Central Utility Plant - Texas A&M GTG01,30,thermal,32.4,2.5,6.9,3.2,,
+Central Utility Plant - Texas A&M STG02,30,thermal,11.0,2.5,6.9,3.2,,
+Pattern Panhandle Wind LLC 1,42,wind,218.0,0.0,,,,wind
+Goldthwaite Wind Energy Facility 1,164,wind,150.0,0.0,,,,wind
+Blue Summit Wind LLC GEN1,233,wind,135.4,0.0,,,,wind
+Petra Nova Carbon Capture Cogen GT2,84,thermal,41.0,5.0,10.8,3.2,,
+Ector County Energy Center CTG1,74,thermal,160.0,5.0,10.8,3.2,,
+Ector County Energy Center CTG2,74,thermal,160.0,5.0,10.8,3.2,,
+"Bryan Solar, LLC 1",180,solar,10.0,0.0,,,,solar
+OCI Alamo Solar I Hybrid 1,25,solar,40.7,0.0,,,,solar
+"Grandview Wind Farm, LLC GRVWI",42,wind,211.2,0.0,,,,wind
+Patriot Wind Farm PAT1,172,wind,226.1,0.0,,,,wind
+Route 66 Wind Plant RT661,42,wind,150.0,0.0,,,,wind
+Barilla Solar BRLA,177,solar,30.2,0.0,,,,solar
+"OCI Alamo 2, LLC 1",25,solar,4.4,0.0,,,,solar
+"OCI Alamo 4, LLC 1",134,solar,39.6,0.0,,,,solar
+Pattern Panhandle Wind 2 LLC 1,42,wind,181.7,0.0,,,,wind
+Miami Wind Energy Center 1,188,wind,288.6,0.0,,,,wind
+Wake Wind Energy Center 1,62,wind,257.0,0.0,,,,wind
+Longhorn Wind GEN1,32,wind,200.0,0.0,,,,wind
+TX Hereford Wind GEN1,182,wind,200.0,0.0,,,,wind
+Spinning Spur Wind II GEN1,173,wind,161.0,0.0,,,,wind
+Spinning Spur Wind III GEN1,173,wind,194.0,0.0,,,,wind
+Keechi Wind KW1,119,wind,110.0,0.0,,,,wind
+Rentech Nitrogen Pasadena Cogeneration MG202,103,thermal,14.0,5.0,11.0,4.0,,
+Ameresco Dallas LLC ENG1,63,thermal,1.4,6.0,11.5,1.0,,
+Ameresco Dallas LLC ENG2,63,thermal,1.4,6.0,11.5,1.0,,
+Ameresco Dallas LLC ENG3,63,thermal,1.4,6.0,11.5,1.0,,
+Mariah del Norte MAR1,43,wind,230.4,0.0,,,,wind
+1370 Shannon SHAN1,47,wind,204.0,0.0,,,,wind
+Stella Wind Farm WT1,129,wind,201.0,0.0,,,,wind
+Bruennings Breeze Wind Farm MVII,234,wind,228.0,0.0,,,,wind
+"Colbeck's Corner, LLC GVII",42,wind,200.0,0.0,,,,wind
+Cameron Wind 1 LLC CAM1,40,wind,165.0,0.0,,,,wind
+Freeport LP Pretreatment Facility 65GTG,29,thermal,70.0,5.0,10.8,3.2,,
+Chapman Ranch Wind I CHA1,135,wind,249.0,0.0,,,,wind
+OCI Alamo 3 LLC OCIA3,25,solar,5.5,0.0,,,,solar
+OCI Alamo 5 LLC OCIA5,221,solar,100.0,0.0,,,,solar
+Alamo 6 OCIA6,177,solar,116.0,0.0,,,,solar
+OCI Alamo 7 LLC OCIA7,105,solar,100.0,0.0,,,,solar
+Windthorst-2 WND2,15,wind,67.6,0.0,,,,wind
+Fluvanna FLUV1,27,wind,155.4,0.0,,,,wind
+Goodnight GOOD1,16,wind,265.5,0.0,,,,wind
+Los Vientos Windpower III GEN1,204,wind,200.0,0.0,,,,wind
+Los Vientos Windpower IV GEN1,204,wind,200.0,0.0,,,,wind
+Mesquite Creek Wind MSCRK,27,wind,211.2,0.0,,,,wind
+South Plains Wind Phase I 1,82,wind,200.0,0.0,,,,wind
+Red Gate Power Plant ENG01,109,thermal,18.3,6.0,8.9,3.2,,
+Red Gate Power Plant ENG02,109,thermal,18.3,6.0,8.9,3.2,,
+Red Gate Power Plant ENG03,109,thermal,18.3,6.0,8.9,3.2,,
+Red Gate Power Plant ENG04,109,thermal,18.3,6.0,8.9,3.2,,
+Red Gate Power Plant ENG05,109,thermal,18.3,6.0,8.9,3.2,,
+Red Gate Power Plant ENG06,109,thermal,18.3,6.0,8.9,3.2,,
+Red Gate Power Plant ENG07,109,thermal,18.3,6.0,8.9,3.2,,
+Red Gate Power Plant ENG08,109,thermal,18.3,6.0,8.9,3.2,,
+Red Gate Power Plant ENG09,109,thermal,18.3,6.0,8.9,3.2,,
+Red Gate Power Plant ENG10,109,thermal,18.3,6.0,8.9,3.2,,
+Red Gate Power Plant ENG11,109,thermal,18.3,6.0,8.9,3.2,,
+Red Gate Power Plant ENG12,109,thermal,18.3,6.0,8.9,3.2,,
+Logans Gap Wind LLC 1,55,wind,200.1,0.0,,,,wind
+TX Jumbo Road Wind JRWND,43,wind,299.7,0.0,,,,wind
+Nelson Gardens Landfill Gas to Energy UNIT1,25,thermal,1.1,6.0,11.5,1.0,,
+Nelson Gardens Landfill Gas to Energy UNIT2,25,thermal,1.1,6.0,11.5,1.0,,
+Nelson Gardens Landfill Gas to Energy UNIT3,25,thermal,1.1,6.0,11.5,1.0,,
+Nelson Gardens Landfill Gas to Energy UNIT4,25,thermal,1.1,6.0,11.5,1.0,,
+Sendero 1,122,wind,78.0,0.0,,,,wind
+"San Roman Wind I, LLC SRWI",40,wind,95.3,0.0,,,,wind
+Green Pastures Wind I GPI,22,wind,150.0,0.0,,,,wind
+Green Pastures Wind II GPII,136,wind,150.0,0.0,,,,wind
+Briscoe Wind Farm BFW,32,wind,150.0,0.0,,,,wind
+Wolf Hollow II CGT4,112,thermal,327.8,2.5,6.9,3.2,,
+Wolf Hollow II CGT5,112,thermal,329.3,2.5,6.9,3.2,,
+Wolf Hollow II STG6,112,thermal,446.3,2.5,6.9,3.2,,
+Sky Global Power One UNIT1,53,thermal,8.3,6.0,8.9,3.2,,
+Sky Global Power One UNIT2,53,thermal,8.3,6.0,8.9,3.2,,
+Sky Global Power One UNIT3,53,thermal,8.3,6.0,8.9,3.2,,
+Sky Global Power One UNIT4,53,thermal,8.3,6.0,8.9,3.2,,
+Sky Global Power One UNIT5,53,thermal,8.3,6.0,8.9,3.2,,
+Sky Global Power One UNIT6,53,thermal,8.3,6.0,8.9,3.2,,
+Rattlesnake Den 1,91,wind,207.2,0.0,,,,wind
+Bearkat BRKAT,91,wind,196.7,0.0,,,,wind
+RE Roserock ROSEK,177,solar,157.5,0.0,,,,solar
+Buckthorn Westex BKTH1,177,solar,154.0,0.0,,,,solar
+Los Vientos V Wind Power 1,204,wind,110.0,0.0,,,,wind
+South Plains II SPII,82,wind,300.0,0.0,,,,wind
+"Javelina Wind Energy, LLC GEWTG",229,wind,249.7,0.0,,,,wind
+Colorado Bend II CT7,230,thermal,329.3,2.5,6.9,3.2,,
+Colorado Bend II CT8,230,thermal,335.0,2.5,6.9,3.2,,
+Colorado Bend II STG9,230,thermal,478.4,2.5,6.9,3.2,,
+Castle Gap Solar Hybrid CGAP,220,solar,180.0,0.0,,,,solar
+Cotton Plains Wind Farm CPWF,82,wind,50.4,0.0,,,,wind
+Rocksprings RKSP,222,wind,149.3,0.0,,,,wind
+Bacliff BCGT1,88,thermal,54.0,5.0,10.8,3.2,,
+Bacliff BCGT2,88,thermal,54.0,5.0,10.8,3.2,,
+Bacliff BCGT3,88,thermal,54.0,5.0,10.8,3.2,,
+Bacliff BCGT4,88,thermal,54.0,5.0,10.8,3.2,,
+Bacliff BCGT5,88,thermal,54.0,5.0,10.8,3.2,,
+Bacliff BCGT6,88,thermal,54.0,5.0,10.8,3.2,,
+"Canyon Wind Project, LLC WT1",199,wind,308.8,0.0,,,,wind
+Electra Wind Farm EWF,233,wind,230.0,0.0,,,,wind
+Horse Creek Wind Farm HCWF,105,wind,230.0,0.0,,,,wind
+Old Settler Wind OSWF,82,wind,151.2,0.0,,,,wind
+Lamesa Solar LSPV1,64,solar,100.0,0.0,,,,solar
+CoServ Community Solar Station CSS1,67,solar,2.0,0.0,,,,solar
+East Pecos Solar 1,177,solar,118.5,0.0,,,,solar
+Calhoun Port Comfort PC1,38,thermal,42.0,5.0,10.8,3.2,,
+Calhoun Port Comfort PC2,38,thermal,42.0,5.0,10.8,3.2,,
+Chamon CH1,103,thermal,46.0,5.0,10.8,3.2,,
+Chamon CH2,103,thermal,46.0,5.0,10.8,3.2,,
+Friendswood Energy GT-1,103,thermal,117.0,5.0,10.8,3.2,,
+CPS 1 Community Solar CPS1,25,solar,1.0,0.0,,,,solar
+"Tyler Bluff Wind Project, LLC GEN1",57,wind,125.0,0.0,,,,wind
+Upton County Solar UCTX,60,solar,150.0,0.0,,,,solar
+"Javelina Wind Energy II, LLC WJ21",229,wind,200.0,0.0,,,,wind
+"Salt Fork Wind Project, LLC GEN1",71,wind,174.0,0.0,,,,wind
+Pearl Solar PEARL,177,solar,50.0,0.0,,,,solar
+"Rattlesnake Power, LLC WT1",152,wind,160.0,0.0,,,,wind
+Phantom Solar GEN1,24,solar,15.4,0.0,,,,solar
+Bluebell Solar UNIT1,206,solar,30.0,0.0,,,,solar
+Astra Wind Farm ASTRA,182,wind,163.0,0.0,,,,wind
+Willow Springs Wind Farm WSPWF,105,wind,250.0,0.0,,,,wind
+Dermott Wind DERM,199,wind,253.0,0.0,,,,wind
+Buckthorn Wind BWIND,77,wind,100.5,0.0,,,,wind
+Santa Rita Wind Energy GEN1,183,wind,300.0,0.0,,,,wind
+SolaireHolman Solar Project PV1,31,solar,50.0,0.0,,,,solar
+Cactus Flats Wind Energy Project WT1,56,wind,148.4,0.0,,,,wind
+Heart of Texas Wind Project HTX,152,wind,180.0,0.0,,,,wind
+Bandera Electric Coop PV PV1,184,solar,1.5,0.0,,,,solar
+Flat Top Wind I FTWI,101,wind,200.0,0.0,,,,wind
+Tres City Power LLC VC-1,224,thermal,43.0,5.0,10.8,3.2,,
+Tres City Power LLC VC-2,224,thermal,43.0,5.0,10.8,3.2,,
+"Tres Port Power, LLC VP-1",224,thermal,43.0,5.0,10.8,3.2,,
+"Tres Port Power, LLC VP-2",224,thermal,43.0,5.0,10.8,3.2,,
+IKEA Grand Prairie Rooftop PV System PV1,210,solar,1.1,0.0,,,,solar
+Karankawa Wind LLC WT1,147,wind,307.1,0.0,,,,wind
+RE Maplewood PV1,177,solar,222.0,0.0,,,,solar
+RE Maplewood PV2,177,solar,28.0,0.0,,,,solar
+Midway Solar - TX PV1,177,solar,182.0,0.0,,,,solar
+Walnut Springs Solar GEN1,28,solar,5.0,0.0,,,,solar
+Foard City Wind FOARD,83,wind,350.3,0.0,,,,wind
+Highway 56 Solar GEN1,95,solar,5.3,0.0,,,,solar
+Whitesboro Solar GEN1,95,solar,5.0,0.0,,,,solar
+Whitesboro Solar II GEN1,95,solar,5.0,0.0,,,,solar
+Gopher Creek Wind Farm GCWF,27,wind,158.0,0.0,,,,wind
+Marlin Solar GEN1,78,solar,5.3,0.0,,,,solar
+North Gainesville Solar GEN1,57,solar,5.2,0.0,,,,solar
+Whitewright Solar GEN1,95,solar,10.0,0.0,,,,solar
+Leon Solar GEN1,116,solar,10.0,0.0,,,,solar
+West Moore Solar II GEN1,95,solar,5.0,0.0,,,,solar
+Denton Energy Center DEC1,67,thermal,18.8,6.0,8.9,3.2,,
+Denton Energy Center DEC10,67,thermal,18.8,6.0,8.9,3.2,,
+Denton Energy Center DEC11,67,thermal,18.8,6.0,8.9,3.2,,
+Denton Energy Center DEC12,67,thermal,18.8,6.0,8.9,3.2,,
+Denton Energy Center DEC2,67,thermal,18.8,6.0,8.9,3.2,,
+Denton Energy Center DEC3,67,thermal,18.8,6.0,8.9,3.2,,
+Denton Energy Center DEC4,67,thermal,18.8,6.0,8.9,3.2,,
+Denton Energy Center DEC5,67,thermal,18.8,6.0,8.9,3.2,,
+Denton Energy Center DEC6,67,thermal,18.8,6.0,8.9,3.2,,
+Denton Energy Center DEC7,67,thermal,18.8,6.0,8.9,3.2,,
+Denton Energy Center DEC8,67,thermal,18.8,6.0,8.9,3.2,,
+Denton Energy Center DEC9,67,thermal,18.8,6.0,8.9,3.2,,
+Lamesa II IVORY,64,solar,50.0,0.0,,,,solar
+PowerFin Kingsbery PFPKB,217,solar,2.6,0.0,,,,solar
+"Palmas Wind, LLC PW",40,wind,142.6,0.0,,,,wind
+"Midway Wind, LLC MIDWY",196,wind,162.9,0.0,,,,wind
+Live Oak Wind Project WTGS,198,wind,199.5,0.0,,,,wind
+Chisum GEN1,137,solar,10.0,0.0,,,,solar
+"Rio Bravo Windpower, LLC 1",204,wind,237.6,0.0,,,,wind
+Bovine GEN1,18,solar,10.0,0.0,,,,solar
+Bronson GEN1,84,solar,10.0,0.0,,,,solar
+Sterling Solar (TX) GEN1,116,solar,10.0,0.0,,,,solar
+Lampwick GEN1,161,solar,7.5,0.0,,,,solar
+Yellow Jacket GEN1,28,solar,5.0,0.0,,,,solar
+Eddy II GEN1,153,solar,10.0,0.0,,,,solar
+Cascade Solar (TX) GEN1,230,solar,10.0,0.0,,,,solar
+Toyota HQ Plan TOYHQ,67,solar,5.9,0.0,,,,solar
+Phoebe Solar PHOEB,74,solar,250.0,0.0,,,,solar
+Galloway 1 Solar Farm GSM01,56,solar,250.0,0.0,,,,solar
+Tahoka Wind TAH,151,wind,300.0,0.0,,,,wind
+Holstein 1 Solar Farm HSF01,171,solar,200.0,0.0,,,,solar
+Victoria Port II VP2-1,224,thermal,43.0,5.0,10.8,3.2,,
+Victoria Port II VP2-2,224,thermal,43.0,5.0,10.8,3.2,,
+Norton Solar Farm NSM01,191,solar,125.0,0.0,,,,solar
+"Torrecillas Wind Energy, LLC TWE",229,wind,300.0,0.0,,,,wind
+Blue Summit II Wind BSII,102,wind,99.4,0.0,,,,wind
+Santa Rita East STRAE,118,wind,302.4,0.0,,,,wind
+Rambler RMBLR,216,solar,200.0,0.0,,,,solar
+Amadeus Wind Farm AM-TX,130,wind,250.0,0.0,,,,wind
+IKEA Live Oak Rooftop PV System 570,25,solar,1.7,0.0,,,,solar
+Reloj del Sol Wind Farm RELOJ,242,wind,209.4,0.0,,,,wind
+"Seymour Hills Wind Project, LLC WTGS",22,wind,30.2,0.0,,,,wind
+Misae Solar 77777,46,solar,240.0,0.0,,,,solar
+Mesteno MES,204,wind,200.0,0.0,,,,wind
+Ranchero Wind Farm LLC RAN,61,wind,300.0,0.0,,,,wind
+Lockett Windfarm LOC,233,wind,183.8,0.0,,,,wind
+Griffin Trail Wind GTWND,136,wind,225.6,0.0,,,,wind
+West of the Pecos Solar WOTP1,186,solar,100.0,0.0,,,,solar
+Cranell Wind Farm LLC WT1,187,wind,220.0,0.0,,,,wind
+Peyton Creek Wind Farm LLC WT1,158,wind,151.2,0.0,,,,wind
+Lapetus LAP,12,solar,100.0,0.0,,,,solar
+Taygete Energy Project LLC PV1,177,solar,255.0,0.0,,,,solar
+G.S.E. One LLC 1,79,solar,82.5,0.0,,,,solar
+SJRR (LIG) SJ-1,103,thermal,45.0,5.0,10.8,3.2,,
+SJRR (LIG) SJ-2,103,thermal,45.0,5.0,10.8,3.2,,
+"Roadrunner, LLC Hybrid RODR1",220,solar,200.0,0.0,,,,solar
+"Roadrunner, LLC Hybrid RODR2",220,solar,200.0,0.0,,,,solar
+"High Lonesome Wind Power, LLC Hybrid HILO",220,wind,449.5,0.0,,,,wind
+"High Lonesome Wind Power, LLC Hybrid HILO2",220,wind,50.0,0.0,,,,wind
+Blue Summit III Wind BS3,102,wind,200.2,0.0,,,,wind
+Mesquite Star MESQ,171,wind,418.9,0.0,,,,wind
+Commerce Solar PV1,25,solar,5.0,0.0,,,,solar
+Hidalgo Wind Farm II WT,109,wind,50.4,0.0,,,,wind
+Sage Draw Wind SD,151,wind,338.4,0.0,,,,wind
+Jumbo Hill Wind Project WTGS1,12,wind,160.7,0.0,,,,wind
+Wildcat Creek Wind Farm LLC WCCWF,57,wind,175.3,0.0,,,,wind
+Prospero Solar PROSP,12,solar,300.0,0.0,,,,solar
+NASA Johnson Space Center CHP CTG-1,103,thermal,5.3,5.0,10.8,3.2,,
+NASA Johnson Space Center CHP CTG-2,103,thermal,5.3,5.0,10.8,3.2,,
+El Campo Wind CAMPO,136,wind,242.8,0.0,,,,wind
+Coniglio Solar BTCON,79,solar,123.6,0.0,,,,solar
+"BT Cooke Solar, LLC BTCOO",57,solar,59.0,0.0,,,,solar
+Kellam Solar BTKEL,223,solar,59.0,0.0,,,,solar
+Blackjack Creek Wind Farm BLKJK,196,wind,239.6,0.0,,,,wind
+Greasewood Solar GREA1,177,solar,255.0,0.0,,,,solar
+BMP Wind (TX) BMP,39,wind,340.0,0.0,,,,wind
+Maryneal Windpower MNW,171,wind,182.4,0.0,,,,wind
+ENGIE Long Draw Solar LLC SP1,27,solar,225.0,0.0,,,,solar
+Maverick Creek Wind MVRCK,56,wind,491.6,0.0,,,,wind
+West Raymond Wind Farm LLC WRAYM,109,wind,239.8,0.0,,,,wind
+"Raymond Wind Farm, LLC ERAYM",234,wind,200.2,0.0,,,,wind
+Oberon IB OBR1B,74,solar,30.0,0.0,,,,solar
+Oberon IA OBR1A,74,solar,150.0,0.0,,,,solar
+Fighting Jays Solar Project FJSOL,29,solar,227.5,0.0,,,,solar
+Griffin Solar 1080,153,solar,5.0,0.0,,,,solar
+Mars Solar 20,229,solar,10.0,0.0,,,,solar
+"Canadian Breaks, LLC CBRKS",173,wind,210.1,0.0,,,,wind
+Prairie Hill Wind Project WTG,153,wind,300.0,0.0,,,,wind
+Las Lomas Wind Project WTG,204,wind,201.6,0.0,,,,wind
+"TPE Whitney Solar, LLC TXWHT",110,solar,9.9,0.0,,,,solar
+Delilah Solar Energy LLC GEN1,85,solar,300.0,0.0,,,,solar
+Aviator Wind AVTOR,49,wind,525.0,0.0,,,,wind
+Samson Solar Energy GEN1,85,solar,250.0,0.0,,,,solar
+Impact Solar 1 TXIM1,137,solar,198.5,0.0,,,,solar
+Brightside UNIT1,23,solar,50.7,0.0,,,,solar
+Emerald Grove UNIT1,61,solar,108.0,0.0,,,,solar
+2W Permian Solar Project Hybrid 2WPSO,12,solar,420.0,0.0,,,,solar
+Wagyu 1215,29,solar,120.0,0.0,,,,solar
+Titan Solar Project IPTTN,186,solar,260.0,0.0,,,,solar
+Juno Solar Project IPJNO,27,solar,143.5,0.0,,,,solar
+Juno Solar Project JUNO1,27,solar,162.1,0.0,,,,solar
+Aragorn Solar Project IPAGN,186,solar,180.0,0.0,,,,solar
+HO Clarke Generating CTG-1,103,thermal,44.5,5.0,10.8,3.2,,
+HO Clarke Generating CTG-2,103,thermal,44.5,5.0,10.8,3.2,,
+HO Clarke Generating CTG-3,103,thermal,44.5,5.0,10.8,3.2,,
+HO Clarke Generating CTG-4,103,thermal,44.5,5.0,10.8,3.2,,
+HO Clarke Generating CTG-5,103,thermal,44.5,5.0,10.8,3.2,,
+HO Clarke Generating CTG-6,103,thermal,44.5,5.0,10.8,3.2,,
+HO Clarke Generating CTG-7,103,thermal,44.5,5.0,10.8,3.2,,
+HO Clarke Generating CTG-8,103,thermal,44.5,5.0,10.8,3.2,,
+Galloway 2 Solar Farm GS2SF,56,solar,110.0,0.0,,,,solar
+Bluebell Solar II BBS2,206,solar,115.0,0.0,,,,solar
+Oxy Renewable Energy - Goldsmith SOLAR,74,solar,16.8,0.0,,,,solar
+Crane Solar Project CRN1,60,solar,150.0,0.0,,,,solar
+"La Chalupa, LLC LC",40,wind,198.5,0.0,,,,wind
+Coyote Wind LLC COY,199,wind,242.5,0.0,,,,wind
+Topaz Generating CTG-1,88,thermal,44.5,5.0,10.8,3.2,,
+Topaz Generating CTG-2,88,thermal,44.5,5.0,10.8,3.2,,
+Topaz Generating CTG-3,88,thermal,44.5,5.0,10.8,3.2,,
+Topaz Generating CTG-4,88,thermal,44.5,5.0,10.8,3.2,,
+Topaz Generating CTG-5,88,thermal,44.5,5.0,10.8,3.2,,
+Topaz Generating CTG-6,88,thermal,44.5,5.0,10.8,3.2,,
+Topaz Generating CTG-7,88,thermal,44.5,5.0,10.8,3.2,,
+Topaz Generating CTG-8,88,thermal,44.5,5.0,10.8,3.2,,
+Topaz Generating CTG-9,88,thermal,44.5,5.0,10.8,3.2,,
+Topaz Generating CTG10,88,thermal,44.5,5.0,10.8,3.2,,
+Helena Wind HEL,23,wind,268.2,0.0,,,,wind
+Las Majadas Wind Farm LMAJ,234,wind,272.6,0.0,,,,wind
+Elm Branch Solar 1 TXEB1,76,solar,134.7,0.0,,,,solar
+Briar Creek Solar 1 TXBC1,170,solar,127.0,0.0,,,,solar
+Ellis Solar LLC GER01,76,solar,80.0,0.0,,,,solar
+Sparta Solar 1111,126,solar,250.0,0.0,,,,solar
+Samson Solar Energy II LLC GEN1,137,solar,200.0,0.0,,,,solar
+Samson Solar Energy III LLC GEN1,137,solar,250.0,0.0,,,,solar
+Delilah Solar Energy II LLC GEN1,137,solar,310.0,0.0,,,,solar
+Lily Solar Hybrid LILY,127,solar,146.0,0.0,,,,solar
+Azure Sky Solar ASKYS,105,solar,225.0,0.0,,,,solar
+Fort Bend Solar LLC FBS,84,solar,240.0,0.0,,,,solar
+"ANSON Solar Center, LLC SF1",125,solar,200.0,0.0,,,,solar
+Taygete II Energy Project TAYG2,177,solar,203.8,0.0,,,,solar
+CatanSolar CS,126,solar,10.0,0.0,,,,solar
+"Old 300 Solar Center, LLC 2222",84,solar,430.0,0.0,,,,solar
+"Western Trail Wind, LLC WTW",233,wind,366.6,0.0,,,,wind
+"Azure Sky Wind Project, LLC Hybrid ASWWT",214,wind,350.2,0.0,,,,wind
+Priddy Wind Project WTG1,101,wind,302.4,0.0,,,,wind
+"Big Star Solar, LLC (Hybrid) BGSTS",21,solar,200.0,0.0,,,,solar
+Elara Solar ELARA,87,solar,130.0,0.0,,,,solar
+"Alexis Solar, LLC 12001",33,solar,9.5,0.0,,,,solar
+Hecate Energy Frye Solar LLC 80995,209,solar,500.0,0.0,,,,solar
+7V Solar Ranch 7V1,80,solar,240.0,0.0,,,,solar
+AP Sunray LLC OCISR,221,solar,203.5,0.0,,,,solar
+BPL Crown Solar LLC OCICR,153,solar,100.0,0.0,,,,solar
+BPL Sol Solar LLC OCISO,153,solar,100.0,0.0,,,,solar
+Prospero Solar II PROSP,12,solar,250.0,0.0,,,,solar
+Mockingbird Solar Center 7777,137,solar,471.0,0.0,,,,solar
+Braes Bayou Plant CTG-1,84,thermal,44.5,5.0,10.8,3.2,,
+Braes Bayou Plant CTG-2,84,thermal,44.5,5.0,10.8,3.2,,
+Braes Bayou Plant CTG-3,84,thermal,44.5,5.0,10.8,3.2,,
+Braes Bayou Plant CTG-4,84,thermal,44.5,5.0,10.8,3.2,,
+Braes Bayou Plant CTG-5,84,thermal,44.5,5.0,10.8,3.2,,
+Braes Bayou Plant CTG-6,84,thermal,44.5,5.0,10.8,3.2,,
+Braes Bayou Plant CTG-7,84,thermal,44.5,5.0,10.8,3.2,,
+Braes Bayou Plant CTG-8,84,thermal,44.5,5.0,10.8,3.2,,
+Niagara Bottling - Seguin NIAGS,98,solar,4.9,0.0,,,,solar
+Brazoria West GEN1,29,solar,200.0,0.0,,,,solar
+Corazon Energy LLC KOV4A,229,solar,200.0,0.0,,,,solar
+Ranchland Wind Project II WT2,39,wind,148.0,0.0,,,,wind
+Ranchland Wind Project I WT2,39,wind,114.9,0.0,,,,wind
+"El Algodon Alto Wind Farm, LLC EEA",196,wind,200.2,0.0,,,,wind
+TG East ESCA,136,wind,336.0,0.0,,,,wind
+White Mesa Wind WM001,61,wind,500.6,0.0,,,,wind
+WAL194 GEN1,103,thermal,0.4,6.0,8.9,3.2,,
+WAL194 GEN2,103,thermal,0.4,6.0,8.9,3.2,,
+WAL194 GEN3,103,thermal,0.4,6.0,8.9,3.2,,
+WAL202 GEN1,51,thermal,1.3,6.0,11.0,16.0,,
+WAL266 GEN1,210,thermal,0.4,6.0,8.9,3.2,,
+WAL266 GEN2,210,thermal,0.4,6.0,8.9,3.2,,
+WAL266 GEN3,210,thermal,0.4,6.0,8.9,3.2,,
+WAL284 GEN1,210,thermal,0.4,6.0,8.9,3.2,,
+WAL284 GEN2,210,thermal,0.4,6.0,8.9,3.2,,
+WAL284 GEN3,210,thermal,0.4,6.0,8.9,3.2,,
+WAL407 GEN1,24,thermal,0.4,6.0,8.9,3.2,,
+WAL407 GEN2,24,thermal,0.4,6.0,8.9,3.2,,
+WAL407 GEN3,24,thermal,0.4,6.0,8.9,3.2,,
+WAL414 GEN1,232,thermal,0.4,6.0,8.9,3.2,,
+WAL414 GEN2,232,thermal,0.4,6.0,8.9,3.2,,
+WAL414 GEN3,232,thermal,0.4,6.0,8.9,3.2,,
+WAL447 GEN1,222,thermal,0.4,6.0,8.9,3.2,,
+WAL447 GEN2,222,thermal,0.4,6.0,8.9,3.2,,
+WAL447 GEN3,222,thermal,0.4,6.0,8.9,3.2,,
+WAL452 GEN1,109,thermal,0.4,6.0,8.9,3.2,,
+WAL452 GEN2,109,thermal,0.4,6.0,8.9,3.2,,
+WAL452 GEN3,109,thermal,0.4,6.0,8.9,3.2,,
+WAL456 GEN1,40,thermal,0.4,6.0,8.9,3.2,,
+WAL456 GEN2,40,thermal,0.4,6.0,8.9,3.2,,
+WAL456 GEN3,40,thermal,0.4,6.0,8.9,3.2,,
+WAL461 GEN1,159,thermal,0.4,6.0,8.9,3.2,,
+WAL461 GEN2,159,thermal,0.4,6.0,8.9,3.2,,
+WAL461 GEN3,159,thermal,0.4,6.0,8.9,3.2,,
+WAL462 GEN1,29,thermal,1.3,6.0,8.9,3.2,,
+WAL504 GEN1,88,thermal,0.4,6.0,8.9,3.2,,
+WAL504 GEN2,88,thermal,0.4,6.0,8.9,3.2,,
+WAL504 GEN3,88,thermal,0.4,6.0,8.9,3.2,,
+WAL522 GEN1,103,thermal,0.4,6.0,8.9,3.2,,
+WAL522 GEN2,103,thermal,0.4,6.0,8.9,3.2,,
+WAL522 GEN3,103,thermal,0.4,6.0,8.9,3.2,,
+WAL529 GEN1,88,thermal,1.3,6.0,8.9,3.2,,
+WAL536 GEN1,211,thermal,0.4,6.0,8.9,3.2,,
+WAL536 GEN2,211,thermal,0.4,6.0,8.9,3.2,,
+WAL536 GEN3,211,thermal,0.4,6.0,8.9,3.2,,
+WAL537 GEN1,74,thermal,0.4,6.0,8.9,3.2,,
+WAL537 GEN2,74,thermal,0.4,6.0,8.9,3.2,,
+WAL537 GEN3,74,thermal,0.4,6.0,8.9,3.2,,
+WAL546 GEN1,84,thermal,0.4,6.0,8.9,3.2,,
+WAL546 GEN2,84,thermal,0.4,6.0,8.9,3.2,,
+WAL546 GEN3,84,thermal,0.4,6.0,8.9,3.2,,
+WAL565 GEN1,170,thermal,0.4,6.0,8.9,3.2,,
+WAL565 GEN2,170,thermal,0.4,6.0,8.9,3.2,,
+WAL565 GEN3,170,thermal,0.4,6.0,8.9,3.2,,
+WAL602 GEN1,167,thermal,0.4,6.0,8.9,3.2,,
+WAL602 GEN2,167,thermal,0.4,6.0,8.9,3.2,,
+WAL602 GEN3,167,thermal,0.4,6.0,8.9,3.2,,
+WAL744 GEN1,103,thermal,0.4,6.0,8.9,3.2,,
+WAL744 GEN2,103,thermal,0.4,6.0,8.9,3.2,,
+WAL744 GEN3,103,thermal,0.4,6.0,8.9,3.2,,
+WAL752 GEN1,103,thermal,0.4,6.0,8.9,3.2,,
+WAL752 GEN2,103,thermal,0.4,6.0,8.9,3.2,,
+WAL752 GEN3,103,thermal,0.4,6.0,8.9,3.2,,
+WAL768 GEN1,103,thermal,0.4,6.0,8.9,3.2,,
+WAL768 GEN2,103,thermal,0.4,6.0,8.9,3.2,,
+WAL768 GEN3,103,thermal,0.4,6.0,8.9,3.2,,
+WAL772 GEN1,103,thermal,0.4,6.0,8.9,3.2,,
+WAL772 GEN2,103,thermal,0.4,6.0,8.9,3.2,,
+WAL772 GEN3,103,thermal,0.4,6.0,8.9,3.2,,
+WAL791 GEN1,123,thermal,0.4,6.0,8.9,3.2,,
+WAL791 GEN2,123,thermal,0.4,6.0,8.9,3.2,,
+WAL791 GEN3,123,thermal,0.4,6.0,8.9,3.2,,
+WAL849 GEN1,103,thermal,0.4,6.0,8.9,3.2,,
+WAL849 GEN2,103,thermal,0.4,6.0,8.9,3.2,,
+WAL849 GEN3,103,thermal,0.4,6.0,8.9,3.2,,
+WAL872 GEN1,103,thermal,0.4,6.0,8.9,3.2,,
+WAL872 GEN2,103,thermal,0.4,6.0,8.9,3.2,,
+WAL872 GEN3,103,thermal,0.4,6.0,8.9,3.2,,
+WAL896 GEN1,210,thermal,0.4,6.0,8.9,3.2,,
+WAL896 GEN2,210,thermal,0.4,6.0,8.9,3.2,,
+WAL896 GEN3,210,thermal,0.4,6.0,8.9,3.2,,
+WAL897 GEN1,177,thermal,1.3,6.0,8.9,3.2,,
+WAL940 GEN1,210,thermal,0.4,6.0,8.9,3.2,,
+WAL940 GEN2,210,thermal,0.4,6.0,8.9,3.2,,
+WAL940 GEN3,210,thermal,0.4,6.0,8.9,3.2,,
+WAL947 GEN1,95,thermal,0.4,6.0,8.9,3.2,,
+WAL947 GEN2,95,thermal,0.4,6.0,8.9,3.2,,
+WAL947 GEN3,95,thermal,0.4,6.0,8.9,3.2,,
+WAL972 GEN1,210,thermal,0.4,6.0,8.9,3.2,,
+WAL972 GEN2,210,thermal,0.4,6.0,8.9,3.2,,
+WAL972 GEN3,210,thermal,0.4,6.0,8.9,3.2,,
+WAL1040 GEN1,103,thermal,0.4,6.0,8.9,3.2,,
+WAL1040 GEN2,103,thermal,0.4,6.0,8.9,3.2,,
+WAL1040 GEN3,103,thermal,0.4,6.0,8.9,3.2,,
+WAL1062 GEN1,103,thermal,0.4,6.0,8.9,3.2,,
+WAL1062 GEN2,103,thermal,0.4,6.0,8.9,3.2,,
+WAL1062 GEN3,103,thermal,0.4,6.0,8.9,3.2,,
+WAL1103 GEN1,103,thermal,0.4,6.0,8.9,3.2,,
+WAL1103 GEN2,103,thermal,0.4,6.0,8.9,3.2,,
+WAL1103 GEN3,103,thermal,0.4,6.0,8.9,3.2,,
+WAL1232 GEN1,24,thermal,0.4,6.0,8.9,3.2,,
+WAL1232 GEN2,24,thermal,0.4,6.0,8.9,3.2,,
+WAL1232 GEN3,24,thermal,0.4,6.0,8.9,3.2,,
+FELPS 1 - Calaveras FLPS1,236,solar,1.0,0.0,,,,solar
+FELPS 2 - Calaveras FLPS2,236,solar,1.0,0.0,,,,solar
+FELPS 3 - Floresville South FLPS3,236,solar,1.0,0.0,,,,solar
+FELPS 4 - Floresville South FLPS4,236,solar,1.0,0.0,,,,solar
+FELPS 5- Floresville South FLPS5,236,solar,1.0,0.0,,,,solar
+FELPS 6- Floresville West FLPS6,236,solar,1.0,0.0,,,,solar
+FELPS 7- Floresville West FLPS7,236,solar,1.0,0.0,,,,solar
+WAL1272 GEN1,199,thermal,0.4,6.0,8.9,3.2,,
+WAL1272 GEN2,199,thermal,0.4,6.0,8.9,3.2,,
+WAL1272 GEN3,199,thermal,0.4,6.0,8.9,3.2,,
+"IP Radian, LLC IPRAD",34,solar,320.0,0.0,,,,solar
+WAL1455 GEN1,210,thermal,0.4,6.0,8.9,3.2,,
+WAL1455 GEN2,210,thermal,0.4,6.0,8.9,3.2,,
+WAL1455 GEN3,210,thermal,0.4,6.0,8.9,3.2,,
+WAL1801 GEN1,210,thermal,0.4,6.0,8.9,3.2,,
+WAL1801 GEN2,210,thermal,0.4,6.0,8.9,3.2,,
+WAL1801 GEN3,210,thermal,0.4,6.0,8.9,3.2,,
+WAL2257 GEN1,103,thermal,0.4,6.0,8.9,3.2,,
+WAL2257 GEN2,103,thermal,0.4,6.0,8.9,3.2,,
+WAL2257 GEN3,103,thermal,0.4,6.0,8.9,3.2,,
+WAL2439 GEN1,44,thermal,0.4,6.0,8.9,3.2,,
+WAL2439 GEN2,44,thermal,0.4,6.0,8.9,3.2,,
+WAL2439 GEN3,44,thermal,0.4,6.0,8.9,3.2,,
+WAL2667 GEN1,63,thermal,0.4,6.0,8.9,3.2,,
+WAL2667 GEN2,63,thermal,0.4,6.0,8.9,3.2,,
+WAL2667 GEN3,63,thermal,0.4,6.0,8.9,3.2,,
+WAL2724 GEN1,103,thermal,0.4,6.0,8.9,3.2,,
+WAL2724 GEN2,103,thermal,0.4,6.0,8.9,3.2,,
+WAL2724 GEN3,103,thermal,0.4,6.0,8.9,3.2,,
+WAL2883 GEN1,51,thermal,0.4,6.0,8.9,3.2,,
+WAL2883 GEN2,51,thermal,0.4,6.0,8.9,3.2,,
+WAL2883 GEN3,51,thermal,0.4,6.0,8.9,3.2,,
+WAL2980 GEN1,210,thermal,0.4,6.0,8.9,3.2,,
+WAL2980 GEN2,210,thermal,0.4,6.0,8.9,3.2,,
+WAL2980 GEN3,210,thermal,0.4,6.0,8.9,3.2,,
+WAL2993 GEN1,84,thermal,0.4,6.0,8.9,3.2,,
+WAL2993 GEN2,84,thermal,0.4,6.0,8.9,3.2,,
+WAL2993 GEN3,84,thermal,0.4,6.0,8.9,3.2,,
+"TPE Erath Solar, LLC ERATH",77,solar,9.9,0.0,,,,solar
+WAL3224 GEN1,63,thermal,0.4,6.0,8.9,3.2,,
+WAL3224 GEN2,63,thermal,0.4,6.0,8.9,3.2,,
+WAL3224 GEN3,63,thermal,0.4,6.0,8.9,3.2,,
+WAL3226 GEN1,226,thermal,0.4,6.0,8.9,3.2,,
+WAL3226 GEN2,226,thermal,0.4,6.0,8.9,3.2,,
+WAL3226 GEN3,226,thermal,0.4,6.0,8.9,3.2,,
+WAL3284 GEN1,210,thermal,0.4,6.0,8.9,3.2,,
+WAL3284 GEN2,210,thermal,0.4,6.0,8.9,3.2,,
+WAL3284 GEN3,210,thermal,0.4,6.0,8.9,3.2,,
+WAL3285 GEN1,63,thermal,0.4,6.0,8.9,3.2,,
+WAL3285 GEN2,63,thermal,0.4,6.0,8.9,3.2,,
+WAL3285 GEN3,63,thermal,0.4,6.0,8.9,3.2,,
+WAL3297 GEN1,103,thermal,0.4,6.0,8.9,3.2,,
+WAL3297 GEN2,103,thermal,0.4,6.0,8.9,3.2,,
+WAL3297 GEN3,103,thermal,0.4,6.0,8.9,3.2,,
+WAL3298 GEN1,88,thermal,0.4,6.0,8.9,3.2,,
+WAL3298 GEN2,88,thermal,0.4,6.0,8.9,3.2,,
+WAL3298 GEN3,88,thermal,0.4,6.0,8.9,3.2,,
+WAL3302 GEN1,103,thermal,0.4,6.0,8.9,3.2,,
+WAL3302 GEN2,103,thermal,0.4,6.0,8.9,3.2,,
+WAL3302 GEN3,103,thermal,0.4,6.0,8.9,3.2,,
+WAL3320 GEN1,109,thermal,0.4,6.0,8.9,3.2,,
+WAL3320 GEN2,109,thermal,0.4,6.0,8.9,3.2,,
+WAL3320 GEN3,109,thermal,0.4,6.0,8.9,3.2,,
+WAL3390 GEN1,167,thermal,0.4,6.0,8.9,3.2,,
+WAL3390 GEN2,167,thermal,0.4,6.0,8.9,3.2,,
+WAL3390 GEN3,167,thermal,0.4,6.0,8.9,3.2,,
+WAL3406 GEN1,63,thermal,0.4,6.0,8.9,3.2,,
+WAL3406 GEN2,63,thermal,0.4,6.0,8.9,3.2,,
+WAL3406 GEN3,63,thermal,0.4,6.0,8.9,3.2,,
+WAL3425 GEN1,103,thermal,0.4,6.0,8.9,3.2,,
+WAL3425 GEN2,103,thermal,0.4,6.0,8.9,3.2,,
+WAL3425 GEN3,103,thermal,0.4,6.0,8.9,3.2,,
+WAL3432 GEN1,63,thermal,0.4,6.0,8.9,3.2,,
+WAL3432 GEN2,63,thermal,0.4,6.0,8.9,3.2,,
+WAL3432 GEN3,63,thermal,0.4,6.0,8.9,3.2,,
+WAL3500 GEN1,103,thermal,0.4,6.0,8.9,3.2,,
+WAL3500 GEN2,103,thermal,0.4,6.0,8.9,3.2,,
+WAL3500 GEN3,103,thermal,0.4,6.0,8.9,3.2,,
+WAL3510 GEN1,29,thermal,1.3,6.0,8.9,3.2,,
+Aktina Solar AKS01,230,solar,500.0,0.0,,,,solar
+WAL3518 GEN1,229,thermal,0.4,6.0,8.9,3.2,,
+WAL3518 GEN2,229,thermal,0.4,6.0,8.9,3.2,,
+WAL3518 GEN3,229,thermal,0.4,6.0,8.9,3.2,,
+WAL3572 GEN1,29,thermal,1.3,6.0,8.9,3.2,,
+WAL3584 GEN1,103,thermal,0.4,6.0,8.9,3.2,,
+WAL3584 GEN2,103,thermal,0.4,6.0,8.9,3.2,,
+WAL3584 GEN3,103,thermal,0.4,6.0,8.9,3.2,,
+WAL3631 GEN1,210,thermal,0.4,6.0,8.9,3.2,,
+WAL3631 GEN2,210,thermal,0.4,6.0,8.9,3.2,,
+WAL3631 GEN3,210,thermal,0.4,6.0,8.9,3.2,,
+WAL3773 GEN1,210,thermal,0.4,6.0,8.9,3.2,,
+WAL3773 GEN2,210,thermal,0.4,6.0,8.9,3.2,,
+WAL3773 GEN3,210,thermal,0.4,6.0,8.9,3.2,,
+WAL3777 GEN1,67,thermal,1.3,6.0,11.0,16.0,,
+WAL3827 GEN1,84,thermal,0.4,6.0,8.9,3.2,,
+WAL3827 GEN2,84,thermal,0.4,6.0,8.9,3.2,,
+WAL3827 GEN3,84,thermal,0.4,6.0,8.9,3.2,,
+WAL3886 GEN1,109,thermal,0.4,6.0,8.9,3.2,,
+WAL3886 GEN2,109,thermal,0.4,6.0,8.9,3.2,,
+WAL3886 GEN3,109,thermal,0.4,6.0,8.9,3.2,,
+WAL4298 GEN1,103,thermal,0.4,6.0,8.9,3.2,,
+WAL4298 GEN2,103,thermal,0.4,6.0,8.9,3.2,,
+WAL4298 GEN3,103,thermal,0.4,6.0,8.9,3.2,,
+WAL4509 GEN1,210,thermal,0.4,6.0,8.9,3.2,,
+WAL4509 GEN2,210,thermal,0.4,6.0,8.9,3.2,,
+WAL4509 GEN3,210,thermal,0.4,6.0,8.9,3.2,,
+WAL4512 GEN1,103,thermal,0.4,6.0,8.9,3.2,,
+WAL4512 GEN2,103,thermal,0.4,6.0,8.9,3.2,,
+WAL4512 GEN3,103,thermal,0.4,6.0,8.9,3.2,,
+WAL4526 GEN1,103,thermal,0.4,6.0,8.9,3.2,,
+WAL4526 GEN2,103,thermal,0.4,6.0,8.9,3.2,,
+WAL4526 GEN3,103,thermal,0.4,6.0,8.9,3.2,,
+WAL4538 GEN1,103,thermal,0.4,6.0,8.9,3.2,,
+WAL4538 GEN2,103,thermal,0.4,6.0,8.9,3.2,,
+WAL4538 GEN3,103,thermal,0.4,6.0,8.9,3.2,,
+WAL5045 GEN1,103,thermal,0.4,6.0,8.9,3.2,,
+WAL5045 GEN2,103,thermal,0.4,6.0,8.9,3.2,,
+WAL5045 GEN3,103,thermal,0.4,6.0,8.9,3.2,,
+WAL5080 GEN1,210,thermal,0.4,6.0,8.9,3.2,,
+WAL5080 GEN2,210,thermal,0.4,6.0,8.9,3.2,,
+WAL5080 GEN3,210,thermal,0.4,6.0,8.9,3.2,,
+WAL5091 GEN1,103,thermal,0.4,6.0,8.9,3.2,,
+WAL5091 GEN2,103,thermal,0.4,6.0,8.9,3.2,,
+WAL5091 GEN3,103,thermal,0.4,6.0,8.9,3.2,,
+WAL5116 GEN1,103,thermal,0.4,6.0,8.9,3.2,,
+WAL5116 GEN2,103,thermal,0.4,6.0,8.9,3.2,,
+WAL5116 GEN3,103,thermal,0.4,6.0,8.9,3.2,,
+WAL5165 GEN1,109,thermal,0.4,6.0,8.9,3.2,,
+WAL5165 GEN2,109,thermal,0.4,6.0,8.9,3.2,,
+WAL5165 GEN3,109,thermal,0.4,6.0,8.9,3.2,,
+WAL5211 GEN1,51,thermal,1.3,6.0,11.0,16.0,,
+WAL5287 GE N3,103,thermal,0.4,6.0,8.9,3.2,,
+WAL5287 GEN1,103,thermal,0.4,6.0,8.9,3.2,,
+WAL5287 GEN2,103,thermal,0.4,6.0,8.9,3.2,,
+WAL5311 GEN1,51,thermal,1.3,6.0,11.0,16.0,,
+WAL5312 GEN1,210,thermal,0.4,6.0,8.9,3.2,,
+WAL5312 GEN2,210,thermal,0.4,6.0,8.9,3.2,,
+WAL5312 GEN3,210,thermal,0.4,6.0,8.9,3.2,,
+WAL5316 GEN1,210,thermal,0.4,6.0,8.9,3.2,,
+WAL5316 GEN2,210,thermal,0.4,6.0,8.9,3.2,,
+WAL5316 GEN3,210,thermal,0.4,6.0,8.9,3.2,,
+WAL5388 GEN1,88,thermal,1.3,6.0,8.9,3.2,,
+WAL5479 GEN1,217,thermal,0.4,6.0,8.9,3.2,,
+WAL5479 GEN2,217,thermal,0.4,6.0,8.9,3.2,,
+WAL5479 GEN3,217,thermal,0.4,6.0,8.9,3.2,,
+WAL5480 GEN1,235,thermal,0.4,6.0,8.9,3.2,,
+WAL5480 GEN2,235,thermal,0.4,6.0,8.9,3.2,,
+WAL5480 GEN3,235,thermal,0.4,6.0,8.9,3.2,,
+WAL5612 GEN1,103,thermal,0.4,6.0,8.9,3.2,,
+WAL5612 GEN2,103,thermal,0.4,6.0,8.9,3.2,,
+WAL5612 GEN3,103,thermal,0.4,6.0,8.9,3.2,,
+WAL5713 GEN1,229,thermal,0.4,6.0,8.9,3.2,,
+WAL5713 GEN2,229,thermal,0.4,6.0,8.9,3.2,,
+WAL5713 GEN3,229,thermal,0.4,6.0,8.9,3.2,,
+WAL5764 GEN1,210,thermal,0.4,6.0,8.9,3.2,,
+WAL5764 GEN2,210,thermal,0.4,6.0,8.9,3.2,,
+WAL5764 GEN3,210,thermal,0.4,6.0,8.9,3.2,,
+WAL6929 GEN1,24,thermal,0.4,6.0,8.9,3.2,,
+WAL6929 GEN2,24,thermal,0.4,6.0,8.9,3.2,,
+WAL6929 GEN3,24,thermal,0.4,6.0,8.9,3.2,,
+HEB00292 H2921,158,thermal,0.4,6.0,8.9,3.2,,
+HEB00292 H2922,158,thermal,0.4,6.0,8.9,3.2,,
+HEB00292 H2923,158,thermal,0.4,6.0,8.9,3.2,,
+Bernard Creek Solar CSBS1,230,solar,230.0,0.0,,,,solar
+Hubbard Wind HW001,110,wind,300.0,0.0,,,,wind
+Austin TX GigaFactory B05,217,solar,1.2,0.0,,,,solar
+Austin TX GigaFactory B07,217,solar,1.1,0.0,,,,solar
+Austin TX GigaFactory C01,217,solar,1.2,0.0,,,,solar
+Austin TX GigaFactory C02,217,solar,1.9,0.0,,,,solar
+Lacy Creek Wind Energy Center LCW1,91,wind,301.3,0.0,,,,wind
+HEB00020 H0201,103,thermal,0.4,6.0,8.9,3.2,,
+HEB00020 H0202,103,thermal,0.4,6.0,8.9,3.2,,
+HEB00020 H0203,103,thermal,0.4,6.0,8.9,3.2,,
+HEB00028 H0281,88,thermal,0.4,6.0,8.9,3.2,,
+HEB00028 H0282,88,thermal,0.4,6.0,8.9,3.2,,
+HEB00028 H0283,88,thermal,0.4,6.0,8.9,3.2,,
+HEB00038 H0381,109,thermal,0.4,6.0,8.9,3.2,,
+HEB00038 H0382,109,thermal,0.4,6.0,8.9,3.2,,
+HEB00038 H0383,109,thermal,0.4,6.0,8.9,3.2,,
+HEB00054 H0541,103,thermal,0.4,6.0,8.9,3.2,,
+HEB00054 H0542,103,thermal,0.4,6.0,8.9,3.2,,
+HEB00054 H0543,103,thermal,0.4,6.0,8.9,3.2,,
+HEB00057 H0571,172,thermal,0.4,6.0,8.9,3.2,,
+HEB00057 H0572,172,thermal,0.4,6.0,8.9,3.2,,
+HEB00057 H0573,172,thermal,0.4,6.0,8.9,3.2,,
+HEB00070 H0701,211,thermal,0.4,6.0,8.9,3.2,,
+HEB00070 H0702,211,thermal,0.4,6.0,8.9,3.2,,
+HEB00070 H0703,211,thermal,0.4,6.0,8.9,3.2,,
+HEB00099 H0991,103,thermal,0.4,6.0,8.9,3.2,,
+HEB00099 H0992,103,thermal,0.4,6.0,8.9,3.2,,
+HEB00099 H0993,103,thermal,0.4,6.0,8.9,3.2,,
+HEB00109 H1091,103,thermal,0.4,6.0,8.9,3.2,,
+HEB00109 H1092,103,thermal,0.4,6.0,8.9,3.2,,
+HEB00109 H1093,103,thermal,0.4,6.0,8.9,3.2,,
+HEB00110 H1101,84,thermal,0.4,6.0,8.9,3.2,,
+HEB00110 H1102,84,thermal,0.4,6.0,8.9,3.2,,
+HEB00110 H1103,84,thermal,0.4,6.0,8.9,3.2,,
+Noble Solar NBSLR,67,solar,275.0,0.0,,,,solar
+HEB00182 H1821,24,thermal,0.4,6.0,8.9,3.2,,
+HEB00182 H1822,24,thermal,0.4,6.0,8.9,3.2,,
+HEB00182 H1823,24,thermal,0.4,6.0,8.9,3.2,,
+Sun Valley Solar Project SUNS,110,solar,250.0,0.0,,,,solar
+Limestone Wind Project LIMEW,170,wind,299.2,0.0,,,,wind
+Horizon Solar HRZNS,87,solar,200.0,0.0,,,,solar
+Shakes Solar 785,70,solar,200.0,0.0,,,,solar
+Appaloosa Run Wind WAPPA,220,wind,171.8,0.0,,,,wind
+Mark One Power Station CTG-1,29,thermal,44.6,5.0,10.8,3.2,,
+Mark One Power Station CTG-2,29,thermal,44.6,5.0,10.8,3.2,,
+Mark One Power Station CTG-3,29,thermal,44.6,5.0,10.8,3.2,,
+Mark One Power Station CTG-4,29,thermal,44.6,5.0,10.8,3.2,,
+Mark One Power Station CTG-5,29,thermal,44.6,5.0,10.8,3.2,,
+Mark One Power Station CTG-6,29,thermal,44.6,5.0,10.8,3.2,,
+Mark One Power Station CTG-7,29,thermal,44.6,5.0,10.8,3.2,,
+Mark One Power Station CTG-8,29,thermal,44.6,5.0,10.8,3.2,,
+Brotman Power Station CTG-1,29,thermal,44.6,5.0,10.8,3.2,,
+Brotman Power Station CTG-2,29,thermal,44.6,5.0,10.8,3.2,,
+Brotman Power Station CTG-3,29,thermal,44.6,5.0,10.8,3.2,,
+Brotman Power Station CTG-4,29,thermal,44.6,5.0,10.8,3.2,,
+Brotman Power Station CTG-5,29,thermal,44.6,5.0,10.8,3.2,,
+Brotman Power Station CTG-6,29,thermal,44.6,5.0,10.8,3.2,,
+Brotman Power Station CTG-7,29,thermal,44.6,5.0,10.8,3.2,,
+Brotman Power Station CTG-8,29,thermal,44.6,5.0,10.8,3.2,,
+Hornet Solar (TX) HRNET,209,solar,600.0,0.0,,,,solar
+"Longbow Solar, LLC LBSOL",29,solar,78.1,0.0,,,,solar
+Bakke BAK1,12,thermal,0.5,6.0,11.0,16.0,,
+Bakke BAK10,12,thermal,0.5,6.0,11.0,16.0,,
+Bakke BAK11,12,thermal,0.5,6.0,11.0,16.0,,
+Bakke BAK12,12,thermal,0.5,6.0,11.0,16.0,,
+Bakke BAK13,12,thermal,0.5,6.0,11.0,16.0,,
+Bakke BAK14,12,thermal,0.5,6.0,11.0,16.0,,
+Bakke BAK15,12,thermal,0.5,6.0,11.0,16.0,,
+Bakke BAK2,12,thermal,0.5,6.0,11.0,16.0,,
+Bakke BAK3,12,thermal,0.5,6.0,11.0,16.0,,
+Bakke BAK4,12,thermal,0.5,6.0,11.0,16.0,,
+Bakke BAK5,12,thermal,0.5,6.0,11.0,16.0,,
+Bakke BAK6,12,thermal,0.5,6.0,11.0,16.0,,
+Bakke BAK7,12,thermal,0.5,6.0,11.0,16.0,,
+Bakke BAK8,12,thermal,0.5,6.0,11.0,16.0,,
+Bakke BAK9,12,thermal,0.5,6.0,11.0,16.0,,
+Citrus City CC1,109,thermal,0.5,6.0,11.0,16.0,,
+Citrus City CC10,109,thermal,0.5,6.0,11.0,16.0,,
+Citrus City CC11,109,thermal,0.5,6.0,11.0,16.0,,
+Citrus City CC12,109,thermal,0.5,6.0,11.0,16.0,,
+Citrus City CC13,109,thermal,0.5,6.0,11.0,16.0,,
+Citrus City CC14,109,thermal,0.5,6.0,11.0,16.0,,
+Citrus City CC15,109,thermal,0.5,6.0,11.0,16.0,,
+Citrus City CC2,109,thermal,0.5,6.0,11.0,16.0,,
+Citrus City CC3,109,thermal,0.5,6.0,11.0,16.0,,
+Citrus City CC4,109,thermal,0.5,6.0,11.0,16.0,,
+Citrus City CC5,109,thermal,0.5,6.0,11.0,16.0,,
+Citrus City CC6,109,thermal,0.5,6.0,11.0,16.0,,
+Citrus City CC7,109,thermal,0.5,6.0,11.0,16.0,,
+Citrus City CC8,109,thermal,0.5,6.0,11.0,16.0,,
+Citrus City CC9,109,thermal,0.5,6.0,11.0,16.0,,
+Clara CLA1,103,thermal,0.5,6.0,11.0,16.0,,
+Clara CLA10,103,thermal,0.5,6.0,11.0,16.0,,
+Clara CLA11,103,thermal,0.5,6.0,11.0,16.0,,
+Clara CLA12,103,thermal,0.5,6.0,11.0,16.0,,
+Clara CLA13,103,thermal,0.5,6.0,11.0,16.0,,
+Clara CLA14,103,thermal,0.5,6.0,11.0,16.0,,
+Clara CLA15,103,thermal,0.5,6.0,11.0,16.0,,
+Clara CLA2,103,thermal,0.5,6.0,11.0,16.0,,
+Clara CLA3,103,thermal,0.5,6.0,11.0,16.0,,
+Clara CLA4,103,thermal,0.5,6.0,11.0,16.0,,
+Clara CLA5,103,thermal,0.5,6.0,11.0,16.0,,
+Clara CLA6,103,thermal,0.5,6.0,11.0,16.0,,
+Clara CLA7,103,thermal,0.5,6.0,11.0,16.0,,
+Clara CLA8,103,thermal,0.5,6.0,11.0,16.0,,
+Clara CLA9,103,thermal,0.5,6.0,11.0,16.0,,
+Cutten CUT1,103,thermal,0.5,6.0,11.0,16.0,,
+Cutten CUT10,103,thermal,0.5,6.0,11.0,16.0,,
+Cutten CUT11,103,thermal,0.5,6.0,11.0,16.0,,
+Cutten CUT12,103,thermal,0.5,6.0,11.0,16.0,,
+Cutten CUT13,103,thermal,0.5,6.0,11.0,16.0,,
+Cutten CUT14,103,thermal,0.5,6.0,11.0,16.0,,
+Cutten CUT15,103,thermal,0.5,6.0,11.0,16.0,,
+Cutten CUT2,103,thermal,0.5,6.0,11.0,16.0,,
+Cutten CUT3,103,thermal,0.5,6.0,11.0,16.0,,
+Cutten CUT4,103,thermal,0.5,6.0,11.0,16.0,,
+Cutten CUT5,103,thermal,0.5,6.0,11.0,16.0,,
+Cutten CUT6,103,thermal,0.5,6.0,11.0,16.0,,
+Cutten CUT7,103,thermal,0.5,6.0,11.0,16.0,,
+Cutten CUT8,103,thermal,0.5,6.0,11.0,16.0,,
+Cutten CUT9,103,thermal,0.5,6.0,11.0,16.0,,
+E. Porte Ct. EPC1,40,thermal,0.5,6.0,11.0,16.0,,
+E. Porte Ct. EPC10,40,thermal,0.5,6.0,11.0,16.0,,
+E. Porte Ct. EPC11,40,thermal,0.5,6.0,11.0,16.0,,
+E. Porte Ct. EPC12,40,thermal,0.5,6.0,11.0,16.0,,
+E. Porte Ct. EPC13,40,thermal,0.5,6.0,11.0,16.0,,
+E. Porte Ct. EPC14,40,thermal,0.5,6.0,11.0,16.0,,
+E. Porte Ct. EPC15,40,thermal,0.5,6.0,11.0,16.0,,
+E. Porte Ct. EPC2,40,thermal,0.5,6.0,11.0,16.0,,
+E. Porte Ct. EPC3,40,thermal,0.5,6.0,11.0,16.0,,
+E. Porte Ct. EPC4,40,thermal,0.5,6.0,11.0,16.0,,
+E. Porte Ct. EPC5,40,thermal,0.5,6.0,11.0,16.0,,
+E. Porte Ct. EPC6,40,thermal,0.5,6.0,11.0,16.0,,
+E. Porte Ct. EPC7,40,thermal,0.5,6.0,11.0,16.0,,
+E. Porte Ct. EPC8,40,thermal,0.5,6.0,11.0,16.0,,
+E. Porte Ct. EPC9,40,thermal,0.5,6.0,11.0,16.0,,
+Frankel FRA1,12,thermal,0.5,6.0,11.0,16.0,,
+Frankel FRA10,12,thermal,0.5,6.0,11.0,16.0,,
+Frankel FRA11,12,thermal,0.5,6.0,11.0,16.0,,
+Frankel FRA12,12,thermal,0.5,6.0,11.0,16.0,,
+Frankel FRA13,12,thermal,0.5,6.0,11.0,16.0,,
+Frankel FRA14,12,thermal,0.5,6.0,11.0,16.0,,
+Frankel FRA15,12,thermal,0.5,6.0,11.0,16.0,,
+Frankel FRA2,12,thermal,0.5,6.0,11.0,16.0,,
+Frankel FRA3,12,thermal,0.5,6.0,11.0,16.0,,
+Frankel FRA4,12,thermal,0.5,6.0,11.0,16.0,,
+Frankel FRA5,12,thermal,0.5,6.0,11.0,16.0,,
+Frankel FRA6,12,thermal,0.5,6.0,11.0,16.0,,
+Frankel FRA7,12,thermal,0.5,6.0,11.0,16.0,,
+Frankel FRA8,12,thermal,0.5,6.0,11.0,16.0,,
+Frankel FRA9,12,thermal,0.5,6.0,11.0,16.0,,
+GCWA IPS1,88,thermal,0.6,6.0,11.0,16.0,,
+GCWA IPS2,88,thermal,0.6,6.0,11.0,16.0,,
+GCWA IPS3,88,thermal,0.6,6.0,11.0,16.0,,
+GCWA IPS4,88,thermal,0.6,6.0,11.0,16.0,,
+GCWA IPS5,88,thermal,0.6,6.0,11.0,16.0,,
+GCWA IPS6,88,thermal,0.6,6.0,11.0,16.0,,
+GCWA IPS7,88,thermal,0.6,6.0,11.0,16.0,,
+GCWA IPS8,88,thermal,0.6,6.0,11.0,16.0,,
+GCWA MUN1,88,thermal,0.6,6.0,11.0,16.0,,
+GCWA MUN2,88,thermal,0.6,6.0,11.0,16.0,,
+GCWA MUN3,88,thermal,0.6,6.0,11.0,16.0,,
+GCWA MUN4,88,thermal,0.6,6.0,11.0,16.0,,
+Goldsmith GS1,74,thermal,0.5,6.0,11.0,16.0,,
+Goldsmith GS10,74,thermal,0.5,6.0,11.0,16.0,,
+Goldsmith GS11,74,thermal,0.5,6.0,11.0,16.0,,
+Goldsmith GS12,74,thermal,0.5,6.0,11.0,16.0,,
+Goldsmith GS13,74,thermal,0.5,6.0,11.0,16.0,,
+Goldsmith GS14,74,thermal,0.5,6.0,11.0,16.0,,
+Goldsmith GS15,74,thermal,0.5,6.0,11.0,16.0,,
+Goldsmith GS2,74,thermal,0.5,6.0,11.0,16.0,,
+Goldsmith GS3,74,thermal,0.5,6.0,11.0,16.0,,
+Goldsmith GS4,74,thermal,0.5,6.0,11.0,16.0,,
+Goldsmith GS5,74,thermal,0.5,6.0,11.0,16.0,,
+Goldsmith GS6,74,thermal,0.5,6.0,11.0,16.0,,
+Goldsmith GS7,74,thermal,0.5,6.0,11.0,16.0,,
+Goldsmith GS8,74,thermal,0.5,6.0,11.0,16.0,,
+Goldsmith GS9,74,thermal,0.5,6.0,11.0,16.0,,
+Mckeever MK1,29,thermal,0.5,6.0,11.0,16.0,,
+Mckeever MK10,29,thermal,0.5,6.0,11.0,16.0,,
+Mckeever MK11,29,thermal,0.5,6.0,11.0,16.0,,
+Mckeever MK12,29,thermal,0.5,6.0,11.0,16.0,,
+Mckeever MK13,29,thermal,0.5,6.0,11.0,16.0,,
+Mckeever MK14,29,thermal,0.5,6.0,11.0,16.0,,
+Mckeever MK15,29,thermal,0.5,6.0,11.0,16.0,,
+Mckeever MK2,29,thermal,0.5,6.0,11.0,16.0,,
+Mckeever MK3,29,thermal,0.5,6.0,11.0,16.0,,
+Mckeever MK4,29,thermal,0.5,6.0,11.0,16.0,,
+Mckeever MK5,29,thermal,0.5,6.0,11.0,16.0,,
+Mckeever MK6,29,thermal,0.5,6.0,11.0,16.0,,
+Mckeever MK7,29,thermal,0.5,6.0,11.0,16.0,,
+Mckeever MK8,29,thermal,0.5,6.0,11.0,16.0,,
+Mckeever MK9,29,thermal,0.5,6.0,11.0,16.0,,
+N. Mary Francis NMF1,74,thermal,0.5,6.0,11.0,16.0,,
+N. Mary Francis NMF10,74,thermal,0.5,6.0,11.0,16.0,,
+N. Mary Francis NMF11,74,thermal,0.5,6.0,11.0,16.0,,
+N. Mary Francis NMF12,74,thermal,0.5,6.0,11.0,16.0,,
+N. Mary Francis NMF13,74,thermal,0.5,6.0,11.0,16.0,,
+N. Mary Francis NMF14,74,thermal,0.5,6.0,11.0,16.0,,
+N. Mary Francis NMF15,74,thermal,0.5,6.0,11.0,16.0,,
+N. Mary Francis NMF2,74,thermal,0.5,6.0,11.0,16.0,,
+N. Mary Francis NMF3,74,thermal,0.5,6.0,11.0,16.0,,
+N. Mary Francis NMF4,74,thermal,0.5,6.0,11.0,16.0,,
+N. Mary Francis NMF5,74,thermal,0.5,6.0,11.0,16.0,,
+N. Mary Francis NMF6,74,thermal,0.5,6.0,11.0,16.0,,
+N. Mary Francis NMF7,74,thermal,0.5,6.0,11.0,16.0,,
+N. Mary Francis NMF8,74,thermal,0.5,6.0,11.0,16.0,,
+N. Mary Francis NMF9,74,thermal,0.5,6.0,11.0,16.0,,
+Inertia Wind Project WINER,105,wind,301.0,0.0,,,,wind
+Verizon Hidden Ridge Solar Project VH600,63,solar,0.9,0.0,,,,solar
+Verizon Hidden Ridge Solar Project VH700,63,solar,1.0,0.0,,,,solar
+Verizon Hidden Ridge Solar Project VH750,63,solar,0.8,0.0,,,,solar
+Ridge Rd RR1,109,thermal,0.5,6.0,11.0,16.0,,
+Ridge Rd RR10,109,thermal,0.5,6.0,11.0,16.0,,
+Ridge Rd RR11,109,thermal,0.5,6.0,11.0,16.0,,
+Ridge Rd RR12,109,thermal,0.5,6.0,11.0,16.0,,
+Ridge Rd RR13,109,thermal,0.5,6.0,11.0,16.0,,
+Ridge Rd RR14,109,thermal,0.5,6.0,11.0,16.0,,
+Ridge Rd RR15,109,thermal,0.5,6.0,11.0,16.0,,
+Ridge Rd RR2,109,thermal,0.5,6.0,11.0,16.0,,
+Ridge Rd RR3,109,thermal,0.5,6.0,11.0,16.0,,
+Ridge Rd RR4,109,thermal,0.5,6.0,11.0,16.0,,
+Ridge Rd RR5,109,thermal,0.5,6.0,11.0,16.0,,
+Ridge Rd RR6,109,thermal,0.5,6.0,11.0,16.0,,
+Ridge Rd RR7,109,thermal,0.5,6.0,11.0,16.0,,
+Ridge Rd RR8,109,thermal,0.5,6.0,11.0,16.0,,
+Ridge Rd RR9,109,thermal,0.5,6.0,11.0,16.0,,
+Santa Rosa SR1,40,thermal,0.5,6.0,11.0,16.0,,
+Santa Rosa SR10,40,thermal,0.5,6.0,11.0,16.0,,
+Santa Rosa SR11,40,thermal,0.5,6.0,11.0,16.0,,
+Santa Rosa SR12,40,thermal,0.5,6.0,11.0,16.0,,
+Santa Rosa SR13,40,thermal,0.5,6.0,11.0,16.0,,
+Santa Rosa SR14,40,thermal,0.5,6.0,11.0,16.0,,
+Santa Rosa SR15,40,thermal,0.5,6.0,11.0,16.0,,
+Santa Rosa SR2,40,thermal,0.5,6.0,11.0,16.0,,
+Santa Rosa SR3,40,thermal,0.5,6.0,11.0,16.0,,
+Santa Rosa SR4,40,thermal,0.5,6.0,11.0,16.0,,
+Santa Rosa SR5,40,thermal,0.5,6.0,11.0,16.0,,
+Santa Rosa SR6,40,thermal,0.5,6.0,11.0,16.0,,
+Santa Rosa SR7,40,thermal,0.5,6.0,11.0,16.0,,
+Santa Rosa SR8,40,thermal,0.5,6.0,11.0,16.0,,
+Santa Rosa SR9,40,thermal,0.5,6.0,11.0,16.0,,
+Southwick SW1,103,thermal,0.5,6.0,11.0,16.0,,
+Southwick SW10,103,thermal,0.5,6.0,11.0,16.0,,
+Southwick SW11,103,thermal,0.5,6.0,11.0,16.0,,
+Southwick SW12,103,thermal,0.5,6.0,11.0,16.0,,
+Southwick SW13,103,thermal,0.5,6.0,11.0,16.0,,
+Southwick SW14,103,thermal,0.5,6.0,11.0,16.0,,
+Southwick SW15,103,thermal,0.5,6.0,11.0,16.0,,
+Southwick SW2,103,thermal,0.5,6.0,11.0,16.0,,
+Southwick SW3,103,thermal,0.5,6.0,11.0,16.0,,
+Southwick SW4,103,thermal,0.5,6.0,11.0,16.0,,
+Southwick SW5,103,thermal,0.5,6.0,11.0,16.0,,
+Southwick SW6,103,thermal,0.5,6.0,11.0,16.0,,
+Southwick SW7,103,thermal,0.5,6.0,11.0,16.0,,
+Southwick SW8,103,thermal,0.5,6.0,11.0,16.0,,
+Southwick SW9,103,thermal,0.5,6.0,11.0,16.0,,
+Stonegate STG1,226,thermal,0.5,6.0,11.0,16.0,,
+Stonegate STG10,226,thermal,0.5,6.0,11.0,16.0,,
+Stonegate STG11,226,thermal,0.5,6.0,11.0,16.0,,
+Stonegate STG12,226,thermal,0.5,6.0,11.0,16.0,,
+Stonegate STG13,226,thermal,0.5,6.0,11.0,16.0,,
+Stonegate STG14,226,thermal,0.5,6.0,11.0,16.0,,
+Stonegate STG15,226,thermal,0.5,6.0,11.0,16.0,,
+Stonegate STG2,226,thermal,0.5,6.0,11.0,16.0,,
+Stonegate STG3,226,thermal,0.5,6.0,11.0,16.0,,
+Stonegate STG4,226,thermal,0.5,6.0,11.0,16.0,,
+Stonegate STG5,226,thermal,0.5,6.0,11.0,16.0,,
+Stonegate STG6,226,thermal,0.5,6.0,11.0,16.0,,
+Stonegate STG7,226,thermal,0.5,6.0,11.0,16.0,,
+Stonegate STG8,226,thermal,0.5,6.0,11.0,16.0,,
+Stonegate STG9,226,thermal,0.5,6.0,11.0,16.0,,
+Tumbleweed TWD1,12,thermal,0.5,6.0,11.0,16.0,,
+Tumbleweed TWD10,12,thermal,0.5,6.0,11.0,16.0,,
+Tumbleweed TWD11,12,thermal,0.5,6.0,11.0,16.0,,
+Tumbleweed TWD12,12,thermal,0.5,6.0,11.0,16.0,,
+Tumbleweed TWD13,12,thermal,0.5,6.0,11.0,16.0,,
+Tumbleweed TWD14,12,thermal,0.5,6.0,11.0,16.0,,
+Tumbleweed TWD15,12,thermal,0.5,6.0,11.0,16.0,,
+Tumbleweed TWD2,12,thermal,0.5,6.0,11.0,16.0,,
+Tumbleweed TWD3,12,thermal,0.5,6.0,11.0,16.0,,
+Tumbleweed TWD4,12,thermal,0.5,6.0,11.0,16.0,,
+Tumbleweed TWD5,12,thermal,0.5,6.0,11.0,16.0,,
+Tumbleweed TWD6,12,thermal,0.5,6.0,11.0,16.0,,
+Tumbleweed TWD7,12,thermal,0.5,6.0,11.0,16.0,,
+Tumbleweed TWD8,12,thermal,0.5,6.0,11.0,16.0,,
+Tumbleweed TWD9,12,thermal,0.5,6.0,11.0,16.0,,
+Vaquero VQ1,40,thermal,0.5,6.0,11.0,16.0,,
+Vaquero VQ10,40,thermal,0.5,6.0,11.0,16.0,,
+Vaquero VQ11,40,thermal,0.5,6.0,11.0,16.0,,
+Vaquero VQ12,40,thermal,0.5,6.0,11.0,16.0,,
+Vaquero VQ13,40,thermal,0.5,6.0,11.0,16.0,,
+Vaquero VQ14,40,thermal,0.5,6.0,11.0,16.0,,
+Vaquero VQ15,40,thermal,0.5,6.0,11.0,16.0,,
+Vaquero VQ2,40,thermal,0.5,6.0,11.0,16.0,,
+Vaquero VQ3,40,thermal,0.5,6.0,11.0,16.0,,
+Vaquero VQ4,40,thermal,0.5,6.0,11.0,16.0,,
+Vaquero VQ5,40,thermal,0.5,6.0,11.0,16.0,,
+Vaquero VQ6,40,thermal,0.5,6.0,11.0,16.0,,
+Vaquero VQ7,40,thermal,0.5,6.0,11.0,16.0,,
+Vaquero VQ8,40,thermal,0.5,6.0,11.0,16.0,,
+Vaquero VQ9,40,thermal,0.5,6.0,11.0,16.0,,
+Villa Cavasos VC1,40,thermal,0.5,6.0,11.0,16.0,,
+Villa Cavasos VC10,40,thermal,0.5,6.0,11.0,16.0,,
+Villa Cavasos VC11,40,thermal,0.5,6.0,11.0,16.0,,
+Villa Cavasos VC12,40,thermal,0.5,6.0,11.0,16.0,,
+Villa Cavasos VC13,40,thermal,0.5,6.0,11.0,16.0,,
+Villa Cavasos VC14,40,thermal,0.5,6.0,11.0,16.0,,
+Villa Cavasos VC15,40,thermal,0.5,6.0,11.0,16.0,,
+Villa Cavasos VC2,40,thermal,0.5,6.0,11.0,16.0,,
+Villa Cavasos VC3,40,thermal,0.5,6.0,11.0,16.0,,
+Villa Cavasos VC4,40,thermal,0.5,6.0,11.0,16.0,,
+Villa Cavasos VC5,40,thermal,0.5,6.0,11.0,16.0,,
+Villa Cavasos VC6,40,thermal,0.5,6.0,11.0,16.0,,
+Villa Cavasos VC7,40,thermal,0.5,6.0,11.0,16.0,,
+Villa Cavasos VC8,40,thermal,0.5,6.0,11.0,16.0,,
+Villa Cavasos VC9,40,thermal,0.5,6.0,11.0,16.0,,
+Westover WSI1,74,thermal,0.5,6.0,11.0,16.0,,
+Westover WSI10,74,thermal,0.5,6.0,11.0,16.0,,
+Westover WSI11,74,thermal,0.5,6.0,11.0,16.0,,
+Westover WSI12,74,thermal,0.5,6.0,11.0,16.0,,
+Westover WSI13,74,thermal,0.5,6.0,11.0,16.0,,
+Westover WSI14,74,thermal,0.5,6.0,11.0,16.0,,
+Westover WSI15,74,thermal,0.5,6.0,11.0,16.0,,
+Westover WSI2,74,thermal,0.5,6.0,11.0,16.0,,
+Westover WSI3,74,thermal,0.5,6.0,11.0,16.0,,
+Westover WSI4,74,thermal,0.5,6.0,11.0,16.0,,
+Westover WSI5,74,thermal,0.5,6.0,11.0,16.0,,
+Westover WSI6,74,thermal,0.5,6.0,11.0,16.0,,
+Westover WSI7,74,thermal,0.5,6.0,11.0,16.0,,
+Westover WSI8,74,thermal,0.5,6.0,11.0,16.0,,
+Westover WSI9,74,thermal,0.5,6.0,11.0,16.0,,
+"Pisgah Ridge Solar, LLC PSGAH",170,solar,250.0,0.0,,,,solar
+Lumina II Solar Project LUMII,199,solar,320.0,0.0,,,,solar
+Lumina Solar Project LUMIN,199,solar,320.0,0.0,,,,solar
+Texas Solar Nova 1 TSN1,130,solar,331.08,0.0,,,,solar
+Texas Solar Nova 2 TSN2,130,solar,262.41,0.0,,,,solar
+Nebula Solar NEB1,40,solar,135.0,0.0,,,,solar
+Vancourt Solar Interconnections VAN1,40,solar,45.0,0.0,,,,solar
+"El Sauz Ranch Wind, LLC ELSAU",234,wind,301.0,0.0,,,,wind
+Waco Solar SWACO,110,solar,400.0,0.0,,,,solar
+Young Wind WYOUN,241,wind,500.0,0.0,,,,wind
+Castle Gap Wind CGWIN,139,wind,196.8,0.0,,,,wind
+"Concho Valley Solar, LLC CVS",216,solar,159.8,0.0,,,,solar
+Oriana Solar LLC ORIPV,224,solar,180.0,0.0,,,,solar
+Orange Grove TALPV,123,solar,131.0,0.0,,,,solar
+Stillhouse Solar OCISS,163,solar,210.0,0.0,,,,solar
+"Porter Solar, LLC (TX) PORTR",67,solar,245.0,0.0,,,,solar
+Tres Bahias TB,38,solar,196.3,0.0,,,,solar
+Starr Solar Ranch TXST1,204,solar,136.0,0.0,,,,solar
+Peregrine Solar PSPV,92,solar,300.0,0.0,,,,solar
+Second Division Solar TXSD1,29,solar,100.0,0.0,,,,solar
+"True North Solar, LLC TNS1",78,solar,240.0,0.0,,,,solar
+Brazoria County Solar Project (Danciger) BRZ01,29,solar,200.0,0.0,,,,solar
+Prairie Switch Wind LLC PSW1,158,wind,163.2,0.0,,,,wind
+Zier Solar 41195,134,solar,160.0,0.0,,,,solar
+Red Tailed Hawk Solar LLC GEN1,230,solar,360.0,0.0,,,,solar
+Cutlass Solar II SAREN,84,solar,200.0,0.0,,,,solar
+Cutlass Solar 1 LLC CT1PV,84,solar,110.9,0.0,,,,solar
+"King Creek Wind Farm 1, LLC KC1",105,wind,184.0,0.0,,,,wind
+"King Creek Wind Farm 2, LLC KC2",214,wind,209.0,0.0,,,,wind
+BPL Files Solar FILES,110,solar,145.0,0.0,,,,solar
+Timmerman Power Plant G1,37,thermal,18.0,6.0,8.9,3.2,,
+Timmerman Power Plant G10,37,thermal,18.0,6.0,8.9,3.2,,
+Timmerman Power Plant G2,37,thermal,18.0,6.0,8.9,3.2,,
+Timmerman Power Plant G3,37,thermal,18.0,6.0,8.9,3.2,,
+Timmerman Power Plant G4,37,thermal,18.0,6.0,8.9,3.2,,
+Timmerman Power Plant G5,37,thermal,18.0,6.0,8.9,3.2,,
+Timmerman Power Plant G6,37,thermal,18.0,6.0,8.9,3.2,,
+Timmerman Power Plant G7,37,thermal,18.0,6.0,8.9,3.2,,
+Timmerman Power Plant G8,37,thermal,18.0,6.0,8.9,3.2,,
+Timmerman Power Plant G9,37,thermal,18.0,6.0,8.9,3.2,,
+Grizzly Ridge Solar 375,101,solar,100.0,0.0,,,,solar
+Five Wells Solar Center - Hybrid FWSOL,24,solar,320.0,0.0,,,,solar
+Eiffel Solar Project EIFEL,137,solar,240.0,0.0,,,,solar
+TX Houston 7080 Express Lane 19344,103,solar,1.9,0.0,,,,solar
+TX Sunnyvale 367 Long Creek Road Solar 19644,63,solar,2.0,0.0,,,,solar
+Pioneer Hutt Wind Energy WPION,162,wind,140.0,0.0,,,,wind
+Shamrock Wind WSHAM,61,wind,223.9,0.0,,,,wind
+HEB00063 H0631,29,thermal,0.4,6.0,8.9,3.2,,
+HEB00063 H0632,29,thermal,0.4,6.0,8.9,3.2,,
+HEB00063 H0633,29,thermal,0.4,6.0,8.9,3.2,,
+HEB00063 H0634,29,thermal,0.4,6.0,8.9,3.2,,
+HEB00069 H0691,172,thermal,0.4,6.0,8.9,3.2,,
+HEB00069 H0692,172,thermal,0.4,6.0,8.9,3.2,,
+HEB00069 H0693,172,thermal,0.4,6.0,8.9,3.2,,
+HEB00069 H0694,172,thermal,0.4,6.0,8.9,3.2,,
+BUC00040 B0401,226,thermal,0.4,6.0,8.9,3.2,,
+BUC00040 B0402,226,thermal,0.4,6.0,8.9,3.2,,
+BUC00040 B0403,226,thermal,0.4,6.0,8.9,3.2,,
+BUC00040 B0404,226,thermal,0.4,6.0,8.9,3.2,,
+HEB00591 H5911,235,thermal,0.4,6.0,8.9,3.2,,
+HEB00591 H5912,235,thermal,0.4,6.0,8.9,3.2,,
+HEB00591 H5913,235,thermal,0.4,6.0,8.9,3.2,,
+HEB00591 H5914,235,thermal,0.4,6.0,8.9,3.2,,
+HEB00092 H0921,224,thermal,0.4,6.0,8.9,3.2,,
+HEB00092 H0922,224,thermal,0.4,6.0,8.9,3.2,,
+HEB00092 H0923,224,thermal,0.4,6.0,8.9,3.2,,
+HEB00092 H0924,224,thermal,0.4,6.0,8.9,3.2,,
+HEB00095 H0951,229,thermal,0.4,6.0,8.9,3.2,,
+HEB00095 H0952,229,thermal,0.4,6.0,8.9,3.2,,
+HEB00095 H0953,229,thermal,0.4,6.0,8.9,3.2,,
+HEB00095 H0954,229,thermal,0.4,6.0,8.9,3.2,,
+HEBCCBakery HCCB1,172,thermal,0.4,6.0,8.9,3.2,,
+HEBCCBakery HCCB2,172,thermal,0.4,6.0,8.9,3.2,,
+HEBCCBakery HCCB3,172,thermal,0.4,6.0,8.9,3.2,,
+HEBCCBakery HCCB4,172,thermal,0.4,6.0,8.9,3.2,,
+HEBCCBakery HCCB5,172,thermal,0.4,6.0,8.9,3.2,,
+HEBCCBakery HCCB6,172,thermal,0.4,6.0,8.9,3.2,,
+HEBCCBakery HCCB7,172,thermal,0.4,6.0,8.9,3.2,,
+HEBCCBakery HCCB8,172,thermal,0.4,6.0,8.9,3.2,,
+HEBSnackPlant HSNP1,103,thermal,0.4,6.0,8.9,3.2,,
+HEBSnackPlant HSNP2,103,thermal,0.4,6.0,8.9,3.2,,
+HEBSnackPlant HSNP3,103,thermal,0.4,6.0,8.9,3.2,,
+HEBSnackPlant HSNP4,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HDC10,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HDC11,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HDC12,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HDC13,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HDC14,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HDC15,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HDC16,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HDC17,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HDC18,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HDC19,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HDC20,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HDC21,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HDC22,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HDC23,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HDC24,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HDC25,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HDC26,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HDC27,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HDC28,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HDC29,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HDC30,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HDC31,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HDC32,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HHDC1,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HHDC2,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HHDC3,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HHDC4,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HHDC5,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HHDC6,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HHDC7,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HHDC8,103,thermal,0.4,6.0,8.9,3.2,,
+HEBHoustonDistributionCenter HHDC9,103,thermal,0.4,6.0,8.9,3.2,,
+BKV-BPP Ponder Solar BKVP1,67,solar,2.5,0.0,,,,solar
+Highpeak Solar 1 HPKS1,115,solar,10.0,0.0,,,,solar
+HEB00048 H0481,121,thermal,0.4,6.0,8.9,3.2,,
+HEB00048 H0482,121,thermal,0.4,6.0,8.9,3.2,,
+HEB00048 H0483,121,thermal,0.4,6.0,8.9,3.2,,
+HEB00594 H5941,167,thermal,0.4,6.0,8.9,3.2,,
+HEB00594 H5942,167,thermal,0.4,6.0,8.9,3.2,,
+HEB00594 H5943,167,thermal,0.4,6.0,8.9,3.2,,
+FTBLID2 FLD10,84,thermal,0.4,6.0,8.9,3.2,,
+FTBLID2 FLD11,84,thermal,0.4,6.0,8.9,3.2,,
+FTBLID2 FLD12,84,thermal,0.4,6.0,8.9,3.2,,
+FTBLID2 FLD13,84,thermal,0.4,6.0,8.9,3.2,,
+FTBLID2 FLD14,84,thermal,0.4,6.0,8.9,3.2,,
+FTBLID2 FLD15,84,thermal,0.4,6.0,8.9,3.2,,
+FTBLID2 FLD16,84,thermal,0.4,6.0,8.9,3.2,,
+FTBLID2 FLD17,84,thermal,0.4,6.0,8.9,3.2,,
+FTBLID2 FLD18,84,thermal,0.4,6.0,8.9,3.2,,
+FTBLID2 FLD19,84,thermal,0.4,6.0,8.9,3.2,,
+FTBLID2 FLD20,84,thermal,0.4,6.0,8.9,3.2,,
+FTBLID2 FLD21,84,thermal,0.4,6.0,8.9,3.2,,
+FTBLID2 FLD22,84,thermal,0.4,6.0,8.9,3.2,,
+FTBLID2 FLD23,84,thermal,0.4,6.0,8.9,3.2,,
+FTBLID2 FLD24,84,thermal,0.4,6.0,8.9,3.2,,
+FTBLID2 FLD25,84,thermal,0.4,6.0,8.9,3.2,,
+FTBLID2 FLD26,84,thermal,0.4,6.0,8.9,3.2,,
+FTBLID2 FLD27,84,thermal,0.4,6.0,8.9,3.2,,
+FTBLID2 FLD28,84,thermal,0.4,6.0,8.9,3.2,,
+FTBLID2 FLID1,84,thermal,0.4,6.0,8.9,3.2,,
+FTBLID2 FLID2,84,thermal,0.4,6.0,8.9,3.2,,
+FTBLID2 FLID3,84,thermal,0.4,6.0,8.9,3.2,,
+FTBLID2 FLID4,84,thermal,0.4,6.0,8.9,3.2,,
+FTBLID2 FLID5,84,thermal,0.4,6.0,8.9,3.2,,
+FTBLID2 FLID6,84,thermal,0.4,6.0,8.9,3.2,,
+FTBLID2 FLID7,84,thermal,0.4,6.0,8.9,3.2,,
+FTBLID2 FLID8,84,thermal,0.4,6.0,8.9,3.2,,
+FTBLID2 FLID9,84,thermal,0.4,6.0,8.9,3.2,,
+Praxair PRAX1,29,thermal,0.4,6.0,8.9,3.2,,
+Praxair PRAX2,29,thermal,0.4,6.0,8.9,3.2,,
+Praxair PRAX3,29,thermal,0.4,6.0,8.9,3.2,,
+RavenChem RAVC1,103,thermal,0.4,6.0,8.9,3.2,,
+RavenChem RAVC2,103,thermal,0.4,6.0,8.9,3.2,,
+RavenChem RAVC3,103,thermal,0.4,6.0,8.9,3.2,,
+RavenChem RAVC4,103,thermal,0.4,6.0,8.9,3.2,,
+RavenChem RAVC5,103,thermal,0.4,6.0,8.9,3.2,,
+RavenChem RAVC6,103,thermal,0.4,6.0,8.9,3.2,,
+RavenChem RAVC7,103,thermal,0.4,6.0,8.9,3.2,,
+RavenChem RAVC8,103,thermal,0.4,6.0,8.9,3.2,,
+Remy Jade Power Station CTG-1,103,thermal,44.5,5.0,10.8,3.2,,
+Remy Jade Power Station CTG-2,103,thermal,44.5,5.0,10.8,3.2,,
+Remy Jade Power Station CTG-3,103,thermal,44.5,5.0,10.8,3.2,,
+Remy Jade Power Station CTG-4,103,thermal,44.5,5.0,10.8,3.2,,
+Remy Jade Power Station CTG-5,103,thermal,44.5,5.0,10.8,3.2,,
+Remy Jade Power Station CTG-6,103,thermal,44.5,5.0,10.8,3.2,,
+Remy Jade Power Station CTG-7,103,thermal,44.5,5.0,10.8,3.2,,
+Remy Jade Power Station CTG-8,103,thermal,44.5,5.0,10.8,3.2,,
+HEB_CPS00085 H0851,25,thermal,0.4,6.0,8.9,3.2,,
+HEB_CPS00085 H0852,25,thermal,0.4,6.0,8.9,3.2,,
+HEB_CPS00085 H0853,25,thermal,0.4,6.0,8.9,3.2,,
+HEB_CPS00085 H0854,25,thermal,0.4,6.0,8.9,3.2,,
+HEB_CPSSADC SAD10,25,thermal,0.4,6.0,8.9,3.2,,
+HEB_CPSSADC SAD11,25,thermal,0.4,6.0,8.9,3.2,,
+HEB_CPSSADC SAD12,25,thermal,0.4,6.0,8.9,3.2,,
+HEB_CPSSADC SAD13,25,thermal,0.4,6.0,8.9,3.2,,
+HEB_CPSSADC SAD14,25,thermal,0.4,6.0,8.9,3.2,,
+HEB_CPSSADC SAD15,25,thermal,0.4,6.0,8.9,3.2,,
+HEB_CPSSADC SAD16,25,thermal,0.4,6.0,8.9,3.2,,
+HEB_CPSSADC SADC1,25,thermal,0.4,6.0,8.9,3.2,,
+HEB_CPSSADC SADC2,25,thermal,0.4,6.0,8.9,3.2,,
+HEB_CPSSADC SADC3,25,thermal,0.4,6.0,8.9,3.2,,
+HEB_CPSSADC SADC4,25,thermal,0.4,6.0,8.9,3.2,,
+HEB_CPSSADC SADC5,25,thermal,0.4,6.0,8.9,3.2,,
+HEB_CPSSADC SADC6,25,thermal,0.4,6.0,8.9,3.2,,
+HEB_CPSSADC SADC7,25,thermal,0.4,6.0,8.9,3.2,,
+HEB_CPSSADC SADC8,25,thermal,0.4,6.0,8.9,3.2,,
+HEB_CPSSADC SADC9,25,thermal,0.4,6.0,8.9,3.2,,
+OTHERCitizensHospital CTZH1,224,thermal,0.4,6.0,8.9,3.2,,
+OTHERCitizensHospital CTZH2,224,thermal,0.4,6.0,8.9,3.2,,
+OTHERCitizensHospital CTZH3,224,thermal,0.4,6.0,8.9,3.2,,
+OTHERCitizensHospital CTZH4,224,thermal,0.4,6.0,8.9,3.2,,
+OTHERCitizensHospital CTZH5,224,thermal,0.4,6.0,8.9,3.2,,
+OTHERCitizensHospital CTZH6,224,thermal,0.4,6.0,8.9,3.2,,
+OTHERCitizensHospital CTZH7,224,thermal,0.4,6.0,8.9,3.2,,
+"Bright Arrow Solar, LLC BASS",113,solar,300.0,0.0,,,,solar
+Ash Creek Solar 78663,110,solar,408.9,0.0,,,,solar
+"Fence Post Solar Hybrid Project, LLC FNCPT",170,solar,236.0,0.0,,,,solar
+Orion III Solar Project ORN3,163,solar,250.0,0.0,,,,solar
+Orion I Solar Project ORN1,163,solar,200.0,0.0,,,,solar
+"Estonian Solar Project, LLC SOLAR",66,solar,204.5,0.0,,,,solar
+Hayhurst Texas Solar HHTX,186,solar,24.8,0.0,,,,solar
+Roadrunner Wind Farm 5317,39,wind,256.0,0.0,,,,wind
+"BT Hickerson Solar, LLC 5105",28,solar,310.0,0.0,,,,solar
+La Casa Wind 5309,205,wind,150.0,0.0,,,,wind
+Orion II Solar Project ORN2,163,solar,250.0,0.0,,,,solar
+"CG PS Victoria WWTP, LLC VWWTP",224,thermal,1.3,6.0,11.0,16.0,,
+Greasewood II LLC TBSP,177,solar,306.0,0.0,,,,solar
+"Copperhead Solar, LLC CHSLR",78,solar,150.0,0.0,,,,solar
+Dileo Solar DILEO,28,solar,71.4,0.0,,,,solar
+Pitts Dudik Solar PTSDK,110,solar,49.6,0.0,,,,solar
+TX Fort Worth 5200 Gold Spike Drive 19599,210,solar,4.0,0.0,,,,solar
+"Montgomery Ranch Wind Farm, LLC MR1",83,wind,202.5,0.0,,,,wind
+Fagus Solar Park MISII,46,solar,331.6,0.0,,,,solar
+Ganado Solar GS1,120,solar,150.5,0.0,,,,solar
+AbbVie Waco AB1,153,thermal,0.4,6.0,8.9,3.2,,
+AbbVie Waco AB10,153,thermal,0.4,6.0,8.9,3.2,,
+AbbVie Waco AB11,153,thermal,0.4,6.0,8.9,3.2,,
+AbbVie Waco AB12,153,thermal,0.4,6.0,8.9,3.2,,
+AbbVie Waco AB13,153,thermal,0.4,6.0,8.9,3.2,,
+AbbVie Waco AB14,153,thermal,0.4,6.0,8.9,3.2,,
+AbbVie Waco AB2,153,thermal,0.4,6.0,8.9,3.2,,
+AbbVie Waco AB3,153,thermal,0.4,6.0,8.9,3.2,,
+AbbVie Waco AB4,153,thermal,0.4,6.0,8.9,3.2,,
+AbbVie Waco AB5,153,thermal,0.4,6.0,8.9,3.2,,
+AbbVie Waco AB6,153,thermal,0.4,6.0,8.9,3.2,,
+AbbVie Waco AB7,153,thermal,0.4,6.0,8.9,3.2,,
+AbbVie Waco AB8,153,thermal,0.4,6.0,8.9,3.2,,
+AbbVie Waco AB9,153,thermal,0.4,6.0,8.9,3.2,,
+OTHERBenEKDallas BEK1,63,thermal,0.4,6.0,8.9,3.2,,
+OTHERBenEKDallas BEK2,63,thermal,0.4,6.0,8.9,3.2,,
+OTHERBenEKDallas BEK3,63,thermal,0.4,6.0,8.9,3.2,,
+OTHERBenEKDallas BEK4,63,thermal,0.4,6.0,8.9,3.2,,
+HEB00055 H0551,210,thermal,0.4,6.0,8.9,3.2,,
+HEB00055 H0552,210,thermal,0.4,6.0,8.9,3.2,,
+HEB00055 H0553,210,thermal,0.4,6.0,8.9,3.2,,
+HEB00760 H7601,29,thermal,0.4,6.0,8.9,3.2,,
+HEB00760 H7602,29,thermal,0.4,6.0,8.9,3.2,,
+HEB00760 H7603,29,thermal,0.4,6.0,8.9,3.2,,
+HEB00776 H7761,103,thermal,0.4,6.0,8.9,3.2,,
+HEB00776 H7762,103,thermal,0.4,6.0,8.9,3.2,,
+HEB00776 H7763,103,thermal,0.4,6.0,8.9,3.2,,
+HEB00789 H7891,67,thermal,0.4,6.0,8.9,3.2,,
+HEB00789 H7892,67,thermal,0.4,6.0,8.9,3.2,,
+HEB00789 H7893,67,thermal,0.4,6.0,8.9,3.2,,
+HEB00790 H7901,51,thermal,0.4,6.0,8.9,3.2,,
+HEB00790 H7902,51,thermal,0.4,6.0,8.9,3.2,,
+HEB00790 H7903,51,thermal,0.4,6.0,8.9,3.2,,
+HEB00796 H7961,51,thermal,0.4,6.0,8.9,3.2,,
+HEB00796 H7962,51,thermal,0.4,6.0,8.9,3.2,,
+HEB00796 H7963,51,thermal,0.4,6.0,8.9,3.2,,
+OTHERNFBWA NFB1,103,thermal,0.4,6.0,8.9,3.2,,
+OTHERNFBWA NFB2,103,thermal,0.4,6.0,8.9,3.2,,
+OTHERNFBWA NFB3,103,thermal,0.4,6.0,8.9,3.2,,
+OTHERNFBWA NFB4,103,thermal,0.4,6.0,8.9,3.2,,
+OTHERNFBWA NFB5,103,thermal,0.4,6.0,8.9,3.2,,
+OTHERNFBWA NFB6,103,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter HT1B1,24,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter HT1B2,24,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter HT1B3,24,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter HT1B4,24,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter HTE10,24,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter HTE11,24,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter HTE12,24,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter HTEM1,24,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter HTEM2,24,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter HTEM3,24,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter HTEM4,24,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter HTEM5,24,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter HTEM6,24,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter HTEM7,24,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter HTEM8,24,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter HTEM9,24,thermal,0.4,6.0,8.9,3.2,,
+OTHERTexasA&M TAM10,30,thermal,0.4,6.0,8.9,3.2,,
+OTHERTexasA&M TAM11,30,thermal,0.4,6.0,8.9,3.2,,
+OTHERTexasA&M TAM12,30,thermal,0.4,6.0,8.9,3.2,,
+OTHERTexasA&M TAM13,30,thermal,0.4,6.0,8.9,3.2,,
+OTHERTexasA&M TAM14,30,thermal,0.4,6.0,8.9,3.2,,
+OTHERTexasA&M TAM15,30,thermal,0.4,6.0,8.9,3.2,,
+OTHERTexasA&M TAM16,30,thermal,0.4,6.0,8.9,3.2,,
+OTHERTexasA&M TAM17,30,thermal,0.4,6.0,8.9,3.2,,
+OTHERTexasA&M TAM18,30,thermal,0.4,6.0,8.9,3.2,,
+OTHERTexasA&M TAM19,30,thermal,0.4,6.0,8.9,3.2,,
+OTHERTexasA&M TAM20,30,thermal,0.4,6.0,8.9,3.2,,
+OTHERTexasA&M TAM21,30,thermal,0.4,6.0,8.9,3.2,,
+OTHERTexasA&M TAM22,30,thermal,0.4,6.0,8.9,3.2,,
+OTHERTexasA&M TAM23,30,thermal,0.4,6.0,8.9,3.2,,
+OTHERTexasA&M TAM24,30,thermal,0.4,6.0,8.9,3.2,,
+OTHERTexasA&M TAMU1,30,thermal,0.4,6.0,8.9,3.2,,
+OTHERTexasA&M TAMU2,30,thermal,0.4,6.0,8.9,3.2,,
+OTHERTexasA&M TAMU3,30,thermal,0.4,6.0,8.9,3.2,,
+OTHERTexasA&M TAMU4,30,thermal,0.4,6.0,8.9,3.2,,
+OTHERTexasA&M TAMU5,30,thermal,0.4,6.0,8.9,3.2,,
+OTHERTexasA&M TAMU6,30,thermal,0.4,6.0,8.9,3.2,,
+OTHERTexasA&M TAMU7,30,thermal,0.4,6.0,8.9,3.2,,
+OTHERTexasA&M TAMU8,30,thermal,0.4,6.0,8.9,3.2,,
+OTHERTexasA&M TAMU9,30,thermal,0.4,6.0,8.9,3.2,,
+HEB00769 H7691,103,thermal,0.4,6.0,8.9,3.2,,
+HEB00769 H7692,103,thermal,0.4,6.0,8.9,3.2,,
+HEB00769 H7693,103,thermal,0.4,6.0,8.9,3.2,,
+OTHERTraditionClearfork CLFK1,210,thermal,0.4,6.0,8.9,3.2,,
+OTHERTraditionClearfork CLFK2,210,thermal,0.4,6.0,8.9,3.2,,
+OTHERTraditionClearfork CLFK3,210,thermal,0.4,6.0,8.9,3.2,,
+Hopkins Energy LLC HOPKS,113,solar,250.0,0.0,,,,solar
+"Century Oak Wind Project, LLC COAKW",39,wind,151.5,0.0,,,,wind
+HEB00794 H7941,51,thermal,0.4,6.0,8.9,3.2,,
+HEB00794 H7942,51,thermal,0.4,6.0,8.9,3.2,,
+HEB00794 H7943,51,thermal,0.4,6.0,8.9,3.2,,
+HEB00767 H7671,167,thermal,0.4,6.0,8.9,3.2,,
+HEB00767 H7672,167,thermal,0.4,6.0,8.9,3.2,,
+HEB00767 H7673,167,thermal,0.4,6.0,8.9,3.2,,
+Lane City Wind LCW1,230,wind,202.5,0.0,,,,wind
+Markum Solar Farm MKM,153,solar,161.0,0.0,,,,solar
+Peyton Creek Wind Farm II WT2,158,wind,243.0,0.0,,,,wind
+Stampede Solar Hybrid STMPS,113,solar,255.9,0.0,,,,solar
+Hart Wind 5932,209,wind,166.4,0.0,,,,wind
+BT Signal Ranch BTS,116,solar,50.0,0.0,,,,solar
+Liberty Hybrid Solar and Storage Project LIB1,144,solar,67.2,0.0,,,,solar
+Monte Cristo 1 GEN1,109,wind,238.5,0.0,,,,wind
+Angelo Solar ANGSO,216,solar,195.0,0.0,,,,solar
+Big Elm Solar BELMS,24,solar,200.0,0.0,,,,solar
+Sequoia 1 SEQ1,39,solar,401.4,0.0,,,,solar
+"Gransolar Texas One, LLC GRTX1",163,solar,50.0,0.0,,,,solar
+BT Jungmann JUNGM,163,solar,40.0,0.0,,,,solar
+"Roaring Springs, LLC 5840",69,solar,250.0,0.0,,,,solar
+Azalea Springs Solar Park AZ1,13,solar,180.0,0.0,,,,solar
+Peacock Energy Project TXPC1,196,solar,150.0,0.0,,,,solar
+"Diver Solar, LLC 5665",145,solar,225.0,0.0,,,,solar
+Swift Air Solar I OSAS1,74,solar,145.0,0.0,,,,solar
+Swift Air Solar II OSAS2,74,solar,150.0,0.0,,,,solar
+Swift Air Solar III OSAS3,74,solar,100.0,0.0,,,,solar
+HEB00750 H7501,210,thermal,0.4,6.0,8.9,3.2,,
+HEB00750 H7502,210,thermal,0.4,6.0,8.9,3.2,,
+HEB00750 H7503,210,thermal,0.4,6.0,8.9,3.2,,
+HEB00779 H7791,103,thermal,0.4,6.0,8.9,3.2,,
+HEB00779 H7792,103,thermal,0.4,6.0,8.9,3.2,,
+HEB00779 H7793,103,thermal,0.4,6.0,8.9,3.2,,
+HEB00797 H7971,226,thermal,0.4,6.0,8.9,3.2,,
+HEB00797 H7972,226,thermal,0.4,6.0,8.9,3.2,,
+HEB00797 H7973,226,thermal,0.4,6.0,8.9,3.2,,
+HEB00798 H7981,103,thermal,0.4,6.0,8.9,3.2,,
+HEB00798 H7982,103,thermal,0.4,6.0,8.9,3.2,,
+HEB00798 H7983,103,thermal,0.4,6.0,8.9,3.2,,
+HEB00801 H8011,210,thermal,0.4,6.0,8.9,3.2,,
+HEB00801 H8012,210,thermal,0.4,6.0,8.9,3.2,,
+HEB00801 H8013,210,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter2A HT210,24,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter2A HT211,24,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter2A HT212,24,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter2A HT213,24,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter2A HT214,24,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter2A HT215,24,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter2A HT216,24,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter2A HT2A1,24,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter2A HT2A2,24,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter2A HT2A3,24,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter2A HT2A4,24,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter2A HT2A5,24,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter2A HT2A6,24,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter2A HT2A7,24,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter2A HT2A8,24,thermal,0.4,6.0,8.9,3.2,,
+HEBTEMDistCenter2A HT2A9,24,thermal,0.4,6.0,8.9,3.2,,
+OTHERTraditionBuffalo TBUF1,103,thermal,0.4,6.0,8.9,3.2,,
+OTHERTraditionBuffalo TBUF2,103,thermal,0.4,6.0,8.9,3.2,,
+OTHERTraditionBuffalo TBUF3,103,thermal,0.4,6.0,8.9,3.2,,
+Hecate Energy Outpost Solar LLC RROS,229,solar,515.0,0.0,,,,solar
+Tyson Nick 1,137,solar,90.0,0.0,,,,solar
+Pine Forest Solar I PFPV,85,solar,300.0,0.0,,,,solar
+Long Point Solar GEN1,29,solar,120.0,0.0,,,,solar
+"Stoneridge Solar, LLC SSPV",163,solar,200.0,0.0,,,,solar
+Air Products Texas City TXCTY,88,thermal,65.2,5.0,11.0,4.0,,
+AETS Old Michigan Solar LLC OLDMI,186,solar,10.0,0.0,,,,solar
+Malakoff Solar Project MLKF1,108,solar,5.0,0.0,,,,solar
+Malakoff Solar Project MLKF2,108,solar,5.0,0.0,,,,solar
+Fairfield Solar Project FRFWS,86,solar,10.0,0.0,,,,solar
+Talco Solar Project TALCO,85,solar,7.5,0.0,,,,solar
+EDFR Bluebonnet BLUEB,153,solar,9.9,0.0,,,,solar
+Parliament Solar PAR1,226,solar,241.0,0.0,,,,solar
+Parliament Solar PAR2,226,solar,239.0,0.0,,,,solar
+RP SCG Texas Solar RIATA,217,solar,1.5,0.0,,,,solar
+HEB_CPS00793 H7931,128,thermal,0.4,6.0,8.9,3.2,,
+HEB_CPS00793 H7932,128,thermal,0.4,6.0,8.9,3.2,,
+HEB_CPS00793 H7933,128,thermal,0.4,6.0,8.9,3.2,,
+OTHERChildrensPlano CHP01,51,thermal,0.4,6.0,8.9,3.2,,
+OTHERChildrensPlano CHP02,51,thermal,0.4,6.0,8.9,3.2,,
+OTHERChildrensPlano CHP03,51,thermal,0.4,6.0,8.9,3.2,,
+OTHERChildrensPlano CHP04,51,thermal,0.4,6.0,8.9,3.2,,
+OTHERChildrensPlano CHP05,51,thermal,0.4,6.0,8.9,3.2,,
+OTHERChildrensPlano CHP06,51,thermal,0.4,6.0,8.9,3.2,,
+OTHERChildrensPlano CHP07,51,thermal,0.4,6.0,8.9,3.2,,
+OTHERChildrensPlano CHP08,51,thermal,0.4,6.0,8.9,3.2,,
+OTHERChildrensPlano CHP09,51,thermal,0.4,6.0,8.9,3.2,,
+OTHERChildrensPlano CHP10,51,thermal,0.4,6.0,8.9,3.2,,
+OTHERChildrensPlano CHP11,51,thermal,0.4,6.0,8.9,3.2,,
+OTHERChildrensPlano CHP12,51,thermal,0.4,6.0,8.9,3.2,,
+OTHERChildrensPlano CHP13,51,thermal,0.4,6.0,8.9,3.2,,
+OTHERChildrensPlano CHP14,51,thermal,0.4,6.0,8.9,3.2,,
+OTHERChildrensPlano CHP15,51,thermal,0.4,6.0,8.9,3.2,,
+OTHERChildrensPlano CHP16,51,thermal,0.4,6.0,8.9,3.2,,
+GVEC GVECS,98,solar,2.0,0.0,,,,solar

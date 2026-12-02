@@ -1,8 +1,8 @@
 """Contiguous-hour dispatch.
 
 blocks splits the horizon into consecutive solves. The level in each storage tank
-at the end of a block is the starting level of the next. The core has no unit
-commitment, so there is no on/off status to carry. Results are stitched back into
+at the end of a block is the starting level of the next. Unit commitment status is
+not carried: each block may start its plants on or off. Results are stitched back into
 one set of tables, the same shape as a single solve.
 """
 import numpy as np, pandas as pd
@@ -73,9 +73,21 @@ def stitch(parts):
     """Join block results into the tables a single solve would have returned."""
     out=dict(mode=parts[0]['mode'])
     out['price']=pd.concat([p['price'] for p in parts], ignore_index=True)
-    out['gen']=_sum_aligned([p['gen'] for p in parts], ['MWh'])
+    out['gen']=_sum_aligned([p['gen'] for p in parts], [c for c in ('MWh','reserve_MWh','starts','start_cost_usd','hours_on') if c in parts[0]['gen'].columns])
+    if 'reserve' in parts[0]:
+        out['reserve']=pd.concat([p['reserve'] for p in parts], ignore_index=True)
+    if 'interchange' in parts[0]:
+        out['interchange']=_sum_aligned([p['interchange'] for p in parts], ['import_MWh','export_MWh','net_cost_usd'])
+    if 'wheeling' in parts[0] and all('wheeling' in p for p in parts):
+        w=pd.concat([p['wheeling'] for p in parts]).groupby('border',as_index=False)[['MWh','usd']].sum()
+        out['wheeling']=w
+    if 'region_limits' in parts[0]:
+        rl=_sum_aligned([p['region_limits'].drop(columns='mean_shadow_usd_mwh') for p in parts], ['hours_binding'])
+        out['region_limits']=rl
     out['use']=_sum_aligned([p['use'] for p in parts], ['unserved_MWh','load_MWh'])
-    out['flows']=_sum_aligned([p['flows'] for p in parts], ['fwd_MWh','rev_MWh'])
+    out['flows']=_sum_aligned([p['flows'] for p in parts], [c for c in ('fwd_MWh','rev_MWh','congested_h') if c in parts[0]['flows'].columns])
+    if 'gen_hourly' in parts[0]:
+        out['gen_hourly']=pd.concat([p['gen_hourly'] for p in parts], ignore_index=True).fillna(0.)
     if 'storage' in parts[0]:
         out['storage']=_stack([p['storage'] for p in parts], ['name'])
     for key in ('zones','transfers'):
@@ -143,11 +155,23 @@ def dispatch(case, year, hours=None, log=print, mode=None, method='ipm', workers
     explicit=sizes is not None
     if sizes is None: sizes=[len(H)]
     parts=[]; flags=[]; state=None; i=0
+    chunks=[]
     for n in sizes:
-        chunk=H[i:i+n]; i+=n
-        part, state, part_flags=_run(case, year, chunk, log, mode, method, workers,
-                                     time_limit, accept_gap, state)
-        parts.append(part); flags.extend(part_flags)
+        chunks.append(H[i:i+n]); i+=n
+    if len(chunks)>1 and not M.has_storage(case) and mode!='zonal-nodal' and not case.cfg.get('unit_commitment'):
+        # Nothing links the blocks, so they are solved side by side.
+        from concurrent.futures import ThreadPoolExecutor
+        import os
+        w=max(1,min(len(chunks), int(workers) if workers else (os.cpu_count() or 2)//2 or 1))
+        with ThreadPoolExecutor(max_workers=w) as ex:
+            results=list(ex.map(lambda ch: _run(case, year, ch, log, mode, method, workers, time_limit, accept_gap, None), chunks))
+        for part,_state,part_flags in results:
+            parts.append(part); flags.extend(part_flags)
+    else:
+        for chunk in chunks:
+            part, state, part_flags=_run(case, year, chunk, log, mode, method, workers,
+                                         time_limit, accept_gap, state)
+            parts.append(part); flags.extend(part_flags)
     out=parts[0] if len(parts)==1 else stitch(parts)
     if explicit or time_limit is not None or accept_gap is not None:
         out['meta']=combine_meta(flags)

@@ -4,9 +4,10 @@ import numpy as np, scipy.sparse as sp, highspy
 class LP:
     """Collects variables, row bounds and coefficients, then solves with HiGHS."""
     def __init__(s):
-        s.n=0; s.c=[]; s.lb=[]; s.ub=[]; s.m=0; s.rl=[]; s.ru=[]; s.I=[]; s.J=[]; s.V=[]
-    def var(s,shape,cost=0.,lb=0.,ub=np.inf):
+        s.n=0; s.c=[]; s.lb=[]; s.ub=[]; s.integer=[]; s.m=0; s.rl=[]; s.ru=[]; s.I=[]; s.J=[]; s.V=[]
+    def var(s,shape,cost=0.,lb=0.,ub=np.inf,integer=False):
         k=int(np.prod(shape)); idx=np.arange(s.n,s.n+k).reshape(shape); s.n+=k
+        if integer: s.integer.append(idx.ravel())
         for L,v in ((s.c,cost),(s.lb,lb),(s.ub,ub)): L.append(np.broadcast_to(np.asarray(v,float),shape).ravel())
         return idx
     def rows(s,shape,lo,hi):
@@ -14,9 +15,11 @@ class LP:
         s.rl.append(np.broadcast_to(np.asarray(lo,float),shape).ravel()); s.ru.append(np.broadcast_to(np.asarray(hi,float),shape).ravel()); return idx
     def a(s,r,j,v=1.):
         r,j,v=np.broadcast_arrays(np.asarray(r),np.asarray(j),np.asarray(v,float)); s.I.append(r.ravel()); s.J.append(j.ravel()); s.V.append(v.ravel())
-    def solve(s,method='ipm',tol=None,threads=None,time_limit=None,accept_gap=None):
-        """method: HiGHS solver ('ipm'/'ipx', 'hipo' with highspy-extras, 'simplex', ...). Interior-point methods run without
-        crossover and retry with crossover if not optimal. tol: ipm_optimality_tolerance (HiGHS default 1e-8); threads: HiGHS threads.
+    def solve(s,method='ipm',tol=None,threads=None,time_limit=None,accept_gap=None,crossover=True,mip_gap=0.01):
+        """method: HiGHS solver ('ipm'/'ipx', 'hipo' with highspy-extras, 'simplex', ...). Interior-point methods run with
+        crossover by default, because without it HiGHS can report Optimal with dual values (prices) that are not
+        dual feasible. crossover=False skips it (faster on very large cases; primal results stay valid, prices may not),
+        and retries with crossover if the solve is not optimal. tol: ipm_optimality_tolerance (HiGHS default 1e-8); threads: HiGHS threads.
         time_limit is seconds (unset means no limit). accept_gap, when set, keeps a feasible time-limited solution whose
         relative gap or primal-dual objective error is within it, and does not retry crossover in that case.
         The gap report is left on s.report."""
@@ -26,7 +29,10 @@ class LP:
         lp.col_cost_=np.concatenate(s.c); lp.col_lower_=np.concatenate(s.lb); lp.col_upper_=np.concatenate(s.ub)
         lp.row_lower_=np.concatenate(s.rl); lp.row_upper_=np.concatenate(s.ru)
         lp.a_matrix_.format_=highspy.MatrixFormat.kRowwise; lp.a_matrix_.start_=A.indptr; lp.a_matrix_.index_=A.indices; lp.a_matrix_.value_=A.data
-        h=highspy.Highs(); h.setOptionValue('output_flag',False); h.setOptionValue('solver',method)
+        h=highspy.Highs(); h.setOptionValue('output_flag',False)
+        if s.integer:
+            return s._solve_mip(h,lp,threads,time_limit,accept_gap,mip_gap)
+        h.setOptionValue('solver',method)
         ipm=method in ('ipm','ipx','hipo')
         if tol: h.setOptionValue('ipm_optimality_tolerance',float(tol))
         if threads: h.setOptionValue('threads',int(threads))
@@ -34,7 +40,7 @@ class LP:
             time_limit=float(time_limit)
             if time_limit<0: raise ValueError('time_limit must be >= 0')
             h.setOptionValue('time_limit',time_limit)
-        h.setOptionValue('run_crossover','off' if ipm else 'on'); h.passModel(lp); h.run()
+        h.setOptionValue('run_crossover','off' if ipm and not crossover else 'on'); h.passModel(lp); h.run()
         st=h.modelStatusToString(h.getModelStatus()); rep=solver_report(h)
         # A close enough interior-point solution is the result. Otherwise retry with crossover, as before.
         if ipm and st!='Optimal' and not within_gap(st,rep,accept_gap):
@@ -43,6 +49,32 @@ class LP:
         s.report=rep
         sol=h.getSolution()
         return st, np.array(sol.col_value), np.array(sol.row_dual)
+
+    def _solve_mip(s,h,lp,threads,time_limit,accept_gap,mip_gap):
+        """Unit commitment: solve the MIP, then fix the integer variables and solve the LP that is left,
+        so prices are the duals of the committed dispatch."""
+        ints=np.concatenate(s.integer)
+        integ=np.zeros(s.n,dtype=np.int32); integ[ints]=1
+        lp.integrality_=[highspy.HighsVarType.kInteger if v else highspy.HighsVarType.kContinuous for v in integ]
+        if threads: h.setOptionValue('threads',int(threads))
+        if time_limit is not None: h.setOptionValue('time_limit',float(time_limit))
+        h.setOptionValue('mip_rel_gap',float(mip_gap))
+        h.passModel(lp); h.run()
+        st=h.modelStatusToString(h.getModelStatus()); rep=solver_report(h)
+        x=np.array(h.getSolution().col_value)
+        if st!='Optimal' and not within_gap(st,rep,accept_gap) and not (st=='Time limit reached' and len(x)==s.n and rep.get('feasible')):
+            s.report=rep; return st,x,np.zeros(s.m)
+        fixed=np.round(x[ints])
+        lo=np.array(lp.col_lower_); hi=np.array(lp.col_upper_); lo[ints]=fixed; hi[ints]=fixed
+        lp.col_lower_=lo; lp.col_upper_=hi; lp.integrality_=[]
+        g=highspy.Highs(); g.setOptionValue('output_flag',False); g.setOptionValue('solver','simplex')
+        if threads: g.setOptionValue('threads',int(threads))
+        g.passModel(lp); g.run()
+        st2=g.modelStatusToString(g.getModelStatus())
+        sol=g.getSolution()
+        # The best commitment found in the time allowed is kept; its status and gap stay in the report.
+        rep['commitment_status']=st; s.report=rep
+        return st2, np.array(sol.col_value), np.array(sol.row_dual)
 
 def _finite(v):
     v=float(v)

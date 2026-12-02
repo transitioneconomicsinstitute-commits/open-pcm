@@ -2,7 +2,7 @@ import shutil, pandas as pd, pytest
 from pathlib import Path
 import open_pcm as P
 
-CASE=Path(__file__).resolve().parents[1]/'examples'/'synthetic_4node'
+CASE=Path(__file__).resolve().parents[1]/'open_pcm'/'examples'/'synthetic_4node'
 
 def copy(tmp_path):
     d=tmp_path/'case'; shutil.copytree(CASE,d); return d

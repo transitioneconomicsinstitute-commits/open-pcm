@@ -1,0 +1,66 @@
+"""Command line, workbook round trip, report, and opening cases by path in the GUI."""
+import json
+from pathlib import Path
+import pandas as pd, pytest
+import open_pcm as P
+from open_pcm.__main__ import main
+from open_pcm import gui, workbook
+
+SRC = Path(__file__).resolve().parents[1] / 'open_pcm' / 'examples' / 'synthetic_4node'
+
+def test_version(capsys):
+    assert main(['--version']) == 0
+    assert P.__version__ in capsys.readouterr().out
+
+def test_new_check_run(tmp_path, capsys):
+    case = tmp_path / 'mine'; out = tmp_path / 'out'
+    assert main(['new', str(case)]) == 0
+    assert (case / 'interchange.csv').exists() and (case / 'storage.csv').exists()
+    assert main(['check', str(case)]) == 0
+    assert main([str(case), str(out), '--year', '2027', '--hours', '0', '23']) == 0
+    s = json.loads((out / 'summary_2027.json').read_text())
+    assert s['hours'] == 24 and s['load_MWh'] > 0 and s['production_cost_usd'] > 0
+    html = (out / 'report_2027.html').read_text()
+    assert '<title>OPEN-PCM run: mine 2027</title>' in html and '<svg' in html
+    assert main(['run', str(case), str(tmp_path / 'o2'), '--year', '2027', '--hours', '0', '5', '--no-report']) == 0
+    assert not (tmp_path / 'o2' / 'report_2027.html').exists()
+
+def test_new_refuses_non_empty(tmp_path):
+    (tmp_path / 'x').mkdir(); (tmp_path / 'x' / 'f').write_text('1')
+    with pytest.raises(FileExistsError):
+        workbook.new_case(tmp_path / 'x')
+
+def test_empty_template_reports_missing_data(tmp_path, capsys):
+    case = tmp_path / 'blank'
+    assert main(['new', str(case), '--empty']) == 0
+    assert main(['check', str(case)]) == 1
+
+def test_check_lists_problems(tmp_path, capsys):
+    case = tmp_path / 'bad'; workbook.new_case(case)
+    g = pd.read_csv(case / 'generators.csv'); g.loc[0, 'node'] = 99; g.to_csv(case / 'generators.csv', index=False)
+    assert main(['check', str(case)]) == 1
+    assert 'not a node' in capsys.readouterr().out
+
+def test_xlsx_round_trip(tmp_path):
+    book = tmp_path / 'case.xlsx'
+    assert main(['to-xlsx', str(SRC), str(book)]) == 0
+    back = tmp_path / 'back'
+    assert main(['from-xlsx', str(book), str(back)]) == 0
+    a = P.dispatch(P.Case(SRC), 2027, range(24), log=lambda _s: None)
+    b = P.dispatch(P.Case(back), 2027, range(24), log=lambda _s: None)
+    c = P.dispatch(P.Case(str(book)), 2027, range(24), log=lambda _s: None)
+    for r in (b, c):
+        assert r['gen'].MWh.sum() == pytest.approx(a['gen'].MWh.sum(), rel=1e-6)
+    assert json.loads((back / 'case.json').read_text())['ref_node'] == 3
+
+def test_gui_opens_absolute_paths_only_on_loopback(tmp_path):
+    case = tmp_path / 'mine'; workbook.new_case(case)
+    assert gui.resolve_case(str(case), allow_paths=True) == case.resolve()
+    with pytest.raises(ValueError):
+        gui.resolve_case(str(case), allow_paths=False)
+    with pytest.raises(ValueError):
+        gui.resolve_case(str(tmp_path), allow_paths=True)
+    gui.make_server('127.0.0.1', 0).server_close()
+    assert gui.ALLOW_PATHS
+    r = gui.run_case(str(case), 2027, 0, 23)
+    assert r['case'] == 'mine' and r['hours'] == 24

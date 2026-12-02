@@ -13,7 +13,7 @@ REQUIRED={
     'branches.csv':['from','to','MVA','x_pu'],
     'profiles.csv':['load'],
 }
-GEN_TYPES=('thermal','solar','wind')
+GEN_TYPES=('thermal','hydro','solar','wind')
 
 def _label(df,i,f):
     n=df['name'].iloc[i] if 'name' in df.columns else None
@@ -55,10 +55,19 @@ def check_case(case):
                 out.append(f'{_label(df,i,f)}: {col}={_fmt(df[col].iloc[i])} is not a node in nodes.csv')
     g=case.generators
     ref(g,'node','generators.csv'); _numeric(g,'mw','generators.csv',out,min_value=0)
-    for c in ('heat_rate','fuel_usd_mmbtu','vom'): _numeric(g,c,'generators.csv',out,min_value=0,optional=True)
+    for c in ('heat_rate','fuel_usd_mmbtu','vom','min_mw','reserve_mw','energy_mwh_year'): _numeric(g,c,'generators.csv',out,min_value=0,optional=True)
+    if 'min_mw' in g.columns:
+        lo=pd.to_numeric(g.min_mw,errors='coerce'); hi=pd.to_numeric(g.mw,errors='coerce')
+        for i in np.where(lo>hi)[0]: out.append(f'{_label(g,i,"generators.csv")}: min_mw {lo.iloc[i]:g} is above mw {hi.iloc[i]:g}')
     for i,t in enumerate(g['type']):
         if t not in GEN_TYPES:
             out.append(f'{_label(g,i,"generators.csv")}: type={t!r}, expected one of {", ".join(GEN_TYPES)}')
+        elif t=='hydro':
+            e=pd.to_numeric(g['energy_mwh_year'],errors='coerce').iloc[i] if 'energy_mwh_year' in g.columns else np.nan
+            if pd.isna(e): out.append(f'{_label(g,i,"generators.csv")}: hydro plant needs energy_mwh_year')
+            p=g['profile'].iloc[i] if 'profile' in g.columns else None
+            if isinstance(p,str) and p and p not in case.profiles.columns:
+                out.append(f'{_label(g,i,"generators.csv")}: profile {p!r} is not a column in profiles.csv')
         elif t!='thermal':
             p=g['profile'].iloc[i] if 'profile' in g.columns else None
             if not isinstance(p,str) or not p:
@@ -79,14 +88,55 @@ def check_case(case):
         if 'efficiency' in st.columns:
             e=pd.to_numeric(st.efficiency,errors='coerce')
             for i in np.where(e>1)[0]: out.append(f'{_label(st,i,"storage.csv")}: efficiency must be <= 1, got {e.iloc[i]:g}')
+    ic=getattr(case,'interchange',None)
+    prices=set()
+    if ic is not None and len(ic):
+        f='interchange.csv'
+        for c in ('name','node'):
+            if c not in ic.columns: out.append(f'{f} is missing column {c}')
+        if 'node' in ic.columns: ref(ic,'node',f)
+        for c in ('import_mw','export_mw'): _numeric(ic,c,f,out,min_value=0,optional=True)
+        _numeric(ic,'price_usd_mwh',f,out,optional=True)
+        for i in range(len(ic)):
+            pp=ic['price_profile'].iloc[i] if 'price_profile' in ic.columns else None
+            has_p=isinstance(pp,str) and pp!=''
+            if has_p:
+                prices.add(pp)
+                if pp not in case.profiles.columns: out.append(f'{_label(ic,i,f)}: price_profile {pp!r} is not a column in profiles.csv')
+            elif 'price_usd_mwh' not in ic.columns or pd.isna(ic['price_usd_mwh'].iloc[i]):
+                out.append(f'{_label(ic,i,f)}: give price_usd_mwh or price_profile')
+    hydro=set(g.loc[g['type']=='hydro','profile'].dropna()) if 'profile' in g.columns else set()
+    loads={'load'}
+    if 'load_profile' in case.nodes.columns:
+        for i,c in enumerate(case.nodes.load_profile):
+            if isinstance(c,str) and c:
+                loads.add(c)
+                if c not in case.profiles.columns: out.append(f'{_label(case.nodes,i,"nodes.csv")}: load_profile {c!r} is not a column in profiles.csv')
+    cfg=case.cfg
+    for k in ('reserve_up_frac','reserve_up_mw','reserve_penalty_usd_mwh'):
+        v=cfg.get(k)
+        if v is None: continue
+        try: v=float(v)
+        except (TypeError,ValueError): out.append(f'case.json: {k} must be a number'); continue
+        if v<0: out.append(f'case.json: {k} must be >= 0')
+    if float(cfg.get('reserve_up_frac') or 0)>1: out.append('case.json: reserve_up_frac must be at most 1')
     p=case.profiles
     if len(p)!=8760: out.append(f'profiles.csv must have 8760 rows, got {len(p)}')
     for c in p.columns:
         if c=='hour': continue
         v=pd.to_numeric(p[c],errors='coerce')
         if v.isna().any(): out.append(f'profiles.csv: column {c} has {int(v.isna().sum())} empty or non-numeric value(s)')
+        elif c in prices: continue
+        elif c in hydro and (v<0).any(): out.append(f'profiles.csv: hydro shape {c} must not be negative')
+        elif c in hydro: continue
+        elif c in loads and (v<0).any(): out.append(f'profiles.csv: load shape {c} must not be negative')
+        elif c in loads: continue
         elif c!='load' and ((v<0)|(v>1)).any(): out.append(f'profiles.csv: capacity factors in {c} must be between 0 and 1')
-        elif c=='load' and (v<0).any(): out.append('profiles.csv: load must not be negative')
     rn=case.cfg.get('ref_node')
     if rn is not None and known and int(rn) not in known: out.append(f'case.json: ref_node={rn} is not a node in nodes.csv')
+    from .regions import check as region_check
+    out.extend(region_check(case))
+    g=case.generators
+    for col in ('start_usd','start_usd_mw','min_up_h','min_down_h'):
+        _numeric(g,col,'generators.csv',out,min_value=0,optional=True)
     return out
