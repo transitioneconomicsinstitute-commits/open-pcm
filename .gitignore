@@ -5,3 +5,4 @@ out/
 *.egg-info/
 .venv/
 build/
+dist/

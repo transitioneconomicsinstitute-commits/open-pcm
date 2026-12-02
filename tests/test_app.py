@@ -78,3 +78,10 @@ def test_dashboard_map_with_coordinates(home, tmp_path):
     res = gui.run_case(str(d), 2027, 0, 11)
     m = res['dashboard']['map']
     assert len(m['nodes']) == 4 and m['lines'] and all('path' in l for l in m['lines'])
+
+def test_run_with_unit_commitment_switch(home):
+    ex = str(Path(gui.__file__).parent / 'examples' / 'synthetic_4node')
+    args = gui.parse_run(dict(case=ex, year=2027, start=0, end=23, unit_commitment=True))
+    assert args['unit_commitment'] is True
+    res = gui.run_case(**args)
+    assert 'commitment' in res['dashboard']['summary']
