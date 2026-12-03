@@ -48,18 +48,26 @@ def summary(case, result, year):
         out['production_cost_usd']=round(fuel+float(ic.net_cost_usd.sum()),2)
     if 'storage' in result and len(result['storage']):
         st=result['storage']
-        out['storage']=dict(charge_MWh=round(float(st.charge_mw.sum()),3), discharge_MWh=round(float(st.discharge_mw.sum()),3))
+        cost={str(g['name']):num(g.get('vom'),0.)+num(g.get('cycle_cost_usd_mwh'),0.)/2 for g in case.storage.to_dict('records')}
+        operating=sum(cost.get(str(g['name']),0.)*(g['charge_mw']+g['discharge_mw']) for g in st.to_dict('records'))
+        out['storage']=dict(charge_MWh=round(float(st.charge_mw.sum()),3), discharge_MWh=round(float(st.discharge_mw.sum()),3),operating_cost_usd=round(float(operating),2))
+        out['production_cost_usd']=round(out['production_cost_usd']+operating,2)
     if 'start_cost_usd' in gen.columns:
         sc=float(gen.start_cost_usd.sum())
         out['commitment']=dict(starts=int(round(float(gen.starts.sum()))),start_cost_usd=round(sc,2))
         out['production_cost_usd']=round(out['production_cost_usd']+sc,2)
     if 'wheeling' in result and len(result['wheeling']):
         wh=result['wheeling']
+        out['production_cost_usd']=round(out['production_cost_usd']+float(wh.usd.sum()),2)
         out['wheeling']=dict(MWh=round(float(wh.MWh.sum()),3),usd=round(float(wh.usd.sum()),2),
                              by_border=[dict(border=str(r['border']),MWh=round(float(r['MWh']),1),usd=round(float(r['usd']),2)) for r in wh.to_dict('records')])
     from .regions import rollup
     rg=rollup(case,result)
     if rg is not None and len(rg): out['regions']=rg.astype(object).where(pd.notna(rg),None).to_dict('records')
+    if 'pool_positions' in result:
+        pp=result['pool_positions']
+        sums=pp.groupby('pool')[['load_MW','gen_MW','charge_MW','discharge_MW','unserved_MW','net_export_MW','internal_losses_MW']].sum()
+        out['pools']=[dict(pool=str(n),**{k.replace('_MW','_MWh'):round(float(v),3) for k,v in row.items()}) for n,row in sums.iterrows()]
     meta=result.get('meta') or {}
     out['status']=meta.get('status','Optimal'); out['flagged']=bool(meta.get('flagged',False))
     return out

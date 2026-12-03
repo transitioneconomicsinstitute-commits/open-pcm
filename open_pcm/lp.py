@@ -62,7 +62,7 @@ class LP:
         h.passModel(lp); h.run()
         st=h.modelStatusToString(h.getModelStatus()); rep=solver_report(h)
         x=np.array(h.getSolution().col_value)
-        if st!='Optimal' and not within_gap(st,rep,accept_gap) and not (st=='Time limit reached' and len(x)==s.n and rep.get('feasible')):
+        if st!='Optimal' and not within_gap(st,rep,accept_gap):
             s.report=rep; return st,x,np.zeros(s.m)
         fixed=np.round(x[ints])
         lo=np.array(lp.col_lower_); hi=np.array(lp.col_upper_); lo[ints]=fixed; hi[ints]=fixed
@@ -74,7 +74,7 @@ class LP:
         sol=g.getSolution()
         # The best commitment found in the time allowed is kept; its status and gap stay in the report.
         rep['commitment_status']=st; s.report=rep
-        return st2, np.array(sol.col_value), np.array(sol.row_dual)
+        return (st if st2=='Optimal' else st2), np.array(sol.col_value), np.array(sol.row_dual)
 
 def _finite(v):
     v=float(v)

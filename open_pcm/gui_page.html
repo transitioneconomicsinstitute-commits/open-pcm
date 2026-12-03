@@ -91,14 +91,22 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
           <label>First hour<input id="start" type="number" min="0" max="8759" style="width:90px"></label>
           <label>Last hour<input id="end" type="number" min="0" max="8759" style="width:90px"></label>
           <label>Mode<select id="mode"></select></label>
-          <label>Solve in blocks of<select id="blocks"><option value="">one solve</option><option value="6">6 hours (fastest; hydro less flexible)</option><option value="24">1 day</option><option value="168">1 week</option><option value="744">1 month</option></select></label>
+          <label>Decision period<select id="blocks"><option value="">one solve</option><option value="6">6 hours</option><option value="24">1 day</option><option value="168">1 week</option><option value="744">1 month</option></select></label>
+          <label>Additional look-ahead<select id="lookahead"><option value="0">None</option><option value="24" selected>1 day</option><option value="48">2 days</option><option value="168">1 week</option></select></label>
+          <label>Commitment detail<select id="detail"><option value="48">First 48 hours; simplified tail</option><option value="72">First 72 hours; simplified tail</option><option value="">Full window</option></select></label>
+          <label>Storage ending charge<select id="terminal"><option value="initial">At least initial charge / target</option><option value="free">Unrestricted</option><option value="value">Stored-energy value</option></select></label>
           <label title="On/off decisions with start costs and minimum up and down times for thermal plants. Much slower: use daily blocks on large grids."><input type="checkbox" id="uc"> Commit plants on/off</label>
           <label style="flex-direction:row;align-items:center;gap:6px" id="saveL"><input type="checkbox" id="save" checked> Save results</label>
           <button id="run" class="primary" type="submit">Run</button>
         </form>
+        <details style="margin-top:12px"><summary>Group areas into market pools</summary>
+          <p class="muted">Assign areas to a shared pool. Unassigned areas stay separate. Physical lines, losses and wheeling charges remain active in nodal runs.</p>
+          <label>Area column<select id="poolColumn"></select></label><div id="poolAreas" class="row"></div><button type="button" id="saveSetup">Save scheduling and pool setup</button>
+        </details>
         <p id="status" class="muted"></p>
       </div>
       <div id="dash" hidden>
+        <div class="card" id="poolResults" hidden><h3>Market pools</h3><div class="scroll"><table id="poolTotals"></table></div></div>
         <div class="grid" id="tiles"></div>
         <div class="card" style="margin-top:12px"><h3>Hourly generation by source</h3><div id="mixChart"></div><div class="legend" id="mixLegend"></div></div>
         <div class="two">
@@ -196,7 +204,12 @@ async function openModel(path){
     if(d.config.mode) $('mode').value=d.config.mode;
     setPeriod(); $('saveL').hidden=!S.paths;
     // Large models solve much faster in daily blocks; blocks without storage run side by side.
-    $('blocks').value=t.nodes.rows.length+t.branches.rows.length>400?'24':'';
+    $('blocks').value=d.config.decision_hours===null?'':String(d.config.decision_hours||24);
+    $('saveSetup').disabled=d.info.readonly||!S.paths;
+    $('lookahead').value=String(d.config.lookahead_hours??24);$('detail').value=d.config.detail_hours===null?'':String(d.config.detail_hours??48);$('terminal').value=d.config.storage_terminal_policy||'initial';
+    if(+$('blocks').value>+$('detail').value)$('detail').value='';
+    const pc=$('poolColumn');pc.innerHTML='';for(const c of t.nodes.columns.filter(c=>!['node','name','peak_MW','lat','lon','load_profile'].includes(c))){const o=document.createElement('option');o.value=c;o.textContent=c;pc.appendChild(o);}
+    if(d.config.pool_area_column)pc.value=d.config.pool_area_column;renderPools();
     $('desc').textContent=d.config.description||d.info.description||'No description.';
     $('src').textContent=d.config.source?('Source: '+d.config.source):'';
     $('problems').innerHTML=d.problems.length?('<p class="warn">'+d.problems.length+' problem(s) with the data:</p><ul>'+d.problems.slice(0,50).map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul>'):'<p class="ok">The data passes every check.</p>';
@@ -205,8 +218,15 @@ async function openModel(path){
     loadTable('nodes');renderCfg();$('dash').hidden=true;status(d.problems.length?'Fix the data problems in Overview before running.':'Ready. Choose a period and press Run.',d.problems.length?'warn':'muted');
   }catch(e){alert(e.message);}
 }
+function renderPools(){
+  const t=S.data.tables.nodes,ci=t.columns.indexOf($('poolColumn').value);
+  const areas=ci<0?[]:[...new Set(t.rows.map(r=>String(r[ci]??'')).filter(Boolean))].sort();
+  $('poolAreas').innerHTML=areas.map(a=>`<label>${esc(a)}<input data-area="${esc(a)}" value="${esc((S.data.config.market_pools||{})[a]||'')}" placeholder="Separate area"></label>`).join('');
+}
+$('poolColumn').onchange=renderPools;
 function setPeriod(){const v=$('period').value;if(v!=='custom'){const [a,b]=v.split(',');$('start').value=a;$('end').value=b;}}
 $('period').onchange=setPeriod;
+$('blocks').onchange=()=>{if(!$('blocks').value||+$('blocks').value>+$('detail').value)$('detail').value='';};
 ['start','end'].forEach(id=>$(id).oninput=()=>{$('period').value='custom'});
 
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
@@ -258,9 +278,17 @@ $('copyBtn').onclick=async()=>{
 };
 
 // ---------- run
+function selectedPools(){return Object.fromEntries([...document.querySelectorAll('#poolAreas input')].filter(i=>i.value.trim()).map(i=>[i.dataset.area,i.value.trim()]));}
+$('saveSetup').onclick=async()=>{
+  const config={...S.data.config,market_pools:selectedPools(),pool_area_column:$('poolColumn').value||'zone',
+    decision_hours:$('blocks').value?+$('blocks').value:null,lookahead_hours:+$('lookahead').value,
+    detail_hours:$('detail').value?+$('detail').value:null,storage_terminal_policy:$('terminal').value};
+  try{const j=await api('/api/save_config',{path:S.model,config});S.data.config=config;renderCfg();status(j.problems.length?j.problems.join('; '):'Saved scheduling and pool setup.',j.problems.length?'warn':'ok');}catch(e){status(e.message,'warn');}
+};
 $('form').addEventListener('submit',async e=>{
-  e.preventDefault();const btn=$('run');btn.disabled=true;status('Solving… large models take a minute or more per simulated week; daily blocks are faster.');
-  const body={case:S.model,year:+$('year').value,start:+$('start').value,end:+$('end').value,mode:$('mode').value,blocks:$('blocks').value||null,unit_commitment:$('uc').checked,save:S.paths&&$('save').checked};
+  e.preventDefault();const btn=$('run');btn.disabled=true;status('Solving chronological windows… retaining each decision period and carrying plant and storage state.');
+  const marketPools=selectedPools();
+  const body={lookahead:+$('lookahead').value,detail_hours:$('detail').value?+$('detail').value:null,terminal_policy:$('terminal').value,market_pools:marketPools,pool_area_column:$('poolColumn').value||null,case:S.model,year:+$('year').value,start:+$('start').value,end:+$('end').value,mode:$('mode').value,blocks:$('blocks').value||(+($('end').value)-+($('start').value)+1),unit_commitment:$('uc').checked,save:S.paths&&$('save').checked};
   try{const j=await api('/api/run',body);S.last=j;
     status(`${j.status} in ${j.seconds}s · ${j.mode} · ${j.year} · hours ${j.start}–${j.end}`+(j.saved_to?' · results saved to '+j.saved_to:''),'ok');
     if(j.saved_to) $('status').innerHTML+=' · <a href="/api/report?path='+encodeURIComponent(j.saved_to+'/report_'+j.year+'.html')+'" target="_blank">open report</a>';
@@ -286,6 +314,7 @@ function show(j){
   $('plantTbl').innerHTML='<tr><th>Plant</th><th>Type</th><th>Bus / zone</th><th>GWh</th></tr>'+d.plants.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.type)}</td><td>${esc(p.node)}</td><td class="num">${fmt(p.MWh/1e3,2)}</td></tr>`).join('');
   $('regCard').hidden=!d.regions; if(d.regions) $('regTbl').innerHTML='<tr><th>Region</th><th>Parent</th><th>Load, GWh</th><th>Unserved, GWh</th><th>Generation, GWh</th><th>Net export, GWh</th><th>Mean price</th></tr>'+d.regions.map(r=>`<tr><td>${'&nbsp;&nbsp;'.repeat(Math.max(0,(d.regions.reduce((m,x)=>Math.max(m,x.level),0))-r.level))}${esc(r.region)}</td><td>${esc(r.parent||'')}</td><td class="num">${fmt(r.load_MWh/1e3,1)}</td><td class="num">${fmt(r.unserved_MWh/1e3,2)}</td><td class="num">${fmt(r.generation_MWh/1e3,1)}</td><td class="num">${fmt(r.net_position_MWh/1e3,1)}</td><td class="num">${r.price_mean_usd_mwh==null?'':fmt(r.price_mean_usd_mwh,1)}</td></tr>`).join('');
   $('whCard').hidden=!d.wheeling; if(d.wheeling) $('whTbl').innerHTML='<tr><th>Border</th><th>GWh</th><th>Charges, $</th></tr>'+d.wheeling.map(r=>`<tr><td>${esc(r.border)}</td><td class="num">${fmt(r.MWh/1e3,2)}</td><td class="num">${fmt(r.usd,0)}</td></tr>`).join('');
+  $('poolResults').hidden=!d.pools; if(d.pools)$('poolTotals').innerHTML='<tr><th>Pool</th><th>Load, MWh</th><th>Generation, MWh</th><th>Net export, MWh</th><th>Unserved, MWh</th></tr>'+d.pools.map(r=>`<tr><td>${esc(r.pool)}</td><td>${fmt(r.load_MWh,1)}</td><td>${fmt(r.gen_MWh,1)}</td><td>${fmt(r.net_export_MWh,1)}</td><td>${fmt(r.unserved_MWh,1)}</td></tr>`).join('');
   $('resCard').hidden=!d.reserve; if(d.reserve) lineChart($('resChart'),d.hour,[{v:d.reserve.requirement,c:css('--c1')},{v:d.reserve.shortfall,c:css('--c4')},],'MW');
 }
 $('series').onchange=async()=>{
