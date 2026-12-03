@@ -4,7 +4,6 @@
 """
 import argparse, sys, time
 from pathlib import Path
-import numpy as np
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))
 import open_pcm as P
 from open_pcm import library

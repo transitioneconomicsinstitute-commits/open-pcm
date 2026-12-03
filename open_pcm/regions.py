@@ -11,7 +11,6 @@ are in different regions and that pair has a charge.
 import numpy as np, pandas as pd
 from .case import num
 
-REGION_COLUMNS=['region','parent','max_export_mw','max_import_mw']
 WHEELING_COLUMNS=['a','b','usd_mwh']
 
 def _s(v):
@@ -45,10 +44,6 @@ def chain(region, parents):
     while region and region not in out:
         out.append(region); region=parents.get(region)
     return out
-
-def active(case):
-    rg=getattr(case,'regions',None); wh=getattr(case,'wheeling',None)
-    return (rg is not None and len(rg)>0) or (wh is not None and len(wh)>0)
 
 def wheeling_table(case):
     wh=getattr(case,'wheeling',None)
