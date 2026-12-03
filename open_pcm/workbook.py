@@ -4,7 +4,7 @@ A workbook has one sheet per case file: `case` (two columns, key and value),
 `nodes`, `generators`, `branches`, `profiles`, and optionally `storage` and
 `interchange`. Reading and writing .xlsx needs openpyxl (`pip install open-pcm[excel]`).
 """
-import json, os, shutil
+import json, shutil
 from pathlib import Path
 import pandas as pd
 
@@ -91,6 +91,3 @@ def xlsx_to_case(xlsx, folder, overwrite=False):
             df=df.loc[:, [c for c in df.columns if not str(c).startswith('Unnamed')]]
             df.to_csv(folder/f'{t}.csv', index=False)
     return folder
-
-def is_case(folder):
-    return os.path.isfile(os.path.join(folder,'nodes.csv'))

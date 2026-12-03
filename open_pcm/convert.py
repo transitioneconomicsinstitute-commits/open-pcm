@@ -434,7 +434,6 @@ def from_sapp_zonal(src, dest, title=None, region=None, description='', source='
     nodes=nodes.drop(columns=['zone']); nodes['zone']=z.zone.values
     return _write_case(dest, cfg, nodes, gens, branches, prof, storage, notes)
 
-THERMAL_EU=('gas_ccgt','gas_ocgt','gas_other','hard_coal','lignite','oil','nuclear','biomass','biogas','waste','geothermal','other')
 
 def from_europe_zonal(src, dest, title=None, region=None, description='', source='', usd_per_eur=1.12):
     """europe-validation inputs_zonal (TYNDP-style zones, NTC links, 2019 load and VRE, EUR costs)."""
@@ -516,7 +515,7 @@ US_TECH={
     'Onshore Wind Turbine':('wind',0,0,0), 'Offshore Wind Turbine':('wind',0,0,0),
 }
 
-def _solar_shape(lat, tz_offset=-6):
+def _solar_shape(lat):
     """Clear-sky-style hourly solar capacity factor at a latitude, local standard time, 2001 calendar."""
     h=np.arange(8760); doy=h//24; hr=h%24+0.5
     decl=23.44*np.sin(np.radians(360*(284+doy)/365))

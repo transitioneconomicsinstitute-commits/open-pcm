@@ -83,11 +83,6 @@ def copy_model(src, name):
     cfg_path.write_text(json.dumps(cfg, indent=1)+'\n')
     return dest
 
-def read_table(folder, table):
-    p=Path(folder)/f'{table}.csv'
-    if not p.is_file(): return pd.DataFrame()
-    return pd.read_csv(p, comment='#')
-
 def write_table(folder, table, rows, columns):
     if table not in EDITABLE: raise ValueError(f'{table} cannot be edited here')
     if is_packaged(folder): raise PermissionError('packaged models are read-only; save a copy first')
