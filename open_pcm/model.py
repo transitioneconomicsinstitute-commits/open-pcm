@@ -13,7 +13,7 @@ def has_storage(case):
     st=getattr(case,'storage',None)
     return st is not None and len(st)>0
 
-def build(case, hours, year=None, transport=False, injections=None, feas_penalty=None, refs=None, storage_state=None):
+def build(case, hours, year=None, transport=False, injections=None, feas_penalty=None, refs=None, storage_state=None, commitment_state=None, detail_hours=None, terminal_policy="free", budget_hours=None):
     """Build a single-block dispatch LP for the given hour-of-year indices.
 
     transport keeps ratings as transfer limits and skips DC angles.
@@ -43,7 +43,7 @@ def build(case, hours, year=None, transport=False, injections=None, feas_penalty
             commit=_committed(c,g)
             if commit:
                 gen=lp.var((T,),cost,0,ub)
-                uc=_commit(c,g,lp,gen,ub,min(num(g.get('min_mw'),0),cap),cap,T,w)
+                uc=_commit(c,g,lp,gen,ub,min(num(g.get('min_mw'),0),cap),cap,T,w, (commitment_state or {}).get(str(g["name"])), detail_hours)
             else:
                 gen=lp.var((T,),cost,np.minimum(min(num(g.get('min_mw'),0),cap),ub),ub)
                 uc=None
@@ -55,6 +55,13 @@ def build(case, hours, year=None, transport=False, injections=None, feas_penalty
             lo=min(num(g.get('min_mw'),0),cap,budget/T)
             ub=np.full(T,cap); gen=lp.var((T,),num(g.get('vom'),0)*w,lo,ub)
             row=lp.rows((1,),-np.inf,budget); lp.a(np.repeat(row,T),gen)
+            if budget_hours is not None and budget_hours<T:
+                # Allocated hydro budgets cannot be borrowed or donated across the
+                # decision periods, including the discarded look-ahead periods.
+                for begin in range(0,T,budget_hours):
+                    end=min(T,begin+budget_hours)
+                    period_budget=hydro_budget(case,g,H[begin:end])
+                    row=lp.rows((1,),-np.inf,period_budget); lp.a(np.repeat(row,end-begin),gen[begin:end])
         else:
             raise ValueError(f'core dispatch supports thermal, hydro, solar and wind; got {t!r}')
         lp.a(bal[b],gen); units.append((dict(name=g['name'],bus=int(g['node']),type=t,cap=cap,ub=ub,
@@ -72,7 +79,7 @@ def build(case, hours, year=None, transport=False, injections=None, feas_penalty
         if not transport:
             row=lp.rows((T,),0,0); lp.a(row,fp); lp.a(row,fm,-1); lp.a(row,th[ia],-1/x); lp.a(row,th[ib],1/x)
         lp.a(bal[ia],fp,-1); lp.a(bal[ia],fm,1-loss); lp.a(bal[ib],fp,1-loss); lp.a(bal[ib],fm,-1)
-        lines.append((a_,b_,mva,r.get('name',f'{a_}-{b_}'),fp,fm,wc,pair))
+        lines.append((a_,b_,mva,r.get('name',f'{a_}-{b_}'),fp,fm,wc,pair,loss))
     if not transport:
         if refs is None: refs=island_refs(nodes,case.branches,int(c['ref_node']))
         for b in refs:
@@ -87,7 +94,7 @@ def build(case, hours, year=None, transport=False, injections=None, feas_penalty
         pen=float(feas_penalty)*w
         short=lp.var((N,T),pen,0,np.inf); lp.a(bal,short)
         spill=lp.var((N,T),pen,0,np.inf); lp.a(bal,spill,-1)
-    stores=_storage(case,lp,bal,ni,T,w,storage_state)
+    stores=_storage(case,lp,bal,ni,T,w,storage_state,detail_hours,terminal_policy,H)
     ties=_interchange(case,lp,bal,ni,H,w)
     reserve=_reserves(case,lp,units,stores,L,T,w)
     region_rows=_region_limits(case,lp,lines,nid,T)
@@ -144,9 +151,15 @@ def _reserves(case, lp, units, stores, L, T, w):
         lp.a(sysrow,r); held.append((u['name'],r))
     for st in stores:
         r=lp.var((T,),0,0,np.inf)
-        mw=st['mw']
+        mw=st['discharge_limit']
         row=lp.rows((T,),-np.inf,mw); lp.a(row,st['discharge']); lp.a(row,st['charge'],-1); lp.a(row,r)
-        row=lp.rows((T,),-np.inf,0); lp.a(row,r); lp.a(row,st['soc'],-1)
+        duration=num(c.get('reserve_duration_h'),1.)
+        if not np.isfinite(duration) or duration<=0: raise ValueError('reserve_duration_h must be positive')
+        bounds=np.full(T,-st['min_mwh']*st['discharge_efficiency'])
+        bounds[0]+=st['initial_mwh']*(1-st['standing_loss'])*st['discharge_efficiency']
+        row=lp.rows((T,),-np.inf,bounds)
+        lp.a(row,r,duration); lp.a(row,st['discharge'],duration); lp.a(row,st['charge'],-duration)
+        if T>1: lp.a(row[1:],st['soc'][:-1],-(1-st['standing_loss'])*st['discharge_efficiency'])
         lp.a(sysrow,r); held.append((st['name'],r))
     short=lp.var((T,),pen*w,0,np.inf); lp.a(sysrow,short)
     return dict(row=sysrow,req=req,held=held,short=short)
@@ -155,7 +168,7 @@ def _committed(cfg, g):
     if not cfg.get('unit_commitment'): return False
     v=g.get('commit')
     if v is None or (isinstance(v,float) and v!=v) or str(v).strip()=='': return True
-    return str(v).strip().lower() not in ('0','false','no','n')
+    return str(v).strip().lower() not in ('0','0.0','false','no','n')
 
 def uc_params(cfg, g, cap):
     """Start cost ($ per start), minimum up and down hours for a committed plant."""
@@ -165,22 +178,80 @@ def uc_params(cfg, g, cap):
     down=int(max(1,round(num(g.get('min_down_h'),num(cfg.get('uc_min_down_h'),1)))))
     return float(start),up,down
 
-def _commit(cfg, g, lp, gen, ub, mn, cap, T, w):
-    """On/off (binary), start and stop variables for one plant. The plant may start on or off before hour 0
-    at no cost. Output lies between min_mw and its available capacity while on, and is 0 while off."""
+def _commit(cfg, g, lp, gen, ub, mn, cap, T, w, state=None, detail_hours=None):
+    """Chronological commitment. Only the distant look-ahead may be relaxed."""
     start,up,down=uc_params(cfg,g,cap)
-    on=lp.var((T,),0,0,1,integer=True); st=lp.var((T,),start*w,0,1); sd=lp.var((T,),0,0,1)
+    if state is None:
+        was_on=int(num(g.get('initial_on'),0))
+        elapsed=int(num(g.get('initial_state_hours'),up if was_on else down))
+        previous=num(g.get('initial_mw'),mn if was_on else 0.)
+    else:
+        if not isinstance(state,dict) or not {'on','hours_in_state','mw'}<=set(state): raise ValueError('invalid commitment checkpoint')
+        was_on=int(state['on']); elapsed=int(state['hours_in_state']); previous=float(state['mw'])
+        if was_on!=state['on'] or elapsed!=state['hours_in_state']: raise ValueError('commitment checkpoint status and hours must be integers')
+    if state is None and (num(g.get('initial_on'),0)!=was_on or num(g.get('initial_state_hours'),elapsed)!=elapsed):
+        raise ValueError(f"initial commitment state must use integer status and hours for {g['name']}")
+    if was_on not in (0,1) or elapsed<0 or not np.isfinite(previous) or previous<0 or previous>cap or (not was_on and previous>0):
+        raise ValueError(f"invalid initial commitment state for {g['name']}")
+    detailed=T if detail_hours is None else min(T,int(detail_hours))
+    on=np.concatenate([lp.var((detailed,),0,0,1,integer=True),lp.var((T-detailed,),0,0,1)])
+    st=lp.var((T,),start*w,0,1); sd=lp.var((T,),0,0,1)
     row=lp.rows((T,),-np.inf,0); lp.a(row,gen); lp.a(row,on,-np.asarray(ub,float))
     if mn>0:
         row=lp.rows((T,),0,np.inf); lp.a(row,gen); lp.a(row,on,-mn)
-    if T>1:
-        row=lp.rows((T-1,),0,0); lp.a(row,st[1:]); lp.a(row,sd[1:],-1); lp.a(row,on[1:],-1); lp.a(row,on[:-1])
+    rhs=np.zeros(T); rhs[0]=-was_on
+    row=lp.rows((T,),rhs,rhs)
+    lp.a(row,st); lp.a(row,sd,-1); lp.a(row,on,-1)
+    if T>1: lp.a(row[1:],on[:-1])
+    row=lp.rows((T,),-np.inf,0); lp.a(row,st); lp.a(row,on,-1)
+    row=lp.rows((T,),-np.inf,1); lp.a(row,sd); lp.a(row,on)
+    owed=max(0,(up if was_on else down)-elapsed)
+    if owed:
+        row=lp.rows((min(T,owed),),was_on,was_on); lp.a(row,on[:min(T,owed)])
     for t in range(T):
         if up>1:
             k=np.arange(max(0,t-up+1),t+1); row=lp.rows((1,),-np.inf,0); lp.a(np.repeat(row,len(k)),st[k]); lp.a(row,on[t:t+1],-1)
         if down>1:
             k=np.arange(max(0,t-down+1),t+1); row=lp.rows((1,),-np.inf,1); lp.a(np.repeat(row,len(k)),sd[k]); lp.a(row,on[t:t+1])
-    return dict(on=on,start=st,stop=sd,start_usd=start)
+    for field,sign,event in [('ramp_up_mw',1,st),('ramp_down_mw',-1,sd)]:
+        ramp=num(g.get(field),np.nan)
+        if np.isfinite(ramp):
+            if ramp<0: raise ValueError(f'{field} must be nonnegative')
+            bounds=np.full(T,ramp); bounds[0]+=sign*previous
+            row=lp.rows((T,),-np.inf,bounds); lp.a(row,gen,sign); lp.a(row,event,-cap)
+            if T>1: lp.a(row[1:],gen[:-1],-sign)
+    return dict(on=on,start=st,stop=sd,start_usd=start,initial_on=was_on,initial_elapsed=elapsed)
+
+
+def terminal_commitment(m, count=None):
+    """State at the retained boundary, never at the end of discarded look-ahead."""
+    count=len(m['hours']) if count is None else int(count)
+    result={}
+    for u,gen in m['units']:
+        uc=u.get('uc')
+        if uc is None: continue
+        on=np.rint(m['x'][uc['on'][:count]]).astype(int); last=int(on[-1])
+        elapsed=0
+        for v in on[::-1]:
+            if v!=last: break
+            elapsed+=1
+        if elapsed==count and last==uc['initial_on']: elapsed+=uc['initial_elapsed']
+        result[str(u['name'])]=dict(on=last,hours_in_state=elapsed,mw=max(0.,min(float(u['cap']),float(m['x'][gen[count-1]]))))
+    return result
+
+
+def retained_model(m, count):
+    """Slice time-indexed model references before aggregating retained results."""
+    T=len(m['hours'])
+    def trim(v):
+        if isinstance(v,np.ndarray) and v.ndim and v.shape[-1]==T: return v[..., :count]
+        if isinstance(v,dict): return {k:trim(x) for k,x in v.items()}
+        if isinstance(v,list): return [trim(x) for x in v]
+        if isinstance(v,tuple): return tuple(trim(x) for x in v)
+        return v
+    # These are full solver vectors / bus identifiers, not time-indexed arrays.
+    return {k:v if k in ('x','dual','nid','lp','report') else trim(v) for k,v in m.items()}
+
 
 def _region_limits(case, lp, lines, nid, T):
     """Net export of a region (any level) = sum of flows leaving it minus flows arriving, sending-end MW."""
@@ -216,32 +287,56 @@ def _interchange(case, lp, bal, ni, H, w):
         out.append(dict(name=str(rec['name']),bus=int(rec['node']),imp=imp,exp=exp,price=price))
     return out
 
-def _storage(case, lp, bal, ni, T, w, storage_state):
-    """Tank balance. efficiency is the share of charged energy that is stored; discharge leaves the tank 1:1."""
+def _storage(case, lp, bal, ni, T, w, storage_state, detail_hours=None, terminal_policy="free", hours=None):
+    """Physical storage, with optional terminal target/value and a relaxed distant tail."""
     if not has_storage(case): return []
-    state=storage_state or {}
-    stores=[]; seen=set()
+    state=storage_state or {}; stores=[]; seen=set()
     for g in case.storage.to_dict('records'):
         name=str(g['name'])
         if name in seen: raise ValueError(f'storage name {name!r} is repeated')
-        seen.add(name)
-        node=int(g['node'])
+        seen.add(name); node=int(g['node'])
         if node not in ni: raise ValueError(f'storage {name} is on unknown bus {node}')
         mw=float(g['mw']); mwh=float(g['mwh'])
-        if mw<=0 or mwh<=0: raise ValueError(f'storage {name}: mw and mwh must be positive')
+        cm=num(g.get('charge_mw'),mw); dm=num(g.get('discharge_mw'),mw)
         eta=num(g.get('efficiency'),1.)
-        if eta<0 or eta>1: raise ValueError(f'storage {name}: efficiency must be between 0 and 1')
-        vom=num(g.get('vom'),0.)
+        ec=num(g.get('charge_efficiency'),eta); ed=num(g.get('discharge_efficiency'),1.)
+        minimum=num(g.get('min_mwh'),0.)
+        if not all(np.isfinite(v) for v in (mw,mwh,cm,dm,ec,ed,minimum)) or min(mw,mwh,cm,dm,ec,ed)<=0 or max(ec,ed)>1 or minimum<0 or minimum>mwh:
+            raise ValueError(f'storage {name}: invalid ratings, efficiencies or minimum charge')
+        vom=num(g.get('vom'),0.)+num(g.get('cycle_cost_usd_mwh'),0.)/2
         s0=float(state[name]) if name in state else num(g.get('initial_mwh'),0.)
-        if s0<-1e-6 or s0>mwh+1e-6: raise ValueError(f'storage {name}: initial level must lie within 0 and {mwh}')
-        s0=float(min(max(s0,0.),mwh))
-        ch=lp.var((T,),vom*w,0,mw); dis=lp.var((T,),vom*w,0,mw); soc=lp.var((T,),0,0,mwh)
-        rhs=np.zeros(T); rhs[0]=s0
-        row=lp.rows((T,),rhs,rhs)
-        lp.a(row,soc); lp.a(row,dis); lp.a(row,ch,-eta)
-        if T>1: lp.a(row[1:],soc[:-1],-1)
+        if not np.isfinite(s0) or s0<minimum-1e-6 or s0>mwh+1e-6: raise ValueError(f'storage {name}: initial level outside charge bounds')
+        s0=float(min(max(s0,minimum),mwh))
+        availability=np.ones(T)
+        profile=g.get('availability_profile')
+        if isinstance(profile,str) and profile:
+            if profile not in case.profiles: raise ValueError(f'storage {name}: unknown availability profile')
+            availability=case.profiles[profile].to_numpy(float)[hours]
+            if not np.isfinite(availability).all() or np.any((availability<0)|(availability>1)): raise ValueError(f'storage {name}: availability must lie in 0..1')
+        cm_limit=cm*availability; dm_limit=dm*availability
+        loss=num(g.get('standing_loss_per_h'),0.)
+        if not np.isfinite(loss) or not 0<=loss<1: raise ValueError(f'storage {name}: standing_loss_per_h must lie in [0,1)')
+        ch=lp.var((T,),vom*w,0,cm_limit); dis=lp.var((T,),vom*w,0,dm_limit); soc=lp.var((T,),0,minimum,mwh)
+        detailed=T if detail_hours is None else min(T,int(detail_hours))
+        direction=np.concatenate([lp.var((detailed,),0,0,1,integer=True),lp.var((T-detailed,),0,0,1)])
+        row=lp.rows((T,),-np.inf,0); lp.a(row,ch); lp.a(row,direction,-cm_limit)
+        row=lp.rows((T,),-np.inf,dm_limit); lp.a(row,dis); lp.a(row,direction,dm_limit)
+        rhs=np.zeros(T); rhs[0]=s0*(1-loss)
+        row=lp.rows((T,),rhs,rhs); lp.a(row,soc); lp.a(row,dis,1/ed); lp.a(row,ch,-ec)
+        if T>1: lp.a(row[1:],soc[:-1],-(1-loss))
+        if terminal_policy in ('initial','target'):
+            target=num(g.get('terminal_mwh'),num(g.get('initial_mwh'),0.))
+            if not np.isfinite(target) or not minimum<=target<=mwh: raise ValueError(f'storage {name}: invalid terminal target')
+            row=lp.rows((1,),target,np.inf); lp.a(row,soc[-1:])
+        elif terminal_policy=='value':
+            value=num(g.get('terminal_value_usd_mwh'),np.nan)
+            if not np.isfinite(value) or value<0: raise ValueError(f'storage {name}: terminal value is required and must be nonnegative')
+            # A linked variable prices only the final stored energy.
+            salvage=lp.var((1,),-value,minimum,mwh)
+            row=lp.rows((1,),0,0); lp.a(row,salvage); lp.a(row,soc[-1:],-1)
+        elif terminal_policy!='free': raise ValueError('unknown terminal storage policy')
         lp.a(bal[ni[node]],dis); lp.a(bal[ni[node]],ch,-1)
-        stores.append(dict(name=name,bus=node,mw=mw,soc=soc,charge=ch,discharge=dis,eta=eta,mwh=mwh))
+        stores.append(dict(name=name,bus=node,mw=dm,charge_mw=cm,soc=soc,charge=ch,discharge=dis,eta=ec,discharge_efficiency=ed,mwh=mwh,min_mwh=minimum,initial_mwh=s0,standing_loss=loss,discharge_limit=dm_limit))
     return stores
 
 def solve(model,method='ipm',tol=None,threads=None,time_limit=None,accept_gap=None):

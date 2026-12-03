@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+- Chronological commitment and storage: initial conditions, first-hour startup accounting, minimum-time and ramp carryover, retained-boundary checkpoints, configurable additional look-ahead, and a relaxed distant integer tail.
+- Storage: exclusive near-term charge/discharge, asymmetric ratings and efficiencies, availability and standing losses, throughput cost, terminal targets/values and sustained upward reserve from available energy.
+- Connected physical re-clear in combined zonal–nodal mode, with feasible storage/commitment and schedule-adjustment exports; imbalance outputs now describe final physical shortfall.
+- Configurable commercial area pools, balances and dashboard summaries, retaining physical limits and wheeling in nodal/combined modes.
+- Flag accepted time-limited MIP results correctly after the fixed-integer price solve.
+
 ## 0.7.0 (2026-12-02)
 - Unit commitment (`"unit_commitment": true`): on/off decisions for thermal plants with start costs, minimum output while on, and minimum up and down times, solved as a MIP; prices come from the dispatch with commitment fixed. Results add starts, start cost and hours on.
 - Region hierarchy (`regions.csv`): regions nest to any depth, results roll up by region at every level, and regions can have net export and import limits.
