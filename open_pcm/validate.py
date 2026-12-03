@@ -31,7 +31,7 @@ def _numeric(df,col,f,out,min_value=None,positive=False,optional=False):
             if not optional: out.append(f'{_label(df,i,f)}: {col} is empty')
             continue
         x=v.iloc[i]
-        if pd.isna(x): out.append(f'{_label(df,i,f)}: {col}={_fmt(raw)} is not a number'); continue
+        if pd.isna(x) or not np.isfinite(x): out.append(f'{_label(df,i,f)}: {col}={_fmt(raw)} is not a number'); continue
         if positive and not x>0: out.append(f'{_label(df,i,f)}: {col} must be > 0, got {x:g}')
         elif min_value is not None and x<min_value: out.append(f'{_label(df,i,f)}: {col} must be >= {min_value:g}, got {x:g}')
 
@@ -55,7 +55,7 @@ def check_case(case):
                 out.append(f'{_label(df,i,f)}: {col}={_fmt(df[col].iloc[i])} is not a node in nodes.csv')
     g=case.generators
     ref(g,'node','generators.csv'); _numeric(g,'mw','generators.csv',out,min_value=0)
-    for c in ('heat_rate','fuel_usd_mmbtu','vom','min_mw','reserve_mw','energy_mwh_year'): _numeric(g,c,'generators.csv',out,min_value=0,optional=True)
+    for c in ('heat_rate','fuel_usd_mmbtu','vom','min_mw','reserve_mw','energy_mwh_year','ramp_up_mw','ramp_down_mw','initial_mw','initial_state_hours','start_usd','start_usd_mw','min_up_h','min_down_h'): _numeric(g,c,'generators.csv',out,min_value=0,optional=True)
     if 'min_mw' in g.columns:
         lo=pd.to_numeric(g.min_mw,errors='coerce'); hi=pd.to_numeric(g.mw,errors='coerce')
         for i in np.where(lo>hi)[0]: out.append(f'{_label(g,i,"generators.csv")}: min_mw {lo.iloc[i]:g} is above mw {hi.iloc[i]:g}')
@@ -74,6 +74,13 @@ def check_case(case):
                 out.append(f'{_label(g,i,"generators.csv")}: {t} plant needs a profile column name')
             elif p not in case.profiles.columns:
                 out.append(f'{_label(g,i,"generators.csv")}: profile {p!r} is not a column in profiles.csv')
+    for table,label in [(g,'generators.csv'),(case.storage,'storage.csv')]:
+        if table is not None and 'name' in table and table.name.duplicated().any(): out.append(f'{label}: names must be unique for chronological state handoff')
+    for col in ('initial_on','initial_state_hours','min_up_h','min_down_h'):
+        if col in g:
+            vals=pd.to_numeric(g[col],errors='coerce').dropna()
+            if ((vals%1)!=0).any(): out.append(f'generators.csv: {col} must use whole hours/status')
+            if col=='initial_on' and not vals.isin([0,1]).all(): out.append('generators.csv: initial_on must be 0 or 1')
     b=case.branches
     ref(b,'from','branches.csv'); ref(b,'to','branches.csv')
     _numeric(b,'MVA','branches.csv',out,min_value=0); _numeric(b,'x_pu','branches.csv',out,positive=True)
@@ -84,7 +91,24 @@ def check_case(case):
             if c not in st.columns: out.append(f'storage.csv is missing column {c}')
         if 'node' in st.columns: ref(st,'node','storage.csv')
         for c in ('mw','mwh'): _numeric(st,c,'storage.csv',out,min_value=0)
-        _numeric(st,'efficiency','storage.csv',out,positive=True,optional=True)
+        for col in ('efficiency','charge_efficiency','discharge_efficiency'):
+            _numeric(st,col,'storage.csv',out,positive=True,optional=True)
+            if col in st and (pd.to_numeric(st[col],errors='coerce')>1).any(): out.append(f'storage.csv: {col} must be <= 1')
+        for col in ('charge_mw','discharge_mw'):
+            _numeric(st,col,'storage.csv',out,positive=True,optional=True)
+        for col in ('min_mwh','initial_mwh','terminal_mwh','terminal_value_usd_mwh','cycle_cost_usd_mwh','standing_loss_per_h','vom'):
+            _numeric(st,col,'storage.csv',out,min_value=0,optional=True)
+        if 'mwh' in st:
+            maximum=pd.to_numeric(st.mwh,errors='coerce')
+            minimum=pd.to_numeric(st.min_mwh,errors='coerce').fillna(0) if 'min_mwh' in st else pd.Series(0,index=st.index)
+            for col in ('min_mwh','initial_mwh','terminal_mwh'):
+                if col in st:
+                    v=pd.to_numeric(st[col],errors='coerce')
+                    if (v>maximum).any() or (v<minimum).any(): out.append(f'storage.csv: {col} is outside charge bounds')
+        if 'standing_loss_per_h' in st and (pd.to_numeric(st.standing_loss_per_h,errors='coerce')>=1).any(): out.append('storage.csv: standing_loss_per_h must be < 1')
+        if 'availability_profile' in st:
+            for profile in st.availability_profile.dropna():
+                if str(profile) and str(profile) not in case.profiles: out.append(f'storage.csv: unknown availability profile {profile!r}')
         if 'efficiency' in st.columns:
             e=pd.to_numeric(st.efficiency,errors='coerce')
             for i in np.where(e>1)[0]: out.append(f'{_label(st,i,"storage.csv")}: efficiency must be <= 1, got {e.iloc[i]:g}')
@@ -139,4 +163,9 @@ def check_case(case):
     g=case.generators
     for col in ('start_usd','start_usd_mw','min_up_h','min_down_h'):
         _numeric(g,col,'generators.csv',out,min_value=0,optional=True)
+    try:
+        from .run import pool_mapping
+        pool_mapping(case)
+    except (ValueError,TypeError) as e:
+        out.append(str(e))
     return out
