@@ -14,6 +14,7 @@ reports what it assumed in `conversion_notes.md` inside the new case:
 import json, math, os, re
 from pathlib import Path
 import numpy as np, pandas as pd
+from .case import num as _num
 
 MONTH_HOURS=np.array([31,28,31,30,31,30,31,31,30,31,30,31])*24
 MONTH_OF_HOUR=np.repeat(np.arange(12),MONTH_HOURS)
@@ -26,13 +27,6 @@ def _first(df, *names):
     for n in names:
         if n in df.columns: return df[n]
     return None
-
-def _num(v, default=0.0):
-    try:
-        x=float(v)
-        return default if math.isnan(x) else x
-    except (TypeError, ValueError):
-        return default
 
 def _params(d):
     p=_read(d,'params.csv'); out={}
@@ -310,20 +304,10 @@ def from_pro(src, dest, year=2027, title=None, region=None, description='', sour
         pd.DataFrame(rows,columns=['region','parent','max_export_mw','max_import_mw']).to_csv(dest/'regions.csv',index=False)
         notes.append(f'regions.csv: each zone rolls up to {"its country, then " if "country" in out_nodes.columns and zcol!="country" else ""}{region_top}')
     # ---- write
-    (dest/'case.json').write_text(json.dumps(cfg,indent=1)+'\n')
-    out_nodes.to_csv(dest/'nodes.csv',index=False)
-    gens.to_csv(dest/'generators.csv',index=False)
-    branches.to_csv(dest/'branches.csv',index=False)
     prof=prof.loc[:,~prof.columns.duplicated()]
-    prof.round(4).to_csv(dest/'profiles.csv',index=False)
-    if stores: pd.DataFrame(stores).to_csv(dest/'storage.csv',index=False)
+    summary=_write_case(dest, cfg, out_nodes, gens, branches, prof, pd.DataFrame(stores), notes,
+        intro=f'Converted from `{src}` for {year}.', extra=dict(dropped_plants=dropped))
     if inter: pd.DataFrame(inter).to_csv(dest/'interchange.csv',index=False)
-    summary=dict(nodes=len(out_nodes), generators=len(gens), storage=len(stores), branches=len(branches),
-                 dropped_plants=dropped, peak_MW=round(float(out_nodes.peak_MW.sum()),1),
-                 capacity_MW=round(float(gens.mw.sum()),1) if len(gens) else 0.0)
-    text=[f'# Conversion notes: {cfg["title"]}', '', f'Converted from `{src}` for {year}.', '',
-          '| item | value |','|---|---|']+[f'| {k} | {v} |' for k,v in summary.items()]+['', '## Assumptions', '']+[f'- {n}' for n in dict.fromkeys(notes)]
-    (dest/'conversion_notes.md').write_text('\n'.join(text)+'\n')
     return dict(summary, notes=notes)
 
 def _unique(s):
@@ -333,15 +317,15 @@ def _unique(s):
         else: seen[v]=1; out.append(v)
     return out
 
-def _write_case(dest, cfg, nodes, gens, branches, prof, storage=None, notes=()):
+def _write_case(dest, cfg, nodes, gens, branches, prof, storage=None, notes=(), intro=None, extra=None):
     dest=Path(dest); dest.mkdir(parents=True, exist_ok=True)
     (dest/'case.json').write_text(json.dumps(cfg,indent=1)+'\n')
     nodes.to_csv(dest/'nodes.csv',index=False); gens.to_csv(dest/'generators.csv',index=False)
     branches.to_csv(dest/'branches.csv',index=False); prof.round(4).to_csv(dest/'profiles.csv',index=False)
     if storage is not None and len(storage): storage.to_csv(dest/'storage.csv',index=False)
     summary=dict(nodes=len(nodes), generators=len(gens), storage=0 if storage is None else len(storage), branches=len(branches),
-                 peak_MW=round(float(nodes.peak_MW.sum()),1), capacity_MW=round(float(gens.mw.sum()),1))
-    text=[f'# Conversion notes: {cfg["title"]}','','| item | value |','|---|---|']+[f'| {k} | {v} |' for k,v in summary.items()]+['','## Assumptions','']+[f'- {n}' for n in dict.fromkeys(notes)]
+                 **(extra or {}), peak_MW=round(float(nodes.peak_MW.sum()),1), capacity_MW=round(float(gens.mw.sum()),1) if len(gens) else 0.0)
+    text=[f'# Conversion notes: {cfg["title"]}','']+([intro,''] if intro else [])+['| item | value |','|---|---|']+[f'| {k} | {v} |' for k,v in summary.items()]+['','## Assumptions','']+[f'- {n}' for n in dict.fromkeys(notes)]
     (dest/'conversion_notes.md').write_text('\n'.join(text)+'\n')
     return summary
 
