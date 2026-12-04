@@ -60,7 +60,7 @@ open-pcm my_case out --year 2030 --hours 0 8759 --blocks 168    # the year as we
 open-pcm my_case out --year 2030 --mode zonal        # one price per zone
 ```
 
-`--year` grows demand from `base_year` and labels the outputs. A full nodal year of a large system is one big linear programme; use `--blocks` if it is slow or runs out of memory. Storage carries its level across blocks, and each block gets its share of the hydro budget.
+`--year` grows demand from `base_year` and labels the outputs. A full nodal year of a large system is one big linear programme; use `--blocks` if it is slow or runs out of memory. Storage charge and plant commitment state carry across blocks. Add `--lookahead 24 --detail-hours 48` to daily blocks for the app’s default chronological design. Each planning window still gets its share of the hydro budget; this is not seasonal reservoir optimization.
 
 To add a reserve requirement, put `"reserve_up_frac": 0.1` (10% of load each hour) in `case.json`.
 
@@ -114,7 +114,11 @@ pcm.summary(case, res, 2030)['production_cost_usd']
 
 ## Limits
 
-- Unit commitment covers thermal plants only, has no ramp limits, and does not carry on/off status between blocks.
+- Unit commitment covers thermal plants only. Status, minimum-time obligations and previous output carry between windows; optional hourly ramp limits apply. Multi-hour startup trajectories are not modeled.
 - Reserves are upward and system-wide only (no zonal reserves or downward reserve).
 - No capacity expansion in this package; see `open-pcm-expand`.
 - Hours follow a 365-day year.
+
+## Chronological scheduling, storage and pools
+
+See [CHRONOLOGICAL_SCHEDULING.md](CHRONOLOGICAL_SCHEDULING.md) for daily/weekly look-ahead, simplified distant commitment, state checkpoints, ending-energy policies, asymmetric storage ratings, reserve duration and configurable area pooling.
