@@ -62,3 +62,14 @@ def test_storage_alone_is_solved_exactly(tmp_path):
     tight=dispatch(case,2026,hours=np.arange(168),log=quiet)
     assert cost==pytest.approx(sum(g['heat_rate']*3*m for g,m in zip(gens,tight['gen'].MWh)),rel=1e-7)
     st=out['storage']; assert np.minimum(st.charge_mw,st.discharge_mw).max()<1e-4
+
+
+@pytest.mark.parametrize('new_capacity,expected',[(80,55),(40,40)])
+def test_derate_exception_only_applies_when_capacity_forces_the_drop(tmp_path,new_capacity,expected):
+    load=np.full(8760,.35);load[0]=.6
+    av=np.ones(8760);av[1:]=new_capacity/100
+    g=dict(BASE,mw=100,min_mw=1,profile='av',ramp_down_mw=5,initial_on=1,
+           initial_state_hours=1,initial_mw=60,min_up_h=4)
+    case=make(tmp_path,[g],load,cfg=dict(unit_commitment=True),av=av)
+    result=dispatch(case,2026,[0,1],log=quiet)
+    assert result['gen_hourly'].thermal.tolist()==pytest.approx([60,expected])
