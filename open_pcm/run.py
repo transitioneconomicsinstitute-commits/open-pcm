@@ -290,7 +290,8 @@ def dispatch(case, year, hours=None, log=print, mode=None, method='ipm', workers
             n=len(chunk)
             # Look-ahead extends beyond the requested reporting end when source-year hours exist.
             stop=min(8760,int(chunk[-1])+1+lookahead)
-            window=np.arange(int(chunk[0]),stop)
+            # Without look-ahead the solve is exactly the hours asked for, which need not be consecutive.
+            window=np.arange(int(chunk[0]),stop) if lookahead else chunk
             part,state,part_flags=_run(case,year,window,log,mode,method,workers,time_limit,
                                        accept_gap,state,keep=n,detail_hours=detail_hours,
                                        terminal_policy=terminal_policy)

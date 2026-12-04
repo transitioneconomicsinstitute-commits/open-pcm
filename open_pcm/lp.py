@@ -5,6 +5,7 @@ class LP:
     """Collects variables, row bounds and coefficients, then solves with HiGHS."""
     def __init__(s):
         s.n=0; s.c=[]; s.lb=[]; s.ub=[]; s.integer=[]; s.m=0; s.rl=[]; s.ru=[]; s.I=[]; s.J=[]; s.V=[]
+        s.exclusive=[]  # (charge, discharge, direction) indices: integer only where the relaxed solution uses both
     def var(s,shape,cost=0.,lb=0.,ub=np.inf,integer=False):
         k=int(np.prod(shape)); idx=np.arange(s.n,s.n+k).reshape(shape); s.n+=k
         if integer: s.integer.append(idx.ravel())
@@ -31,6 +32,12 @@ class LP:
         lp.a_matrix_.format_=highspy.MatrixFormat.kRowwise; lp.a_matrix_.start_=A.indptr; lp.a_matrix_.index_=A.indices; lp.a_matrix_.value_=A.data
         h=highspy.Highs(); h.setOptionValue('output_flag',False)
         if s.integer:
+            if len(s._hard())==0:
+                # Storage alone: the linear solve is exact, with true prices, unless it charges and discharges at once.
+                integer,s.integer=s.integer,[]
+                try: st,x,dual=s.solve(method,tol,threads,time_limit,accept_gap,crossover)
+                finally: s.integer=integer
+                if not (st=='Optimal' or within_gap(st,s.report,accept_gap)) or s._one_way(x): return st,x,dual
             return s._solve_mip(h,lp,threads,time_limit,accept_gap,mip_gap)
         h.setOptionValue('solver',method)
         ipm=method in ('ipm','ipx','hipo')
@@ -50,6 +57,15 @@ class LP:
         sol=h.getSolution()
         return st, np.array(sol.col_value), np.array(sol.row_dual)
 
+    def _hard(s):
+        """Integer variables other than storage directions."""
+        soft=[d for _,_,d in s.exclusive]
+        ints=np.concatenate(s.integer)
+        return np.setdiff1d(ints,np.concatenate(soft)) if soft else ints
+
+    def _one_way(s,x):
+        return all(len(c)==0 or np.minimum(x[c],x[d]).max()<1e-4 for c,d,_ in s.exclusive)
+
     def _solve_mip(s,h,lp,threads,time_limit,accept_gap,mip_gap):
         """Unit commitment: solve the MIP, then fix the integer variables and solve the LP that is left,
         so prices are the duals of the committed dispatch."""
@@ -65,13 +81,20 @@ class LP:
         if st!='Optimal' and not within_gap(st,rep,accept_gap):
             s.report=rep; return st,x,np.zeros(s.m)
         fixed=np.round(x[ints])
-        lo=np.array(lp.col_lower_); hi=np.array(lp.col_upper_); lo[ints]=fixed; hi[ints]=fixed
-        lp.col_lower_=lo; lp.col_upper_=hi; lp.integrality_=[]
-        g=highspy.Highs(); g.setOptionValue('output_flag',False); g.setOptionValue('solver','simplex')
-        if threads: g.setOptionValue('threads',int(threads))
-        g.passModel(lp); g.run()
-        st2=g.modelStatusToString(g.getModelStatus())
-        sol=g.getSolution()
+        lo0=np.array(lp.col_lower_); hi0=np.array(lp.col_upper_); lp.integrality_=[]
+        def price(which):
+            """Fix these integers and solve what is left, for the prices."""
+            lo=lo0.copy(); hi=hi0.copy(); keep=np.isin(ints,which)
+            lo[ints[keep]]=fixed[keep]; hi[ints[keep]]=fixed[keep]
+            lp.col_lower_=lo; lp.col_upper_=hi
+            g=highspy.Highs(); g.setOptionValue('output_flag',False); g.setOptionValue('solver','simplex')
+            if threads: g.setOptionValue('threads',int(threads))
+            g.passModel(lp); g.run()
+            return g.modelStatusToString(g.getModelStatus()), g.getSolution()
+        # A fixed storage direction would hide the price at which an idle battery would switch, so it is left free
+        # unless that lets a battery charge and discharge at once.
+        st2,sol=price(s._hard())
+        if s.exclusive and (st2!='Optimal' or not s._one_way(np.array(sol.col_value))): st2,sol=price(ints)
         # The best commitment found in the time allowed is kept; its status and gap stay in the report.
         rep['commitment_status']=st; s.report=rep
         return (st if st2=='Optimal' else st2), np.array(sol.col_value), np.array(sol.row_dual)

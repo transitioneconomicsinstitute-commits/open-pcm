@@ -52,7 +52,10 @@ def build(case, hours, year=None, transport=False, injections=None, feas_penalty
             ub=cap*cf; gen=lp.var((T,),num(g.get('vom'),0)*w,0,ub)
         elif t=='hydro':
             budget=hydro_budget(case,g,H)
-            lo=min(num(g.get('min_mw'),0),cap,budget/T)
+            # The minimum output cannot need more water than the budget of any decision period.
+            step=T if budget_hours is None else min(T,int(budget_hours))
+            lo=np.concatenate([np.full(min(T,k+step)-k,min(num(g.get('min_mw'),0),cap,
+                hydro_budget(case,g,H[k:k+step])/(min(T,k+step)-k))) for k in range(0,T,step)])
             ub=np.full(T,cap); gen=lp.var((T,),num(g.get('vom'),0)*w,lo,ub)
             row=lp.rows((1,),-np.inf,budget); lp.a(np.repeat(row,T),gen)
             if budget_hours is not None and budget_hours<T:
@@ -206,6 +209,11 @@ def _commit(cfg, g, lp, gen, ub, mn, cap, T, w, state=None, detail_hours=None):
     row=lp.rows((T,),-np.inf,0); lp.a(row,st); lp.a(row,on,-1)
     row=lp.rows((T,),-np.inf,1); lp.a(row,sd); lp.a(row,on)
     owed=max(0,(up if was_on else down)-elapsed)
+    avail=np.asarray(ub,float)
+    if was_on:
+        # An outage the previous solve could not see trips the plant and ends its minimum run.
+        out=np.flatnonzero(avail<mn-1e-9)
+        if out.size: owed=min(owed,int(out[0]))
     if owed:
         row=lp.rows((min(T,owed),),was_on,was_on); lp.a(row,on[:min(T,owed)])
     for t in range(T):
@@ -218,6 +226,10 @@ def _commit(cfg, g, lp, gen, ub, mn, cap, T, w, state=None, detail_hours=None):
         if np.isfinite(ramp):
             if ramp<0: raise ValueError(f'{field} must be nonnegative')
             bounds=np.full(T,ramp); bounds[0]+=sign*previous
+            if sign<0:
+                # A derate can force output down faster than the plant would ramp by choice.
+                bounds[1:]+=np.maximum(avail[:-1]-avail[1:],0)
+                bounds[0]=max(bounds[0],-avail[0])
             row=lp.rows((T,),-np.inf,bounds); lp.a(row,gen,sign); lp.a(row,event,-cap)
             if T>1: lp.a(row[1:],gen[:-1],-sign)
     return dict(on=on,start=st,stop=sd,start_usd=start,initial_on=was_on,initial_elapsed=elapsed)
@@ -319,6 +331,7 @@ def _storage(case, lp, bal, ni, T, w, storage_state, detail_hours=None, terminal
         ch=lp.var((T,),vom*w,0,cm_limit); dis=lp.var((T,),vom*w,0,dm_limit); soc=lp.var((T,),0,minimum,mwh)
         detailed=T if detail_hours is None else min(T,int(detail_hours))
         direction=np.concatenate([lp.var((detailed,),0,0,1,integer=True),lp.var((T-detailed,),0,0,1)])
+        lp.exclusive.append((ch[:detailed],dis[:detailed],direction[:detailed]))
         row=lp.rows((T,),-np.inf,0); lp.a(row,ch); lp.a(row,direction,-cm_limit)
         row=lp.rows((T,),-np.inf,dm_limit); lp.a(row,dis); lp.a(row,direction,dm_limit)
         rhs=np.zeros(T); rhs[0]=s0*(1-loss)

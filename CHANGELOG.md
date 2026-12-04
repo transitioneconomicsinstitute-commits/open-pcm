@@ -6,6 +6,7 @@
 - Connected physical re-clear in combined zonal–nodal mode, with feasible storage/commitment and schedule-adjustment exports; imbalance outputs now describe final physical shortfall.
 - Configurable commercial area pools, balances and dashboard summaries, retaining physical limits and wheeling in nodal/combined modes.
 - Flag accepted time-limited MIP results correctly after the fixed-integer price solve.
+- Fix chronological runs: non-consecutive hours are solved as asked, hydro minimums fit each period's budget, and outages or derates after a block join no longer make a case infeasible. Storage without commitment is solved as an exact LP unless it would charge and discharge at once.
 
 ## 0.7.0 (2026-12-02)
 - Unit commitment (`"unit_commitment": true`): on/off decisions for thermal plants with start costs, minimum output while on, and minimum up and down times, solved as a MIP; prices come from the dispatch with commitment fixed. Results add starts, start cost and hours on.
