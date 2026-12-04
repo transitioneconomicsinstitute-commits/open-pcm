@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Keep normal ramp-down limits when a derate is above actual plant output; permit a forced drop only to the new available capacity.
 - Chronological commitment and storage: initial conditions, first-hour startup accounting, minimum-time and ramp carryover, retained-boundary checkpoints, configurable additional look-ahead, and a relaxed distant integer tail.
 - Storage: exclusive near-term charge/discharge, asymmetric ratings and efficiencies, availability and standing losses, throughput cost, terminal targets/values and sustained upward reserve from available energy.
 - Connected physical re-clear in combined zonal–nodal mode, with feasible storage/commitment and schedule-adjustment exports; imbalance outputs now describe final physical shortfall.
