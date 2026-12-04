@@ -1,0 +1,66 @@
+name,node,mw,mwh,efficiency,initial_mwh,vom
+Walter C Beckjord BECK1,323,2.0,4.0,0.85,0,0.5
+Walter C Beckjord BECK2,323,2.0,4.0,0.85,0,0.5
+Muddy Run 1,434,134.0,1340.0,0.78,0,0.0
+Muddy Run 2,434,131.7,1317.0,0.78,0,0.0
+Muddy Run 3,434,134.0,1340.0,0.78,0,0.0
+Muddy Run 4,434,134.0,1340.0,0.78,0,0.0
+Muddy Run 5,434,128.6,1286.0,0.78,0,0.0
+Muddy Run 6,434,127.7,1277.0,0.78,0,0.0
+Muddy Run 7,434,134.0,1340.0,0.78,0,0.0
+Muddy Run 8,434,134.0,1340.0,0.78,0,0.0
+Smith Mountain 1,489,66.0,660.0,0.78,0,0.0
+Smith Mountain 3,489,106.0,1060.0,0.78,0,0.0
+Smith Mountain 5,489,66.0,660.0,0.78,0,0.0
+Bath County 1,488,488.5,4885.0,0.78,0,0.0
+Bath County 2,488,488.5,4885.0,0.78,0,0.0
+Bath County 3,488,488.5,4885.0,0.78,0,0.0
+Bath County 4,488,488.5,4885.0,0.78,0,0.0
+Bath County 5,488,488.5,4885.0,0.78,0,0.0
+Bath County 6,488,488.5,4885.0,0.78,0,0.0
+Ocracoke Hybrid BAT,291,1.0,2.0,0.85,0,0.5
+Yards Creek Energy 1,262,140.1,1401.0,0.78,0,0.0
+Yards Creek Energy 2,262,138.8,1388.0,0.78,0,0.0
+Yards Creek Energy 3,262,139.1,1391.0,0.78,0,0.0
+Seneca Generation LLC 1,460,225.4,2254.0,0.78,0,0.0
+Seneca Generation LLC 2,460,208.1,2081.0,0.78,0,0.0
+"Green Mountain Storage, LLC BGM",454,10.4,20.8,0.85,0,0.5
+FPL Energy Illinois Wind LLC Hybrid BFT,13,20.0,40.0,0.85,0,0.5
+Hazle Spindle HRS1,438,20.0,40.0,0.78,0,0.5
+Northwest Ohio Wind NWO-B,373,0.8,1.6,0.85,0,0.5
+Grand Ridge Battery Projects GIVB,26,4.5,9.0,0.85,0,0.5
+Grand Ridge Battery Projects GRES,26,31.5,63.0,0.85,0,0.5
+Clinton Battery 1,324,5.0,10.0,0.85,0,0.5
+Scott Solar Farm SCBS,549,40.0,80.0,0.85,0,0.5
+Beech Ridge Energy Storage BRES,625,31.5,63.0,0.85,0,0.5
+McHenry Battery Storage MCH1,30,20.0,40.0,0.85,0,0.5
+Hopewell Valley High School Hybrid BA1,252,1.0,2.0,0.85,0,0.5
+Fort Detrick Solar PV FDSBS,209,6.0,12.0,0.85,0,0.5
+"Stryker 22, L.L.C. EDGRD",262,19.8,39.6,0.85,0,0.5
+Plumsted 537 LLC PLMST,256,19.8,39.6,0.85,0,0.5
+ACUA VACUA,242,1.0,2.0,0.85,0,0.5
+Caldwell Wastewater Treatment Plant Hybr BAT1,248,0.5,1.0,0.85,0,0.5
+Meyersdale Battery BMY,454,18.0,36.0,0.85,0,0.5
+"Grissom Solar, LLC GSF02",288,10.0,20.0,0.85,0,0.5
+Rose Acre Solar Energy Storage BAT1,291,2.5,5.0,0.85,0,0.5
+Dry Bridge Storage DBES,500,20.0,40.0,0.85,0,0.5
+Highland Park Borough Solar HPBA,253,0.6,1.2,0.85,0,0.5
+Danville BESS 1 90909,582,10.5,21.0,0.85,0,0.5
+Brookville Smart Bus Depot Microgrid BESS,214,1.5,3.0,0.85,0,0.5
+Bowling Green Energy Storage Project BG1,397,12.0,24.0,0.85,0,0.5
+Andover Energy Storage Project AD1,260,20.0,40.0,0.85,0,0.5
+Howell Energy Storage Project HW1,254,7.0,14.0,0.85,0,0.5
+Federalsburg Energy Storage 1 LLC FDBA1,204,1.2,2.4,0.85,0,0.5
+Justin Court Energy Storage JC1,251,20.0,40.0,0.85,0,0.5
+Davistown-Mercer BAT1,284,2.5,5.0,0.85,0,0.5
+Medoc BAT1,288,2.5,5.0,0.85,0,0.5
+Fairfield Harbor BAT1,280,5.0,10.0,0.85,0,0.5
+Montague Energy Storage MONT1,450,20.0,40.0,0.85,0,0.5
+PNY BESS LLC GEN5,449,6.2,12.4,0.85,0,0.5
+Fairhaven FAIRH,203,0.7,1.4,0.85,0,0.5
+Chesapeake Beach BESS 22620,203,1.1,2.2,0.85,0,0.5
+BHER Ravenswood Solar 1 RSBT1,630,79.0,158.0,0.85,0,0.5
+Martinsville BESS MBSS,596,10.1,20.2,0.85,0,0.5
+Shelby BESS SHBSS,380,10.1,20.2,0.85,0,0.5
+KSU Solar Array KSBAT,377,1.9,3.8,0.85,0,0.5
+South River BESS Phase 1 SOUR1,253,9.9,19.8,0.85,0,0.5

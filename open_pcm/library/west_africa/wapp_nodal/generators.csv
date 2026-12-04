@@ -1,0 +1,87 @@
+name,node,type,mw,heat_rate,fuel_usd_mmbtu,vom,profile,min_mw,energy_mwh_year
+Mt Coffee Hydro,358,hydro,88.0,,,1.8,hydro_LBR,,422716.8
+Mt Coffee Solar,358,solar,20.0,,,0.0,pv_mt_coffee_solar,,
+Scheiffelin Solar+BESS,358,solar,16.5,,,0.0,pv_scheiffelin_solar_bess,,
+Bushrod Thermal,358,thermal,38.0,9.8,16.5,12.5,,9.88,
+Atinkou CCGT (Jacqueville),233,thermal,390.0,6.75,5.2,2.7,,120.9,
+Soubre Hydro,653,hydro,275.0,,,2.5,hydro_CIV,61.875,1540770.0
+Gribo-Popoli Hydro,653,hydro,112.0,,,2.8,hydro_CIV,25.2,627513.6
+Taabo Hydro,649,hydro,210.0,,,2.1,hydro_CIV,,1176588.0
+Azito CCGT,227,thermal,713.0,6.85,5.2,2.8,,199.64,
+CIPREL CCGT,645,thermal,543.0,6.85,5.2,2.8,,152.04,
+Bumbuna I Hydro,584,hydro,50.0,,,3.0,hydro_SLE,,254700.0
+Freetown Solar+BESS,664,solar,42.0,,,0.0,pv_freetown_solar_bess,,
+Karpowership Freetown,664,thermal,65.0,10.1,15.5,8.5,,14.95,
+Linsan Solar+BESS,335,solar,84.0,,,0.0,pv_linsan_solar_bess,,
+Souapiti Hydro,342,hydro,450.0,,,1.6,hydro_GIN,,2390580.0
+Kaleta Hydro,343,hydro,240.0,,,2.0,hydro_GIN,43.2,1274976.0
+Aboadze TAPCO/TICO,288,thermal,600.0,7.2,5.8,2.2,,150.0,
+Bridge Power,312,thermal,400.0,7.1,6.2,4.5,,100.0,
+Akosombo Hydro,250,hydro,1038.0,,,1.8,hydro_GHA,,7053832.8
+Kpong Hydro,251,hydro,160.0,,,2.1,hydro_GHA,86.4,1087296.0
+Bui Hydro+Solar,273,hydro,450.0,,,2.2,hydro_GHA,,3058020.0
+Sunon Asogli,311,thermal,560.0,6.4,5.8,2.8,,224.0,
+Kpone I,317,thermal,230.0,9.0,5.8,2.8,,69.0,
+Kpone II (Cenpower),298,thermal,340.0,9.0,5.8,2.8,,102.0,
+AKSA Power,256,thermal,370.0,9.9,16.5,8.5,,111.0,
+Anwomaso 1,308,thermal,150.0,9.0,5.8,2.8,,45.0,
+Tema CENIT+TT1PP,304,thermal,196.0,9.0,5.8,2.8,,58.8,
+Nzema Solar,297,solar,155.0,,,0.0,pv_nzema_solar,,
+Aba IPP,497,thermal,31.492,8.65,3.8,2.1,,9.448,
+Afam VI,464,thermal,140.363,8.65,3.8,2.1,,42.109,
+Alaoji,497,thermal,241.586,8.65,3.8,2.1,,72.476,
+Geregu I,527,thermal,93.125,8.65,3.8,2.1,,27.938,
+Geregu II,527,thermal,97.624,8.65,3.8,2.1,,29.287,
+Ibom,464,thermal,20.245,8.65,3.8,2.1,,6.074,
+Ihovbor,496,thermal,101.223,8.65,3.8,2.1,,30.367,
+Okpai,498,thermal,107.971,8.65,3.8,2.1,,32.391,
+Olorunsogo I,526,thermal,75.58,8.65,3.8,2.1,,22.674,
+Olorunsogo II,526,thermal,151.835,8.65,3.8,2.1,,45.55,
+Omoku I,498,thermal,33.741,8.65,3.8,2.1,,10.122,
+Omotosho I,485,thermal,75.58,8.65,3.8,2.1,,22.674,
+Omotosho II,485,thermal,101.223,8.65,3.8,2.1,,30.367,
+Sapele I,421,thermal,30.367,8.65,3.8,2.1,,9.11,
+Sapele II (NIPP),421,thermal,101.223,8.65,3.8,2.1,,30.367,
+Transcorp Ughelli,421,thermal,104.597,8.65,3.8,2.1,,31.379,
+Azura-Edo,529,thermal,101.223,8.65,3.8,2.1,,30.367,
+Nigeria gas fleet (Egbin),510,thermal,1753.0,9.2,3.2,2.5,,525.9,
+Kainji Hydro,391,hydro,759.851,,,1.5,hydro_NGA,,4612903.5
+Jebba Hydro,419,hydro,578.286,,,1.5,hydro_NGA,,3510658.6
+Zungeru Hydro,666,hydro,699.863,,,1.5,hydro_NGA,,4248728.3
+Kano Solar,412,solar,100.0,,,0.0,pv_kano_solar,,
+Ouagadougou diesel,624,thermal,22.0,10.5,16.0,7.0,,1.1,
+Bobo-Dioulasso diesel,513,thermal,43.0,10.5,16.0,7.0,,2.15,
+Kossodo diesel,624,thermal,22.0,10.5,16.0,7.0,,1.1,
+Zagtouli Solar,276,solar,33.0,,,0.0,pv_zagtouli_solar,,
+Nagreongo Solar,357,solar,30.0,,,0.0,pv_nagreongo_solar,,
+Kodeni Solar,513,solar,38.0,,,0.0,pv_kodeni_solar,,
+Pa Solar,576,solar,30.0,,,0.0,pv_pa_solar,,
+Zina Solar,283,solar,26.6,,,0.0,pv_zina_solar,,
+Kompienga Hydro,555,hydro,14.0,,,3.0,hydro_GHA,,95138.4
+Bagre Hydro,425,hydro,16.0,,,3.0,hydro_GHA,,108729.6
+Donsin Solar,624,solar,25.0,,,0.0,pv_donsin_solar,,
+Gorou Banda diesel,383,thermal,100.0,11.0,16.5,3.5,,6.0,
+SORAZ diesel,381,thermal,54.0,11.0,16.5,3.5,,3.24,
+Gorou Banda Solar,383,solar,50.0,,,0.0,pv_gorou_banda_solar,,
+Bel Air HFO,613,thermal,102.0,9.9,16.5,8.5,,30.6,
+Cap des Biches HFO (C2-C5),599,thermal,341.2,9.9,16.5,8.5,,102.36,
+Kahone HFO,603,thermal,102.0,9.9,16.5,8.5,,30.6,
+Taiba Ndiaye Wind,609,wind,158.7,,,0.0,wind_taiba_ndiaye_wind,,
+Jambur Solar,330,solar,23.0,,,0.0,pv_jambur_solar,,
+Manantali Hydro,361,hydro,200.0,,,2.0,hydro_GIN,,1062480.0
+Felou Hydro,366,hydro,63.0,,,2.0,hydro_GIN,,334681.2
+Selingue Hydro,365,hydro,44.0,,,2.0,hydro_GIN,,233745.6
+Sotuba Hydro,362,hydro,5.2,,,2.0,hydro_GIN,,27624.5
+Kita Solar,370,solar,50.0,,,0.0,pv_kita_solar,,
+Segou Solar,364,solar,33.0,,,0.0,pv_segou_solar,,
+Sikasso Solar,368,solar,50.0,,,0.0,pv_sikasso_solar,,
+Touna Solar,364,solar,93.0,,,0.0,pv_touna_solar,,
+Diema Solar,370,solar,100.0,,,0.0,pv_diema_solar,,
+Fana Solar,376,solar,50.0,,,0.0,pv_fana_solar,,
+Sanankoroba Solar,378,solar,200.0,,,0.0,pv_sanankoroba_solar,,
+Maria Gleta,477,thermal,127.0,9.0,5.8,2.8,,38.1,
+Lome thermal (ContourGlobal),637,thermal,100.0,9.0,5.8,2.8,,30.0,
+Kekeli,637,thermal,65.0,9.0,5.8,2.8,,19.5,
+Nangbeto,635,hydro,65.6,,,2.0,hydro_GHA,,445791.4
+Blitta Solar,634,solar,50.0,,,0.0,pv_blitta_solar,,
+Cap des Biches CCGT,599,thermal,300.0,6.4,7.1,2.3,,33.0,

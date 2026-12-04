@@ -1,0 +1,10 @@
+{
+ "title": "Synthetic 4-node example",
+ "region": "Examples",
+ "description": "SYNTHETIC 4-node test system with invented numbers. It is short of capacity on purpose, so runs show scarcity prices and unserved energy at the peak.",
+ "base_year": 2026,
+ "discount_rate": 0.08,
+ "voll_usd_mwh": 1500,
+ "ref_node": 3,
+ "demand_growth": 0.04
+}
