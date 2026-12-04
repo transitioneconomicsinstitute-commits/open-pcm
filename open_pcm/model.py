@@ -227,11 +227,21 @@ def _commit(cfg, g, lp, gen, ub, mn, cap, T, w, state=None, detail_hours=None):
             if ramp<0: raise ValueError(f'{field} must be nonnegative')
             bounds=np.full(T,ramp); bounds[0]+=sign*previous
             if sign<0:
-                # A derate can force output down faster than the plant would ramp by choice.
-                bounds[1:]+=np.maximum(avail[:-1]-avail[1:],0)
+                # At the initial boundary previous MW is known, so the exact forced
+                # drop is available directly. Internal transitions use a disjunction below.
                 bounds[0]=max(bounds[0],-avail[0])
             row=lp.rows((T,),-np.inf,bounds); lp.a(row,gen,sign); lp.a(row,event,-cap)
             if T>1: lp.a(row[1:],gen[:-1],-sign)
+            if sign<0:
+                drops=np.flatnonzero(avail[1:]<avail[:-1]-1e-9)+1
+                if len(drops):
+                    near=int((drops<detailed).sum())
+                    forced=np.concatenate([lp.var((near,),0,0,1,integer=True),lp.var((len(drops)-near,),0,0,1)])
+                    # Either obey the normal ramp or land at available capacity.
+                    # A nonbinding derate must never permit a voluntary faster ramp.
+                    lp.a(row[drops],forced,-cap)
+                    floor=lp.rows((len(drops),),0,np.inf)
+                    lp.a(floor,gen[drops]); lp.a(floor,forced,-avail[drops])
     return dict(on=on,start=st,stop=sd,start_usd=start,initial_on=was_on,initial_elapsed=elapsed)
 
 
