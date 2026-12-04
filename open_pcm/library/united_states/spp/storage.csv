@@ -1,0 +1,28 @@
+name,node,mw,mwh,efficiency,initial_mwh,vom
+Salina 1,479,40.4,404.0,0.78,0,0.0
+Salina 2,479,39.6,396.0,0.78,0,0.0
+Salina 3,479,39.6,396.0,0.78,0,0.0
+Salina 4,479,41.3,413.0,0.78,0,0.0
+Salina 5,479,41.5,415.0,0.78,0,0.0
+Salina 6,479,39.1,391.0,0.78,0,0.0
+Harry Truman 1,199,31.0,310.0,0.78,0,0.0
+Harry Truman 2,199,31.0,310.0,0.78,0,0.0
+Harry Truman 3,199,31.0,310.0,0.78,0,0.0
+Harry Truman 5,199,31.0,310.0,0.78,0,0.0
+Harry Truman 6,199,31.0,310.0,0.78,0,0.0
+Rolling Thunder Wind Farm Hybrid 2,536,0.8,1.6,0.85,0,0.5
+Casa Mesa Wind Energy Center Hybrid CMNMB,368,1.0,2.0,0.85,0,0.5
+Skeleton Creek Energy Center Hybrid SCBAT,432,252.0,504.0,0.85,0,0.5
+Noland Wastewater Treatment Plant Hybrid FAYEB,698,6.0,12.0,0.85,0,0.5
+Westside Wastewater Treatment Plant Hybr FAYWB,698,6.0,12.0,0.85,0,0.5
+Rush Springs Energy Storage (BA) RUSHE,456,10.0,20.0,0.85,0,0.5
+Burt County Solar Hybrid 2,283,0.7,1.4,0.85,0,0.5
+Dodge County Solar Hybrid 2,299,0.7,1.4,0.85,0,0.5
+South Sioux City Energy Storage SSCES,294,1.5,3.0,0.85,0,0.5
+"South 49th 013445 SCS Norfolk, LLC 9123",331,1.0,2.0,0.85,0,0.5
+BRIGHT Battery 1,285,1.0,2.0,0.85,0,0.5
+Hampton Substation Energy Storage MP1,20,1.4,2.8,0.85,0,0.5
+Breckinridge Energy Storage BRKES,454,65.0,130.0,0.85,0,0.5
+Woodward Energy Storage BESS1,507,40.0,80.0,0.85,0,0.5
+Minco II Energy Storage MINS2,456,65.0,130.0,0.85,0,0.5
+Pine Forest Solar I PFBA,606,200.0,400.0,0.85,0,0.5

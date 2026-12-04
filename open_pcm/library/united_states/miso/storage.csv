@@ -1,0 +1,46 @@
+name,node,mw,mwh,efficiency,initial_mwh,vom
+Degray 2,912,30.0,300.0,0.78,0,0.0
+Harding Street BAT1,156,20.0,40.0,0.85,0,0.5
+Ludington 1,448,363.3,3633.0,0.78,0,0.0
+Ludington 2,448,363.3,3633.0,0.78,0,0.0
+Ludington 3,448,363.3,3633.0,0.78,0,0.0
+Ludington 4,448,363.3,3633.0,0.78,0,0.0
+Ludington 5,448,363.3,3633.0,0.78,0,0.0
+Ludington 6,448,363.3,3633.0,0.78,0,0.0
+Taum Sauk 1,698,220.0,2200.0,0.78,0,0.0
+Taum Sauk 2,698,220.0,2200.0,0.78,0,0.0
+Clarence Cannon 2,695,31.0,310.0,0.78,0,0.0
+Marshalltown Generating Station BESS1,263,0.3,0.6,0.85,0,0.5
+Volkman Road Solar Array Hybrid VRSA2,189,1.0,2.0,0.85,0,0.5
+Parkview Battery PKVWB,434,1.0,2.0,0.85,0,0.5
+TAC-Distributed Energy Resource Hybrid BA,17,0.3,0.6,0.85,0,0.5
+Knoxville Battery Energy Storage ES1,262,1.1,2.2,0.85,0,0.5
+Searcy Solar Hybrid SEABT,974,10.0,20.0,0.85,0,0.5
+Nabb Battery Energy Storage System ES1,117,5.0,10.0,0.85,0,0.5
+Anoka BESS BA,480,6.0,12.0,0.85,0,0.5
+Athens BESS BA,508,6.0,12.0,0.85,0,0.5
+Athens - Coopers Corner BESS COOPR,508,3.0,6.0,0.85,0,0.5
+Camp Atterbury Microgrid Hybrid ES1,148,5.0,10.0,0.85,0,0.5
+Crane Battery Energy Storage System ES1,158,5.0,10.0,0.85,0,0.5
+Decorah Battery BESS1,295,2.5,5.0,0.85,0,0.5
+Grant County BESS1,998,100.0,200.0,0.85,0,0.5
+Wood County BESS1,1048,75.0,150.0,0.85,0,0.5
+Bissell Solar and Battery Generator BISBP,436,0.3,0.6,0.85,0,0.5
+General Dynamics GDBA1,909,2.5,5.0,0.85,0,0.5
+General Dynamics GDBA2,909,2.5,5.0,0.85,0,0.5
+USS Itasca Clean Energy Solar LLC ITCBT,509,1.0,2.0,0.85,0,0.5
+Portage Industrial Battery BESS1,987,5.0,10.0,0.85,0,0.5
+Deer Run Battery BESS1,256,5.0,10.0,0.85,0,0.5
+Boaz Microgrid Battery BESS1,1029,0.4,0.8,0.85,0,0.5
+Walnut Grove Demonstration Plant 1A,599,1.5,3.0,0.85,0,0.5
+Paris Solar PSLR2,1006,110.0,220.0,0.85,0,0.5
+"Middleton Biogas Solar, LLC MBS-B",989,0.3,0.6,0.85,0,0.5
+Craighead Electric Solar One CEBA,929,1.2,2.4,0.85,0,0.5
+Pike County Energy Storage BAT2,170,200.0,400.0,0.85,0,0.5
+Cavalry Solar Hybrid CAVBS,198,45.0,90.0,0.85,0,0.5
+Marshall Solar Plus LLC MARST,520,5.0,10.0,0.85,0,0.5
+Slocum Energy Storage SLOES,477,14.0,28.0,0.85,0,0.5
+Dunns Bridge II Solar DB2BS,182,56.3,112.6,0.85,0,0.5
+Coffeen Solar BESS 2,75,2.0,4.0,0.85,0,0.5
+Baldwin Solar BESS 2,86,2.0,4.0,0.85,0,0.5
+Tibbits Energy Storage TIBB1,407,100.0,200.0,0.85,0,0.5

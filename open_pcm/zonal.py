@@ -8,24 +8,22 @@ The zonal market is a transport model: one bus per zone, internal branches
 dropped, and one link between each pair of zones. The link rating is the
 sum of the tie-line MVAs. Its loss percent is the rating-weighted average.
 
-Zonal-nodal then does three things:
-  A. the zonal solve, which sets net positions and inter-zone flows
-  B. a nodal DC solve inside each zone, with those flows imposed as fixed
-     injections at the border buses (zones run on a thread pool)
-  C. a border balance that moves the inter-zone flows within their ratings
-     and covers anything still open with penalized slack
+Zonal-nodal dispatch uses a market schedule followed by a connected physical
+re-clear (see run._run). Earlier independent-zone/slack-balancing helper functions
+remain below for compatibility; the public runner no longer trades residual slack
+as though it were physical generation.
 """
 import os
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np, pandas as pd
-from .case import Case
+from .case import Case, INTERCHANGE_COLUMNS
 from .lp import LP, check_status
 from .model import build, solve, extract, has_storage, terminal_storage
 
 class Slice(Case):
     """In-memory case. Load growth matches Case."""
-    def __init__(s, cfg, nodes, generators, branches, profiles, storage=None):
+    def __init__(s, cfg, nodes, generators, branches, profiles, storage=None, interchange=None):
         s.path=None
         s.cfg=dict(cfg)
         s.nodes=nodes.reset_index(drop=True).copy()
@@ -36,9 +34,21 @@ class Slice(Case):
             s.storage=pd.DataFrame(columns=['name','node','mw','mwh','efficiency','initial_mwh','vom'])
         else:
             s.storage=storage.reset_index(drop=True).copy()
+        if interchange is None:
+            s.interchange=pd.DataFrame(columns=INTERCHANGE_COLUMNS)
+        else:
+            s.interchange=interchange.reset_index(drop=True).copy()
+        s.regions=None; s.wheeling=None
+
+def _interchange(case):
+    ic=getattr(case,'interchange',None)
+    return ic if ic is not None else pd.DataFrame(columns=INTERCHANGE_COLUMNS)
 
 def zone_map(case):
     """bus id -> zone name. Raises if any bus has no zone."""
+    if case.cfg.get('market_pools'):
+        from .run import pool_mapping
+        return pool_mapping(case)
     nodes=case.nodes
     col=nodes['zone'] if 'zone' in nodes.columns else None
     raw=case.cfg.get('zones') or {}
@@ -75,7 +85,22 @@ def aggregate(case):
     peak=defaultdict(float)
     for rec in case.nodes.to_dict('records'):
         peak[zmap[int(rec['node'])]]+=float(rec['peak_MW'])
-    nodes=pd.DataFrame([dict(node=zid[z], name=z, peak_MW=peak[z]) for z in zones])
+    nodes=pd.DataFrame([dict(node=zid[z], name=z, peak_MW=peak[z], zone=z) for z in zones])
+    if 'region' in case.nodes.columns:
+        first={}
+        for n,r in zip(case.nodes.node.astype(int),case.nodes.region): first.setdefault(zmap[int(n)],r)
+        nodes['region']=[first.get(z) for z in zones]
+    profiles=case.profiles
+    if 'load_profile' in case.nodes.columns:
+        # Each zone's shape is its buses' shapes weighted by their peaks, so zonal energy matches nodal.
+        profiles=profiles.copy(); shapes={}
+        for rec in case.nodes.to_dict('records'):
+            c=rec.get('load_profile'); c=c if isinstance(c,str) and c else 'load'
+            z=zmap[int(rec['node'])]
+            shapes[z]=shapes.get(z,0)+float(rec['peak_MW'])*profiles[c].to_numpy(float)
+        for z in zones:
+            profiles[f'_zone_load_{zid[z]}']=shapes[z]/peak[z] if peak[z]>0 else 0.
+        nodes['load_profile']=[f'_zone_load_{zid[z]}' for z in zones]
     gens=case.generators.copy()
     gens['node']=gens.node.astype(int).map(lambda n: zid[zmap[int(n)]])
     groups=defaultdict(list)
@@ -107,7 +132,11 @@ def aggregate(case):
     cfg=dict(case.cfg)
     cfg['ref_node']=zid[zmap[int(case.cfg['ref_node'])]]
     meta=dict(zmap=zmap, zones=zones, zid=zid, ties=ties)
-    return Slice(cfg, nodes, gens, branches, case.profiles, stores), meta
+    ic=_interchange(case).copy()
+    if len(ic): ic['node']=ic.node.astype(int).map(lambda n: zid[zmap[int(n)]])
+    view=Slice(cfg, nodes, gens, branches, profiles, stores, ic)
+    view.regions=getattr(case,'regions',None); view.wheeling=getattr(case,'wheeling',None)
+    return view, meta
 
 def transfers_frame(meta):
     return pd.DataFrame([dict(name=t['name'], frm=t['za'], to=t['zb'],
@@ -130,6 +159,10 @@ def _hourly_gen(model):
 def net_position_frame(model, meta):
     """Hourly zonal balance. Positive net_export_MW means generation above load."""
     gen=_hourly_gen(model); use=model['x'][model['use']]; load=model['L']
+    net=gen.copy(); ids={int(b):i for i,b in enumerate(model['nid'])}; x=model['x']
+    for st in model.get('stores',[]): net[ids[st['bus']]]+=x[st['discharge']]-x[st['charge']]
+    for ic in model.get('interchange',[]): net[ids[ic['bus']]]+=x[ic['imp']]-x[ic['exp']]
+    if model.get('dump') is not None: net-=x[model['dump']]
     idz={meta['zid'][z]:z for z in meta['zones']}
     rows=[]
     for i,bus in enumerate(int(b) for b in model['nid']):
@@ -137,7 +170,7 @@ def net_position_frame(model, meta):
         for t,h in enumerate(model['hours']):
             g,u,L=float(gen[i,t]),float(use[i,t]),float(load[i,t])
             rows.append(dict(hour=int(h), zone=zone, load_MW=L, gen_MW=g,
-                             unserved_MW=u, net_export_MW=g+u-L))
+                             unserved_MW=u, net_export_MW=float(net[i,t])+u-L))
     return pd.DataFrame(rows)
 
 def _label_zonal(result, meta):
@@ -146,6 +179,7 @@ def _label_zonal(result, meta):
     price=result['price'].copy()
     price.columns=[idz.get(int(c), c) if c!='hour' else c for c in price.columns]
     result['price']=price
+    if 'interchange' in result: result['interchange']['zone']=result['interchange']['node'].astype(int).map(idz)
     for frame,col in ((result['gen'],'node'), (result['use'],'node')):
         frame['zone']=frame[col].astype(int).map(idz)
     if len(result['flows']):
@@ -243,7 +277,14 @@ def zone_slice(case, zone, zmap):
         st=case.storage[case.storage.node.astype(int).isin(keep)].copy()
     else:
         st=case.storage.iloc[0:0].copy()
-    sl=Slice(cfg, nodes, gens, branches, case.profiles, st)
+    # The reserve requirement is system-wide and was met in stage A, so the zone solves carry none.
+    for k in ('reserve_up_frac','reserve_up_mw'): cfg[k]=0.0
+    ic=_interchange(case); ic=ic[ic.node.astype(int).isin(keep)].copy() if len(ic) else ic
+    sl=Slice(cfg, nodes, gens, branches, case.profiles, st, ic)
+    # Wheeling inside a zone still applies; region limits were met in stage A.
+    sl.wheeling=getattr(case,'wheeling',None)
+    rg=getattr(case,'regions',None)
+    sl.regions=rg[['region','parent']] if rg is not None and len(rg) else None
     return sl, component_refs(sl.nodes, sl.branches, prefer)
 
 def _solve_zone(job):
@@ -284,7 +325,12 @@ def _stitch(case, parts):
     use=use.sort_values('node').reset_index(drop=True)
     flows=pd.concat([p['result']['flows'] for p in parts], ignore_index=True)
     if len(flows): flows=flows.sort_values(['name','frm','to']).reset_index(drop=True)
-    return dict(price=price, gen=gen, use=use, flows=flows)
+    out=dict(price=price, gen=gen, use=use, flows=flows)
+    hs=[p['result']['gen_hourly'].set_index('hour') for p in parts if 'gen_hourly' in p['result']]
+    if hs: out['gen_hourly']=pd.concat(hs).groupby(level=0).sum().reset_index()
+    ics=[p['result']['interchange'] for p in parts if 'interchange' in p['result']]
+    if ics: out['interchange']=pd.concat(ics, ignore_index=True).sort_values('name').reset_index(drop=True)
+    return out
 
 def stage_c(meta, hours, received, deficit, penalty, flow_cost, method, time_limit=None, accept_gap=None):
     """Move inter-zone flows to cover `deficit`, then price any remainder.
@@ -348,53 +394,8 @@ def run_zonal(case, hours, year, method='ipm', log=print, time_limit=None, accep
 
 def run_zonal_nodal(case, hours, year, method='ipm', workers=None, log=print,
                     time_limit=None, accept_gap=None, storage_state=None):
-    if has_storage(case) or storage_state:
-        raise ValueError('zonal-nodal does not schedule storage')
-    view, meta=aggregate(case)
-    mA=solve(build(view, hours, year=year, transport=True), method, time_limit=time_limit, accept_gap=accept_gap)
-    flags=[check_status(mA['status'], mA['report'], accept_gap, 'zonal-nodal stage A')]
-    zonal=_zonal_tables(mA, case, meta)
-    zonal['mode']='zonal'
-    receipts=tie_receipts(mA, meta)
-    T=len(hours)
-    inj=border_injections(case, meta, receipts, T)
-    received={z:np.zeros(T) for z in meta['zones']}
-    for tie,ra,rb,fp,fm in receipts:
-        received[tie['za']]+=ra; received[tie['zb']]+=rb
-    zmap=meta['zmap']
-    for z in meta['zones']:
-        total=sum((inj[n] for n,zz in zmap.items() if zz==z), np.zeros(T))
-        if T and np.max(np.abs(total-received[z]))>1e-5:
-            raise RuntimeError(f'receipt split for zone {z} does not add up')
-    pen=feasibility_penalty(case)
-    jobs=[]
-    for zone in meta['zones']:
-        sl, refs=zone_slice(case, zone, zmap)
-        ids=[int(n) for n in sl.nodes.node.values]
-        arr=np.vstack([inj[i] for i in ids]) if T else np.zeros((len(ids), 0))
-        jobs.append((sl, refs, hours, year, method, arr, pen, zone, time_limit, accept_gap))
-    parts=_pool_map(_solve_zone, jobs, workers)
-    for p in parts: flags.append(p['solved'])
-    out=_stitch(case, parts)
-    out['gen']=out['gen'].copy()
-    out['gen']['zone']=out['gen'].node.astype(int).map(zmap)
-    out['use']=out['use'].copy()
-    out['use']['zone']=out['use'].node.astype(int).map(zmap)
-    short={p['zone']:p['short'] for p in parts}
-    spill={p['zone']:p['spill'] for p in parts}
-    deficit={z:short[z]-spill[z] for z in meta['zones']}
-    price=penalty_price(case)
-    up,down,cleared,solved_c=stage_c(meta, hours, received, deficit, price, case.cfg['flow_cost_usd_mwh'], method,
-                                     time_limit=time_limit, accept_gap=accept_gap)
-    flags.append(solved_c)
-    out['mode']='zonal-nodal'
-    out['zones']=zonal['zones']
-    out['transfers']=zonal['transfers']
-    out['net_position']=zonal['net_position']
-    out['zonal']=zonal
-    out['imbalance']=_imbalance_frame(meta, hours, short, spill, up, down, price)
-    out['balancing_flows']=_balancing_flows(hours, receipts, cleared)
-    total=float(out['imbalance'].penalty_usd.sum())
-    status='Time limit reached' if any(f['flagged'] for f in flags) else 'Optimal'
-    log(f'dispatch {year} hours {int(hours[0])}-{int(hours[-1])} {status} mode zonal-nodal penalty {total:.2f}')
-    return out, {}, flags
+    """Market schedule followed by a connected physical re-clear (including storage)."""
+    from .run import _run
+    out,state,flags=_run(case,year,hours,log,'zonal-nodal',method,workers,time_limit,
+                         accept_gap,dict(storage=storage_state or {}))
+    return out,state['storage'],flags

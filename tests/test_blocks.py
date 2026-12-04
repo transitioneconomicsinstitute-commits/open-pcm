@@ -5,7 +5,7 @@ import open_pcm as P
 from open_pcm.lp import LP, check_status, reported_figure
 from open_pcm.model import terminal_storage
 
-CASE=os.path.join(os.path.dirname(__file__),'..','examples','synthetic_4node')
+CASE=os.path.join(os.path.dirname(__file__),'..','open_pcm','examples','synthetic_4node')
 QUIET=lambda s: None
 
 def write_case(path, nodes, gens, storage, load=1.0):
@@ -104,8 +104,9 @@ def test_zonal_storage_also_carries(tmp_path):
     st=split['storage'].set_index('hour')
     assert st.loc[0,'discharge_mw']==pytest.approx(10, abs=1e-3)
     assert st.loc[1,'discharge_mw']==pytest.approx(0, abs=1e-3)
-    with pytest.raises(ValueError, match='storage'):
-        P.dispatch(case, 2026, range(2), mode='zonal-nodal', blocks=(1,1), log=QUIET)
+    linked=P.dispatch(case, 2026, range(2), mode='zonal-nodal', blocks=(1,1), log=QUIET)
+    assert linked['storage'].discharge_mw.sum()==pytest.approx(10,abs=1e-3)
+    assert linked['meta']['clearing']=='connected physical re-clear'
 
 def test_bad_blocks_and_storage(example, tmp_path):
     with pytest.raises(ValueError, match='sum'):

@@ -1,6 +1,6 @@
 import os, numpy as np, pytest
 import open_pcm as P
-CASE=os.path.join(os.path.dirname(__file__),'..','examples','synthetic_4node')
+CASE=os.path.join(os.path.dirname(__file__),'..','open_pcm','examples','synthetic_4node')
 
 @pytest.fixture(scope='module')
 def case(): return P.Case(CASE)

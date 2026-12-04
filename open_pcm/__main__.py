@@ -1,45 +1,129 @@
-"""Command line: python -m open_pcm CASE_DIR OUT_DIR --year Y [--hours START END] [--blocks N ...] [--mode MODE]"""
-import argparse, json, os
-from . import Case, dispatch
+"""Command line.
+
+    open-pcm CASE OUT --year Y [--hours START END] [--blocks N ...] [--mode MODE]   solve (also: open-pcm run ...)
+    open-pcm new FOLDER [--empty]          start a case folder
+    open-pcm check CASE                    list problems with a case
+    open-pcm to-xlsx CASE BOOK.xlsx        case folder -> workbook
+    open-pcm from-xlsx BOOK.xlsx FOLDER    workbook -> case folder
+    open-pcm gui                           local web UI
+
+CASE is a case folder or an .xlsx workbook.
+"""
+import argparse, json, os, sys
+from . import Case, dispatch, __version__
+from .validate import CaseError
 
 def _csv(df, path, digits):
     df.round(digits).to_csv(path, index=False)
 
-def main():
-    a=argparse.ArgumentParser(prog='open-pcm')
+COMMANDS=('run','new','check','to-xlsx','from-xlsx','gui')
+
+def main(argv=None):
+    argv=list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] in ('-V','--version'):
+        print(f'open-pcm {__version__}'); return 0
+    if argv and argv[0] in COMMANDS:
+        cmd=argv.pop(0)
+        if cmd!='run': return _command(cmd, argv)
+    try:
+        return run(argv)
+    except CaseError as e:
+        print(e, file=sys.stderr); return 2
+
+def _command(cmd, argv):
+    from . import workbook
+    if cmd=='gui':
+        from .gui import main as gui_main
+        return gui_main(argv)
+    a=argparse.ArgumentParser(prog=f'open-pcm {cmd}')
+    if cmd=='new':
+        a.add_argument('folder'); a.add_argument('--empty', action='store_true',
+                       help='headers only, instead of a copy of the synthetic example')
+        A=a.parse_args(argv); workbook.new_case(A.folder, empty=A.empty)
+        print(f'created {A.folder}. Edit the CSV files, then: open-pcm check {A.folder}'); return 0
+    if cmd=='check':
+        a.add_argument('case'); A=a.parse_args(argv)
+        from .validate import check_case
+        problems=check_case(Case(A.case, validate=False))
+        if problems:
+            print('invalid case:\n  - '+'\n  - '.join(problems)); return 1
+        print('ok'); return 0
+    if cmd=='to-xlsx':
+        a.add_argument('case'); a.add_argument('xlsx'); A=a.parse_args(argv)
+        workbook.case_to_xlsx(A.case, A.xlsx); print(f'wrote {A.xlsx}'); return 0
+    a.add_argument('xlsx'); a.add_argument('folder'); a.add_argument('--overwrite', action='store_true')
+    A=a.parse_args(argv); workbook.xlsx_to_case(A.xlsx, A.folder, overwrite=A.overwrite)
+    print(f'wrote {A.folder}'); return 0
+
+def write_outputs(r, y, out):
+    """Write a result's tables as CSV files into out."""
+    _csv(r['price'], os.path.join(out,f'prices_hourly_{y}.csv'), 2)
+    gcols=['name','node','type']+(['zone'] if 'zone' in r['gen'].columns else [])
+    vals=[c for c in ('MWh','reserve_MWh','starts','start_cost_usd','hours_on') if c in r['gen'].columns]
+    r['gen'].groupby(gcols)[vals].sum().round(0).reset_index().to_csv(
+        os.path.join(out,f'generation_{y}.csv'), index=False)
+    _csv(r['use'], os.path.join(out,f'unserved_{y}.csv'), 0)
+    _csv(r['flows'], os.path.join(out,f'flows_{y}.csv'), 0)
+    if 'net_position' in r: _csv(r['net_position'], os.path.join(out,f'net_position_{y}.csv'), 2)
+    if 'transfers' in r: _csv(r['transfers'], os.path.join(out,'transfers.csv'), 4)
+    if 'imbalance' in r: _csv(r['imbalance'], os.path.join(out,f'imbalance_{y}.csv'), 2)
+    if 'balancing_flows' in r: _csv(r['balancing_flows'], os.path.join(out,f'balancing_flows_{y}.csv'), 2)
+    if 'zonal' in r:
+        _csv(r['zonal']['price'], os.path.join(out,f'zonal_prices_{y}.csv'), 2)
+        _csv(r['zonal']['flows'], os.path.join(out,f'zonal_flows_{y}.csv'), 2)
+    if 'storage' in r: _csv(r['storage'], os.path.join(out,f'storage_{y}.csv'), 4)
+    if 'reserve' in r: _csv(r['reserve'], os.path.join(out,f'reserve_{y}.csv'), 3)
+    if 'interchange' in r: _csv(r['interchange'], os.path.join(out,f'interchange_{y}.csv'), 2)
+    if 'wheeling' in r: _csv(r['wheeling'], os.path.join(out,f'wheeling_{y}.csv'), 2)
+    if 'region_limits' in r: _csv(r['region_limits'], os.path.join(out,f'region_limits_{y}.csv'), 2)
+    for key in ('pool_positions','schedule_adjustments'):
+        if key in r: _csv(r[key], os.path.join(out,f'{key}_{y}.csv'), 4)
+    if 'meta' in r:
+        with open(os.path.join(out,'meta.json'),'w') as f:
+            json.dump(r['meta'], f, indent=1)
+            f.write('\n')
+    if 'gen_hourly' in r: _csv(r['gen_hourly'], os.path.join(out,f'generation_hourly_by_type_{y}.csv'), 2)
+
+def run(argv):
+    a=argparse.ArgumentParser(prog='open-pcm', epilog='Other commands: '+', '.join(COMMANDS[1:])+'. See open-pcm COMMAND -h.')
     a.add_argument('case'); a.add_argument('out'); a.add_argument('--year',type=int,required=True)
     a.add_argument('--hours',type=int,nargs=2,metavar=('START','END'),help='inclusive hour-of-year range (default 0 167)')
     a.add_argument('--mode', choices=('nodal','zonal','zonal-nodal'),
                    help='nodal (default), zonal, or zonal-nodal; overrides case.json')
     a.add_argument('--blocks', type=int, nargs='+', metavar='N',
                    help='consecutive block lengths in hours; one N repeats to cover the horizon')
-    a.add_argument('--time-limit', type=float, help='HiGHS time limit in seconds')
+    a.add_argument('--lookahead', type=int, default=None, metavar='HOURS', help='additional future hours beyond each retained block')
+    a.add_argument('--detail-hours', type=int, default=None, help='exact near-term commitment hours; relax only the distant tail')
+    a.add_argument('--terminal-policy', choices=('free','initial','target','value'), default=None, help='storage ending-energy treatment')
+    a.add_argument('--initial-state', help='previous meta.json or a chronological checkpoint JSON file')
+    a.add_argument('--pools', help='JSON file mapping area names to commercial pool names')
+    a.add_argument('--pool-area-column', default=None, help='nodes.csv area column for pool grouping (default zone)')
+    a.add_argument('--time-limit' , type=float, help='HiGHS time limit in seconds')
     a.add_argument('--accept-gap', type=float,
                    help='keep a time-limited solve whose relative gap or objective error is at most this')
-    A=a.parse_args(); C=Case(A.case); os.makedirs(A.out,exist_ok=True)
+    a.add_argument('--no-report', action='store_true', help='skip summary_YEAR.json and report_YEAR.html')
+    A=a.parse_args(argv); C=Case(A.case); os.makedirs(A.out,exist_ok=True)
+    initial_state=None
+    if A.initial_state:
+        with open(A.initial_state) as f: initial_state=json.load(f)
+        initial_state=initial_state.get('final_state',initial_state)
+    if A.pools:
+        with open(A.pools) as f: C.cfg['market_pools']=json.load(f)
+    if A.pool_area_column: C.cfg['pool_area_column']=A.pool_area_column
     H=None if A.hours is None else range(A.hours[0],A.hours[1]+1)
     blocks=None if A.blocks is None else (A.blocks[0] if len(A.blocks)==1 else A.blocks)
-    r=dispatch(C,A.year,H,mode=A.mode,blocks=blocks,time_limit=A.time_limit,accept_gap=A.accept_gap)
+    r=dispatch(C,A.year,H,mode=A.mode,blocks=blocks,time_limit=A.time_limit,accept_gap=A.accept_gap,lookahead=A.lookahead,
+               detail_hours=A.detail_hours,terminal_policy=A.terminal_policy,initial_state=initial_state)
     y=A.year
-    _csv(r['price'], os.path.join(A.out,f'prices_hourly_{y}.csv'), 2)
-    gcols=['name','node','type']+(['zone'] if 'zone' in r['gen'].columns else [])
-    r['gen'].groupby(gcols).MWh.sum().round(0).reset_index().to_csv(
-        os.path.join(A.out,f'generation_{y}.csv'), index=False)
-    _csv(r['use'], os.path.join(A.out,f'unserved_{y}.csv'), 0)
-    _csv(r['flows'], os.path.join(A.out,f'flows_{y}.csv'), 0)
-    if 'net_position' in r: _csv(r['net_position'], os.path.join(A.out,f'net_position_{y}.csv'), 2)
-    if 'transfers' in r: _csv(r['transfers'], os.path.join(A.out,'transfers.csv'), 4)
-    if 'imbalance' in r: _csv(r['imbalance'], os.path.join(A.out,f'imbalance_{y}.csv'), 2)
-    if 'balancing_flows' in r: _csv(r['balancing_flows'], os.path.join(A.out,f'balancing_flows_{y}.csv'), 2)
-    if 'zonal' in r:
-        _csv(r['zonal']['price'], os.path.join(A.out,f'zonal_prices_{y}.csv'), 2)
-        _csv(r['zonal']['flows'], os.path.join(A.out,f'zonal_flows_{y}.csv'), 2)
-    if 'storage' in r: _csv(r['storage'], os.path.join(A.out,f'storage_{y}.csv'), 4)
-    if 'meta' in r:
-        with open(os.path.join(A.out,'meta.json'),'w') as f:
-            json.dump(r['meta'], f, indent=1)
-            f.write('\n')
+    write_outputs(r, y, A.out)
+    if not A.no_report:
+        from . import report
+        name=os.path.basename(os.path.normpath(A.case))
+        s=report.write(C, r, y, A.out, case_name=name)
+        print(f"load {s['load_MWh']:,.0f} MWh, unserved {s['unserved_MWh']:,.0f} MWh, mean price "
+              f"{s['price_mean_usd_mwh']:,.2f} $/MWh. Report: {os.path.join(A.out, f'report_{y}.html')}")
     print('done')
+    return 0
 
 if __name__=='__main__':
-    main()
+    sys.exit(main())

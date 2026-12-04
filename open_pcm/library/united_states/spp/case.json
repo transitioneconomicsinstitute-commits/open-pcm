@@ -1,0 +1,11 @@
+{
+ "title": "SPP (illustrative, county level)",
+ "region": "United States",
+ "description": "SPP footprint from public data (HIFLD transmission, EIA-860 plants, county load), one bus per county. Generic costs and synthetic wind and solar: for screening and teaching, not an ISO operational model.",
+ "source": "WattView ISO network atlas (HIFLD, EIA-860 2025, OEDI 8562 county load)",
+ "base_year": 2025,
+ "voll_usd_mwh": 5000,
+ "ref_node": 654,
+ "demand_growth": 0.02,
+ "spill_usd_mwh": 0
+}

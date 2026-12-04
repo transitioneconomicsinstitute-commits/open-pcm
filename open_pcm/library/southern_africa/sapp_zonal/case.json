@@ -1,0 +1,33 @@
+{
+ "title": "SAPP zonal (Southern Africa)",
+ "region": "Southern Africa",
+ "description": "Southern African Power Pool, 20 zones (South Africa split into 8), 2024 hourly demand and renewables.",
+ "source": "TEI sapp-model inputs",
+ "base_year": 2024,
+ "voll_usd_mwh": 1500,
+ "ref_node": 9,
+ "demand_growth": 0.0,
+ "mode": "zonal",
+ "zones": {
+  "1": "ZA_NC",
+  "2": "ZA_KZN",
+  "3": "ZA_FS",
+  "4": "ZA_EC",
+  "5": "ZA_LP",
+  "6": "ZA_NW",
+  "7": "ZA_MP",
+  "8": "ZA_WC",
+  "9": "ZA_GP",
+  "10": "AO",
+  "11": "BW",
+  "12": "CD",
+  "13": "SZ",
+  "14": "LS",
+  "15": "MW",
+  "16": "MZ",
+  "17": NaN,
+  "18": "TZ",
+  "19": "ZM",
+  "20": "ZW"
+ }
+}

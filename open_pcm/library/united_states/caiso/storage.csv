@@ -1,0 +1,312 @@
+name,node,mw,mwh,efficiency,initial_mwh,vom
+J S Eastwood 1,21,199.8,1998.0,0.78,0,0.0
+Dynegy Moss Landing Power Plant Hybrid BAT2,38,100.0,200.0,0.85,0,0.5
+Dynegy Moss Landing Power Plant Hybrid BAT3,38,350.0,700.0,0.85,0,0.5
+Castaic 1,30,270.5,2705.0,0.78,0,0.0
+Castaic 2,30,270.5,2705.0,0.78,0,0.0
+Castaic 3,30,270.5,2705.0,0.78,0,0.0
+Castaic 4,30,270.5,2705.0,0.78,0,0.0
+Castaic 5,30,270.5,2705.0,0.78,0,0.0
+Castaic 6,30,270.5,2705.0,0.78,0,0.0
+Edward C Hyatt 2,16,112.4,1124.0,0.78,0,0.0
+Edward C Hyatt 4,16,112.4,1124.0,0.78,0,0.0
+Edward C Hyatt 6,16,112.4,1124.0,0.78,0,0.0
+Thermalito 2,16,27.5,275.0,0.78,0,0.0
+Thermalito 3,16,27.5,275.0,0.78,0,0.0
+Thermalito 4,16,27.5,275.0,0.78,0,0.0
+ONeill 1,35,2.4,24.0,0.78,0,0.0
+ONeill 2,35,2.4,24.0,0.78,0,0.0
+ONeill 3,35,2.4,24.0,0.78,0,0.0
+ONeill 4,35,2.4,24.0,0.78,0,0.0
+ONeill 5,35,2.4,24.0,0.78,0,0.0
+ONeill 6,35,2.4,24.0,0.78,0,0.0
+W R Gianelli 1,35,51.0,510.0,0.78,0,0.0
+W R Gianelli 2,35,50.0,500.0,0.78,0,0.0
+W R Gianelli 3,35,50.0,500.0,0.78,0,0.0
+W R Gianelli 4,35,50.0,500.0,0.78,0,0.0
+W R Gianelli 5,35,50.0,500.0,0.78,0,0.0
+W R Gianelli 6,35,50.0,500.0,0.78,0,0.0
+W R Gianelli 7,35,50.0,500.0,0.78,0,0.0
+W R Gianelli 8,35,50.0,500.0,0.78,0,0.0
+Helms Pumped Storage 1,21,404.0,4040.0,0.78,0,0.0
+Helms Pumped Storage 2,21,404.0,4040.0,0.78,0,0.0
+Helms Pumped Storage 3,21,404.0,4040.0,0.78,0,0.0
+Fresno Cogen Partners BESS1,21,16.0,32.0,0.85,0,0.5
+"Lockhart Solar PV, LLC LHC1",47,69.0,138.0,0.85,0,0.5
+University of California Santa Cruz 18027,55,1.0,2.0,0.85,0,0.5
+VESI Pomona BESS1,30,20.0,40.0,0.85,0,0.5
+VESI Pomona BESS2,30,20.0,40.0,0.85,0,0.5
+Biola University Hybrid BATT,30,0.3,0.6,0.85,0,0.5
+Border Hybrid Energy Center HER,48,52.0,104.0,0.85,0,0.5
+Grapeland Hybrid BA1,47,10.0,20.0,0.85,0,0.5
+Center Hybrid BA1,30,10.0,20.0,0.85,0,0.5
+Hoag Hospital Cogen Plant TESLA,41,1.0,2.0,0.85,0,0.5
+McCoy Solar Energy Project Hybrid MCST1,44,230.0,460.0,0.85,0,0.5
+Sierra Nevada Brewing Co Hybrid BESS,16,0.5,1.0,0.85,0,0.5
+RE Mustang LLC BESS1,27,75.0,150.0,0.85,0,0.5
+Desert Quartzite GEN02,44,150.0,300.0,0.85,0,0.5
+RE Tranquillity BESS1,21,37.0,74.0,0.85,0,0.5
+RE Tranquillity BESS2,21,35.0,70.0,0.85,0,0.5
+"Blythe Solar II, LLC BLST2",44,115.0,230.0,0.85,0,0.5
+"Blythe Solar 110, LLC BES1",44,63.0,126.0,0.85,0,0.5
+"Blythe Solar III, LLC Hybrid BLST3",44,115.0,230.0,0.85,0,0.5
+"Blythe Solar IV, LLC BLST4",44,47.0,94.0,0.85,0,0.5
+Genentech-Oceanside Hybrid BA1,48,2.0,4.0,0.85,0,0.5
+RE Garland BESS1,26,45.0,90.0,0.85,0,0.5
+RE Garland BESS2,26,43.0,86.0,0.85,0,0.5
+Silicon Valley Clean Water BES,52,1.0,2.0,0.85,0,0.5
+Springbok 3 Solar Farm Hybrid SB3BS,26,1.5,3.0,0.85,0,0.5
+Borrego Springs Energy Storage SES1,48,0.5,1.0,0.85,0,0.5
+Borrego Springs Energy Storage SES2,48,1.0,2.0,0.85,0,0.5
+Pala Energy Storage Yard SES2,48,1.0,2.0,0.85,0,0.5
+Ortega Highway Energy Storage SES1,41,1.0,2.0,0.85,0,0.5
+Canyon Crest Academy SES,48,1.0,2.0,0.85,0,0.5
+El Cajon Energy Storage SES,48,7.5,15.0,0.85,0,0.5
+Henrietta D Energy Storage LLC HDES1,27,10.0,20.0,0.85,0,0.5
+Mira Loma Energy Storage Facility 013A,47,10.0,20.0,0.85,0,0.5
+Mira Loma Energy Storage Facility 013B,47,10.0,20.0,0.85,0,0.5
+Stanton Energy Reliability Center Hybrid BESS1,41,10.0,20.0,0.85,0,0.5
+Stanton Energy Reliability Center Hybrid BESS2,41,10.0,20.0,0.85,0,0.5
+SunAnza BA1&2,44,2.0,4.0,0.85,0,0.5
+SunAnza BA3,44,2.4,4.8,0.85,0,0.5
+Vanadium Redox Flow Battery Plant VRF,48,2.0,4.0,0.85,0,0.5
+"Eland Solar & Storage Center, Phase 1 Hy 61168",26,150.0,300.0,0.85,0,0.5
+"Eland Solar & Storage Center, Phase 2 Hy 61169",26,150.0,300.0,0.85,0,0.5
+"AES ES Alamitos, LLC ALMTS",30,100.0,200.0,0.85,0,0.5
+Fallbrook Energy Storage FBES,48,40.0,80.0,0.85,0,0.5
+Top Gun Energy Storage TGES,48,30.0,60.0,0.85,0,0.5
+Beacon BESS 1 BCNB1,26,20.0,40.0,0.85,0,0.5
+RE Gaskell West 2 LLC BA2,26,20.0,40.0,0.85,0,0.5
+Vista Energy Storage System VISTA,48,40.0,80.0,0.85,0,0.5
+Baldwin (CA) WLA01,41,1.0,2.0,0.85,0,0.5
+HEBT Irvine 1 IRV01,41,1.0,2.0,0.85,0,0.5
+HEBT Irvine 1 IRV1W,41,4.5,9.0,0.85,0,0.5
+HEBT Irvine 2 IRV06,41,2.5,5.0,0.85,0,0.5
+HEBT Irvine 2 IRV2W,41,3.3,6.6,0.85,0,0.5
+Pacific Union College BESS 12649,39,1.0,2.0,0.85,0,0.5
+"Cascade Energy Storage, LLC 10002",50,25.0,50.0,0.85,0,0.5
+"Sierra Energy Storage, LLC 10003",65,10.0,20.0,0.85,0,0.5
+Gavilan Community College Solar Project GDCBA,54,0.5,1.0,0.85,0,0.5
+UC Merced Solar Hybrid UCMBA,35,0.5,1.0,0.85,0,0.5
+Diablo Energy Storage DIBLO,19,200.0,400.0,0.85,0,0.5
+Kearny Mesa Storage LLC U1,48,1.0,2.0,0.85,0,0.5
+DESI-2 Battery Storage Facility DESI2,41,1.4,2.8,0.85,0,0.5
+San Diego International Airport BESS BA,48,2.0,4.0,0.85,0,0.5
+Vallecito ORN34,53,10.0,20.0,0.85,0,0.5
+Acorn I Energy Storage LLC ACOR1,66,2.0,4.0,0.85,0,0.5
+Wildcat I Energy Storage LLC WILD1,44,3.0,6.0,0.85,0,0.5
+Hecate Energy Johanna Facility HEGJF,41,10.0,20.0,0.85,0,0.5
+Hecate Energy Johanna Facility HJFII,41,10.0,20.0,0.85,0,0.5
+Yorktown Battery Energy Storage Facility YORK1,30,3.5,7.0,0.85,0,0.5
+Cadillac Battery Energy Storage Facility CAD1,30,3.5,7.0,0.85,0,0.5
+Fresno Bullard High School Hybrid BA903,21,0.4,0.8,0.85,0,0.5
+Fresno Hoover High School Hybrid BA291,21,0.2,0.4,0.85,0,0.5
+Fresno Sunnyside High School Hybrid BA112,21,0.3,0.6,0.85,0,0.5
+D'Arrigo Brothers - Phase 4 DA04B,38,0.5,1.0,0.85,0,0.5
+Walnut Unified School District Walnut HS ST1,30,0.5,1.0,0.85,0,0.5
+Allergan ALRGN,41,1.5,3.0,0.85,0,0.5
+Baker BAKER,41,1.2,2.4,0.85,0,0.5
+CSU Long Beach CSULB,30,2.5,5.0,0.85,0,0.5
+DATS DATS0,41,1.0,2.0,0.85,0,0.5
+Downey DOWNY,30,2.0,4.0,0.85,0,0.5
+LAWRP LAWRP,41,1.0,2.0,0.85,0,0.5
+Long Beach Convention Center LBCON,30,1.5,3.0,0.85,0,0.5
+OCSD OCSD1,41,4.9,9.8,0.85,0,0.5
+SOCCD SOCCD,41,1.3,2.6,0.85,0,0.5
+Luna Storage LUNA,30,100.0,200.0,0.85,0,0.5
+Slate Hybrid SLB3C,27,33.8,67.6,0.85,0,0.5
+Slate Hybrid SLBES,27,50.0,100.0,0.85,0,0.5
+Slate Hybrid SLBPW,27,10.0,20.0,0.85,0,0.5
+Slate Hybrid SLBSV,27,46.5,93.0,0.85,0,0.5
+Gateway Energy Storage System GTWAY,48,250.0,500.0,0.85,0,0.5
+"Johanna Energy Center, LLC SAP2",41,20.0,40.0,0.85,0,0.5
+"Johanna Energy Center, LLC SASP1",41,20.0,40.0,0.85,0,0.5
+"Johanna Energy Center, LLC SASP3",41,40.0,80.0,0.85,0,0.5
+Solar Blue BESS1,27,225.0,450.0,0.85,0,0.5
+Chestnut BESS1,27,135.0,270.0,0.85,0,0.5
+"Golden Field Solar III, LLC RCBA",26,147.0,294.0,0.85,0,0.5
+Saticoy SATCY,66,100.0,200.0,0.85,0,0.5
+Cal Flats BESS CF60,51,60.0,120.0,0.85,0,0.5
+Coso Battery Storage 61730,25,60.0,120.0,0.85,0,0.5
+Desert Harvest II LLC DH003,44,35.0,70.0,0.85,0,0.5
+"Maverick Solar 6, LLC MAV04",44,50.0,100.0,0.85,0,0.5
+"Fifth Standard Solar PV, LLC (Hybrid) FTHSB",21,117.0,234.0,0.85,0,0.5
+Bellefield Solar and Energy Storage Farm 50LWB,26,500.0,1000.0,0.85,0,0.5
+Arlington Energy Center II AEC2B,44,132.0,264.0,0.85,0,0.5
+Resurgence Solar GEN2,47,75.0,150.0,0.85,0,0.5
+Arlington Energy Center III AEC3B,44,110.0,220.0,0.85,0,0.5
+County of San Diego COC Hybrid ESS,48,0.5,1.0,0.85,0,0.5
+SEPV Sierra 1,30,8.3,16.6,0.85,0,0.5
+Kearny North Energy Storage KNES,48,10.0,20.0,0.85,0,0.5
+Kearny South Energy Storage KSES,48,10.0,20.0,0.85,0,0.5
+Hudson - High Desert Hybrid BESS1,47,50.0,100.0,0.85,0,0.5
+"Rabbitbrush Solar, LLC RBBAT",26,20.0,40.0,0.85,0,0.5
+Rexford Solar Farm 20SDB,64,240.0,480.0,0.85,0,0.5
+Big Rock Solar Farm 92JTB,24,200.0,400.0,0.85,0,0.5
+LeConte Energy Storage LCES,24,125.0,250.0,0.85,0,0.5
+Sanborn BESS 1 ESSB1,26,100.0,200.0,0.85,0,0.5
+Sanborn BESS 2 ESSB2,26,100.0,200.0,0.85,0,0.5
+Tierra Buena Energy Storage TB1,61,2.5,5.0,0.85,0,0.5
+Tierra Buena Energy Storage TB2,61,2.5,5.0,0.85,0,0.5
+Redwood Coast Airport Microgrid RCAM2,23,1.8,3.6,0.85,0,0.5
+Daggett 2 DAGGB,47,131.0,262.0,0.85,0,0.5
+Daggett 3 DAGGB,47,149.0,298.0,0.85,0,0.5
+Chaparral Springs CHAPB,26,52.0,104.0,0.85,0,0.5
+Chaparral Springs WS3BA,26,36.0,72.0,0.85,0,0.5
+Edwards Sanborn E3 BESS,26,11.0,22.0,0.85,0,0.5
+Edwards Sanborn E1A BESS,26,144.0,288.0,0.85,0,0.5
+Edwards Sanborn E2 BESS,26,120.0,240.0,0.85,0,0.5
+Scarlet Solar (CA) GEN02,21,40.0,80.0,0.85,0,0.5
+Edwards Sanborn S3 BESS,26,33.0,66.0,0.85,0,0.5
+Edwards Sanborn S1 BESS,26,40.0,80.0,0.85,0,0.5
+"BigBeau Solar, LLC BB1BA",26,22.0,44.0,0.85,0,0.5
+"BigBeau Solar, LLC BB2BA",26,18.0,36.0,0.85,0,0.5
+Blythe Mesa Solar II BMSES,44,112.0,224.0,0.85,0,0.5
+University of the Pacific BA1,50,1.0,2.0,0.85,0,0.5
+Crimson SWSH1,44,200.0,400.0,0.85,0,0.5
+Crimson SWSH2,44,150.0,300.0,0.85,0,0.5
+Lincoln WWTF Hybrid ESS,42,1.0,2.0,0.85,0,0.5
+Black Walnut Energy Storage LLC BW1,66,15.0,30.0,0.85,0,0.5
+Santa Paula Energy Storage LLC SP1,66,30.0,60.0,0.85,0,0.5
+Gilead Oceanside Solar Project GOSSB,48,0.7,1.4,0.85,0,0.5
+Gilead Foster City Solar Project GFCSB,52,0.5,1.0,0.85,0,0.5
+Separator (Etiwanda) BESS SEPAR,47,112.5,225.0,0.85,0,0.5
+Cathode (Hinson) BESS CATH1,30,100.0,200.0,0.85,0,0.5
+Cathode (Hinson) BESS CATH2,30,100.0,200.0,0.85,0,0.5
+Sealed Air Madera Solar Project SAMBA,31,0.8,1.6,0.85,0,0.5
+Amazon Bakersfield 1 Solar Project ABSBA,26,1.6,3.2,0.85,0,0.5
+Google Moffett Park Solar Project GMSPB,54,0.5,1.0,0.85,0,0.5
+Gilead Sciences La Verne Rooftop Solar GSRBA,30,1.1,2.2,0.85,0,0.5
+West Valley Mission CCD Solar Project WVMBA,54,0.9,1.8,0.85,0,0.5
+AVEP BESS AVEPB,26,126.0,252.0,0.85,0,0.5
+Orange Coast College PH2 Solar Project OCCBA,41,2.1,4.2,0.85,0,0.5
+Hecate Energy Desert Storage 1 LLC HEDS1,44,10.0,20.0,0.85,0,0.5
+"Ortega Grid, LLC HEORG",44,20.0,40.0,0.85,0,0.5
+"San Jacinto Grid, LLC HESJG",44,65.0,130.0,0.85,0,0.5
+Sandrini Solar 100 GENBA,26,95.4,190.8,0.85,0,0.5
+Sanborn BESS 3 BESS,26,169.0,338.0,0.85,0,0.5
+Sanborn BESS 4 BESS,26,47.0,94.0,0.85,0,0.5
+Edwards Sanborn E1B BESS,26,136.0,272.0,0.85,0,0.5
+Edwards Sanborn E4 BESS,26,100.0,200.0,0.85,0,0.5
+Edwards Sanborn E5 BESS,26,47.0,94.0,0.85,0,0.5
+Edwards Sanborn S4 BESS,26,18.8,37.6,0.85,0,0.5
+Carris Storage I HECAR,44,10.0,20.0,0.85,0,0.5
+Oberon Solar Project OBIBS,44,125.0,250.0,0.85,0,0.5
+Oberon II Solar Project OBIIB,44,125.0,250.0,0.85,0,0.5
+Victory Pass VCTBA,44,50.0,100.0,0.85,0,0.5
+Arica Solar ARCBA,44,136.0,272.0,0.85,0,0.5
+Ocotillo Wells OWB,48,50.0,100.0,0.85,0,0.5
+Sunlight Storage SUNS1,44,230.0,460.0,0.85,0,0.5
+Sagebrush ESS 1,26,80.0,160.0,0.85,0,0.5
+"Mesquite Solar 4, LLC MS4B",8,10.0,20.0,0.85,0,0.5
+CED West Side Canal Battery Storage WCBS,24,131.0,262.0,0.85,0,0.5
+Desert Peak Energy Storage I DP1,44,325.0,650.0,0.85,0,0.5
+Desert Peak Energy Storage II DP2,44,75.0,150.0,0.85,0,0.5
+Grossmont-Cuyamaca-Cuyamaca Col. Solar & 19043,48,1.0,2.0,0.85,0,0.5
+Lancaster Area Battery LAB,30,127.0,254.0,0.85,0,0.5
+North Central Valley NCV,50,132.0,264.0,0.85,0,0.5
+Paradise Energy Storage 1,48,10.0,20.0,0.85,0,0.5
+Clairemont Energy Storage 1,48,10.0,20.0,0.85,0,0.5
+Proxima PRXBS,60,162.0,324.0,0.85,0,0.5
+Elliott Energy Storage 1,48,10.0,20.0,0.85,0,0.5
+Boulevard Energy Storage 1,48,10.0,20.0,0.85,0,0.5
+Pala Gomez Creek BESS 1,48,10.0,20.0,0.85,0,0.5
+Melrose BESS 1,48,10.0,20.0,0.85,0,0.5
+Melrose BESS 2,48,10.0,20.0,0.85,0,0.5
+Condor Energy Storage LLC COND1,47,200.0,400.0,0.85,0,0.5
+Peregrine Energy Storage LLC PERE1,48,200.0,400.0,0.85,0,0.5
+"Goleta Energy Storage, LLC GOLET",53,60.0,120.0,0.85,0,0.5
+Stanton Battery Energy Storage BESS1,41,68.8,137.6,0.85,0,0.5
+Beaumont BESS GEN1,44,100.0,200.0,0.85,0,0.5
+Placerita ESS GEN1,30,80.0,160.0,0.85,0,0.5
+Menifee Power Bank NOVA1,44,230.0,460.0,0.85,0,0.5
+Menifee Power Bank NOVA2,44,230.0,460.0,0.85,0,0.5
+Menifee Power Bank NOVA3,44,50.0,100.0,0.85,0,0.5
+Menifee Power Bank NOVA4,44,110.0,220.0,0.85,0,0.5
+Menifee Power Bank NOVA5,44,60.0,120.0,0.85,0,0.5
+Valley Center 85 VC85,48,85.0,170.0,0.85,0,0.5
+Valley Center 54 VC54,48,54.0,108.0,0.85,0,0.5
+EnerSmart Chula Vista Sub Station CV150,48,3.0,6.0,0.85,0,0.5
+EnerSmart Chula Vista Sub Station CV151,48,3.0,6.0,0.85,0,0.5
+CA Manteca 730 Spreckels Ave B8259,50,1.5,3.0,0.85,0,0.5
+BCE Los Alamitos 2 BCE22,41,10.0,20.0,0.85,0,0.5
+BCE Los Alamitos 1 BCE12,41,10.0,20.0,0.85,0,0.5
+Sunlight Storage II SUNS2,44,230.0,460.0,0.85,0,0.5
+Baldy Mesa Solar & Storage BDMSS,47,75.0,150.0,0.85,0,0.5
+Dark Sky Energy Center 1,48,7.1,14.2,0.85,0,0.5
+Cald BESS 1,30,100.0,200.0,0.85,0,0.5
+Lakeview Battery Storage Facility AFTW,26,1.2,2.4,0.85,0,0.5
+Resurgence Solar II GEN2,47,40.0,80.0,0.85,0,0.5
+McFarland A Solar and Storage BESS,10,100.0,200.0,0.85,0,0.5
+McFarland B Solar and Storage BESS,10,150.0,300.0,0.85,0,0.5
+Blackwell?s Corner Storage Facility BLKWL,26,2.0,4.0,0.85,0,0.5
+Bear Canyon BC1,28,13.0,26.0,0.85,0,0.5
+Acid BESS MAL,21,97.0,194.0,0.85,0,0.5
+Lead BESS 1 HAN,27,99.4,198.8,0.85,0,0.5
+Electrolyte BESS HEN,27,99.4,198.8,0.85,0,0.5
+Lead BESS 2 BIA,27,32.0,64.0,0.85,0,0.5
+Tumbleweed Energy Storage TWES1,26,50.0,100.0,0.85,0,0.5
+Tumbleweed Energy Storage TWES2,26,75.0,150.0,0.85,0,0.5
+West Ford Flat WFF1,28,25.0,50.0,0.85,0,0.5
+Lockhart Solar PV II LHC2,47,59.7,119.4,0.85,0,0.5
+Inland Empire Energy Storage IEESS,47,70.0,140.0,0.85,0,0.5
+Bottleneck Energy Storage BN1,64,80.0,160.0,0.85,0,0.5
+Estrella Solar & Storage ESTRB,30,28.0,56.0,0.85,0,0.5
+Raceway Solar & Storage RCWYB,26,80.0,160.0,0.85,0,0.5
+Bishop Ranch - BR 1-Y 4087B,19,0.7,1.4,0.85,0,0.5
+Bishop Ranch - BR 8-P 4976B,19,0.5,1.0,0.85,0,0.5
+SEPV Cuyama Hybrid CUYA1,53,3.0,6.0,0.85,0,0.5
+Baldy Mesa 2_Silver Peak Hybrid SPKBS,47,25.0,50.0,0.85,0,0.5
+"SF Azalea, LLC AZALB",26,38.0,76.0,0.85,0,0.5
+"Lockhart ESS, LLC LHESS",47,45.0,90.0,0.85,0,0.5
+Sagebrush Solar 2 ESS 40 1,26,40.0,80.0,0.85,0,0.5
+Sagebrush Solar 2 ESS 59 1,26,59.0,118.0,0.85,0,0.5
+Scarlet II Hybrid GEN04,21,150.0,300.0,0.85,0,0.5
+"Northern Orchard Solar PV, LLC NOBAT",26,92.0,184.0,0.85,0,0.5
+Paulsell PSLBA,60,15.0,30.0,0.85,0,0.5
+Mojave 16/17/18 BESS GEN 1,26,70.6,141.2,0.85,0,0.5
+Amazon SAN3 Solar Project ASBA,48,2.4,4.8,0.85,0,0.5
+Bishop Ranch - BR 15-DD 4657B,19,0.5,1.0,0.85,0,0.5
+Bishop Ranch - BR 2600 4146B,19,1.1,2.2,0.85,0,0.5
+Foster Clean Power A BESSA,23,1.3,2.6,0.85,0,0.5
+Pome BESS 10101,48,100.0,200.0,0.85,0,0.5
+McFarland C MCFRC,10,185.0,370.0,0.85,0,0.5
+AES ES Alamitos 2 LLC ALMT2,30,82.0,164.0,0.85,0,0.5
+Kola Energy Center KOLA,13,275.0,550.0,0.85,0,0.5
+Kola Energy Center KOLA2,13,125.0,250.0,0.85,0,0.5
+Holtville 823,24,30.0,60.0,0.85,0,0.5
+Silver State South Storage SSSB,2,200.0,400.0,0.85,0,0.5
+Silver Peak SP1,2,60.0,120.0,0.85,0,0.5
+Silver Peak SP2,2,109.0,218.0,0.85,0,0.5
+Silver Peak SP3,2,110.0,220.0,0.85,0,0.5
+Bishop Ranch BR 1-X 4057B,19,0.5,1.0,0.85,0,0.5
+Rosamond South 1 RBESS,26,117.0,234.0,0.85,0,0.5
+Mordor ES1 MES1,25,25.0,50.0,0.85,0,0.5
+Mordor ES2 MES2,25,20.0,40.0,0.85,0,0.5
+Foster Clean Power B BESSB,23,1.2,2.4,0.85,0,0.5
+Daggett 1 DAG1,47,113.5,227.0,0.85,0,0.5
+Caballero CAB11,51,99.7,199.4,0.85,0,0.5
+BCE Seal Beach SBBS1,41,16.7,33.4,0.85,0,0.5
+CA- US Foods- Livermore LBA,13,1.2,2.4,0.85,0,0.5
+North Juvenile Detention Center Solar BA1,64,0.3,0.6,0.85,0,0.5
+Atlas VII ALT7A,7,180.0,360.0,0.85,0,0.5
+Atlas VII ALT7B,7,120.0,240.0,0.85,0,0.5
+Atlas IX ALT9,7,150.0,300.0,0.85,0,0.5
+Bishop Ranch - BR 8-O 4975B,19,0.5,1.0,0.85,0,0.5
+Bishop Ranch - BR 8-Q 4977B,19,0.5,1.0,0.85,0,0.5
+Bishop Ranch - BR 15-AA 4654B,19,0.5,1.0,0.85,0,0.5
+Bishop Ranch - BR 15-CC 4656B,19,0.5,1.0,0.85,0,0.5
+Tipton 1 - (CA) TIP1B,64,1.0,2.0,0.85,0,0.5
+Tipton 2 - (CA) TIP2B,64,0.7,1.4,0.85,0,0.5
+Visalia Solar UPSB1,64,1.1,2.2,0.85,0,0.5
+Google Bayhill Solar PV and Microgrid GBHBM,52,2.6,5.2,0.85,0,0.5
+Visalia - (CA) VISB,64,1.0,2.0,0.85,0,0.5
+Thermo Fisher Pleasanton TFPBA,13,0.7,1.4,0.85,0,0.5
+Fresno-Clovis RWRF 20,21,2.33,4.66,0.85,0,0.5
+"GreenStruxure BBU004, LLC BATT",30,0.2,0.4,0.85,0,0.5
+"GreenStruxure REP009, LLC BATT",30,0.2,0.4,0.85,0,0.5
+Palm Springs DAC PV PSBA1,44,0.3,0.6,0.85,0,0.5
+Calistoga Resilency Center CRCBA,39,11.3,22.6,0.85,0,0.5
+San Diego Sockers 162B,48,0.5,1.0,0.85,0,0.5
+Riverside Community College RCCBA,44,0.5,1.0,0.85,0,0.5
+Kern Co Sheriff KSBA,26,0.4,0.8,0.85,0,0.5
