@@ -85,3 +85,36 @@ def test_run_with_unit_commitment_switch(home):
     assert args['unit_commitment'] is True
     res = gui.run_case(**args)
     assert 'commitment' in res['dashboard']['summary']
+
+
+def test_run_controls_and_pool_summary(home):
+    args=gui.parse_run(dict(case=str(EX),year=2026,start=0,end=23,blocks=24,lookahead=168,
+                            detail_hours=48,terminal_policy='initial',market_pools={'NE':'Pool','SW':'Pool'},pool_area_column='zone'))
+    args['unit_commitment']=True
+    r=gui.run_case(**args)
+    assert r['hours']==24 and r['dashboard']['pools'][0]['pool']=='Pool'
+    case,result=gui.RUNS[r['run_id']]
+    assert result['meta']['lookahead_hours']==168
+    assert result['meta']['detail_hours']==48
+    assert result['meta']['final_state']['next_hour']==24
+    assert len(r['dashboard']['pools'])==1
+
+
+@pytest.mark.parametrize('field,value',[('lookahead',-1),('lookahead',1.5),('detail_hours',0),('detail_hours',2.5),('terminal_policy','missing'),('market_pools',{'NE':''})])
+def test_bad_chronology_request(field,value):
+    body=dict(case=str(EX),year=2026);body[field]=value
+    with pytest.raises(ValueError): gui.parse_run(body)
+
+
+def test_saved_pool_setup_and_full_detail_override(home):
+    out=gui.copy_model(str(EX),'Pool setup')
+    path=out['path'];cfg=gui.open_model(path)['config']
+    cfg.update(decision_hours=24,lookahead_hours=168,detail_hours=48,market_pools={'NE':'Pool','SW':'Pool'},pool_area_column='zone')
+    assert gui.save_config(path,cfg)['problems']==[]
+    body=dict(case=path,year=2026,start=0,end=23,detail_hours=None)
+    result=gui.run_case(**gui.parse_run(body))
+    _,r=gui.RUNS[result['run_id']]
+    assert r['meta']['lookahead_hours']==168
+    assert r['meta']['detail_hours'] is None
+    assert r['meta']['market_pools']=={'NE':'Pool','SW':'Pool'}
+    assert len(result['dashboard']['pools'])==1

@@ -89,8 +89,10 @@ def _writable(path):
 
 def _int(v, field):
     try:
-        return int(v)
-    except (TypeError, ValueError):
+        result=int(v)
+        if isinstance(v,bool) or float(v)!=result: raise ValueError()
+        return result
+    except (TypeError, ValueError, OverflowError):
         raise ValueError(f'{field} must be an integer')
 
 def parse_run(body):
@@ -113,19 +115,37 @@ def parse_run(body):
     blocks = body.get('blocks')
     blocks = None if blocks in (None, '', 0, '0') else _int(blocks, 'blocks')
     if blocks is not None and blocks <= 0: raise ValueError('blocks must be positive')
+    lookahead = body.get('lookahead')
+    lookahead = None if lookahead in (None,'') else _int(lookahead,'lookahead')
+    if lookahead is not None and (lookahead < 0 or lookahead > 8759): raise ValueError('lookahead must be between 0 and 8759')
+    detail = body.get('detail_hours')
+    detail = None if detail in (None, '') else _int(detail, 'detail_hours')
+    if detail is not None and detail <= 0: raise ValueError('detail_hours must be positive')
+    terminal = body.get('terminal_policy')
+    if terminal not in (None, 'free', 'initial', 'target', 'value'): raise ValueError('invalid terminal policy')
+    pools = body.get('market_pools')
+    if pools is not None and (not isinstance(pools, dict) or any(not isinstance(v,str) or not v.strip() for v in pools.values())):
+        raise ValueError('market_pools must map areas to pool names')
     uc = body.get('unit_commitment')
     uc = None if uc in (None, '') else bool(uc)
     return dict(case_name=case_name, year=year, start=start, end=end, mode=mode, blocks=blocks,
-                save=bool(body.get('save', False)), unit_commitment=uc)
+                save=bool(body.get('save', False)), unit_commitment=uc, lookahead=lookahead,
+                detail_hours=detail, terminal_policy=terminal, market_pools=pools,
+                pool_area_column=body.get('pool_area_column'),full_detail='detail_hours' in body and detail is None)
 
-def run_case(case_name, year, start, end, mode=None, blocks=None, save=False, unit_commitment=None):
+def run_case(case_name, year, start, end, mode=None, blocks=None, save=False, unit_commitment=None, lookahead=None, detail_hours=None,
+             terminal_policy=None, market_pools=None, pool_area_column=None, full_detail=False):
     """Solve a case and return the summary, chart series and dashboard data.
     unit_commitment, when given, overrides case.json for this run only."""
     folder = resolve_case(case_name)
     case = Case(str(folder))
     if unit_commitment is not None: case.cfg['unit_commitment'] = unit_commitment
+    if full_detail: case.cfg['detail_hours'] = None
+    if market_pools is not None: case.cfg['market_pools'] = market_pools
+    if pool_area_column is not None: case.cfg['pool_area_column'] = pool_area_column
     t0 = time.time()
-    result = dispatch(case, year, range(start, end + 1), mode=mode, blocks=blocks, log=lambda _s: None)
+    result = dispatch(case, year, range(start, end + 1), mode=mode, blocks=blocks, lookahead=lookahead, detail_hours=detail_hours,
+                      terminal_policy=terminal_policy, log=lambda _s: None)
     out = summarise(result, case_name=folder.name, year=year, start=start, end=end)
     out['seconds'] = round(time.time() - t0, 2)
     out['dashboard'] = dashboard(case, result, year)
@@ -231,6 +251,7 @@ def dashboard(case, result, year):
                lines=lines[:300], gen_by_type={k: round(float(v), 1) for k, v in by_type.items()},
                plants=[dict(name=str(r['name']), type=str(r['type']), node=str(r.get('zone', r['node'])),
                             MWh=round(float(r['MWh']), 1)) for r in plants.to_dict('records')])
+    if s.get('pools'): out['pools'] = s['pools']
     if 'reserve' in result:
         rv = result['reserve']
         out['reserve'] = dict(requirement=_series(rv.requirement_MW), shortfall=_series(rv.shortfall_MW),

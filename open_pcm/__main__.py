@@ -76,6 +76,8 @@ def write_outputs(r, y, out):
     if 'interchange' in r: _csv(r['interchange'], os.path.join(out,f'interchange_{y}.csv'), 2)
     if 'wheeling' in r: _csv(r['wheeling'], os.path.join(out,f'wheeling_{y}.csv'), 2)
     if 'region_limits' in r: _csv(r['region_limits'], os.path.join(out,f'region_limits_{y}.csv'), 2)
+    for key in ('pool_positions','schedule_adjustments'):
+        if key in r: _csv(r[key], os.path.join(out,f'{key}_{y}.csv'), 4)
     if 'meta' in r:
         with open(os.path.join(out,'meta.json'),'w') as f:
             json.dump(r['meta'], f, indent=1)
@@ -90,14 +92,28 @@ def run(argv):
                    help='nodal (default), zonal, or zonal-nodal; overrides case.json')
     a.add_argument('--blocks', type=int, nargs='+', metavar='N',
                    help='consecutive block lengths in hours; one N repeats to cover the horizon')
-    a.add_argument('--time-limit', type=float, help='HiGHS time limit in seconds')
+    a.add_argument('--lookahead', type=int, default=None, metavar='HOURS', help='additional future hours beyond each retained block')
+    a.add_argument('--detail-hours', type=int, default=None, help='exact near-term commitment hours; relax only the distant tail')
+    a.add_argument('--terminal-policy', choices=('free','initial','target','value'), default=None, help='storage ending-energy treatment')
+    a.add_argument('--initial-state', help='previous meta.json or a chronological checkpoint JSON file')
+    a.add_argument('--pools', help='JSON file mapping area names to commercial pool names')
+    a.add_argument('--pool-area-column', default=None, help='nodes.csv area column for pool grouping (default zone)')
+    a.add_argument('--time-limit' , type=float, help='HiGHS time limit in seconds')
     a.add_argument('--accept-gap', type=float,
                    help='keep a time-limited solve whose relative gap or objective error is at most this')
     a.add_argument('--no-report', action='store_true', help='skip summary_YEAR.json and report_YEAR.html')
     A=a.parse_args(argv); C=Case(A.case); os.makedirs(A.out,exist_ok=True)
+    initial_state=None
+    if A.initial_state:
+        with open(A.initial_state) as f: initial_state=json.load(f)
+        initial_state=initial_state.get('final_state',initial_state)
+    if A.pools:
+        with open(A.pools) as f: C.cfg['market_pools']=json.load(f)
+    if A.pool_area_column: C.cfg['pool_area_column']=A.pool_area_column
     H=None if A.hours is None else range(A.hours[0],A.hours[1]+1)
     blocks=None if A.blocks is None else (A.blocks[0] if len(A.blocks)==1 else A.blocks)
-    r=dispatch(C,A.year,H,mode=A.mode,blocks=blocks,time_limit=A.time_limit,accept_gap=A.accept_gap)
+    r=dispatch(C,A.year,H,mode=A.mode,blocks=blocks,time_limit=A.time_limit,accept_gap=A.accept_gap,lookahead=A.lookahead,
+               detail_hours=A.detail_hours,terminal_policy=A.terminal_policy,initial_state=initial_state)
     y=A.year
     write_outputs(r, y, A.out)
     if not A.no_report:

@@ -1,8 +1,8 @@
 """Contiguous-hour dispatch.
 
 blocks splits the horizon into consecutive solves. The level in each storage tank
-at the end of a block is the starting level of the next. Unit commitment status is
-not carried: each block may start its plants on or off. Results are stitched back into
+and plant commitment state at a retained boundary are the starting state of the next.
+Optional look-ahead guides decisions without double-counting future results. Results are stitched back into
 one set of tables, the same shape as a single solve.
 """
 import numpy as np, pandas as pd
@@ -32,7 +32,9 @@ def block_sizes(n, blocks):
             out.append(min(step, left)); left-=out[-1]
         return out
     try:
-        sizes=[int(b) for b in blocks]
+        raw=list(blocks)
+        if any(isinstance(b,bool) or int(b)!=b for b in raw): raise ValueError('block lengths must be integers')
+        sizes=[int(b) for b in raw]
     except TypeError:
         raise ValueError('blocks must be a length or a sequence of lengths')
     if not sizes or any(s<=0 for s in sizes) or sum(sizes)!=int(n):
@@ -92,6 +94,8 @@ def stitch(parts):
         out['storage']=_stack([p['storage'] for p in parts], ['name'])
     for key in ('zones','transfers'):
         if key in parts[0]: out[key]=parts[0][key]
+    for key,group in [('pool_positions','pool'),('schedule_adjustments','zone')]:
+        if key in parts[0]: out[key]=_stack([p[key] for p in parts],[group])
     if 'net_position' in parts[0]:
         out['net_position']=_stack([p['net_position'] for p in parts], ['zone'])
     if 'imbalance' in parts[0]:
@@ -111,32 +115,128 @@ def combine_meta(flags):
     return dict(status='Time limit reached' if flagged else 'Optimal', flagged=flagged,
                 gap=worst('gap'), objective_error=worst('objective_error'))
 
-def _run(case, year, hours, log, mode, method, workers, time_limit, accept_gap, storage_state):
-    if mode=='nodal':
-        m=M.solve(M.build(case, hours, year=year, storage_state=storage_state), method,
-                  time_limit=time_limit, accept_gap=accept_gap)
-        solved=check_status(m['status'], m['report'], accept_gap, 'dispatch')
-        log(f'dispatch {year} hours {int(hours[0])}-{int(hours[-1])} {m["status"]}')
-        out=M.extract(m); out['mode']=mode
-        return out, M.terminal_storage(m), [solved]
-    if mode=='zonal':
-        return zonal.run_zonal(case, hours, year, method=method, log=log, time_limit=time_limit,
-                               accept_gap=accept_gap, storage_state=storage_state)
-    return zonal.run_zonal_nodal(case, hours, year, method=method, workers=workers, log=log,
-                                 time_limit=time_limit, accept_gap=accept_gap, storage_state=storage_state)
+def _run(case, year, hours, log, mode, method, workers, time_limit, accept_gap, state,
+         keep=None, detail_hours=None, terminal_policy="free"):
+    state=state or {}; keep=len(hours) if keep is None else keep
+    kw=dict(storage_state=state.get('storage'),commitment_state=state.get('commitment'),
+            detail_hours=detail_hours,terminal_policy=terminal_policy,budget_hours=keep)
+    if mode=='zonal-nodal':
+        # A market schedule followed by a connected physical re-clear. Unlike independent
+        # zone redispatch + slack trading, the final result is feasible for the full network.
+        view,meta=zonal.aggregate(case)
+        schedule=M.solve(M.build(view,hours,year=year,transport=True,**kw),method,
+                         time_limit=time_limit,accept_gap=accept_gap)
+        sf=check_status(schedule['status'],schedule['report'],accept_gap,'market schedule')
+        market=zonal._zonal_tables(M.retained_model(schedule,keep),case,meta); market['mode']='zonal'
+        m=M.solve(M.build(case,hours,year=year,**kw),method,time_limit=time_limit,accept_gap=accept_gap)
+        solved=check_status(m['status'],m['report'],accept_gap,'connected physical re-clear')
+        retained=M.retained_model(m,keep); out=M.extract(retained); out['mode']=mode
+        out.update(zonal=market,zones=market['zones'],transfers=market['transfers'])
+        out['gen']['zone']=out['gen'].node.astype(int).map(meta['zmap'])
+        out['use']['zone']=out['use'].node.astype(int).map(meta['zmap'])
+        physical=pool_positions(retained,meta['zmap']).rename(columns={'pool':'zone'})
+        out['net_position']=physical
+        adjust=physical[['hour','zone','net_export_MW']].merge(
+            market['net_position'][['hour','zone','net_export_MW']],on=['hour','zone'],suffixes=('_physical','_scheduled'))
+        adjust['adjustment_MW']=adjust.net_export_MW_physical-adjust.net_export_MW_scheduled
+        out['schedule_adjustments']=adjust
+        # Compatibility tables now describe the feasible physical re-clear, rather than
+        # hypothetical slack trades that do not redispatch the plants which supply them.
+        imbalance=adjust[['hour','zone']].copy()
+        imbalance['short_MW']=physical.unserved_MW.to_numpy()
+        imbalance['spill_MW']=physical.spill_MW.to_numpy()
+        imbalance['balancing_up_MW']=np.maximum(adjust.adjustment_MW,0)
+        imbalance['balancing_down_MW']=np.maximum(-adjust.adjustment_MW,0)
+        imbalance['penalty_usd']=imbalance.short_MW*float(case.cfg['voll_usd_mwh'])+imbalance.spill_MW*float(case.cfg.get('spill_usd_mwh') or 0)
+        out['imbalance']=imbalance
+        receipts=zonal.tie_receipts(M.retained_model(schedule,keep),meta)
+        cleared=[]
+        for tie in meta['ties']:
+            forward=np.zeros(keep); reverse=np.zeros(keep)
+            for line in retained['lines']:
+                a,b=meta['zmap'][line[0]],meta['zmap'][line[1]]
+                if (a,b)==(tie['za'],tie['zb']): forward+=retained['x'][line[4]]; reverse+=retained['x'][line[5]]
+                elif (b,a)==(tie['za'],tie['zb']): forward+=retained['x'][line[5]]; reverse+=retained['x'][line[4]]
+            cleared.append((tie,forward,reverse))
+        out['balancing_flows']=zonal._balancing_flows(retained['hours'],receipts,cleared)
+        flags=[sf,solved]
+    elif mode in ('nodal','zonal'):
+        view,meta=zonal.aggregate(case) if mode=='zonal' else (case,None)
+        m=M.solve(M.build(view,hours,year=year,transport=mode=='zonal',**kw),method,
+                  time_limit=time_limit,accept_gap=accept_gap)
+        flags=[check_status(m['status'],m['report'],accept_gap,'dispatch')]
+        retained=M.retained_model(m,keep)
+        out=zonal._zonal_tables(retained,case,meta) if meta is not None else M.extract(retained)
+        out['mode']=mode
+    next_state=dict(storage={st['name']:float(m['x'][st['soc'][keep-1]]) for st in m.get('stores',[])},
+                    commitment=M.terminal_commitment(m,keep),next_hour=int(hours[keep-1])+1,year=int(year))
+    if mode!='zonal':
+        pools=pool_mapping(case)
+        if pools: out['pool_positions']=pool_positions(retained,pools)
+    log(f'dispatch {year} retained {int(hours[0])}-{int(hours[keep-1])}, solved through {int(hours[-1])} mode {mode}')
+    return out,next_state,flags
+
+
+def pool_mapping(case):
+    """Commercial grouping never removes physical lines, losses, or tariffs."""
+    raw=case.cfg.get('market_pools') or {}
+    if not raw: return {}
+    if not isinstance(raw,dict) or any(not isinstance(v,str) or not v.strip() for v in raw.values()):
+        raise ValueError('market_pools must map area names to nonempty pool names')
+    column=case.cfg.get('pool_area_column','zone')
+    if column not in case.nodes: raise ValueError(f'pool area column {column!r} is absent from nodes.csv')
+    areas=case.nodes[column].fillna('').astype(str)
+    unknown=set(raw)-set(areas)
+    if unknown: raise ValueError('unknown pool areas: '+', '.join(sorted(unknown)))
+    if (areas=='').any(): raise ValueError('each bus needs a pool area')
+    return {int(n):raw.get(area,area).strip() for n,area in zip(case.nodes.node,areas)}
+
+
+def pool_positions(m,mapping):
+    """Hourly physical balances by user-defined pool, including storage and external interchange."""
+    x=m['x']; H=m['hours']; gen=zonal._hourly_gen(m)
+    ids={int(n):i for i,n in enumerate(m['nid'])}; rows=[]
+    for pool in sorted(set(mapping.values())):
+        buses={n for n,p in mapping.items() if p==pool}; inds=[ids[n] for n in sorted(buses)]
+        supply=gen[inds].sum(0); charge=np.zeros(len(H)); discharge=np.zeros(len(H)); external=np.zeros(len(H))
+        for st in m.get('stores',[]):
+            if st['bus'] in buses: charge+=x[st['charge']]; discharge+=x[st['discharge']]
+        for ic in m.get('interchange',[]):
+            if ic['bus'] in buses: external+=x[ic['imp']]-x[ic['exp']]
+        load=m['L'][inds].sum(0); unserved=x[m['use']][inds].sum(0)
+        spill=x[m['dump']][inds].sum(0) if m.get('dump') is not None else np.zeros(len(H))
+        internal_loss=np.zeros(len(H))
+        for line in m['lines']:
+            if line[0] in buses and line[1] in buses:
+                # Loss fraction is retained explicitly on model lines.
+                internal_loss+=(x[line[4]]+x[line[5]])*line[8]
+        net=supply+discharge-charge+external+unserved-load-spill-internal_loss
+        for t,h in enumerate(H):
+            rows.append(dict(hour=int(h),pool=pool,load_MW=float(load[t]),gen_MW=float(supply[t]),
+                             charge_MW=float(charge[t]),discharge_MW=float(discharge[t]),
+                             external_import_MW=float(external[t]),unserved_MW=float(unserved[t]),
+                             spill_MW=float(spill[t]),internal_losses_MW=float(internal_loss[t]),net_export_MW=float(net[t])))
+    return pd.DataFrame(rows)
+
 
 def dispatch(case, year, hours=None, log=print, mode=None, method='ipm', workers=None,
-             blocks=None, time_limit=None, accept_gap=None):
+             blocks=None, time_limit=None, accept_gap=None, lookahead=None, detail_hours=None,
+             terminal_policy=None, initial_state=None):
     """Solve `hours` (default: the first 168). Returns the result tables.
 
     mode is nodal, zonal or zonal-nodal. None reads case.json `mode`, which
-    defaults to nodal. method is passed to HiGHS. workers is how many zones
-    stage B of zonal-nodal solves at once.
+    defaults to nodal. method is passed to HiGHS. workers controls independent
+    unlinked block solves; chronological windows and connected re-clearing
+    remain sequential.
 
     blocks splits those hours into consecutive solves. An int is a block length,
     and the last block is shorter when it does not divide. A sequence of lengths
     must sum to the number of hours. Storage levels cross each join. Leave blocks
-    unset for one LP, which is the default.
+    unset for one solve, which is the default. lookahead adds future hours to
+    each solve, but only the retained block contributes to outputs. detail_hours
+    retains exact integer decisions near-term and relaxes only the distant tail.
+    terminal_policy controls the ending storage target/value. initial_state
+    resumes the prior retained-boundary checkpoint.
 
     time_limit is seconds. accept_gap keeps a solve that hit the limit when its
     relative gap or primal-dual objective error is within the tolerance and HiGHS
@@ -148,17 +248,35 @@ def dispatch(case, year, hours=None, log=print, mode=None, method='ipm', workers
     mode=resolve_mode(case, mode)
     accept_gap=gap_limit(accept_gap)
     if time_limit is not None and float(time_limit)<0: raise ValueError('time_limit must be >= 0')
+    lookahead=case.cfg.get('lookahead_hours',0) if lookahead is None else lookahead
+    if isinstance(lookahead,bool) or not isinstance(lookahead,(int,np.integer)) or lookahead<0:
+        raise ValueError('lookahead must be a nonnegative integer')
+    if blocks is None and lookahead: blocks=case.cfg.get('decision_hours',24)
     sizes=block_sizes(len(H), blocks)
-    if M.has_storage(case):
-        if mode=='zonal-nodal': raise ValueError('zonal-nodal does not schedule storage')
-        if len(H)>1 and np.any(np.diff(H)!=1): raise ValueError('storage dispatch needs contiguous hours')
+    if detail_hours is None: detail_hours=case.cfg.get('detail_hours')
+    if detail_hours is not None:
+        if isinstance(detail_hours,bool) or not isinstance(detail_hours,(int,np.integer)) or detail_hours<=0:
+            raise ValueError('detail_hours must be a positive integer')
+        if detail_hours<max(sizes or [len(H)]): raise ValueError('detail_hours must cover every retained decision block')
+    terminal_policy=terminal_policy or case.cfg.get('storage_terminal_policy', 'initial' if lookahead else 'free')
+    if terminal_policy not in ('free','initial','target','value'): raise ValueError('unknown terminal storage policy')
+    pool_mapping(case)  # fail before any solve on invalid grouping
+    linked=M.has_storage(case) or case.cfg.get('unit_commitment') or lookahead
+    if linked and len(H)>1 and np.any(np.diff(H)!=1): raise ValueError('chronological dispatch needs contiguous hours')
     explicit=sizes is not None
     if sizes is None: sizes=[len(H)]
-    parts=[]; flags=[]; state=None; i=0
+    parts=[]; flags=[]; state=initial_state; i=0
+    if state is not None:
+        if not isinstance(state,dict): raise ValueError('initial_state must be a chronological checkpoint object')
+        for key,known in [('storage',set(case.storage.name.astype(str))),('commitment',set(case.generators.name.astype(str)))]:
+            values=state.get(key,{})
+            if not isinstance(values,dict) or set(values)-known: raise ValueError(f'initial_state has unknown {key} assets')
+        if 'next_hour' in state and state['next_hour']!=int(H[0]): raise ValueError('checkpoint next_hour does not match the requested start')
+        if 'year' in state and state['year']!=year: raise ValueError('checkpoint year does not match the requested year')
     chunks=[]
     for n in sizes:
         chunks.append(H[i:i+n]); i+=n
-    if len(chunks)>1 and not M.has_storage(case) and mode!='zonal-nodal':
+    if len(chunks)>1 and not linked and mode!='zonal-nodal':
         # Nothing links the blocks, so they are solved side by side.
         from concurrent.futures import ThreadPoolExecutor
         import os
@@ -169,11 +287,23 @@ def dispatch(case, year, hours=None, log=print, mode=None, method='ipm', workers
             parts.append(part); flags.extend(part_flags)
     else:
         for chunk in chunks:
-            part, state, part_flags=_run(case, year, chunk, log, mode, method, workers,
-                                         time_limit, accept_gap, state)
+            n=len(chunk)
+            # Look-ahead extends beyond the requested reporting end when source-year hours exist.
+            stop=min(8760,int(chunk[-1])+1+lookahead)
+            # Without look-ahead the solve is exactly the hours asked for, which need not be consecutive.
+            window=np.arange(int(chunk[0]),stop) if lookahead else chunk
+            part,state,part_flags=_run(case,year,window,log,mode,method,workers,time_limit,
+                                       accept_gap,state,keep=n,detail_hours=detail_hours,
+                                       terminal_policy=terminal_policy)
             parts.append(part); flags.extend(part_flags)
     out=parts[0] if len(parts)==1 else stitch(parts)
-    if explicit or time_limit is not None or accept_gap is not None:
+    if explicit or time_limit is not None or accept_gap is not None or linked or initial_state is not None:
         out['meta']=combine_meta(flags)
         if explicit: out['meta']['blocks']=[int(s) for s in sizes]
+        out['meta'].update(lookahead_hours=int(lookahead),detail_hours=detail_hours,
+                           storage_terminal_policy=terminal_policy,
+                           tail_method='relaxed commitment' if detail_hours else 'full commitment',
+                           final_state=state,market_pools=case.cfg.get('market_pools') or {},
+                           pool_area_column=case.cfg.get('pool_area_column','zone'),
+                           clearing='connected physical re-clear' if mode=='zonal-nodal' else 'coupled')
     return out

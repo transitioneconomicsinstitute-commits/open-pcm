@@ -4,7 +4,7 @@ OPEN-PCM is a small production cost model for power systems, written in Python. 
 
 It is a standalone tool: install it, start a case with `open-pcm new`, fill in CSV files or one Excel workbook, check it, solve it, and read the HTML report, from the command line or a local web page. **[docs/USER_GUIDE.md](docs/USER_GUIDE.md)** walks through a study from start to finish.
 
-The core solves a contiguous block of hours as one linear programme. The same hours can be solved as consecutive blocks, with storage levels carried across the joins. Unit commitment (on/off decisions) and capacity expansion are outside this core.
+The core solves a contiguous block of hours as one linear programme. The same hours can be solved as consecutive blocks, with storage levels carried across the joins. Optional mixed-integer unit commitment includes initial conditions, minimum operating times, startup costs and hourly ramp limits. Capacity expansion is outside this package.
 
 ## Install
 
@@ -16,7 +16,7 @@ or, from a checkout, `pip install -e ".[test]"`. The `excel` extra (openpyxl) is
 
 Requires Python 3.9 or later, numpy, pandas, scipy and highspy.
 
-For large cases, HiGHS's parallel interior-point solver HiPO needs `pip install highspy-extras` (or `pip install open-pcm[hipo]`); pass `method='hipo'` to `LP.solve`, optionally with `tol=1e-6` and `threads=N`. Interior-point solves run without crossover. HiPO currently runs on x86-64; on some ARM servers the extras build stops with an illegal-instruction error, so use `method='ipm'` there.
+For large cases, HiGHS's parallel interior-point solver HiPO needs `pip install highspy-extras` (or `pip install open-pcm[hipo]`); pass `method='hipo'` to `LP.solve`, optionally with `tol=1e-6` and `threads=N`. Interior-point solves run with crossover by default for usable dual prices. HiPO currently runs on x86-64; on some ARM servers the extras build stops with an illegal-instruction error, so use `method='ipm'` there.
 
 ## Quick start
 
@@ -50,7 +50,7 @@ res = gd.dispatch(case, 2027, blocks=(48, 48, 72))
 
 `blocks` solves the horizon as consecutive blocks instead of one LP. An integer is a block length; the last block is shorter when the length does not divide the horizon. A sequence of lengths has to add up to the number of hours. The storage level at the end of a block is the starting level of the next, and the tables come back in the same shape as a single solve: hourly prices, with generation, unserved energy and flows totalled over the whole horizon.
 
-Unit commitment status is not carried between blocks: each block may start a plant on or off. Leave `blocks` unset and the run is still one LP. Blocks work in every solve mode. Storage is scheduled in a nodal or a zonal solve, not in zonal-nodal.
+Plant on/off status, remaining minimum-time obligations, previous output and storage charge carry between retained blocks. Optional look-ahead guides the next decision without adding future hours to reported results. Storage works in all solve modes; combined zonal–nodal mode uses a connected physical re-clear. See [chronological scheduling and market pools](docs/CHRONOLOGICAL_SCHEDULING.md).
 
 ```python
 res = gd.dispatch(case, 2027, blocks=(48, 48, 72))
@@ -103,7 +103,7 @@ A `hydro` plant may produce up to `mw` in any hour and at most its energy budget
 
 ### Minimum output
 
-`min_mw` holds a thermal or hydro plant at or above that output in every hour (must-run). For hydro it is cut back if the budget cannot cover it. There is no on/off decision: a plant with `min_mw` is always on.
+`min_mw` holds a thermal or hydro plant at or above that output in every hour (must-run). For hydro it is cut back if the budget cannot cover it. With commitment disabled, this is must-run output. With thermal unit commitment enabled, the minimum applies only while the plant is on.
 
 ### Reserves
 
@@ -125,9 +125,9 @@ Each row of `wheeling.csv` is a $/MWh charge for power crossing between regions 
 
 ### Unit commitment
 
-With `"unit_commitment": true` in case.json, each thermal plant gets an hourly on/off decision and the run becomes a mixed-integer programme. While on, a plant runs between `min_mw` and its available capacity; while off, it produces nothing. Per plant, `start_usd` (or `start_usd_mw` × capacity) is the cost of a start and `min_up_h` and `min_down_h` the minimum hours on and off; the defaults are `uc_start_usd_mw`, `uc_min_up_h` and `uc_min_down_h` in case.json. A plant with `commit` set to 0 is left out and keeps `min_mw` as must-run. Plants may start the period on or off at no cost, and status is not carried between blocks.
+With `"unit_commitment": true` in case.json, each thermal plant gets an hourly on/off decision and the run becomes a mixed-integer programme. While on, a plant runs between `min_mw` and its available capacity; while off, it produces nothing. Per plant, `start_usd` (or `start_usd_mw` × capacity) is the cost of a start and `min_up_h` and `min_down_h` the minimum hours on and off; the defaults are `uc_start_usd_mw`, `uc_min_up_h` and `uc_min_down_h` in case.json. A plant with `commit` set to 0 is left out and keeps `min_mw` as must-run. Initial state and output are configurable. Starting an initially off plant incurs its startup cost; status and outstanding minimum-time obligations carry between blocks.
 
-Prices are the duals of the dispatch with the commitment fixed. Each solve stops at `uc_mip_gap` (default 1%) or after `uc_time_limit_s` seconds (default 300) and keeps the best commitment found. Generation gains `starts`, `start_cost_usd` and `hours_on`, and start costs are included in the production cost. Commitment is much slower than the LP: on large grids use daily blocks.
+Prices are the duals of the dispatch with the commitment fixed. Each solve stops at `uc_mip_gap` (default 1%) or after `uc_time_limit_s` seconds (default 300) and accepts a time-limited commitment only when an explicit `accept_gap` permits its reported gap. Time-limited accepted results remain flagged after the price solve. Generation gains `starts`, `start_cost_usd` and `hours_on`, and start costs are included in the production cost. Commitment is much slower than the LP: on large grids use daily blocks.
 
 ### Outputs
 
@@ -167,15 +167,14 @@ The price table has one column per zone, and generation rows carry a `zone` colu
 
 ### zonal-nodal
 
-Three stages.
-
-1. **Stage A** is the zonal solve. It fixes each zone's net position and the flow on each inter-zone transfer.
-2. **Stage B** solves the nodal DC model of each zone on its own. Zones run in parallel. Tie flows from stage A are fixed injections at the border buses, split across the physical ties in proportion to rating. Plants are redispatched inside the zone, subject to internal line limits. Shortage and spill slacks exist so an impossible schedule still solves; they are priced above the value of lost load, so the model serves load and holds the border whenever it can.
-3. **Stage C** balances what stage B could not. It moves the inter-zone flows, still within the summed ratings, to cover each zone's residual. Energy that still does not match is slack, priced at `imbalance_penalty_usd_mwh` (default: `voll_usd_mwh`). The run reports the stage B shortfall and spill, the stage C slack, and the penalty cost.
-
-Use zonal-nodal when the day-ahead result is zonal but internal limits still have to be checked, and the zones are easier to solve separately than as one nodal LP of the whole system.
-
-The main price, generation, unserved and flow files are the stage B nodal results. Stage A is also written as `zonal_prices_<year>.csv` and `zonal_flows_<year>.csv`. Border balancing is `imbalance_<year>.csv` and `balancing_flows_<year>.csv`.
+First solve the zonal market schedule, then re-clear the connected nodal network
+with physical transmission limits, losses, wheeling, commitment, storage and
+reserves active. The final solve can redispatch plants and storage instead of
+trading only residual slack. Final physical states carry to the next window.
+Scheduled zonal prices and flows remain available alongside actual nodal results,
+net positions and schedule adjustments. See [chronological scheduling](docs/CHRONOLOGICAL_SCHEDULING.md)
+for changed imbalance-table semantics, ending-energy rules and configurable
+commercial pools (including user-defined groups of areas within WECC cases).
 
 ## The app
 
