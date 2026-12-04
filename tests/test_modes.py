@@ -132,7 +132,7 @@ def test_loss_percent_is_rating_weighted(tmp_path):
     assert tr.mva==pytest.approx(150)
     assert tr.loss_pct==pytest.approx(4)
 
-def test_imbalance_stage_reports_slack_and_penalty(tmp_path):
+def test_connected_reclear_redispatches_instead_of_trading_slack(tmp_path):
     case=P.Case(tight_network(tmp_path/'tight'))
     zonal=P.dispatch(case, 2026, range(2), mode='zonal', log=lambda s: None)
     nod=P.dispatch(case, 2026, range(2), mode='nodal', log=lambda s: None)
@@ -145,18 +145,16 @@ def test_imbalance_stage_reports_slack_and_penalty(tmp_path):
     assert mwh(nod)['Dear']==pytest.approx(250, abs=1e-2)
     imb=r['imbalance']
     assert {'short_MW','spill_MW','balancing_up_MW','balancing_down_MW','penalty_usd'}<=set(imb.columns)
-    n=imb[imb.zone=='N']
-    s=imb[imb.zone=='S']
-    np.testing.assert_allclose(n.short_MW, 75, atol=1e-2)
-    np.testing.assert_allclose(n.spill_MW, 0, atol=1e-3)
-    np.testing.assert_allclose(s.short_MW, 0, atol=1e-3)
-    # Stage C keeps the 5 MW that can actually cross and prices the other 75 in S.
-    np.testing.assert_allclose(s.balancing_up_MW, 75, atol=1e-2)
-    np.testing.assert_allclose(n.balancing_up_MW, 0, atol=1e-2)
-    assert imb.penalty_usd.sum()==pytest.approx(2*75*1500, rel=1e-4)
+    # The connected solve lets expensive southern generation serve the northern load.
+    # It does not report fictitious load shedding merely to preserve the market schedule.
+    assert imb.short_MW.sum()==pytest.approx(0,abs=1e-3)
+    assert imb.spill_MW.sum()==pytest.approx(0,abs=1e-3)
+    assert imb.penalty_usd.sum()==pytest.approx(0,abs=1e-3)
+    pd.testing.assert_frame_equal(r['gen'].drop(columns='zone'),nod['gen'])
     flows=r['balancing_flows']
-    np.testing.assert_allclose(flows.scheduled_fwd_MW, 80, atol=1e-2)
-    np.testing.assert_allclose(flows.fwd_MW, 5, atol=1e-2)
+    np.testing.assert_allclose(flows.scheduled_fwd_MW,80,atol=1e-2)
+    np.testing.assert_allclose(flows.fwd_MW,0,atol=1e-2)
+    np.testing.assert_allclose(flows.rev_MW,45,atol=1e-2)
     again=P.dispatch(case, 2026, range(2), mode='zonal-nodal', workers=1, log=lambda s: None)
     pd.testing.assert_frame_equal(r['imbalance'], again['imbalance'], check_exact=False, atol=1e-6, rtol=1e-6)
 
