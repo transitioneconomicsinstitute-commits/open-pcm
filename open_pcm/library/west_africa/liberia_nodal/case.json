@@ -1,0 +1,12 @@
+{
+ "title": "Liberia nodal (11 bus)",
+ "region": "West Africa",
+ "description": "Liberia LEC grid, 11 buses, hourly 2023 demand, Mount Coffee hydro, HFO and CLSG imports.",
+ "source": "TEI liberia-model data/liberia_nodal",
+ "base_year": 2023,
+ "voll_usd_mwh": 1500,
+ "ref_node": 1,
+ "demand_growth": 0.0,
+ "converted_for_year": 2023,
+ "reserve_up_mw": 22.0
+}

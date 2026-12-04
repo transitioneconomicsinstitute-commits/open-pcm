@@ -1,0 +1,17 @@
+{
+ "title": "Central Asia nodal (CASA)",
+ "region": "Central Asia",
+ "description": "Kazakhstan, Kyrgyzstan, Tajikistan, Uzbekistan, Turkmenistan, Afghanistan and the CASA-1000 link to Pakistan, 2,134 buses. Known issue: 220 kV line limits in the source data leave about 7-10% of demand unserved, mostly in Uzbekistan and Turkmenistan; the network is under review.",
+ "source": "TEI open-pcm-central-asia",
+ "base_year": 2026,
+ "discount_rate": 0.08,
+ "voll_usd_mwh": 1500.0,
+ "ref_node": 1744,
+ "demand_growth": 0.0415,
+ "converted_for_year": 2027,
+ "reserve_up_mw": 600.0,
+ "uc_min_up_h": 4.0,
+ "uc_min_down_h": 4.0,
+ "uc_start_usd_mw": 40.0,
+ "unit_commitment": false
+}

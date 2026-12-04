@@ -1,0 +1,4 @@
+name,node,mw,vom,type,energy_mwh_year,profile,heat_rate,fuel_usd_mmbtu
+MCH,6,88.0,2.0,hydro,488000.0,mch_inflow,,
+Bushrod_HFO,10,38.0,0.0,thermal,,,8.5,16.658823529411762
+CLSG_CIE_Import,1,110.0,0.0,thermal,,,1.0,139.4
