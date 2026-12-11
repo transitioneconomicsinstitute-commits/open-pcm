@@ -1,9 +1,12 @@
-import json, threading, urllib.error, urllib.request
+import json, shutil, threading, urllib.error, urllib.parse, urllib.request
+from pathlib import Path
+import pandas as pd
 import pytest
 import open_pcm as P
 from open_pcm import gui
 
 CASE = 'synthetic_4node'
+SRC = Path(__file__).resolve().parents[1] / 'open_pcm' / 'examples' / CASE
 
 @pytest.fixture(scope='module')
 def server():
@@ -27,6 +30,15 @@ def post(url, obj):
             return r.status, json.loads(r.read().decode())
     except urllib.error.HTTPError as e:
         return e.code, json.loads(e.read().decode())
+
+def get_json(url):
+    status, _typ, body = get(url)
+    return status, json.loads(body.decode())
+
+def copy_case(tmp_path, name='case'):
+    dest = tmp_path / name
+    shutil.copytree(SRC, dest)
+    return dest
 
 def test_example_names():
     assert CASE in gui.example_names()
@@ -72,6 +84,58 @@ def test_run_rejects_bad_case(server):
     status, out = post(server + '/api/run', dict(case='../secret', year=2027, start=0, end=3, mode='nodal'))
     assert status == 400
     assert 'example' in out['error']
+
+def test_save_config_shedding_round_trip(server, tmp_path):
+    case = copy_case(tmp_path)
+    cfg = json.loads((case / 'case.json').read_text())
+    cfg.update(shed_usd_mwh=80, shed_frac=0.2)
+    status, out = post(server + '/api/save_config', dict(path=str(case), config=cfg))
+    assert status == 200 and out['problems'] == []
+    saved = json.loads((case / 'case.json').read_text())
+    assert saved['shed_usd_mwh'] == 80 and saved['shed_frac'] == 0.2
+    status, model = get_json(server + '/api/model?path=' + urllib.parse.quote(str(case)))
+    assert status == 200
+    assert model['config']['shed_usd_mwh'] == 80
+    assert model['config']['shed_frac'] == 0.2
+    # Validation problems from check_case are returned so the GUI can show them.
+    cfg['shed_usd_mwh'] = 2000        # at or above voll_usd_mwh
+    status, out = post(server + '/api/save_config', dict(path=str(case), config=cfg))
+    assert status == 200 and any('shed' in p for p in out['problems'])
+
+def test_run_reports_shedding_summary(server, tmp_path):
+    case = copy_case(tmp_path)
+    nodes = pd.read_csv(case / 'nodes.csv')
+    nodes['peak_MW'] *= 0.75          # spare capacity, so the shedding price is what binds
+    nodes.to_csv(case / 'nodes.csv', index=False)
+    cfg = json.loads((case / 'case.json').read_text())
+    cfg.update(shed_usd_mwh=80, shed_frac=0.25)
+    status, saved = post(server + '/api/save_config', dict(path=str(case), config=cfg))
+    assert status == 200 and saved['problems'] == []
+    status, out = post(server + '/api/run', dict(case=str(case), year=2027, start=0, end=47, mode='nodal'))
+    assert status == 200 and out['status'] == 'Optimal'
+    assert out['shed_MWh'] > 0 and out['hours_with_shedding'] > 0
+    summary = out['dashboard']['summary']
+    assert summary['shed_MWh'] == pytest.approx(out['shed_MWh'], rel=1e-6)
+    assert summary['hours_with_shedding'] == out['hours_with_shedding']
+    assert summary['shed_share'] == pytest.approx(out['shed_share'], rel=1e-6)
+
+def test_run_without_shedding_has_no_shedding_fields(server, tmp_path):
+    case = copy_case(tmp_path)
+    cfg = json.loads((case / 'case.json').read_text())
+    cfg.update(shed_usd_mwh=None, shed_frac=0.25)   # what un-ticking the GUI box saves
+    status, saved = post(server + '/api/save_config', dict(path=str(case), config=cfg))
+    assert status == 200 and saved['problems'] == []
+    status, out = post(server + '/api/run', dict(case=str(case), year=2027, start=0, end=23, mode='nodal'))
+    assert status == 200 and out['status'] == 'Optimal'
+    assert 'shed_MWh' not in out and 'hours_with_shedding' not in out
+    summary = out['dashboard']['summary']
+    assert 'shed_MWh' not in summary and 'hours_with_shedding' not in summary
+    # Everything else matches the same case solved without the option.
+    direct = P.dispatch(P.Case(gui.resolve_case(CASE)), 2027, range(24), log=lambda s: None)
+    assert out['generation_MWh'] == pytest.approx(float(direct['gen']['MWh'].sum()), rel=1e-6, abs=1e-6)
+    assert out['load_MWh'] == pytest.approx(float(direct['use']['load_MWh'].sum()), rel=1e-6, abs=1e-6)
+    assert out['unserved_MWh'] == pytest.approx(float(direct['use']['unserved_MWh'].sum()), rel=1e-6, abs=1e-6)
+    assert out['price_mean_usd_mwh'] == pytest.approx(summary['price_mean_usd_mwh'], rel=1e-9)
 
 def test_cli_help():
     with pytest.raises(SystemExit) as e:

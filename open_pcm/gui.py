@@ -200,6 +200,13 @@ def summarise(result, case_name, year, start, end):
     )
     if 'zone' in gen.columns:
         out['generation'] = [dict(row, zone=str(r['zone'])) for row, r in zip(out['generation'], gen.to_dict('records'))]
+    if 'shed_MWh' in use.columns:
+        shed = float(use['shed_MWh'].sum())
+        out['shed_MWh'] = round(shed, 3)
+        out['shed_share'] = round(shed / total_load, 6) if total_load else 0.0
+        gh = result.get('gen_hourly')
+        if gh is not None and 'shed' in gh.columns:
+            out['hours_with_shedding'] = int((gh['shed'].to_numpy(float) > 1e-6).sum())
     return out
 
 def dashboard(case, result, year):
