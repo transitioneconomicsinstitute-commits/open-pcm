@@ -144,6 +144,30 @@ def check_case(case):
         except (TypeError,ValueError): out.append(f'case.json: {k} must be a number'); continue
         if v<0: out.append(f'case.json: {k} must be >= 0')
     if float(cfg.get('reserve_up_frac') or 0)>1: out.append('case.json: reserve_up_frac must be at most 1')
+    try: voll=float(cfg.get('voll_usd_mwh',1500.))
+    except (TypeError,ValueError): voll=np.nan
+    sf=cfg.get('shed_frac'); sf=0.25 if sf is None else sf
+    try: sf=float(sf)
+    except (TypeError,ValueError): out.append('case.json: shed_frac must be a number'); sf=0.25
+    if not np.isfinite(sf) or sf<0 or sf>1: out.append('case.json: shed_frac must be between 0 and 1')
+    raw=cfg.get('shed_usd_mwh'); default=None
+    if raw is not None and not (isinstance(raw,str) and not raw.strip()):
+        try: default=float(raw)
+        except (TypeError,ValueError): out.append('case.json: shed_usd_mwh must be a number')
+        else:
+            if not np.isfinite(default) or default<=0: out.append('case.json: shed_usd_mwh must be > 0')
+            elif np.isfinite(voll) and default>=voll: out.append('case.json: shed_usd_mwh must be below voll_usd_mwh')
+    if 'shed_usd_mwh' in case.nodes.columns:
+        vals=pd.to_numeric(case.nodes.shed_usd_mwh,errors='coerce')
+        if vals.notna().any() or default is not None:
+            for i,raw_value in enumerate(case.nodes.shed_usd_mwh):
+                if pd.isna(raw_value):
+                    if default is None: out.append(f'{_label(case.nodes,i,"nodes.csv")}: shed_usd_mwh is empty and case.json has no default')
+                    continue
+                value=vals.iloc[i]
+                if pd.isna(value) or not np.isfinite(value): out.append(f'{_label(case.nodes,i,"nodes.csv")}: shed_usd_mwh={_fmt(raw_value)} is not a number')
+                elif value<=0: out.append(f'{_label(case.nodes,i,"nodes.csv")}: shed_usd_mwh must be > 0, got {value:g}')
+                elif np.isfinite(voll) and value>=voll: out.append(f'{_label(case.nodes,i,"nodes.csv")}: shed_usd_mwh must be below voll_usd_mwh, got {value:g}')
     p=case.profiles
     if len(p)!=8760: out.append(f'profiles.csv must have 8760 rows, got {len(p)}')
     for c in p.columns:
