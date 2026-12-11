@@ -1,6 +1,7 @@
 # Changelog
 
-## Unreleased
+## 0.8.0 (2026-12-11)
+- Optional economic load shedding (`shed_usd_mwh`, `shed_frac`, or a per-bus `shed_usd_mwh` column on nodes.csv): load can be shed below VOLL, with shed energy reported separately in `unserved_YEAR.csv` and the hourly generation table. Off by default. The GUI has an "Economic load shedding" toggle in Settings and shows shed energy and hours with shedding on the results dashboard.
 - Keep normal ramp-down limits when a derate is above actual plant output; permit a forced drop only to the new available capacity.
 - Chronological commitment and storage: initial conditions, first-hour startup accounting, minimum-time and ramp carryover, retained-boundary checkpoints, configurable additional look-ahead, and a relaxed distant integer tail.
 - Storage: exclusive near-term charge/discharge, asymmetric ratings and efficiencies, availability and standing losses, throughput cost, terminal targets/values and sustained upward reserve from available energy.

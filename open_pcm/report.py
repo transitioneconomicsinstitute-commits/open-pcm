@@ -28,6 +28,13 @@ def summary(case, result, year):
              price_by_location=[dict(location=str(c), mean=round(float(price[c].mean()),3),
                                      min=round(float(price[c].min()),3), max=round(float(price[c].max()),3))
                                 for c in cols])
+    if 'shed_MWh' in use.columns:
+        shed=float(use.shed_MWh.sum())
+        out['shed_MWh']=round(shed,3)
+        out['shed_share']=round(shed/load,6) if load else 0.0
+        gh=result.get('gen_hourly')
+        if gh is not None and 'shed' in gh.columns:
+            out['hours_with_shedding']=int((gh['shed'].to_numpy(float)>1e-6).sum())
     voll=float(case.cfg['voll_usd_mwh'])
     out['hours_at_voll']=int((price[cols]>=voll-1e-6).any(axis=1).sum()) if cols else 0
     fl=result.get('flows')
@@ -102,6 +109,8 @@ def html_report(case_name, s, result):
           ('Load MWh',s['load_MWh']),('Unserved MWh',s['unserved_MWh']),('Generation MWh',s['generation_MWh']),
           ('Production cost $',s['production_cost_usd']),('Mean price $/MWh',s['price_mean_usd_mwh']),
           ('Hours at VOLL',s['hours_at_voll'])]
+    if 'shed_MWh' in s: head.append(('Shed MWh',s['shed_MWh']))
+    if 'hours_with_shedding' in s: head.append(('Hours with shedding',s['hours_with_shedding']))
     for k in ('reserve','interchange','storage','commitment','wheeling'):
         for kk,v in (s.get(k) or {}).items():
             if not isinstance(v,list): head.append((f'{k} {kk}',v))

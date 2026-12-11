@@ -19,7 +19,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np, pandas as pd
 from .case import Case, INTERCHANGE_COLUMNS
 from .lp import LP, check_status
-from .model import build, solve, extract, has_storage, terminal_storage
+from .model import build, solve, extract, has_storage, terminal_storage, shed_price
 
 class Slice(Case):
     """In-memory case. Load growth matches Case."""
@@ -86,6 +86,14 @@ def aggregate(case):
     for rec in case.nodes.to_dict('records'):
         peak[zmap[int(rec['node'])]]+=float(rec['peak_MW'])
     nodes=pd.DataFrame([dict(node=zid[z], name=z, peak_MW=peak[z], zone=z) for z in zones])
+    prices=shed_price(case)
+    if prices is not None:
+        # One shedding price per zone: peak-weighted across its buses, or their mean when all peaks are zero.
+        sums=defaultdict(float); weights=defaultdict(float); counts=defaultdict(int)
+        for rec,p in zip(case.nodes.to_dict('records'),prices):
+            z=zmap[int(rec['node'])]; wt=float(rec['peak_MW'])
+            sums[z]+=wt*float(p); weights[z]+=wt; counts[z]+=1
+        nodes['shed_usd_mwh']=[sums[z]/weights[z] if weights[z]>0 else sums[z]/counts[z] for z in zones]
     if 'region' in case.nodes.columns:
         first={}
         for n,r in zip(case.nodes.node.astype(int),case.nodes.region): first.setdefault(zmap[int(n)],r)
@@ -159,6 +167,7 @@ def _hourly_gen(model):
 def net_position_frame(model, meta):
     """Hourly zonal balance. Positive net_export_MW means generation above load."""
     gen=_hourly_gen(model); use=model['x'][model['use']]; load=model['L']
+    if model.get('shed') is not None: use=use+model['x'][model['shed']]
     net=gen.copy(); ids={int(b):i for i,b in enumerate(model['nid'])}; x=model['x']
     for st in model.get('stores',[]): net[ids[st['bus']]]+=x[st['discharge']]-x[st['charge']]
     for ic in model.get('interchange',[]): net[ids[ic['bus']]]+=x[ic['imp']]-x[ic['exp']]
