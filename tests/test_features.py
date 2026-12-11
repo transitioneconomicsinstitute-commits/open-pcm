@@ -114,3 +114,97 @@ def test_blocks_stitch_new_tables(tmp_path):
     assert len(two['reserve']) == 48
     assert two['interchange'].import_MWh.sum() == pytest.approx(one['interchange'].import_MWh.sum(), rel=1e-5)
     assert two['gen'].reserve_MWh.sum() == pytest.approx(one['gen'].reserve_MWh.sum(), rel=1e-4)
+
+
+# --- optional economic load shedding -----------------------------------------
+
+def objective(m):
+    return float(np.concatenate(m['lp'].c) @ m['x'])
+
+def test_shedding_off_matches_baseline(tmp_path):
+    """With the tier absent (the default), the model and every table are unchanged."""
+    base = make(tmp_path / 'base', scale=0.75)
+    off = make(tmp_path / 'off', cfg=dict(shed_usd_mwh=None, shed_frac=0.25), scale=0.75)
+    mb = P.solve(P.build(base, np.arange(48), year=2027))
+    mo = P.solve(P.build(off, np.arange(48), year=2027))
+    assert objective(mb) == objective(mo)
+    rb = P.dispatch(base, 2027, H, log=quiet)
+    ro = P.dispatch(off, 2027, H, log=quiet)
+    for key in ('gen', 'use', 'price', 'gen_hourly'):
+        pd.testing.assert_frame_equal(rb[key], ro[key])
+    assert 'shed_MWh' not in ro['use'].columns
+    assert 'shed' not in ro['gen_hourly'].columns
+
+def test_shedding_price_displaces_the_most_expensive_plant(tmp_path):
+    """A shedding price below oil's $165.8/MWh cost pushes it out and caps the nodal price."""
+    base = P.dispatch(make(tmp_path / 'base', scale=0.75), 2027, H, log=quiet)
+    price = 80.0
+    c = make(tmp_path / 'shed', cfg=dict(shed_usd_mwh=price), scale=0.75)
+    r = P.dispatch(c, 2027, H, log=quiet)
+    assert gen_of(r, 'Oil engines C') < gen_of(base, 'Oil engines C')
+    assert r['use'].shed_MWh.sum() > 0
+    assert r['gen_hourly'].shed.sum() == pytest.approx(r['use'].shed_MWh.sum(), rel=1e-6)
+    assert r['gen_hourly'].unserved.sum() == pytest.approx(r['use'].unserved_MWh.sum(), rel=1e-6)
+    assert r['use'].unserved_MWh.sum() >= r['use'].shed_MWh.sum()
+    m = P.solve(P.build(c, np.arange(48), year=2027))
+    shed, L, dual = m['x'][m['shed']], m['L'], m['dual'][m['bal']]
+    interior = (shed > 1e-6) & (shed < 0.25 * L - 1e-6)
+    assert interior.any()
+    # A bus-hour that sheds below its cap has a nodal price equal to the shedding price.
+    assert np.allclose(dual[interior], price, atol=1e-4)
+
+def test_shedding_never_exceeds_its_share_of_load(tmp_path):
+    c = make(tmp_path, cfg=dict(shed_usd_mwh=80, shed_frac=0.1), scale=0.75)
+    r = P.dispatch(c, 2027, H, log=quiet)
+    assert r['use'].shed_MWh.sum() > 0
+    assert (r['use'].shed_MWh <= 0.1 * r['use'].load_MWh + 1e-6).all()
+    m = P.solve(P.build(c, np.arange(48), year=2027))
+    assert np.all(m['x'][m['shed']] <= 0.1 * m['L'] + 1e-6)
+
+def test_shedding_price_can_be_overridden_per_node(tmp_path):
+    c = make(tmp_path, cfg=dict(shed_usd_mwh=90), scale=0.75)
+    c.nodes['shed_usd_mwh'] = np.nan             # blank cells keep the case default
+    c.nodes.loc[c.nodes.node == 4, 'shed_usd_mwh'] = 60
+    assert P.check_case(c) == []
+    from open_pcm.model import shed_price
+    assert shed_price(c).tolist() == [90, 90, 90, 60]
+    from open_pcm.zonal import aggregate
+    view, _ = aggregate(c)
+    # SW holds buses 3 and 4: the peak-weighted price is (600*90 + 150*60) / 750.
+    prices = dict(zip(view.nodes.node, view.nodes.shed_usd_mwh))
+    assert prices[2] == pytest.approx(84)
+
+def test_shedding_stitches_blocks(tmp_path):
+    c = make(tmp_path, cfg=dict(shed_usd_mwh=80), scale=0.75)
+    whole = P.dispatch(c, 2027, H, log=quiet)
+    part = P.dispatch(c, 2027, H, blocks=24, log=quiet)
+    assert part['use'].shed_MWh.sum() == pytest.approx(whole['use'].shed_MWh.sum(), rel=1e-4)
+    assert part['gen_hourly'].shed.sum() == pytest.approx(whole['gen_hourly'].shed.sum(), rel=1e-4)
+
+def test_shedding_works_in_zonal_mode(tmp_path):
+    c = make(tmp_path, cfg=dict(shed_usd_mwh=80), scale=0.75)
+    r = P.dispatch(c, 2027, H, mode='zonal', log=quiet)
+    assert r['use'].shed_MWh.sum() > 0
+    assert r['gen_hourly'].shed.sum() == pytest.approx(r['use'].shed_MWh.sum(), rel=1e-6)
+
+def test_shedding_validation_rejects_bad_values(tmp_path):
+    bad = {
+        'frac_high': dict(shed_frac=1.5),
+        'frac_negative': dict(shed_frac=-0.1),
+        'price_zero': dict(shed_usd_mwh=0),
+        'price_negative': dict(shed_usd_mwh=-5),
+        'price_at_voll': dict(shed_usd_mwh=1500),
+        'price_above_voll': dict(shed_usd_mwh=2000),
+        'price_not_a_number': dict(shed_usd_mwh='cheap'),
+    }
+    for name, cfg in bad.items():
+        problems = P.check_case(make(tmp_path / name, cfg=cfg, validate=False))
+        assert any('shed' in p for p in problems), (name, problems)
+    c = make(tmp_path / 'node', validate=False)
+    c.nodes['shed_usd_mwh'] = np.nan
+    c.nodes.loc[0, 'shed_usd_mwh'] = -1
+    assert any('shed_usd_mwh' in p for p in P.check_case(c))
+    c = make(tmp_path / 'blank', validate=False)
+    c.nodes['shed_usd_mwh'] = np.nan
+    c.nodes.loc[0, 'shed_usd_mwh'] = 50
+    assert any('no default' in p for p in P.check_case(c))

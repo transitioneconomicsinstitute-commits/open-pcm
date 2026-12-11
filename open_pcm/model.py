@@ -88,6 +88,11 @@ def build(case, hours, year=None, transport=False, injections=None, feas_penalty
         for b in refs:
             rr=lp.rows((T,),0,0); lp.a(rr,th[ni[int(b)]])
     use=lp.var((N,T),c['voll_usd_mwh']*w[None,:],0,L); lp.a(bal,use)
+    shed=None
+    shed_price_bus=shed_price(case)
+    if shed_price_bus is not None:
+        # Optional economic shedding: load priced out of the market before the VOLL tier.
+        shed=lp.var((N,T),shed_price_bus[:,None]*w[None,:],0,shed_frac(case)*L); lp.a(bal,shed)
     dump=None
     if needs_spill(case):
         # Surplus from must-run output can be disposed of at spill_usd_mwh, which is also the price floor.
@@ -102,13 +107,40 @@ def build(case, hours, year=None, transport=False, injections=None, feas_penalty
     reserve=_reserves(case,lp,units,stores,L,T,w)
     region_rows=_region_limits(case,lp,lines,nid,T)
     uc_cfg=dict(time_limit=num(c.get('uc_time_limit_s'),300.),mip_gap=num(c.get('uc_mip_gap'),0.01))
-    return dict(region_rows=region_rows,uc_cfg=uc_cfg,lp=lp,bal=bal,units=units,lines=lines,use=use,L=L,w=w,nid=nid,hours=H,short=short,spill=spill,stores=stores,
+    return dict(region_rows=region_rows,uc_cfg=uc_cfg,lp=lp,bal=bal,units=units,lines=lines,use=use,shed=shed,L=L,w=w,nid=nid,hours=H,short=short,spill=spill,stores=stores,
                 interchange=ties,reserve=reserve,dump=dump)
 
 def island_refs(nodes, branches, prefer):
     """One reference bus per electrical island, so no island has free angles. `prefer` is used for its own island."""
     from .zonal import component_refs
     return component_refs(nodes, branches, prefer)
+
+def shed_price(case):
+    """$/MWh at which each bus may shed load; None when economic shedding is off.
+
+    The case.json default applies to every bus. A numeric `shed_usd_mwh` column on
+    nodes.csv overrides it per bus (blank cells keep the default), so a zone or
+    area can carry its own price by repeating it on its buses.
+    """
+    c=case.cfg
+    raw=c.get('shed_usd_mwh'); default=None
+    if raw is not None and not (isinstance(raw,str) and not raw.strip()):
+        default=num(raw,np.nan)
+        if not np.isfinite(default): default=None
+    values=None
+    if 'shed_usd_mwh' in case.nodes.columns:
+        values=pd.to_numeric(case.nodes.shed_usd_mwh,errors='coerce').to_numpy(float)
+        if not np.isfinite(values).any(): values=None
+    if default is None and values is None: return None
+    out=np.full(len(case.nodes),default if default is not None else np.nan)
+    if values is not None: out=np.where(np.isfinite(values),values,out)
+    if not np.isfinite(out).all():
+        raise ValueError('shed_usd_mwh is empty for some buses and case.json has no default')
+    return out
+
+def shed_frac(case):
+    """Most of each bus-hour load that may be shed at shed_usd_mwh (default 0.25)."""
+    return num(case.cfg.get('shed_frac'),0.25)
 
 def needs_spill(case):
     """A node spill variable is added when a plant has a minimum output, or the case sets spill_usd_mwh."""
@@ -390,7 +422,9 @@ def extract(m):
         gen['starts']=[float(np.round(x[u['uc']['start']]).sum()) if u.get('uc') is not None else 0. for u,_ in m['units']]
         gen['start_cost_usd']=[float(np.round(x[u['uc']['start']]).sum())*u['uc']['start_usd'] if u.get('uc') is not None else 0. for u,_ in m['units']]
         gen['hours_on']=[float(np.round(x[u['uc']['on']]).sum()) if u.get('uc') is not None else float(len(H)) for u,_ in m['units']]
-    use=pd.DataFrame(dict(node=nid,unserved_MWh=x[m['use']].sum(1),load_MWh=m['L'].sum(1)))
+    shed_MWh=x[m['shed']].sum(1) if m.get('shed') is not None else 0.
+    use=pd.DataFrame(dict(node=nid,unserved_MWh=x[m['use']].sum(1)+shed_MWh,load_MWh=m['L'].sum(1)))
+    if m.get('shed') is not None: use['shed_MWh']=shed_MWh
     fl=pd.DataFrame([dict(frm=l[0],to=l[1],MVA=l[2],name=l[3],
         fwd_MWh=float(x[l[4]].sum()),rev_MWh=float(x[l[5]].sum()),
         congested_h=float(((x[l[4]]+x[l[5]])>=0.999*l[2]).sum()) if l[2]>0 else 0.) for l in m['lines']])
@@ -403,7 +437,8 @@ def extract(m):
         gen_hourly['storage']=gen_hourly.get('storage',0)+x[st['discharge']]-x[st['charge']]
     for t in m.get('interchange') or []:
         gen_hourly['net_import']=gen_hourly.get('net_import',0)+x[t['imp']]-x[t['exp']]
-    gen_hourly['unserved']=x[m['use']].sum(0)
+    gen_hourly['unserved']=x[m['use']].sum(0)+(x[m['shed']].sum(0) if m.get('shed') is not None else 0.)
+    if m.get('shed') is not None: gen_hourly['shed']=x[m['shed']].sum(0)
     if m.get('dump') is not None: gen_hourly['spilled']=x[m['dump']].sum(0)
     gen_hourly['load']=m['L'].sum(0)
     out=dict(price=price,gen=gen,use=use,flows=fl,gen_hourly=gen_hourly)

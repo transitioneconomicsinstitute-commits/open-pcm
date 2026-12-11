@@ -112,6 +112,20 @@ res['price'].head()
 pcm.summary(case, res, 2030)['production_cost_usd']
 ```
 
+## Economic load shedding (optional)
+
+By default a bus either serves its load or leaves it unserved at VOLL. Set `"shed_usd_mwh"` in `case.json` to let load be priced out of the market earlier, at that price. `"shed_frac"` (default 0.25) caps the share of each bus-hour load that can be shed this way; the rest can still be unserved at VOLL.
+
+```json
+"voll_usd_mwh": 1500,
+"shed_usd_mwh": 90,
+"shed_frac": 0.2
+```
+
+The shedding price must be positive and below `voll_usd_mwh`. To vary it by area, add a `shed_usd_mwh` column to `nodes.csv`: a bus's value overrides the case default, and blank cells keep it. In a zonal run each zone uses the peak-weighted price of its buses.
+
+Use it to represent revealed-preference rationing: a utility sheds load whenever supply costs more than the revenue it actually collects, roughly `tariff × (1 − losses) × recovery`, where recovery is the share of billed revenue it expects to collect. `unserved_YEAR.csv` keeps `unserved_MWh` (now including shed energy) and adds `shed_MWh`; the hourly generation table adds a `shed` column. With the option off, results are unchanged.
+
 ## Limits
 
 - Unit commitment covers thermal plants only. Status, minimum-time obligations and previous output carry between windows; optional hourly ramp limits apply. Multi-hour startup trajectories are not modeled.

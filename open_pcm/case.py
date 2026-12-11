@@ -10,6 +10,7 @@ INTERCHANGE_COLUMNS=['name','node','import_mw','export_mw','price_usd_mwh','pric
 DEFAULTS=dict(base_year=2026,discount_rate=0.08,voll_usd_mwh=1500.,ref_node=None,demand_growth=0.0,
               line_loss_frac=0.015,flow_cost_usd_mwh=0.01,mode='nodal',imbalance_penalty_usd_mwh=None,
               reserve_up_frac=0.0,reserve_up_mw=0.0,reserve_penalty_usd_mwh=None,spill_usd_mwh=None,
+              shed_usd_mwh=None,shed_frac=0.25,
               unit_commitment=False,uc_mip_gap=0.01,uc_time_limit_s=300,uc_min_up_h=1,uc_min_down_h=1,uc_start_usd_mw=0.0)
 
 class Case:
