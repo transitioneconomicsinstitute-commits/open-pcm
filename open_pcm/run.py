@@ -86,7 +86,7 @@ def stitch(parts):
     if 'region_limits' in parts[0]:
         rl=_sum_aligned([p['region_limits'].drop(columns='mean_shadow_usd_mwh') for p in parts], ['hours_binding'])
         out['region_limits']=rl
-    out['use']=_sum_aligned([p['use'] for p in parts], ['unserved_MWh','load_MWh'])
+    out['use']=_sum_aligned([p['use'] for p in parts], [c for c in ('unserved_MWh','shed_MWh','load_MWh') if c in parts[0]['use'].columns])
     out['flows']=_sum_aligned([p['flows'] for p in parts], [c for c in ('fwd_MWh','rev_MWh','congested_h') if c in parts[0]['flows'].columns])
     if 'gen_hourly' in parts[0]:
         out['gen_hourly']=pd.concat([p['gen_hourly'] for p in parts], ignore_index=True).fillna(0.)
@@ -204,6 +204,8 @@ def pool_positions(m,mapping):
         for ic in m.get('interchange',[]):
             if ic['bus'] in buses: external+=x[ic['imp']]-x[ic['exp']]
         load=m['L'][inds].sum(0); unserved=x[m['use']][inds].sum(0)
+        shed=x[m['shed']][inds].sum(0) if m.get('shed') is not None else None
+        if shed is not None: unserved=unserved+shed
         spill=x[m['dump']][inds].sum(0) if m.get('dump') is not None else np.zeros(len(H))
         internal_loss=np.zeros(len(H))
         for line in m['lines']:
@@ -212,10 +214,12 @@ def pool_positions(m,mapping):
                 internal_loss+=(x[line[4]]+x[line[5]])*line[8]
         net=supply+discharge-charge+external+unserved-load-spill-internal_loss
         for t,h in enumerate(H):
-            rows.append(dict(hour=int(h),pool=pool,load_MW=float(load[t]),gen_MW=float(supply[t]),
-                             charge_MW=float(charge[t]),discharge_MW=float(discharge[t]),
-                             external_import_MW=float(external[t]),unserved_MW=float(unserved[t]),
-                             spill_MW=float(spill[t]),internal_losses_MW=float(internal_loss[t]),net_export_MW=float(net[t])))
+            row=dict(hour=int(h),pool=pool,load_MW=float(load[t]),gen_MW=float(supply[t]),
+                     charge_MW=float(charge[t]),discharge_MW=float(discharge[t]),
+                     external_import_MW=float(external[t]),unserved_MW=float(unserved[t]),
+                     spill_MW=float(spill[t]),internal_losses_MW=float(internal_loss[t]),net_export_MW=float(net[t]))
+            if shed is not None: row['shed_MW']=float(shed[t])
+            rows.append(row)
     return pd.DataFrame(rows)
 
 
