@@ -138,6 +138,15 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
         <div class="scroll"><table class="edit" id="grid"></table></div>
       </div>
       <div class="card"><h3>Settings (case.json)</h3><div id="cfg" class="grid"></div>
+        <div id="shedBlock" style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px">
+          <h4 style="margin:0 0 6px;font-size:13px">Economic load shedding</h4>
+          <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="shedOn"> Enable economic load shedding</label>
+          <div class="grid" style="margin-top:8px">
+            <label>Shedding price, $/MWh<input id="shedPrice" type="number" step="any" min="0"></label>
+            <label>Max share of load sheddable (0-1)<input id="shedFrac" type="number" step="0.01" min="0" max="1" value="0.25"></label>
+          </div>
+          <p class="muted" style="margin:6px 0 0">Load is shed wherever supply costs more than this price, before the VOLL tier. Leave off for normal runs.</p>
+        </div>
         <div class="row" style="margin-top:8px"><button id="addKey">Add setting</button><button id="saveCfg" class="primary">Save settings</button></div></div>
     </section>
 
@@ -261,15 +270,41 @@ $('saveTbl').onclick=async()=>{
     S.data.tables[S.table]={columns:S.cols,rows:S.rows};$('editNote').textContent='Saved '+j.saved+' rows. '+(j.problems.length?j.problems.length+' problem(s): '+j.problems.slice(0,3).join('; '):'The data passes every check.');
     S.data.problems=j.problems;}catch(e){$('editNote').textContent=e.message;}
 };
+const SHED_KEYS=['shed_usd_mwh','shed_frac'];
+function syncShed(){
+  const ro=S.data.info.readonly;
+  $('shedOn').disabled=ro;
+  $('shedPrice').disabled=$('shedFrac').disabled=ro||!$('shedOn').checked;
+}
 function renderCfg(){
   const ro=S.data.info.readonly;const c=S.data.config;
-  $('cfg').innerHTML=Object.keys(c).map(k=>`<label>${esc(k)}<input data-k="${esc(k)}" value="${esc(typeof c[k]==='object'&&c[k]!==null?JSON.stringify(c[k]):(c[k]??''))}"${ro?' readonly':''}></label>`).join('');
+  $('cfg').innerHTML=Object.keys(c).filter(k=>!SHED_KEYS.includes(k)).map(k=>`<label>${esc(k)}<input data-k="${esc(k)}" value="${esc(typeof c[k]==='object'&&c[k]!==null?JSON.stringify(c[k]):(c[k]??''))}"${ro?' readonly':''}></label>`).join('');
+  const on=c.shed_usd_mwh!==undefined&&c.shed_usd_mwh!==null&&c.shed_usd_mwh!=='';
+  $('shedOn').checked=on;$('shedPrice').value=on?c.shed_usd_mwh:'';
+  $('shedFrac').value=c.shed_frac??0.25;syncShed();
   $('saveCfg').disabled=$('addKey').disabled=ro;
 }
-$('addKey').onclick=()=>{const k=prompt('Setting name (for example reserve_up_frac)');if(k){S.data.config[k]='';renderCfg();}};
-$('saveCfg').onclick=async()=>{
+function applyShed(cfg){
+  if($('shedOn').checked){
+    const p=$('shedPrice').value.trim(),f=$('shedFrac').value.trim();
+    cfg.shed_usd_mwh=p===''?null:Number(p);
+    cfg.shed_frac=f===''?0.25:Number(f);
+  }else{
+    cfg.shed_usd_mwh=null;                       // off: the shedding tier is absent from the model
+    const f=$('shedFrac').value.trim();
+    if(f!=='')cfg.shed_frac=Number(f);
+  }
+  return cfg;
+}
+function readCfg(){
   const cfg={};document.querySelectorAll('#cfg input').forEach(i=>{const v=i.value.trim();let x=v;
     if(v==='')x=null;else if(!isNaN(Number(v)))x=Number(v);else if(/^[\[{]/.test(v)){try{x=JSON.parse(v)}catch(e){}}else if(v==='true'||v==='false')x=v==='true';cfg[i.dataset.k]=x;});
+  return applyShed(cfg);
+}
+$('shedOn').onchange=syncShed;
+$('addKey').onclick=()=>{const k=prompt('Setting name (for example reserve_up_frac)');if(k){S.data.config[k]='';renderCfg();}};
+$('saveCfg').onclick=async()=>{
+  const cfg=readCfg();
   try{const j=await api('/api/save_config',{path:S.model,config:cfg});S.data.config=cfg;alert(j.problems.length?'Saved. Problems: '+j.problems.slice(0,5).join('; '):'Saved.');}catch(e){alert(e.message);}
 };
 $('copyBtn').onclick=async()=>{
@@ -280,9 +315,9 @@ $('copyBtn').onclick=async()=>{
 // ---------- run
 function selectedPools(){return Object.fromEntries([...document.querySelectorAll('#poolAreas input')].filter(i=>i.value.trim()).map(i=>[i.dataset.area,i.value.trim()]));}
 $('saveSetup').onclick=async()=>{
-  const config={...S.data.config,market_pools:selectedPools(),pool_area_column:$('poolColumn').value||'zone',
+  const config=applyShed({...S.data.config,market_pools:selectedPools(),pool_area_column:$('poolColumn').value||'zone',
     decision_hours:$('blocks').value?+$('blocks').value:null,lookahead_hours:+$('lookahead').value,
-    detail_hours:$('detail').value?+$('detail').value:null,storage_terminal_policy:$('terminal').value};
+    detail_hours:$('detail').value?+$('detail').value:null,storage_terminal_policy:$('terminal').value});
   try{const j=await api('/api/save_config',{path:S.model,config});S.data.config=config;renderCfg();status(j.problems.length?j.problems.join('; '):'Saved scheduling and pool setup.',j.problems.length?'warn':'ok');}catch(e){status(e.message,'warn');}
 };
 $('form').addEventListener('submit',async e=>{
@@ -300,9 +335,12 @@ function tile(label,value){return '<div class="tile"><b>'+esc(label)+'</b><span>
 function show(j){
   const d=j.dashboard,s=d.summary;$('dash').hidden=false;
   const share=s.load_MWh?100*s.unserved_MWh/s.load_MWh:0;
+  const shedOn=s.shed_MWh!==undefined&&s.shed_MWh!==null;
+  const shedTile=shedOn?tile('Shed, MWh',fmt(s.shed_MWh,1)):'';
+  const shedHrs=shedOn&&s.hours_with_shedding!==undefined?tile('Hours with shedding',fmt(s.hours_with_shedding,0)):'';
   $('tiles').innerHTML=[tile('Load, GWh',fmt(s.load_MWh/1e3,1)),tile('Unserved, GWh',fmt(s.unserved_MWh/1e3,2)+(share?` (${fmt(share,1)}%)`:'')),
     tile('Mean price, $/MWh',fmt(s.price_mean_usd_mwh,1)),tile('Production cost, $m',fmt(s.production_cost_usd/1e6,1)),
-    tile('Hours at VOLL',fmt(s.hours_at_voll,0)),tile('Status',s.status)].join('')+(d.reserve?tile('Reserve shortfall, MWh',fmt(s.reserve.shortfall_MWh,0)):'')+(s.commitment?tile('Plant starts',fmt(s.commitment.starts,0)):'')+(s.wheeling?tile('Wheeling charges, $',fmt(s.wheeling.usd,0)):'')+(s.interchange?tile('Net import, GWh',fmt((s.interchange.import_MWh-s.interchange.export_MWh)/1e3,1)):'');
+    tile('Hours at VOLL',fmt(s.hours_at_voll,0)),shedTile,shedHrs,tile('Status',s.status)].join('')+(d.reserve?tile('Reserve shortfall, MWh',fmt(s.reserve.shortfall_MWh,0)):'')+(s.commitment?tile('Plant starts',fmt(s.commitment.starts,0)):'')+(s.wheeling?tile('Wheeling charges, $',fmt(s.wheeling.usd,0)):'')+(s.interchange?tile('Net import, GWh',fmt((s.interchange.import_MWh-s.interchange.export_MWh)/1e3,1)):'');
   stackChart($('mixChart'),d.hour,d.mix);
   const sel=$('series');sel.innerHTML='<option value="">Mean of all locations</option>'+j.chart.locations.map(l=>`<option>${esc(l)}</option>`).join('');
   lineChart($('priceChart'),d.hour,[{v:d.mean_price,c:css('--c1')}],'$/MWh');

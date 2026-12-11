@@ -5,4 +5,4 @@ from .run import dispatch
 from .lp import LP
 from .validate import check_case, CaseError
 from .report import summary
-__version__='0.7.0'
+__version__='0.8.0'
