@@ -126,6 +126,8 @@ The shedding price must be positive and below `voll_usd_mwh`. To vary it by area
 
 Use it to represent revealed-preference rationing: a utility sheds load whenever supply costs more than the revenue it actually collects, roughly `tariff × (1 − losses) × recovery`, where recovery is the share of billed revenue it expects to collect. `unserved_YEAR.csv` keeps `unserved_MWh` (now including shed energy) and adds `shed_MWh`; the hourly generation table adds a `shed` column. With the option off, results are unchanged.
 
+**In the GUI:** open *Edit data* and find the **Economic load shedding** block under *Settings (case.json)*. Tick the box, enter the shedding price and the maximum share of load that may be shed (0–1, default 0.25), then press *Save settings*. The values are written to `shed_usd_mwh` and `shed_frac` in `case.json`, and any validation problems are shown when you save. Un-ticking the box saves `shed_usd_mwh` as null, which turns the tier off. While it is on, the results dashboard shows *Shed, MWh* and *Hours with shedding* beside *Hours at VOLL*.
+
 ## Limits
 
 - Unit commitment covers thermal plants only. Status, minimum-time obligations and previous output carry between windows; optional hourly ramp limits apply. Multi-hour startup trajectories are not modeled.
