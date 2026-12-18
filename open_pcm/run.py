@@ -8,6 +8,7 @@ one set of tables, the same shape as a single solve.
 import numpy as np, pandas as pd
 from . import model as M
 from . import zonal
+from . import n1_sens, n1_lp
 from .lp import check_status, gap_limit
 
 MODES=('nodal','zonal','zonal-nodal')
@@ -115,9 +116,94 @@ def combine_meta(flags):
     return dict(status='Time limit reached' if flagged else 'Optimal', flagged=flagged,
                 gap=worst('gap'), objective_error=worst('objective_error'))
 
+def _solve_n1(case, hours, year, kw, method, time_limit, accept_gap, state=None, keep=None):
+    """Solve nodal dispatch with iterative preventive or corrective N-1 security."""
+    state=state if state is not None else {}
+    keep=len(hours) if keep is None else keep
+    cfg=case.cfg.get('n1') or {}
+    nmode=cfg.get('mode','off')
+    if nmode not in ('preventive','corrective'):
+        raise ValueError(f"n1 mode must be preventive or corrective; got {nmode!r}")
+    emerg=float(cfg.get('emergency_rating',1.0)); max_rounds=int(cfg.get('max_rounds',6))
+    tol=float(cfg.get('tol_mw',1.0))
+    branches=[]; lims={}
+    for r in case.branches.to_dict('records'):
+        a_,b_=int(r['from']),int(r['to']); name=r.get('name',f'{a_}-{b_}')
+        branches.append((name,a_,b_,float(r['x_pu']))); lims[name]=float(r['MVA'])
+    nodes=[int(v) for v in case.nodes.node]
+    bridges=n1_sens.bridges(nodes,branches)
+    def solve_round(n1=None):
+        built=M.build(case,hours,year=year,n1=n1,**kw)
+        m=M.solve(built,method,time_limit=time_limit,accept_gap=accept_gap)
+        return built,m,[check_status(m['status'],m['report'],accept_gap,'dispatch')]
+    built,m,flags=solve_round(None)
+    flows0=n1_lp.branch_flows(m['x'],{ln[3]:('lv',ln[4],ln[5]) for ln in built['lines']},keep)
+    ctg_cfg=cfg.get('contingencies','auto')
+    if ctg_cfg=='auto':
+        ctg=[]
+        for bus in nodes:
+            best=None; bestv=-1.0
+            for name,a_,b_,_x in branches:
+                if name in bridges or bus not in (a_,b_): continue
+                v=float(np.max(np.abs(flows0[name])))/lims[name]
+                if v>bestv: bestv=v; best=name
+            if best is not None and best not in ctg: ctg.append(best)
+    else:
+        ctg=[k for k in ctg_cfg if k not in bridges]
+    mon_cfg=cfg.get('monitored','all')
+    mon=list(lims) if mon_cfg=='all' else [x for x in mon_cfg if x in lims]
+    P,bidx,nidx=n1_sens.ptdf(nodes,branches,int(case.cfg['ref_node']))
+    L=n1_sens.lodf(P,bidx,branches,ctg,nidx) if ctg else np.zeros((len(branches),0))
+    cidx={k:j for j,k in enumerate(ctg)}
+    flows_desc={ln[3]:('lv',ln[4],ln[5]) for ln in built['lines']}
+    pairs=set()
+    for p in state.get('n1_pairs') or []:
+        if len(p)==2:
+            m_,k_=p
+            if m_ in mon and k_ in cidx and m_!=k_: pairs.add((m_,k_))
+    if pairs:  # warm start: pairs found binding in earlier windows of this run
+        built,m,flags=solve_round(dict(mode=nmode,mon=mon,ctg=ctg,pairs=sorted(pairs),emerg=emerg))
+        flows_desc={ln[3]:('lv',ln[4],ln[5]) for ln in built['lines']}
+    active=set(pairs)
+    rows=[]; rounds_done=0
+    for rnd in range(1,max_rounds+1):
+        fl=n1_lp.branch_flows(m['x'],flows_desc,keep)
+        viol=[]; maxv=0.0
+        for m_ in mon:
+            fm=fl[m_]; lim=emerg*lims[m_]
+            for k_ in ctg:
+                if m_==k_: continue
+                g=fm+L[bidx[m_],cidx[k_]]*fl[k_]
+                v=np.maximum(np.maximum(g-lim,-g-lim),0.0)
+                mv=float(v.max()) if v.size else 0.0
+                if mv>tol:
+                    viol.append((m_,k_))
+                    if mv>maxv: maxv=mv
+        rounds_done=rnd
+        if not viol:
+            rows.append(dict(round=rnd,pairs=len(pairs),violations=0,max_violation_MW=0.0))
+            break
+        pairs.update(viol)
+        rows.append(dict(round=rnd,pairs=len(pairs),violations=len(viol),max_violation_MW=maxv))
+        active=set(pairs)
+        n1=dict(mode=nmode,mon=mon,ctg=ctg,pairs=sorted(pairs),emerg=emerg)
+        built,m,flags=solve_round(n1)
+        flows_desc={ln[3]:('lv',ln[4],ln[5]) for ln in built['lines']}
+    state['n1_pairs']=sorted(pairs)
+    retained=M.retained_model(m,keep)
+    out=M.extract(retained)
+    out['n1']=pd.DataFrame(rows,columns=['round','pairs','violations','max_violation_MW'])
+    out['n1_binding']=pd.DataFrame(sorted(active),columns=['monitored','outage'])
+    return m,out,flags
+
+
 def _run(case, year, hours, log, mode, method, workers, time_limit, accept_gap, state,
          keep=None, detail_hours=None, terminal_policy="free"):
     state=state or {}; keep=len(hours) if keep is None else keep
+    n1cfg=case.cfg.get('n1') or {}
+    n1mode=n1cfg.get('mode','off')
+    if n1mode!='off' and mode!='nodal':
+        raise ValueError("n1 security needs mode=nodal")
     kw=dict(storage_state=state.get('storage'),commitment_state=state.get('commitment'),
             detail_hours=detail_hours,terminal_policy=terminal_policy,budget_hours=keep)
     if mode=='zonal-nodal':
@@ -161,15 +247,21 @@ def _run(case, year, hours, log, mode, method, workers, time_limit, accept_gap, 
         out['balancing_flows']=zonal._balancing_flows(retained['hours'],receipts,cleared)
         flags=[sf,solved]
     elif mode in ('nodal','zonal'):
-        view,meta=zonal.aggregate(case) if mode=='zonal' else (case,None)
-        m=M.solve(M.build(view,hours,year=year,transport=mode=='zonal',**kw),method,
-                  time_limit=time_limit,accept_gap=accept_gap)
-        flags=[check_status(m['status'],m['report'],accept_gap,'dispatch')]
-        retained=M.retained_model(m,keep)
-        out=zonal._zonal_tables(retained,case,meta) if meta is not None else M.extract(retained)
-        out['mode']=mode
+        if mode=='nodal' and n1mode!='off':
+            m,out,flags=_solve_n1(case,hours,year,kw,method,time_limit,accept_gap,state=state,keep=keep)
+            retained=M.retained_model(m,keep)
+            out['mode']=mode
+        else:
+            view,meta=zonal.aggregate(case) if mode=='zonal' else (case,None)
+            m=M.solve(M.build(view,hours,year=year,transport=mode=='zonal',**kw),method,
+                      time_limit=time_limit,accept_gap=accept_gap)
+            flags=[check_status(m['status'],m['report'],accept_gap,'dispatch')]
+            retained=M.retained_model(m,keep)
+            out=zonal._zonal_tables(retained,case,meta) if meta is not None else M.extract(retained)
+            out['mode']=mode
     next_state=dict(storage={st['name']:float(m['x'][st['soc'][keep-1]]) for st in m.get('stores',[])},
                     commitment=M.terminal_commitment(m,keep),next_hour=int(hours[keep-1])+1,year=int(year))
+    if n1cfg.get('mode','off')!='off': next_state['n1_pairs']=state.get('n1_pairs')
     if mode!='zonal':
         pools=pool_mapping(case)
         if pools: out['pool_positions']=pool_positions(retained,pools)

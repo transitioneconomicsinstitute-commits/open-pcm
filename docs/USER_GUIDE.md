@@ -128,6 +128,27 @@ Use it to represent revealed-preference rationing: a utility sheds load whenever
 
 **In the GUI:** open *Edit data* and find the **Economic load shedding** block under *Settings (case.json)*. Tick the box, enter the shedding price and the maximum share of load that may be shed (0–1, default 0.25), then press *Save settings*. The values are written to `shed_usd_mwh` and `shed_frac` in `case.json`, and any validation problems are shown when you save. Un-ticking the box saves `shed_usd_mwh` as null, which turns the tier off. While it is on, the results dashboard shows *Shed, MWh* and *Hours with shedding* beside *Hours at VOLL*.
 
+## N-1 security (optional)
+
+N-1 security keeps the network secure after the outage of one branch. It is off by default and works in nodal mode only; a zonal run raises an error.
+
+```json
+"n1": {
+  "mode": "preventive",
+  "contingencies": "auto",
+  "monitored": "all",
+  "emergency_rating": 1.0,
+  "max_rounds": 6,
+  "tol_mw": 1.0
+}
+```
+
+`mode` is `preventive` or `corrective`. `contingencies` and `monitored` take `"auto"` or `"all"`, or a list of branch names. Auto contingencies choose the most-loaded non-radial branch at each bus, using a first solve without N-1. `emergency_rating` scales the monitored branch MVA limit after an outage, and `tol_mw` is the violation tolerance.
+
+Preventive security redispatches generation ahead of any fault. Corrective security also allows storage to inject after the fault, limited by spare discharge capacity and stored energy.
+
+Constraint generation adds only violated outage and line pairs to the model, rather than every pair at the outset, and carries those pairs across time windows. The convergence trace is returned as `n1` and the binding monitored and outage pairs as `n1_binding`.
+
 ## Limits
 
 - Unit commitment covers thermal plants only. Status, minimum-time obligations and previous output carry between windows; optional hourly ramp limits apply. Multi-hour startup trajectories are not modeled.
