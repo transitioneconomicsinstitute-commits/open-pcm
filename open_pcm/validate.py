@@ -168,6 +168,34 @@ def check_case(case):
                 if pd.isna(value) or not np.isfinite(value): out.append(f'{_label(case.nodes,i,"nodes.csv")}: shed_usd_mwh={_fmt(raw_value)} is not a number')
                 elif value<=0: out.append(f'{_label(case.nodes,i,"nodes.csv")}: shed_usd_mwh must be > 0, got {value:g}')
                 elif np.isfinite(voll) and value>=voll: out.append(f'{_label(case.nodes,i,"nodes.csv")}: shed_usd_mwh must be below voll_usd_mwh, got {value:g}')
+    n1=cfg.get('n1')
+    if n1 is not None:
+        if not isinstance(n1,dict): out.append('case.json: n1 must be an object')
+        else:
+            bnames=set()
+            for brrow in case.branches.to_dict('records'):
+                a_,b_=int(brrow['from']),int(brrow['to'])
+                bnames.add(str(brrow.get('name',f'{a_}-{b_}')))
+            n1mode=n1.get('mode','off')
+            if n1mode not in ('off','preventive','corrective'):
+                out.append(f'case.json: n1 mode must be off, preventive or corrective; got {n1mode!r}')
+            erraw=n1.get('emergency_rating',1.0)
+            try: er=float(erraw)
+            except (TypeError,ValueError): out.append('case.json: n1 emergency_rating must be a number')
+            else:
+                if not np.isfinite(er) or er<=0: out.append('case.json: n1 emergency_rating must be > 0')
+            mrraw=n1.get('max_rounds',6)
+            if isinstance(mrraw,bool) or not isinstance(mrraw,int) or mrraw<1:
+                out.append(f'case.json: n1 max_rounds must be an integer >= 1; got {mrraw!r}')
+            for key,default in (('contingencies','auto'),('monitored','all')):
+                val=n1.get(key,default)
+                if isinstance(val,str):
+                    if val!=default: out.append(f'case.json: n1 {key} must be {default!r} or a list of branch names')
+                elif isinstance(val,list):
+                    bad=[str(x) for x in val if str(x) not in bnames]
+                    if bad: out.append(f'case.json: n1 {key} has unknown branch {bad[0]!r}')
+                else:
+                    out.append(f'case.json: n1 {key} must be {default!r} or a list of branch names')
     p=case.profiles
     if len(p)!=8760: out.append(f'profiles.csv must have 8760 rows, got {len(p)}')
     for c in p.columns:
