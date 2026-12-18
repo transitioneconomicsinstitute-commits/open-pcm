@@ -8,12 +8,13 @@ import numpy as np, pandas as pd
 from .lp import LP
 from .case import num
 from . import regions as R
+from . import n1_sens, n1_lp
 
 def has_storage(case):
     st=getattr(case,'storage',None)
     return st is not None and len(st)>0
 
-def build(case, hours, year=None, transport=False, injections=None, feas_penalty=None, refs=None, storage_state=None, commitment_state=None, detail_hours=None, terminal_policy="free", budget_hours=None):
+def build(case, hours, year=None, transport=False, injections=None, feas_penalty=None, refs=None, storage_state=None, commitment_state=None, detail_hours=None, terminal_policy="free", budget_hours=None, n1=None):
     """Build a single-block dispatch LP for the given hour-of-year indices.
 
     transport keeps ratings as transfer limits and skips DC angles.
@@ -103,12 +104,30 @@ def build(case, hours, year=None, transport=False, injections=None, feas_penalty
         short=lp.var((N,T),pen,0,np.inf); lp.a(bal,short)
         spill=lp.var((N,T),pen,0,np.inf); lp.a(bal,spill,-1)
     stores=_storage(case,lp,bal,ni,T,w,storage_state,detail_hours,terminal_policy,H)
+    n1_flows=None
+    if n1 is not None:
+        n1_flows={ln[3]:('lv',ln[4],ln[5]) for ln in lines}
+        if n1.get('pairs') and not transport:
+            ac=[(r.get('name',f"{int(r['from'])}-{int(r['to'])}"),int(r['from']),int(r['to']),float(r['x_pu'])) for r in case.branches.to_dict('records')]
+            P,bidx,nidx=n1_sens.ptdf(list(nid),ac,int(c['ref_node']))
+            ctg=list(n1['ctg']); cidx={k:j for j,k in enumerate(ctg)}
+            L1=n1_sens.lodf(P,bidx,ac,ctg,nidx)
+            pairs=[(m,k,float(L1[bidx[m],cidx[k]])) for (m,k) in n1['pairs']]
+            lims={ln[3]:float(ln[2]) for ln in lines}
+            mfrom={ln[3]:ln[0] for ln in lines}; mto={ln[3]:ln[1] for ln in lines}
+            emerg=float(n1.get('emerg',1.0))
+            if n1.get('mode')=='corrective':
+                n1_lp.add_pair_rows_corrective(lp,n1_flows,pairs,lims,lims,T,emerg,P,bidx,nidx,mfrom,mto,stores)
+            else:
+                n1_lp.add_pair_rows(lp,n1_flows,pairs,lims,lims,T,emerg=emerg)
     ties=_interchange(case,lp,bal,ni,H,w)
     reserve=_reserves(case,lp,units,stores,L,T,w)
     region_rows=_region_limits(case,lp,lines,nid,T)
     uc_cfg=dict(time_limit=num(c.get('uc_time_limit_s'),300.),mip_gap=num(c.get('uc_mip_gap'),0.01))
-    return dict(region_rows=region_rows,uc_cfg=uc_cfg,lp=lp,bal=bal,units=units,lines=lines,use=use,shed=shed,L=L,w=w,nid=nid,hours=H,short=short,spill=spill,stores=stores,
-                interchange=ties,reserve=reserve,dump=dump)
+    res=dict(region_rows=region_rows,uc_cfg=uc_cfg,lp=lp,bal=bal,units=units,lines=lines,use=use,shed=shed,L=L,w=w,nid=nid,hours=H,short=short,spill=spill,stores=stores,
+             interchange=ties,reserve=reserve,dump=dump)
+    if n1 is not None: res['n1_flows']=n1_flows
+    return res
 
 def island_refs(nodes, branches, prefer):
     """One reference bus per electrical island, so no island has free angles. `prefer` is used for its own island."""

@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Optional N-1 security constraints (`"n1": {"mode": "preventive" | "corrective"}`): auto or named contingencies and monitored branches, emergency rating, iterative constraint generation across windows, corrective post-fault storage injection, `n1` and `n1_binding` outputs, nodal only and off by default.
+
 ## 0.8.0 (2026-12-11)
 - Optional economic load shedding (`shed_usd_mwh`, `shed_frac`, or a per-bus `shed_usd_mwh` column on nodes.csv): load can be shed below VOLL, with shed energy reported separately in `unserved_YEAR.csv` and the hourly generation table. Off by default. The GUI has an "Economic load shedding" toggle in Settings and shows shed energy and hours with shedding on the results dashboard.
 - Keep normal ramp-down limits when a derate is above actual plant output; permit a forced drop only to the new available capacity.
