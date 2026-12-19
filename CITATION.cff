@@ -4,7 +4,7 @@ title: "OPEN-PCM: hourly production cost model"
 type: software
 authors:
   - name: "Transition Economics Institute"
-version: 0.8.1
-date-released: 2026-12-18
+version: 0.8.2
+date-released: 2026-12-19
 license: MIT
 keywords: [power systems, production cost model, nodal prices, zonal market, linear programming, HiGHS]

@@ -143,7 +143,7 @@ N-1 security keeps the network secure after the outage of one branch. It is off 
 }
 ```
 
-`mode` is `preventive` or `corrective`. `contingencies` and `monitored` take `"auto"` or `"all"`, or a list of branch names. Auto contingencies choose the most-loaded non-radial branch at each bus, using a first solve without N-1. `emergency_rating` scales the monitored branch MVA limit after an outage, and `tol_mw` is the violation tolerance.
+`mode` is `preventive` or `corrective`. `monitored` takes `"all"` or a list of branch names. `contingencies` offers two options, or a list of branch names. Lean N-1 (`"auto"` or `"lean"`) makes the most-loaded non-radial branch at each bus a contingency, using a first solve without N-1. Full N-1 (`"all"` or `"full"`) makes every non-radial branch a contingency; it is more secure and slower, scaling with branches times monitored lines. Radial branches are never contingencies in either option. `emergency_rating` scales the monitored branch MVA limit after an outage, and `tol_mw` is the violation tolerance.
 
 Preventive security redispatches generation ahead of any fault. Corrective security also allows storage to inject after the fault, limited by spare discharge capacity and stored energy.
 
