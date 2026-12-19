@@ -116,6 +116,30 @@ def combine_meta(flags):
     return dict(status='Time limit reached' if flagged else 'Optimal', flagged=flagged,
                 gap=worst('gap'), objective_error=worst('objective_error'))
 
+def _n1_violations(fl, mon, ctg, L, bidx, cidx, lims, emerg, tol):
+    """Outage/monitored pairs violating post-outage limits, computed in vectorised chunks."""
+    viol=[]; maxv=0.0
+    if not mon or not ctg: return viol, maxv
+    Fk=np.stack([fl[k] for k in ctg]) if ctg else np.zeros((0,0))
+    ccols=[cidx[k] for k in ctg]
+    for s in range(0,len(mon),64):
+        chunk=mon[s:s+64]
+        Fm=np.stack([fl[m] for m in chunk])
+        Lmk=L[[bidx[m] for m in chunk]][:,ccols]
+        G=Fm[:,None,:]+Lmk[:,:,None]*Fk[None,:,:]
+        lim=(emerg*np.array([lims[m] for m in chunk]))[:,None,None]
+        V=np.maximum(np.maximum(G-lim,-G-lim),0.0).max(axis=-1)
+        if chunk and ctg:
+            same=np.array([[m_==k_ for k_ in ctg] for m_ in chunk])
+            V=np.where(same,-np.inf,V)
+        hit=V>tol
+        if hit.any():
+            for i,j in np.argwhere(hit):
+                viol.append((chunk[i],ctg[j]))
+            maxv=max(maxv,float(V[hit].max()))
+    return viol, maxv
+
+
 def _solve_n1(case, hours, year, kw, method, time_limit, accept_gap, state=None, keep=None):
     """Solve nodal dispatch with iterative preventive or corrective N-1 security."""
     state=state if state is not None else {}
@@ -139,6 +163,8 @@ def _solve_n1(case, hours, year, kw, method, time_limit, accept_gap, state=None,
     built,m,flags=solve_round(None)
     flows0=n1_lp.branch_flows(m['x'],{ln[3]:('lv',ln[4],ln[5]) for ln in built['lines']},keep)
     ctg_cfg=cfg.get('contingencies','auto')
+    if isinstance(ctg_cfg,str):
+        ctg_cfg={'lean':'auto','full':'all'}.get(ctg_cfg,ctg_cfg)
     if ctg_cfg=='auto':
         ctg=[]
         for bus in nodes:
@@ -148,6 +174,8 @@ def _solve_n1(case, hours, year, kw, method, time_limit, accept_gap, state=None,
                 v=float(np.max(np.abs(flows0[name])))/lims[name]
                 if v>bestv: bestv=v; best=name
             if best is not None and best not in ctg: ctg.append(best)
+    elif ctg_cfg=='all':
+        ctg=[name for name,_a,_b,_x in branches if name not in bridges]
     else:
         ctg=[k for k in ctg_cfg if k not in bridges]
     mon_cfg=cfg.get('monitored','all')
@@ -168,17 +196,7 @@ def _solve_n1(case, hours, year, kw, method, time_limit, accept_gap, state=None,
     rows=[]; rounds_done=0
     for rnd in range(1,max_rounds+1):
         fl=n1_lp.branch_flows(m['x'],flows_desc,keep)
-        viol=[]; maxv=0.0
-        for m_ in mon:
-            fm=fl[m_]; lim=emerg*lims[m_]
-            for k_ in ctg:
-                if m_==k_: continue
-                g=fm+L[bidx[m_],cidx[k_]]*fl[k_]
-                v=np.maximum(np.maximum(g-lim,-g-lim),0.0)
-                mv=float(v.max()) if v.size else 0.0
-                if mv>tol:
-                    viol.append((m_,k_))
-                    if mv>maxv: maxv=mv
+        viol,maxv=_n1_violations(fl,mon,ctg,L,bidx,cidx,lims,emerg,tol)
         rounds_done=rnd
         if not viol:
             rows.append(dict(round=rnd,pairs=len(pairs),violations=0,max_violation_MW=0.0))

@@ -152,3 +152,63 @@ def test_n1_requires_nodal_mode(tmp_path):
     c = make(tmp_path, cfg=dict(n1=dict(mode='preventive')))
     with pytest.raises(ValueError):
         P.dispatch(c, 2026, H, mode='zonal', log=quiet)
+
+
+def test_full_n1_secures_every_outage(tmp_path):
+    lean = make(tmp_path / 'lean', cfg=dict(n1=dict(mode='preventive', contingencies='auto')))
+    case = make(tmp_path / 'full', cfg=dict(n1=dict(mode='preventive', contingencies='full')))
+    rl = P.dispatch(lean, 2026, H, log=quiet)
+    r = P.dispatch(case, 2026, H, log=quiet)
+    assert r['n1'].iloc[-1]['violations'] == 0
+    m = final_model(case, r)
+    assert objective(m) >= objective(final_model(lean, rl)) - 1e-6
+    inj = injections(m)
+    lim = case.branches.set_index('name')['MVA']
+    mon = list(case.branches.name)
+    for k in case.branches.name:
+        if not non_radial(case, k):
+            continue
+        fl = dc_flows(case, inj, k)
+        for name, f in fl.items():
+            if name == k or name not in mon:
+                continue
+            assert np.all(np.abs(f) <= float(lim[name]) + 1e-3), (name, k)
+
+
+def test_vectorised_check_matches_loop():
+    from open_pcm.run import _n1_violations
+    rng = np.random.default_rng(7)
+    keep = 12
+    names = [f'L{i}' for i in range(9)]
+    fl = {n: rng.normal(0, 80, keep) for n in names}
+    L = rng.normal(0, 0.6, (len(names), len(names)))
+    bidx = {n: i for i, n in enumerate(names)}
+    cidx = {n: i for i, n in enumerate(names)}
+    lims = {n: float(rng.uniform(50, 150)) for n in names}
+    mon = names[:5]
+    ctg = names[3:]
+    emerg, tol = 1.1, 1.0
+    viol = []
+    maxv = 0.0
+    for m_ in mon:
+        fm = fl[m_]; lim = emerg * lims[m_]
+        for k_ in ctg:
+            if m_ == k_: continue
+            g = fm + L[bidx[m_], cidx[k_]] * fl[k_]
+            v = np.maximum(np.maximum(g - lim, -g - lim), 0.0)
+            mv = float(v.max()) if v.size else 0.0
+            if mv > tol:
+                viol.append((m_, k_))
+                if mv > maxv: maxv = mv
+    got_viol, got_maxv = _n1_violations(fl, mon, ctg, L, bidx, cidx, lims, emerg, tol)
+    assert got_viol == viol
+    assert abs(got_maxv - maxv) < 1e-9
+
+
+def test_contingencies_validation_accepts_lean_full(tmp_path):
+    from open_pcm.validate import check_case
+    for val in ('lean', 'full'):
+        c = make(tmp_path / val, cfg=dict(n1=dict(mode='preventive', contingencies=val)), validate=False)
+        assert not any('contingencies' in p for p in check_case(c))
+    c = make(tmp_path / 'some', cfg=dict(n1=dict(mode='preventive', contingencies='some')), validate=False)
+    assert any('n1 contingencies' in p for p in check_case(c))
