@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.8.1 (2026-12-18)
 - Optional N-1 security constraints (`"n1": {"mode": "preventive" | "corrective"}`): auto or named contingencies and monitored branches, emergency rating, iterative constraint generation across windows, corrective post-fault storage injection, `n1` and `n1_binding` outputs, nodal only and off by default.
 
 ## 0.8.0 (2026-12-11)
