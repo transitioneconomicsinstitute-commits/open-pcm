@@ -187,15 +187,20 @@ def check_case(case):
             mrraw=n1.get('max_rounds',6)
             if isinstance(mrraw,bool) or not isinstance(mrraw,int) or mrraw<1:
                 out.append(f'case.json: n1 max_rounds must be an integer >= 1; got {mrraw!r}')
-            for key,default in (('contingencies','auto'),('monitored','all')):
+            for key,default,allowed in (('contingencies','auto',('auto','lean','all','full')),
+                                        ('monitored','all',('all',))):
                 val=n1.get(key,default)
+                if key=='contingencies':
+                    msg='case.json: n1 contingencies must be "auto"/"lean", "all"/"full" or a list of branch names'
+                else:
+                    msg="case.json: n1 monitored must be 'all' or a list of branch names"
                 if isinstance(val,str):
-                    if val!=default: out.append(f'case.json: n1 {key} must be {default!r} or a list of branch names')
+                    if val not in allowed: out.append(msg)
                 elif isinstance(val,list):
                     bad=[str(x) for x in val if str(x) not in bnames]
                     if bad: out.append(f'case.json: n1 {key} has unknown branch {bad[0]!r}')
                 else:
-                    out.append(f'case.json: n1 {key} must be {default!r} or a list of branch names')
+                    out.append(msg)
     p=case.profiles
     if len(p)!=8760: out.append(f'profiles.csv must have 8760 rows, got {len(p)}')
     for c in p.columns:

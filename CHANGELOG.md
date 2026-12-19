@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.2 (2026-12-19)
+- Full N-1 option (`contingencies: "all"` or `"full"`) and lean N-1 naming (`"auto"` or `"lean"`), with a vectorised violation check.
+
 ## 0.8.1 (2026-12-18)
 - Optional N-1 security constraints (`"n1": {"mode": "preventive" | "corrective"}`): auto or named contingencies and monitored branches, emergency rating, iterative constraint generation across windows, corrective post-fault storage injection, `n1` and `n1_binding` outputs, nodal only and off by default.
 
