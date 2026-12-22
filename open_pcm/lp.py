@@ -35,9 +35,13 @@ class LP:
             if len(s._hard())==0:
                 # Storage alone: the linear solve is exact, with true prices, unless it charges and discharges at once.
                 integer,s.integer=s.integer,[]
-                try: st,x,dual=s.solve(method,tol,threads,time_limit,accept_gap,crossover)
+                try:
+                    st,x,dual=s.solve(method,tol,threads,time_limit,accept_gap,crossover)
+                    if not (st=='Optimal' or within_gap(st,s.report,accept_gap)) or s._one_way(x): return st,x,dual
+                    if st=='Optimal':
+                        found=s._solve_directions(x,float(np.concatenate(s.c)@x),method,tol,threads,time_limit,accept_gap,crossover,mip_gap)
+                        if found is not None: return found
                 finally: s.integer=integer
-                if not (st=='Optimal' or within_gap(st,s.report,accept_gap)) or s._one_way(x): return st,x,dual
             return s._solve_mip(h,lp,threads,time_limit,accept_gap,mip_gap)
         h.setOptionValue('solver',method)
         ipm=method in ('ipm','ipx','hipo')
@@ -63,8 +67,32 @@ class LP:
         ints=np.concatenate(s.integer)
         return np.setdiff1d(ints,np.concatenate(soft)) if soft else ints
 
+    def _both(s,x):
+        """Directions of the stores and hours that charge and discharge at once."""
+        return np.concatenate([k[np.minimum(x[c],x[d])>=1e-4] for c,d,k in s.exclusive])
+
     def _one_way(s,x):
-        return all(len(c)==0 or np.minimum(x[c],x[d]).max()<1e-4 for c,d,_ in s.exclusive)
+        return len(s._both(x))==0
+
+    def _solve_directions(s,x,bound,method,tol,threads,time_limit,accept_gap,crossover,mip_gap):
+        """Storage that charges and discharges at once in the linear solve: give each such store and hour the direction
+        of its net flow and solve again. The first solve bounds the cost from below, so the result is kept only when it is
+        proven to be within mip_gap. Returns None when it is not, and the mixed-integer solve decides instead."""
+        lb,ub=s.lb,s.ub; lo=np.concatenate(lb); hi=np.concatenate(ub); cost=np.concatenate(s.c)
+        charging=np.concatenate([k[x[c]>=x[d]] for c,d,k in s.exclusive]); both=s._both(x)
+        try:
+            for _ in range(10):
+                one=np.isin(both,charging); lo[both[one]]=1.; hi[both[~one]]=0.
+                s.lb,s.ub=[lo],[hi]
+                st,x,dual=s.solve(method,tol,threads,time_limit,accept_gap,crossover)
+                if st!='Optimal': return None
+                gap=max(0.,float(cost@x)-bound)/max(abs(float(cost@x)),1e-9)
+                if gap>mip_gap: return None
+                both=s._both(x)
+                if not len(both): s.report['gap']=gap; return st,x,dual
+                charging=np.concatenate([k[x[c]>=x[d]] for c,d,k in s.exclusive])
+        finally: s.lb,s.ub=lb,ub
+        return None
 
     def _solve_mip(s,h,lp,threads,time_limit,accept_gap,mip_gap):
         """Unit commitment: solve the MIP, then fix the integer variables and solve the LP that is left,

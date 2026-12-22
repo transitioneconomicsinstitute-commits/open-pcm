@@ -338,9 +338,12 @@ function show(j){
   const shedOn=s.shed_MWh!==undefined&&s.shed_MWh!==null;
   const shedTile=shedOn?tile('Shed, MWh',fmt(s.shed_MWh,1)):'';
   const shedHrs=shedOn&&s.hours_with_shedding!==undefined?tile('Hours with shedding',fmt(s.hours_with_shedding,0)):'';
+  const curtTile=s.curtailment?tile('Wind and solar curtailed, MWh',fmt(s.curtailment.curtailed_MWh,1)):'';
+  const surTile=s.must_take_surplus_MWh>0?tile('Must-take surplus, MWh',fmt(s.must_take_surplus_MWh,1)):'';
+  const twoTile=s.two_way_flow&&s.two_way_flow.warning?tile('Warning: lost to two-way flow, MWh',fmt(s.two_way_flow.loss_MWh,1)):'';
   $('tiles').innerHTML=[tile('Load, GWh',fmt(s.load_MWh/1e3,1)),tile('Unserved, GWh',fmt(s.unserved_MWh/1e3,2)+(share?` (${fmt(share,1)}%)`:'')),
     tile('Mean price, $/MWh',fmt(s.price_mean_usd_mwh,1)),tile('Production cost, $m',fmt(s.production_cost_usd/1e6,1)),
-    tile('Hours at VOLL',fmt(s.hours_at_voll,0)),shedTile,shedHrs,tile('Status',s.status)].join('')+(d.reserve?tile('Reserve shortfall, MWh',fmt(s.reserve.shortfall_MWh,0)):'')+(s.commitment?tile('Plant starts',fmt(s.commitment.starts,0)):'')+(s.wheeling?tile('Wheeling charges, $',fmt(s.wheeling.usd,0)):'')+(s.interchange?tile('Net import, GWh',fmt((s.interchange.import_MWh-s.interchange.export_MWh)/1e3,1)):'');
+    tile('Hours at VOLL',fmt(s.hours_at_voll,0)),shedTile,shedHrs,curtTile,surTile,twoTile,tile('Status',s.status)].join('')+(d.reserve?tile('Reserve shortfall, MWh',fmt(s.reserve.shortfall_MWh,0)):'')+(s.commitment?tile('Plant starts',fmt(s.commitment.starts,0)):'')+(s.wheeling?tile('Wheeling charges, $',fmt(s.wheeling.usd,0)):'')+(s.interchange?tile('Net import, GWh',fmt((s.interchange.import_MWh-s.interchange.export_MWh)/1e3,1)):'');
   stackChart($('mixChart'),d.hour,d.mix);
   const sel=$('series');sel.innerHTML='<option value="">Mean of all locations</option>'+j.chart.locations.map(l=>`<option>${esc(l)}</option>`).join('');
   lineChart($('priceChart'),d.hour,[{v:d.mean_price,c:css('--c1')}],'$/MWh');

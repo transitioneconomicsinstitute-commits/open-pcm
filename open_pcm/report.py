@@ -35,9 +35,21 @@ def summary(case, result, year):
         gh=result.get('gen_hourly')
         if gh is not None and 'shed' in gh.columns:
             out['hours_with_shedding']=int((gh['shed'].to_numpy(float)>1e-6).sum())
+    if 'curtailment_by_plant' in result:
+        cp=result['curtailment_by_plant']; avail=float(cp.available_MWh.sum()); cut=float(cp.curtailed_MWh.sum())
+        out['curtailment']=dict(available_MWh=round(avail,3),curtailed_MWh=round(cut,3),share=round(cut/avail,6) if avail else 0.0,
+                                by_type={k:round(float(v),3) for k,v in cp.groupby('type').curtailed_MWh.sum().items()})
+    if 'hydro_budget' in result: out['hydro_unused_budget_MWh']=round(float(result['hydro_budget'].unused_budget_MWh.sum()),3)
+    if 'must_take_surplus_MWh' in use.columns: out['must_take_surplus_MWh']=round(float(use.must_take_surplus_MWh.sum()),3)
+    if 'losses_in_demand_MWh' in use.columns: out['losses_in_demand_MWh']=round(float(use.losses_in_demand_MWh.sum()),3)
     voll=float(case.cfg['voll_usd_mwh'])
     out['hours_at_voll']=int((price[cols]>=voll-1e-6).any(axis=1).sum()) if cols else 0
     fl=result.get('flows')
+    if fl is not None and 'two_way_loss_MWh' in fl.columns:
+        from .model import two_way_note
+        out['line_losses_MWh']=round(float(fl.loss_MWh.sum()),3)
+        out['two_way_flow']=dict(MWh=round(float(fl.two_way_MWh.sum()),3),loss_MWh=round(float(fl.two_way_loss_MWh.sum()),3),
+                                 warning=two_way_note(result))
     if fl is not None and len(fl):
         h=max(out['hours'],1)
         out['line_loading']=[dict(name=str(r['name']), MVA=float(r['MVA']),
@@ -111,6 +123,12 @@ def html_report(case_name, s, result):
           ('Hours at VOLL',s['hours_at_voll'])]
     if 'shed_MWh' in s: head.append(('Shed MWh',s['shed_MWh']))
     if 'hours_with_shedding' in s: head.append(('Hours with shedding',s['hours_with_shedding']))
+    if 'curtailment' in s: head.append(('Wind and solar curtailed MWh',s['curtailment']['curtailed_MWh']))
+    for k,label in (('hydro_unused_budget_MWh','Hydro budget unused MWh'),('must_take_surplus_MWh','Must-take surplus MWh'),
+                    ('line_losses_MWh','Line losses MWh'),('losses_in_demand_MWh','Losses carried in demand MWh')):
+        if k in s: head.append((label,s[k]))
+    tw=s.get('two_way_flow') or {}
+    if tw.get('warning'): head.append(('Lost to two-way flow MWh',tw['loss_MWh']))
     for k in ('reserve','interchange','storage','commitment','wheeling'):
         for kk,v in (s.get(k) or {}).items():
             if not isinstance(v,list): head.append((f'{k} {kk}',v))
@@ -118,9 +136,14 @@ def html_report(case_name, s, result):
     gen=result['gen'].copy()
     gen_rows=gen.to_dict('records')
     gcols=[c for c in ('name','node','zone','type','MWh','reserve_MWh','starts','hours_on') if c in gen.columns]
-    parts=[f'<h2>Summary</h2><table class="kv">{kv}</table>',
+    warn=f'<p><strong>Warning:</strong> {html.escape(tw["warning"])}</p>' if tw.get('warning') else ''
+    parts=[f'<h2>Summary</h2>{warn}<table class="kv">{kv}</table>',
            f'<h2>Prices</h2>{_chart(result)}'+_table(s['price_by_location'],['location','mean','min','max']),
            '<h2>Generation</h2>'+_table(gen_rows,gcols)]
+    if 'curtailment_by_plant' in result: parts.append('<h2>Wind and solar curtailment</h2>'+_table(result['curtailment_by_plant'].to_dict('records'),
+        ['name','node','type','available_MWh','generated_MWh','curtailed_MWh']))
+    if 'hydro_budget' in result: parts.append('<h2>Hydro water budget</h2>'+_table(result['hydro_budget'].to_dict('records'),
+        ['name','node','budget_MWh','generated_MWh','unused_budget_MWh']))
     if s.get('regions'): parts.append('<h2>Regions</h2>'+_table(s['regions'],['region','parent','level','load_MWh','unserved_MWh','generation_MWh','net_position_MWh','price_mean_usd_mwh']))
     if s.get('wheeling'): parts.append('<h2>Wheeling</h2>'+_table(s['wheeling']['by_border'],['border','MWh','usd']))
     if s.get('line_loading'): parts.append('<h2>Lines</h2>'+_table(s['line_loading'],['name','MVA','mean_loading']))

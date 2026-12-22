@@ -85,7 +85,7 @@ A case is a folder of CSV files:
 
 | File | Columns |
 |---|---|
-| `case.json` | `base_year`, `discount_rate`, `voll_usd_mwh`, `ref_node`, `demand_growth` (annual fraction applied to `peak_MW` from `base_year`, default 0), optional `line_loss_frac`, `flow_cost_usd_mwh`, `mode` (`nodal`, `zonal`, `zonal-nodal`), `zones` (bus id to zone name), `imbalance_penalty_usd_mwh` |
+| `case.json` | `base_year`, `discount_rate`, `voll_usd_mwh`, `ref_node`, `demand_growth` (annual fraction applied to `peak_MW` from `base_year`, default 0), optional `line_loss_frac`, `losses_in_demand_pct`, `flow_cost_usd_mwh`, `spill_usd_mwh`, `mode` (`nodal`, `zonal`, `zonal-nodal`), `zones` (bus id to zone name), `imbalance_penalty_usd_mwh` |
 | `nodes.csv` | `node`, `name`, `peak_MW`, optional `zone` |
 | `profiles.csv` | 8760 rows: `load` and any wind or solar capacity-factor columns |
 | `generators.csv` | `name`, `node`, `type` (`thermal`, `hydro`, `solar`, `wind`), `mw`, `heat_rate`, `fuel_usd_mmbtu`, `vom`, `profile` (solar/wind capacity factor, or hydro inflow shape), optional `min_mw`, `energy_mwh_year` (hydro), `reserve_mw` |
@@ -104,6 +104,22 @@ A `hydro` plant may produce up to `mw` in any hour and at most its energy budget
 ### Minimum output
 
 `min_mw` holds a thermal or hydro plant at or above that output in every hour (must-run). For hydro it is cut back if the budget cannot cover it. With commitment disabled, this is must-run output. With thermal unit commitment enabled, the minimum applies only while the plant is on.
+
+### Must-take surplus and curtailment
+
+No bus can dispose of energy freely. Energy may be surplus only where output is must-take: the minimum output of a thermal or hydro plant (for a committed plant, only while it is on), or a fixed injection. The surplus stays at that bus and cannot exceed its must-take output in that hour. It is a last resort at `spill_usd_mwh` in case.json (default 0.1 $/MWh; a blank or 0 uses the default), so wind and solar at the same bus are curtailed first. The price at a bus with surplus is minus that value, so the small default keeps it near zero. A higher value makes must-run output firmer and prices more negative, but in a case with branch losses it also makes two-way flow (below) more attractive than reporting the surplus. It is not a floor for the whole system: congestion or a negative import price can push a price lower.
+
+Every run reports three separate things:
+
+- **Curtailment** is wind and solar energy that was available but not generated, by plant and hour (`curtailment_YEAR.csv`, with totals in `curtailment_by_plant_YEAR.csv`).
+- **Unused hydro budget** is water a hydro plant was allowed to use over the solved hours and did not (`hydro_budget_YEAR.csv`). It has no hourly value.
+- **Must-take surplus** is minimum output or fixed injection that the network could not use (`must_take_surplus_YEAR.csv` by bus and hour, and `must_take_surplus_MWh` in `unserved_YEAR.csv`). The older `spill_MW` columns of the pool and imbalance tables hold the same quantity.
+
+### Line losses and two-way flow
+
+Each branch has a forward and a reverse flow, and loses `loss_pct` of both. Where prices are negative enough (about −`flow_cost_usd_mwh` ÷ loss fraction, averaged over the two ends), the model gains by sending energy both ways at once and burning it as losses. No real line does this. `flows_YEAR.csv` reports it (`two_way_MWh`, `two_way_loss_MWh`), and a run warns when it burns more than a millionth of load.
+
+`"losses_in_demand_pct": 5` avoids it: every branch becomes lossless, `loss_pct` and `line_loss_frac` are ignored, and demand is multiplied by 1.05. Loads and unserved energy are then reported with losses included, and `losses_in_demand_MWh` shows the added part. The percentage is of delivered demand; reserve requirements stay on demand before losses. To match a case's branch losses, use (`line_losses_MWh` − two-way `loss_MWh`) ÷ `load_MWh` from the summary of a lossy run. The option is off by default. There is no linear constraint that rules out two-way flow with percentage losses, so the default only detects it.
 
 ### Reserves
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.9.0 (2026-12-22)
+Results change for any case that has `min_mw` plants or sets `spill_usd_mwh`.
+- Fix: energy can no longer be disposed of at every bus. Earlier versions added an unlimited, usually free, spill variable at all buses when a plant had `min_mw` or `spill_usd_mwh` was set. On a meshed network the solver used it at buses with no plant to relieve overloaded lines, which understated unserved energy and congestion. Surplus is now allowed only for must-take output (minimum output, only while on for a committed plant, and fixed injections), at its own bus and up to that output in each hour. This applies to every solve mode, N-1 and blocks.
+- `spill_usd_mwh` now means the price of must-take surplus. The default is 0.1 $/MWh (it was 0). A value of 0 used to allow free disposal everywhere; it now uses the default and warns. Negative values are rejected. The setting no longer adds a spill variable to a case without must-take output. The seven US library cases no longer set it.
+- Prices: a bus with must-take surplus is priced at minus `spill_usd_mwh`. Free disposal no longer holds prices at or above zero, so congestion can give negative prices at other buses.
+- Curtailment is reported for wind and solar by plant and hour (`curtailment`, `curtailment_by_plant`). Hydro reports its unused water budget (`hydro_budget`), and must-take surplus has its own table (`must_take_surplus`) and columns in `unserved_YEAR.csv`. The hourly column `spilled` is renamed `must_take_surplus`. The summary, HTML report and app show the totals.
+- Two-way flow: `flows` gains `loss_MWh`, `two_way_MWh` and `two_way_loss_MWh`, and a run warns when a branch carries forward and reverse flow at once and burns energy as false losses.
+- New option `losses_in_demand_pct` (off by default): branches are lossless and demand is raised by this percentage, so two-way flow burns nothing.
+- Storage that would charge and discharge at once at negative prices is first settled by fixing its direction and solving again, kept only if proven within `uc_mip_gap` of the optimum. The mixed-integer solve remains the fallback. Large cases that would have hit the time limit now solve.
+- `feas_penalty` slacks must have a positive price. Negative bus load is treated as a fixed injection.
+
 ## 0.8.2 (2026-12-19)
 - Full N-1 option (`contingencies: "all"` or `"full"`) and lean N-1 naming (`"auto"` or `"lean"`), with a vectorised violation check.
 
