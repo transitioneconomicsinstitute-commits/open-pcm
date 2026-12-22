@@ -18,7 +18,7 @@ def western_case(tmp_path):
 
 
 def test_grouping_keeps_congestion_losses_and_wheeling(tmp_path):
-    c=western_case(tmp_path)
+    c=western_case(tmp_path); c.cfg['line_losses']='branch'
     baseline=P.dispatch(c,2026,range(2),log=lambda *a:None)
     c.cfg['market_pools']={'NW':'Western pool','SW':'Western pool'}
     r=P.dispatch(c,2026,range(2),blocks=1,lookahead=1,log=lambda *a:None)
@@ -33,12 +33,21 @@ def test_grouping_keeps_congestion_losses_and_wheeling(tmp_path):
 
 
 def test_separate_pools_receive_loss_adjusted_trade(tmp_path):
-    c=western_case(tmp_path);c.cfg['market_pools']={'NW':'Northern pool'}
+    c=western_case(tmp_path);c.cfg['market_pools']={'NW':'Northern pool'};c.cfg['line_losses']='branch'
     r=P.dispatch(c,2026,range(1),log=lambda *a:None)
     pp=r['pool_positions'].set_index('pool')
     assert pp.loc['Northern pool','net_export_MW']==pytest.approx(3)
     assert pp.loc['SW','net_export_MW']==pytest.approx(-2.7)
     assert r['use'].unserved_MWh.sum()==pytest.approx(0)
+
+
+def test_pools_show_losses_carried_in_demand(tmp_path):
+    c=western_case(tmp_path);c.cfg['market_pools']={'NW':'Northern pool'}
+    pp=P.dispatch(c,2026,range(1),log=lambda *a:None)['pool_positions'].set_index('pool')
+    # The tie carries 3 MW and loses 0.3, half at each end. Net exports cancel because the tie itself is lossless.
+    assert pp.internal_losses_MW.tolist()==pytest.approx([.15,.15])
+    assert pp.load_MW.tolist()==pytest.approx([0,10])
+    assert pp.net_export_MW.tolist()==pytest.approx([3,-3])
 
 
 def test_wheeling_can_make_trade_uneconomic(tmp_path):

@@ -44,11 +44,12 @@ def test_hydro_profile_shares_the_budget(tmp_path):
     r = P.dispatch(c, 2027, range(0, 24), log=quiet)
     assert gen_of(r, 'Hydro H') == pytest.approx(1000, rel=1e-5)
 
-def test_min_mw_forces_output(tmp_path):
+def test_must_run_min_mw_forces_output(tmp_path):
     base = P.dispatch(make(tmp_path / 'a'), 2027, H, log=quiet)
     assert gen_of(base, 'Oil engines C') < 48*100
     c = make(tmp_path / 'b')
     g = c.generators; g['min_mw'] = 0.0; g.loc[g.name == 'Oil engines C', 'min_mw'] = 100
+    g['must_run'] = g.name == 'Oil engines C'
     r = P.dispatch(c, 2027, H, log=quiet)
     assert gen_of(r, 'Oil engines C') >= 48*100 - 1e-4
 

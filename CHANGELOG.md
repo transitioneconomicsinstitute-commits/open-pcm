@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.9.1 (2026-12-22)
+**`min_mw` no longer makes a plant must-run by itself.** With unit commitment off, a plant with `min_mw` can go down to zero unless it is marked `must_run` (new true/false column on generators.csv, default false). Before, every such plant was forced to run at its minimum, because a linear dispatch cannot represent a plant that is off. A run prints how many minimums were relaxed. Mark plants that really have to run, or turn unit commitment on. With commitment on, minimums work as before, and a `must_run` plant is never shut down.
+
+Default results change for every case with `min_mw` or line losses.
+- In the library, only nuclear plants with a minimum output are marked `must_run`: 6 units in Pakistan and 30 zonal fleets in Europe. West Africa and Central Asia have minimums but no evidence of must-run plants, so none is marked.
+- Line losses are now carried in demand by default, so power can no longer flow both ways on a branch in the same hour or burn energy that way. Branches are lossless; each branch's own loss percentage is applied to its net flow, hour by hour, and added to demand at its two ends, half each. The network is solved again until the losses in demand match those of the flows. Library cases took from less time than before to about five times as long, and MISO about six times. Cases without line losses are solved once, as before.
+- Prices no longer include marginal losses, so they are usually a little lower and more even across buses. Load and unserved energy include losses.
+- `"line_losses": "branch"` keeps the earlier lossy-branch model, with its two-way flow warning. `losses_in_demand_pct` still sets a flat percentage instead.
+- `flows` gains `net_MWh`. Pool tables show losses in demand as `internal_losses_MW`, apart from load.
+- Must-take surplus is limited to output the model cannot avoid: fixed injections, the minimum of plants that have to run, and output forced by a committed plant's starting state. A committed plant that the model can shut down, or chose to start, can no longer discard energy.
+- The default `spill_usd_mwh`, the price of must-take surplus, is 50 $/MWh (it was 0.1). Prices at buses with surplus are minus this value. A value set in case.json is still used.
+- A blank `loss_pct` cell uses `line_loss_frac`. `flow_cost_usd_mwh` must not be negative.
+
 ## 0.9.0 (2026-12-22)
 Results change for any case that has `min_mw` plants or sets `spill_usd_mwh`.
 - Fix: energy can no longer be disposed of at every bus. Earlier versions added an unlimited, usually free, spill variable at all buses when a plant had `min_mw` or `spill_usd_mwh` was set. On a meshed network the solver used it at buses with no plant to relieve overloaded lines, which understated unserved energy and congestion. Surplus is now allowed only for must-take output (minimum output, only while on for a committed plant, and fixed injections), at its own bus and up to that output in each hour. This applies to every solve mode, N-1 and blocks.

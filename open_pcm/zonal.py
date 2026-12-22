@@ -19,7 +19,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np, pandas as pd
 from .case import Case, INTERCHANGE_COLUMNS
 from .lp import LP, check_status
-from .model import build, solve, extract, has_storage, terminal_storage, shed_price, branch_loss
+from .model import build, solve, extract, has_storage, terminal_storage, shed_price, branch_loss, lossy_branches
 
 class Slice(Case):
     """In-memory case. Load growth matches Case."""
@@ -123,9 +123,9 @@ def aggregate(case):
         # Match build(), which does float(loss_pct) / 100.
         loss_pct=sum(m[2]*m[3] for m in members)/mva*100
         ties.append(dict(name=f'{za}-{zb}', za=za, zb=zb, a=zid[za], b=zid[zb],
-                          mva=mva, loss=float(loss_pct)/100, members=members))
+                          mva=mva, loss=float(loss_pct)/100 if lossy_branches(case) else 0., loss_pct=float(loss_pct), members=members))
     branches=pd.DataFrame([dict(name=t['name'], **{'from':t['a'], 'to':t['b']},
-                                 MVA=t['mva'], x_pu=0.1, loss_pct=t['loss']*100) for t in ties])
+                                 MVA=t['mva'], x_pu=0.1, loss_pct=t['loss_pct']) for t in ties])
     if branches.empty:
         branches=pd.DataFrame(columns=['name','from','to','MVA','x_pu','loss_pct'])
     stores=case.storage.copy() if has_storage(case) else case.storage.iloc[0:0].copy()
@@ -145,7 +145,7 @@ def aggregate(case):
 
 def transfers_frame(meta):
     return pd.DataFrame([dict(name=t['name'], frm=t['za'], to=t['zb'],
-                               mva=t['mva'], loss_pct=t['loss']*100) for t in meta['ties']])
+                               mva=t['mva'], loss_pct=t['loss_pct']) for t in meta['ties']])
 
 def zones_frame(case, meta):
     zid=meta['zid']; zmap=meta['zmap']
@@ -387,7 +387,7 @@ def _balancing_flows(hours, receipts, cleared):
         sfp,sfm=sched[tie['name']]
         for t,h in enumerate(hours):
             rows.append(dict(hour=int(h), name=tie['name'], frm=tie['za'], to=tie['zb'],
-                             mva=tie['mva'], loss_pct=tie['loss']*100,
+                             mva=tie['mva'], loss_pct=tie['loss_pct'],
                              scheduled_fwd_MW=float(sfp[t]), scheduled_rev_MW=float(sfm[t]),
                              fwd_MW=float(fp[t]), rev_MW=float(fm[t])))
     return pd.DataFrame(rows)
