@@ -311,7 +311,7 @@ def from_pro(src, dest, year=2027, title=None, region=None, description='', sour
     # ---- write
     prof=prof.loc[:,~prof.columns.duplicated()]
     summary=_write_case(dest, cfg, out_nodes, gens, branches, prof, pd.DataFrame(stores), notes,
-        intro=f'Converted from `{src}` for {year}.', extra=dict(dropped_plants=dropped))
+        intro=f'Converted from `{src.name}` for {year}.', extra=dict(dropped_plants=dropped))
     if inter: pd.DataFrame(inter).to_csv(dest/'interchange.csv',index=False)
     return dict(summary, notes=notes)
 
