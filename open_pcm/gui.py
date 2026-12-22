@@ -216,7 +216,7 @@ def dashboard(case, result, year):
     mix = {}
     if gh is not None:
         for c in gh.columns:
-            if c != 'hour': mix[c] = _series(gh[c].to_numpy(), 1)
+            if c not in ('hour', 'must_take_surplus'): mix[c] = _series(gh[c].to_numpy(), 1)
     price = result['price']; cols = [c for c in price.columns if c != 'hour']
     mean = price[cols].mean(axis=1).to_numpy(float) if cols else np.zeros(len(price))
     duration = _series(np.sort(mean)[::-1])

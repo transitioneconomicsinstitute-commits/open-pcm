@@ -143,6 +143,12 @@ def check_case(case):
         try: v=float(v)
         except (TypeError,ValueError): out.append(f'case.json: {k} must be a number'); continue
         if v<0: out.append(f'case.json: {k} must be >= 0')
+    for k,top in (('spill_usd_mwh',np.inf),('losses_in_demand_pct',100.)):
+        v=cfg.get(k)
+        if v is None or (isinstance(v,str) and not v.strip()): continue
+        try: v=float(v)
+        except (TypeError,ValueError): out.append(f'case.json: {k} must be a number'); continue
+        if not 0<=v<top: out.append(f'case.json: {k} must be '+('>= 0' if top==np.inf else 'from 0 to below 100'))
     if float(cfg.get('reserve_up_frac') or 0)>1: out.append('case.json: reserve_up_frac must be at most 1')
     try: voll=float(cfg.get('voll_usd_mwh',1500.))
     except (TypeError,ValueError): voll=np.nan

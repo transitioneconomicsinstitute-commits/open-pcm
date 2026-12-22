@@ -18,20 +18,24 @@ def build(case, hours, year=None, transport=False, injections=None, feas_penalty
     """Build a single-block dispatch LP for the given hour-of-year indices.
 
     transport keeps ratings as transfer limits and skips DC angles.
-    injections is MW into each bus, shape (nodes, hours); positive injects.
-    feas_penalty, if set, is the $/MWh cost of shortage and spill slacks.
+    injections is MW into each bus, shape (nodes, hours); positive injects. It is must-take: any part the
+    network cannot use is must-take surplus at that bus, or a `spill` slack when feas_penalty is set.
+    feas_penalty, if set, is the $/MWh cost of shortage and spill slacks. It must be positive.
     refs fixes the angle at each listed bus. The default is the case reference bus.
     storage_state, if set, is name -> starting MWh and overrides storage.csv.
     """
     c=case.cfg; nodes=case.nodes; nid=nodes.node.values.astype(int); ni={b:i for i,b in enumerate(nid)}; N=len(nid)
     H=np.asarray(hours); T=len(H); w=np.ones(T); y=case.cfg['base_year'] if year is None else year
-    L=case.load(y,H)
+    net_load=case.load(y,H); L=gross_up(case,net_load)
+    # Output that has to be taken whatever the price: the only energy that may be surplus, and only at its own bus.
+    must=np.maximum(-L,0.); must_on=[]
     if injections is None:
         rhs=L
     else:
         inj=np.asarray(injections,float)
         if inj.shape!=(N,T): raise ValueError(f'injections must have shape {(N,T)}, got {inj.shape}')
         rhs=L-inj
+        if feas_penalty is None: must+=np.maximum(inj,0.)
     lp=LP(); bal=lp.rows((N,T),rhs,rhs); units=[]; lines=[]
     for g in case.generators.to_dict('records'):
         b=ni[int(g['node'])]; cap=float(g['mw']); t=g['type']
@@ -45,8 +49,11 @@ def build(case, hours, year=None, transport=False, injections=None, feas_penalty
             if commit:
                 gen=lp.var((T,),cost,0,ub)
                 uc=_commit(c,g,lp,gen,ub,min(num(g.get('min_mw'),0),cap),cap,T,w, (commitment_state or {}).get(str(g["name"])), detail_hours)
+                # Must-take while on, plus what the initial state forces before the plant may shut down.
+                mn=min(num(g.get('min_mw'),0),cap); must[b]+=uc['forced_mw']
+                if mn>0: must_on.append((b,uc['on'],mn))
             else:
-                gen=lp.var((T,),cost,np.minimum(min(num(g.get('min_mw'),0),cap),ub),ub)
+                lo=np.minimum(min(num(g.get('min_mw'),0),cap),ub); gen=lp.var((T,),cost,lo,ub); must[b]+=lo
                 uc=None
         elif t in ('solar','wind'):
             cf=case.profiles[g['profile']].values[H]
@@ -57,7 +64,7 @@ def build(case, hours, year=None, transport=False, injections=None, feas_penalty
             step=T if budget_hours is None else min(T,int(budget_hours))
             lo=np.concatenate([np.full(min(T,k+step)-k,min(num(g.get('min_mw'),0),cap,
                 hydro_budget(case,g,H[k:k+step])/(min(T,k+step)-k))) for k in range(0,T,step)])
-            ub=np.full(T,cap); gen=lp.var((T,),num(g.get('vom'),0)*w,lo,ub)
+            ub=np.full(T,cap); gen=lp.var((T,),num(g.get('vom'),0)*w,lo,ub); must[b]+=lo
             row=lp.rows((1,),-np.inf,budget); lp.a(np.repeat(row,T),gen)
             if budget_hours is not None and budget_hours<T:
                 # Allocated hydro budgets cannot be borrowed or donated across the
@@ -69,7 +76,8 @@ def build(case, hours, year=None, transport=False, injections=None, feas_penalty
         else:
             raise ValueError(f'core dispatch supports thermal, hydro, solar and wind; got {t!r}')
         lp.a(bal[b],gen); units.append((dict(name=g['name'],bus=int(g['node']),type=t,cap=cap,ub=ub,
-                                             reserve=reserve_cap(g,cap),uc=uc if t=='thermal' else None),gen))
+                                             reserve=reserve_cap(g,cap),uc=uc if t=='thermal' else None,
+                                             budget=hourly_budget(case,g,H) if t=='hydro' else None),gen))
     # Angle variables stay in this position so the default nodal LP is unchanged.
     if not transport:
         th=lp.var((N,T),0,-np.inf,np.inf)
@@ -77,7 +85,7 @@ def build(case, hours, year=None, transport=False, injections=None, feas_penalty
     for r in case.branches.to_dict('records'):
         a_,b_=int(r['from']),int(r['to']); mva=float(r['MVA']); x=float(r['x_pu'])
         wc,pair=R.line_charge(breg.get(a_),breg.get(b_),parents,wtab)
-        loss=float(r.get('loss_pct',c['line_loss_frac']*100))/100
+        loss=branch_loss(case,r)
         ia,ib=ni[a_],ni[b_]
         fp=lp.var((T,),(c['flow_cost_usd_mwh']+wc)*w,0,mva); fm=lp.var((T,),(c['flow_cost_usd_mwh']+wc)*w,0,mva)
         if not transport:
@@ -88,18 +96,26 @@ def build(case, hours, year=None, transport=False, injections=None, feas_penalty
         if refs is None: refs=island_refs(nodes,case.branches,int(c['ref_node']))
         for b in refs:
             rr=lp.rows((T,),0,0); lp.a(rr,th[ni[int(b)]])
-    use=lp.var((N,T),c['voll_usd_mwh']*w[None,:],0,L); lp.a(bal,use)
+    use=lp.var((N,T),c['voll_usd_mwh']*w[None,:],0,np.maximum(L,0.)); lp.a(bal,use)
     shed=None
     shed_price_bus=shed_price(case)
     if shed_price_bus is not None:
         # Optional economic shedding: load priced out of the market before the VOLL tier.
-        shed=lp.var((N,T),shed_price_bus[:,None]*w[None,:],0,shed_frac(case)*L); lp.a(bal,shed)
+        shed=lp.var((N,T),shed_price_bus[:,None]*w[None,:],0,shed_frac(case)*np.maximum(L,0.)); lp.a(bal,shed)
     dump=None
-    if needs_spill(case):
-        # Surplus from must-run output can be disposed of at spill_usd_mwh, which is also the price floor.
-        dump=lp.var((N,T),num(c.get('spill_usd_mwh'),0.)*w[None,:],0,np.inf); lp.a(bal,dump,-1)
+    most=must.copy()
+    for b,_on,mn in must_on: most[b]+=mn
+    if (most>0).any():
+        # Must-take output the network cannot use, at most the must-take output of that bus and hour.
+        # The upper bound is zero at every other bus: no grid can dispose of energy where nothing has to run.
+        dump=lp.var((N,T),must_take_price(case)*w[None,:],0,most); lp.a(bal,dump,-1)
+        for b in sorted({b for b,_on,_mn in must_on}):
+            row=lp.rows((T,),-np.inf,must[b]); lp.a(row,dump[b])
+            for k,on,mn in must_on:
+                if k==b: lp.a(row,on,-mn)
     short=spill=None
     if feas_penalty is not None:
+        if not np.isfinite(float(feas_penalty)) or float(feas_penalty)<=0: raise ValueError('feas_penalty must be positive')
         pen=float(feas_penalty)*w
         short=lp.var((N,T),pen,0,np.inf); lp.a(bal,short)
         spill=lp.var((N,T),pen,0,np.inf); lp.a(bal,spill,-1)
@@ -121,11 +137,12 @@ def build(case, hours, year=None, transport=False, injections=None, feas_penalty
             else:
                 n1_lp.add_pair_rows(lp,n1_flows,pairs,lims,lims,T,emerg=emerg)
     ties=_interchange(case,lp,bal,ni,H,w)
-    reserve=_reserves(case,lp,units,stores,L,T,w)
+    reserve=_reserves(case,lp,units,stores,net_load,T,w)
     region_rows=_region_limits(case,lp,lines,nid,T)
     uc_cfg=dict(time_limit=num(c.get('uc_time_limit_s'),300.),mip_gap=num(c.get('uc_mip_gap'),0.01))
     res=dict(region_rows=region_rows,uc_cfg=uc_cfg,lp=lp,bal=bal,units=units,lines=lines,use=use,shed=shed,L=L,w=w,nid=nid,hours=H,short=short,spill=spill,stores=stores,
-             interchange=ties,reserve=reserve,dump=dump)
+             interchange=ties,reserve=reserve,dump=dump,must_take=dict(fixed=must,committed=must_on),
+             must_take_bus=(most>0).any(1).tolist(),net_load=net_load,losses_in_demand=losses_in_demand(case))
     if n1 is not None: res['n1_flows']=n1_flows
     return res
 
@@ -161,11 +178,37 @@ def shed_frac(case):
     """Most of each bus-hour load that may be shed at shed_usd_mwh (default 0.25)."""
     return num(case.cfg.get('shed_frac'),0.25)
 
-def needs_spill(case):
-    """A node spill variable is added when a plant has a minimum output, or the case sets spill_usd_mwh."""
-    if case.cfg.get('spill_usd_mwh') is not None: return True
-    g=case.generators
-    return 'min_mw' in g.columns and bool((pd.to_numeric(g.min_mw,errors='coerce').fillna(0)>0).any())
+# Default price of must-take surplus. Small on purpose: any positive price curtails wind and solar first and keeps
+# the price at a surplus bus near zero, and a price below flow cost / loss fraction (0.33 at 3% losses) leaves no
+# reason to hide the surplus as two-way flow losses.
+MUST_TAKE_USD_MWH=0.1
+
+def must_take_price(case):
+    """$/MWh paid to dispose of must-take surplus: spill_usd_mwh, or the default when it is unset or 0.
+
+    It is never free, so wind and solar are curtailed first. The price at a bus with surplus is minus this value.
+    """
+    v=num(case.cfg.get('spill_usd_mwh'),0.)
+    if v<0: raise ValueError('spill_usd_mwh must not be negative')
+    return v if v>0 else MUST_TAKE_USD_MWH
+
+def losses_in_demand(case):
+    """System losses as a fraction of demand when `losses_in_demand_pct` moves them into demand; otherwise None."""
+    v=case.cfg.get('losses_in_demand_pct')
+    if v is None or (isinstance(v,str) and not v.strip()): return None
+    f=num(v,np.nan)/100
+    if not np.isfinite(f) or not 0<=f<1: raise ValueError('losses_in_demand_pct must be a number from 0 to below 100')
+    return f
+
+def gross_up(case, load):
+    """Demand including system losses, when the case carries them in demand. Negative load is an injection and is kept."""
+    f=losses_in_demand(case)
+    return load if f is None else np.where(load>0,load*(1+f),load)
+
+def branch_loss(case, row):
+    """Loss fraction of one branch: its loss_pct, else line_loss_frac. Zero when losses are carried in demand."""
+    if losses_in_demand(case) is not None: return 0.
+    return float(row.get('loss_pct',case.cfg['line_loss_frac']*100))/100
 
 def hydro_budget(case, g, H):
     """MWh a hydro plant may release over hours H: its annual energy, shared by its profile (or evenly)."""
@@ -175,6 +218,14 @@ def hydro_budget(case, g, H):
         shape=case.profiles[p].values.astype(float); tot=shape.sum()
         return float(e*shape[H].sum()/tot) if tot>0 else 0.
     return float(e*len(H)/8760)
+
+def hourly_budget(case, g, H):
+    """hydro_budget split over the hours H. It sums to hydro_budget over any subset of them."""
+    e=num(g.get('energy_mwh_year'),0.); p=g.get('profile')
+    if isinstance(p,str) and p and p in case.profiles.columns:
+        shape=case.profiles[p].values.astype(float); tot=shape.sum()
+        return e*shape[H]/tot if tot>0 else np.zeros(len(H))
+    return np.full(len(H),e/8760)
 
 def reserve_cap(g, cap):
     """MW of upward reserve a plant can hold. Thermal and hydro default to their capacity, solar and wind to 0."""
@@ -259,7 +310,7 @@ def _commit(cfg, g, lp, gen, ub, mn, cap, T, w, state=None, detail_hours=None):
     if T>1: lp.a(row[1:],on[:-1])
     row=lp.rows((T,),-np.inf,0); lp.a(row,st); lp.a(row,on,-1)
     row=lp.rows((T,),-np.inf,1); lp.a(row,sd); lp.a(row,on)
-    owed=max(0,(up if was_on else down)-elapsed)
+    owed=max(0,(up if was_on else down)-elapsed); forced_mw=np.zeros(T)
     avail=np.asarray(ub,float)
     if was_on:
         # An outage the previous solve could not see trips the plant and ends its minimum run.
@@ -278,6 +329,10 @@ def _commit(cfg, g, lp, gen, ub, mn, cap, T, w, state=None, detail_hours=None):
             if ramp<0: raise ValueError(f'{field} must be nonnegative')
             bounds=np.full(T,ramp); bounds[0]+=sign*previous
             if sign<0:
+                # While the plant may not shut down, it can only ramp down from its previous output.
+                level=previous
+                for t in range(min(T,owed) if was_on else 0):
+                    level=min(avail[t],max(mn,level-ramp)); forced_mw[t]=max(0.,level-mn)
                 # At the initial boundary previous MW is known, so the exact forced
                 # drop is available directly. Internal transitions use a disjunction below.
                 bounds[0]=max(bounds[0],-avail[0])
@@ -293,7 +348,7 @@ def _commit(cfg, g, lp, gen, ub, mn, cap, T, w, state=None, detail_hours=None):
                     lp.a(row[drops],forced,-cap)
                     floor=lp.rows((len(drops),),0,np.inf)
                     lp.a(floor,gen[drops]); lp.a(floor,forced,-avail[drops])
-    return dict(on=on,start=st,stop=sd,start_usd=start,initial_on=was_on,initial_elapsed=elapsed)
+    return dict(on=on,start=st,stop=sd,start_usd=start,initial_on=was_on,initial_elapsed=elapsed,forced_mw=forced_mw)
 
 
 def terminal_commitment(m, count=None):
@@ -427,6 +482,51 @@ def terminal_storage(m):
     x=m['x']
     return {s['name']:float(x[s['soc'][-1]]) for s in m.get('stores') or []}
 
+def curtailment(m):
+    """Wind and solar MW available but not generated, per plant and hour, and the plant totals."""
+    x=m['x']; wide={'hour':m['hours']}; rows=[]
+    for u,g in m['units']:
+        if u['type'] not in ('solar','wind'): continue
+        avail=np.asarray(u['ub'],float); cut=np.maximum(avail-x[g],0.)
+        wide[u['name']]=cut
+        rows.append(dict(name=u['name'],node=u['bus'],type=u['type'],available_MWh=float(avail.sum()),
+                         generated_MWh=float(x[g].sum()),curtailed_MWh=float(cut.sum())))
+    return pd.DataFrame(wide),pd.DataFrame(rows,columns=['name','node','type','available_MWh','generated_MWh','curtailed_MWh'])
+
+def unused_hydro(m):
+    """Water budget each hydro plant left unused over the solved hours. It is an energy total, not hourly curtailment."""
+    x=m['x']
+    rows=[dict(name=u['name'],node=u['bus'],budget_MWh=float(np.sum(u['budget'])),generated_MWh=float(x[g].sum()),
+               unused_budget_MWh=max(0.,float(np.sum(u['budget'])-x[g].sum()))) for u,g in m['units'] if u['type']=='hydro']
+    return pd.DataFrame(rows,columns=['name','node','budget_MWh','generated_MWh','unused_budget_MWh'])
+
+def must_take_limit(m):
+    """MW of must-take output at each bus and hour, shape (nodes, hours): the most that can be surplus."""
+    lim=m['must_take']['fixed'].copy()
+    for b,on,mn in m['must_take']['committed']: lim[b]+=mn*m['x'][on]
+    return lim
+
+def two_way(fwd, rev, loss):
+    """Energy sent both ways over a branch at once (MWh each way) and what that burns as losses in the model.
+
+    Losses are a share of forward plus reverse flow, so circulating energy loses 2 x loss x circulation.
+    """
+    circ=np.minimum(fwd,rev); circ=np.where(circ>TWO_WAY_TOL_MW,circ,0.)
+    return float(circ.sum()),float(2*loss*circ.sum())
+
+TWO_WAY_TOL_MW=1e-4  # smaller overlaps are solver noise
+
+def two_way_note(result):
+    """A warning when two-way flow burns more than a millionth of load (and 0.001 MWh), otherwise None."""
+    fl=result.get('flows'); use=result.get('use')
+    if fl is None or use is None or 'two_way_loss_MWh' not in fl.columns or not len(fl): return None
+    burnt=float(fl.two_way_loss_MWh.sum())
+    if burnt<=max(1e-3,1e-6*float(use.load_MWh.sum())): return None
+    worst=fl.loc[fl.two_way_loss_MWh.idxmax()]
+    return (f'{int((fl.two_way_loss_MWh>0).sum())} branch(es) carry forward and reverse flow in the same hour, which burns '
+            f'{burnt:,.3f} MWh as losses that no real line has (most on {worst["name"]}, {worst.two_way_loss_MWh:,.3f} MWh). '
+            'It happens where prices are negative. Set losses_in_demand_pct in case.json to carry losses in demand instead.')
+
 def extract(m):
     """Hourly prices, generation by unit, unserved energy and line flows."""
     x=m['x']; du=m['dual']; nid=list(m['nid']); w=m['w']; H=m['hours']
@@ -446,8 +546,10 @@ def extract(m):
     if m.get('shed') is not None: use['shed_MWh']=shed_MWh
     fl=pd.DataFrame([dict(frm=l[0],to=l[1],MVA=l[2],name=l[3],
         fwd_MWh=float(x[l[4]].sum()),rev_MWh=float(x[l[5]].sum()),
-        congested_h=float(((x[l[4]]+x[l[5]])>=0.999*l[2]).sum()) if l[2]>0 else 0.) for l in m['lines']])
-    if not len(fl): fl=pd.DataFrame(columns=['frm','to','MVA','name','fwd_MWh','rev_MWh','congested_h'])
+        congested_h=float(((x[l[4]]+x[l[5]])>=0.999*l[2]).sum()) if l[2]>0 else 0.,
+        loss_MWh=float(l[8]*(x[l[4]]+x[l[5]]).sum()),
+        **dict(zip(('two_way_MWh','two_way_loss_MWh'),two_way(x[l[4]],x[l[5]],l[8])))) for l in m['lines']])
+    if not len(fl): fl=pd.DataFrame(columns=['frm','to','MVA','name','fwd_MWh','rev_MWh','congested_h','loss_MWh','two_way_MWh','two_way_loss_MWh'])
     types=sorted({u['type'] for u,_ in m['units']})
     gh={t:np.zeros(len(H)) for t in types}
     for u,g in m['units']: gh[u['type']]+=x[g]
@@ -458,9 +560,16 @@ def extract(m):
         gen_hourly['net_import']=gen_hourly.get('net_import',0)+x[t['imp']]-x[t['exp']]
     gen_hourly['unserved']=x[m['use']].sum(0)+(x[m['shed']].sum(0) if m.get('shed') is not None else 0.)
     if m.get('shed') is not None: gen_hourly['shed']=x[m['shed']].sum(0)
-    if m.get('dump') is not None: gen_hourly['spilled']=x[m['dump']].sum(0)
+    if m.get('dump') is not None: gen_hourly['must_take_surplus']=x[m['dump']].sum(0)
     gen_hourly['load']=m['L'].sum(0)
     out=dict(price=price,gen=gen,use=use,flows=fl,gen_hourly=gen_hourly)
+    if any(u['type'] in ('solar','wind') for u,_ in m['units']): out['curtailment'],out['curtailment_by_plant']=curtailment(m)
+    if any(u['type']=='hydro' for u,_ in m['units']): out['hydro_budget']=unused_hydro(m)
+    # Always present, so blocks with and without must-take output still line up. The hourly table has a column per must-take bus.
+    lim=must_take_limit(m); sur=x[m['dump']] if m.get('dump') is not None else np.zeros_like(lim)
+    use['must_take_MWh']=lim.sum(1); use['must_take_surplus_MWh']=sur.sum(1)
+    out['must_take_surplus']=pd.DataFrame({'hour':H,**{n:sur[i] for i,n in enumerate(nid) if m['must_take_bus'][i]}})
+    if m.get('losses_in_demand') is not None: use['losses_in_demand_MWh']=(m['L']-m['net_load']).sum(1)
     wl=[l for l in m['lines'] if l[7]]
     if wl:
         agg={}
