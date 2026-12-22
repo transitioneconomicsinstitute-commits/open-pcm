@@ -1,5 +1,6 @@
 """Checks on a loaded case, so bad inputs fail early with a message that names the file and row."""
 import numpy as np, pandas as pd
+from .model import must_run
 
 class CaseError(ValueError):
     """Raised when case files are inconsistent. Holds every problem found, not just the first."""
@@ -59,6 +60,14 @@ def check_case(case):
     if 'min_mw' in g.columns:
         lo=pd.to_numeric(g.min_mw,errors='coerce'); hi=pd.to_numeric(g.mw,errors='coerce')
         for i in np.where(lo>hi)[0]: out.append(f'{_label(g,i,"generators.csv")}: min_mw {lo.iloc[i]:g} is above mw {hi.iloc[i]:g}')
+    if 'must_run' in g.columns:
+        lo=pd.to_numeric(g.min_mw,errors='coerce').fillna(0) if 'min_mw' in g.columns else pd.Series(0.,index=g.index)
+        for i,v in enumerate(g.must_run):
+            if pd.isna(v) or str(v).strip()=='': continue
+            if str(v).strip().lower() not in ('1','1.0','true','yes','y','0','0.0','false','no','n'):
+                out.append(f'{_label(g,i,"generators.csv")}: must_run must be true or false, got {_fmt(v)}')
+            elif must_run(dict(must_run=v)) and (g['type'].iloc[i] not in ('thermal','hydro') or not lo.iloc[i]>0):
+                out.append(f'{_label(g,i,"generators.csv")}: a must_run plant must be thermal or hydro with min_mw above 0')
     for i,t in enumerate(g['type']):
         if t not in GEN_TYPES:
             out.append(f'{_label(g,i,"generators.csv")}: type={t!r}, expected one of {", ".join(GEN_TYPES)}')

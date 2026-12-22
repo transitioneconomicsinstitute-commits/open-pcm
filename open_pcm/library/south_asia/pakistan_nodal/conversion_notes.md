@@ -18,3 +18,4 @@ Converted from `/Users/Sajjad/Library/Application Support/Claude/scratch-workspa
 - zones are the `system` column
 - load shapes: month x hour x daytype from load_shape.csv, expanded to 8,760 hours
 - regions.csv: each zone rolls up to Pakistan
+- must_run marks the six nuclear units (CHASNUPP_1 to CHASNUPP_4, K2, K3). The case data and notes give a minimum output for other plants but no evidence that they must run, so those minimums apply only with unit commitment on

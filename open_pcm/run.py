@@ -385,6 +385,9 @@ def dispatch(case, year, hours=None, log=print, mode=None, method='ipm', workers
     if terminal_policy not in ('free','initial','target','value'): raise ValueError('unknown terminal storage policy')
     pool_mapping(case)  # fail before any solve on invalid grouping
     M.lossy_branches(case)
+    relaxed,relaxed_mw=M.relaxed_minimums(case)
+    if relaxed: log(f'unit commitment is off: the minimum output of {relaxed} plant(s) ({relaxed_mw:,.0f} MW) is relaxed to zero. '
+                    'Turn unit_commitment on if minimums matter, or mark plants that must run with must_run on generators.csv.')
     if M.num(case.cfg.get('spill_usd_mwh'),1.)==0:
         warnings.warn('spill_usd_mwh is 0. Energy can no longer be disposed of for free: only must-take surplus is allowed, '
                       f'at its own bus, priced at the default {M.MUST_TAKE_USD_MWH:g} $/MWh.', RuntimeWarning, stacklevel=2)
