@@ -89,7 +89,7 @@ def stitch(parts):
         rl=_sum_aligned([p['region_limits'].drop(columns='mean_shadow_usd_mwh') for p in parts], ['hours_binding'])
         out['region_limits']=rl
     out['use']=_sum_aligned([p['use'] for p in parts], [c for c in ('unserved_MWh','shed_MWh','load_MWh','must_take_MWh','must_take_surplus_MWh','losses_in_demand_MWh') if c in parts[0]['use'].columns])
-    out['flows']=_sum_aligned([p['flows'] for p in parts], [c for c in ('fwd_MWh','rev_MWh','congested_h','loss_MWh','two_way_MWh','two_way_loss_MWh') if c in parts[0]['flows'].columns])
+    out['flows']=_sum_aligned([p['flows'] for p in parts], [c for c in ('fwd_MWh','rev_MWh','congested_h','net_MWh','loss_MWh','two_way_MWh','two_way_loss_MWh') if c in parts[0]['flows'].columns])
     if 'gen_hourly' in parts[0]:
         out['gen_hourly']=pd.concat([p['gen_hourly'] for p in parts], ignore_index=True).fillna(0.)
     for key in ('curtailment','must_take_surplus'):
@@ -162,9 +162,12 @@ def _solve_n1(case, hours, year, kw, method, time_limit, accept_gap, state=None,
         branches.append((name,a_,b_,float(r['x_pu']))); lims[name]=float(r['MVA'])
     nodes=[int(v) for v in case.nodes.node]
     bridges=n1_sens.bridges(nodes,branches)
+    losses=None  # each round starts from the losses of the last
     def solve_round(n1=None):
-        built=M.build(case,hours,year=year,n1=n1,**kw)
+        nonlocal losses
+        built=M.build(case,hours,year=year,n1=n1,**kw); built['loss_start']=losses
         m=M.solve(built,method,time_limit=time_limit,accept_gap=accept_gap)
+        losses=m.get('loss_added')
         return built,m,[check_status(m['status'],m['report'],accept_gap,'dispatch')]
     built,m,flags=solve_round(None)
     flows0=n1_lp.branch_flows(m['x'],{ln[3]:('lv',ln[4],ln[5]) for ln in built['lines']},keep)
@@ -319,11 +322,11 @@ def pool_positions(m,mapping):
             if st['bus'] in buses: charge+=x[st['charge']]; discharge+=x[st['discharge']]
         for ic in m.get('interchange',[]):
             if ic['bus'] in buses: external+=x[ic['imp']]-x[ic['exp']]
-        load=m['L'][inds].sum(0); unserved=x[m['use']][inds].sum(0)
+        load=m['net_load'][inds].sum(0); unserved=x[m['use']][inds].sum(0)
         shed=x[m['shed']][inds].sum(0) if m.get('shed') is not None else None
         if shed is not None: unserved=unserved+shed
         spill=x[m['dump']][inds].sum(0) if m.get('dump') is not None else np.zeros(len(H))
-        internal_loss=np.zeros(len(H))
+        internal_loss=(m['L']-m['net_load'])[inds].sum(0)  # losses carried in demand at the pool's buses
         for line in m['lines']:
             if line[0] in buses and line[1] in buses:
                 # Loss fraction is retained explicitly on model lines.
@@ -381,6 +384,7 @@ def dispatch(case, year, hours=None, log=print, mode=None, method='ipm', workers
     terminal_policy=terminal_policy or case.cfg.get('storage_terminal_policy', 'initial' if lookahead else 'free')
     if terminal_policy not in ('free','initial','target','value'): raise ValueError('unknown terminal storage policy')
     pool_mapping(case)  # fail before any solve on invalid grouping
+    M.lossy_branches(case)
     if M.num(case.cfg.get('spill_usd_mwh'),1.)==0:
         warnings.warn('spill_usd_mwh is 0. Energy can no longer be disposed of for free: only must-take surplus is allowed, '
                       f'at its own bus, priced at the default {M.MUST_TAKE_USD_MWH:g} $/MWh.', RuntimeWarning, stacklevel=2)
@@ -429,6 +433,11 @@ def dispatch(case, year, hours=None, log=print, mode=None, method='ipm', workers
                            final_state=state,market_pools=case.cfg.get('market_pools') or {},
                            pool_area_column=case.cfg.get('pool_area_column','zone'),
                            clearing='connected physical re-clear' if mode=='zonal-nodal' else 'coupled')
+    if M.lossy_branches(case) and out['use'].must_take_MWh.sum()>0:
+        worst=max([M.branch_loss(case,r) for r in case.branches.to_dict('records')],default=0.)
+        if M.must_take_price(case)*worst>float(case.cfg['flow_cost_usd_mwh']):
+            warnings.warn(f'line_losses is "branch" and must-take surplus costs {M.must_take_price(case):g} $/MWh. Burning energy as '
+                          'two-way flow is cheaper than that on some lines, so surplus may be hidden as line losses.',RuntimeWarning,stacklevel=2)
     for where,part in (('',out),('market schedule: ',out.get('zonal') or {})):
         note=M.two_way_note(part)
         if note: warnings.warn(where+note, RuntimeWarning, stacklevel=2)

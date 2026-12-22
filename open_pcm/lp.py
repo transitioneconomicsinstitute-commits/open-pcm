@@ -5,6 +5,7 @@ class LP:
     """Collects variables, row bounds and coefficients, then solves with HiGHS."""
     def __init__(s):
         s.n=0; s.c=[]; s.lb=[]; s.ub=[]; s.integer=[]; s.m=0; s.rl=[]; s.ru=[]; s.I=[]; s.J=[]; s.V=[]
+        s.basis=None; s.reuse=False  # last basis, and whether the next linear solve starts from it (only bounds may have changed)
         s.exclusive=[]  # (charge, discharge, direction) indices: integer only where the relaxed solution uses both
     def var(s,shape,cost=0.,lb=0.,ub=np.inf,integer=False):
         k=int(np.prod(shape)); idx=np.arange(s.n,s.n+k).reshape(shape); s.n+=k
@@ -43,6 +44,14 @@ class LP:
                         if found is not None: return found
                 finally: s.integer=integer
             return s._solve_mip(h,lp,threads,time_limit,accept_gap,mip_gap)
+        if s.reuse and s.basis is not None:
+            if time_limit is not None: h.setOptionValue('time_limit',max(0.,float(time_limit)))
+            if threads: h.setOptionValue('threads',int(threads))
+            h.setOptionValue('solver','simplex'); h.passModel(lp); h.setBasis(s.basis); h.run()
+            if h.modelStatusToString(h.getModelStatus())=='Optimal':
+                s.report=solver_report(h); s.basis=h.getBasis(); sol=h.getSolution()
+                return 'Optimal', np.array(sol.col_value), np.array(sol.row_dual)
+            h=highspy.Highs(); h.setOptionValue('output_flag',False)
         h.setOptionValue('solver',method)
         ipm=method in ('ipm','ipx','hipo')
         if tol: h.setOptionValue('ipm_optimality_tolerance',float(tol))
@@ -57,9 +66,19 @@ class LP:
         if ipm and st!='Optimal' and not within_gap(st,rep,accept_gap):
             h.setOptionValue('run_crossover','on'); h.run()
             st=h.modelStatusToString(h.getModelStatus()); rep=solver_report(h)
-        s.report=rep
+        s.report=rep; basis=h.getBasis(); s.basis=basis if st=='Optimal' and basis.valid else None
         sol=h.getSolution()
         return st, np.array(sol.col_value), np.array(sol.row_dual)
+
+    def fix(s,index,value):
+        """Hold these variables at these values. Returns a function that restores their bounds."""
+        before=list(s.lb),list(s.ub); start=np.cumsum([0]+[len(v) for v in s.lb])
+        index=np.asarray(index,int); slot=np.searchsorted(start,index,'right')-1
+        for k in np.unique(slot):
+            at=index[slot==k]-start[k]
+            for bounds in (s.lb,s.ub): bounds[k]=bounds[k].copy(); bounds[k][at]=np.asarray(value)[slot==k]
+        def undo(): s.lb,s.ub=before
+        return undo
 
     def _hard(s):
         """Integer variables other than storage directions."""
@@ -79,7 +98,7 @@ class LP:
         of its net flow and solve again. The first solve bounds the cost from below, so the result is kept only when it is
         proven to be within mip_gap. Returns None when it is not, and the mixed-integer solve decides instead."""
         lb,ub=s.lb,s.ub; lo=np.concatenate(lb); hi=np.concatenate(ub); cost=np.concatenate(s.c)
-        charging=np.concatenate([k[x[c]>=x[d]] for c,d,k in s.exclusive]); both=s._both(x)
+        charging=np.concatenate([k[x[c]>=x[d]] for c,d,k in s.exclusive]); both=s._both(x); reuse=s.reuse; s.reuse=True
         try:
             for turn in range(10):
                 # The overlap can move from hour to hour, so a store that keeps doing it has every hour fixed.
@@ -94,7 +113,7 @@ class LP:
                 both=s._both(x)
                 if not len(both): s.report['gap']=gap; return st,x,dual
                 charging=np.concatenate([k[x[c]>=x[d]] for c,d,k in s.exclusive])
-        finally: s.lb,s.ub=lb,ub
+        finally: s.lb,s.ub,s.reuse=lb,ub,reuse
         return None
 
     def _solve_mip(s,h,lp,threads,time_limit,accept_gap,mip_gap):

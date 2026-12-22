@@ -85,7 +85,7 @@ A case is a folder of CSV files:
 
 | File | Columns |
 |---|---|
-| `case.json` | `base_year`, `discount_rate`, `voll_usd_mwh`, `ref_node`, `demand_growth` (annual fraction applied to `peak_MW` from `base_year`, default 0), optional `line_loss_frac`, `losses_in_demand_pct`, `flow_cost_usd_mwh`, `spill_usd_mwh`, `mode` (`nodal`, `zonal`, `zonal-nodal`), `zones` (bus id to zone name), `imbalance_penalty_usd_mwh` |
+| `case.json` | `base_year`, `discount_rate`, `voll_usd_mwh`, `ref_node`, `demand_growth` (annual fraction applied to `peak_MW` from `base_year`, default 0), optional `line_loss_frac`, `line_losses` (`demand` or `branch`), `losses_in_demand_pct`, `flow_cost_usd_mwh`, `spill_usd_mwh`, `mode` (`nodal`, `zonal`, `zonal-nodal`), `zones` (bus id to zone name), `imbalance_penalty_usd_mwh` |
 | `nodes.csv` | `node`, `name`, `peak_MW`, optional `zone` |
 | `profiles.csv` | 8760 rows: `load` and any wind or solar capacity-factor columns |
 | `generators.csv` | `name`, `node`, `type` (`thermal`, `hydro`, `solar`, `wind`), `mw`, `heat_rate`, `fuel_usd_mmbtu`, `vom`, `profile` (solar/wind capacity factor, or hydro inflow shape), optional `min_mw`, `energy_mwh_year` (hydro), `reserve_mw` |
@@ -107,7 +107,13 @@ A `hydro` plant may produce up to `mw` in any hour and at most its energy budget
 
 ### Must-take surplus and curtailment
 
-No bus can dispose of energy freely. Energy may be surplus only where output is must-take: the minimum output of a thermal or hydro plant (for a committed plant, only while it is on), or a fixed injection. The surplus stays at that bus and cannot exceed its must-take output in that hour. It is a last resort at `spill_usd_mwh` in case.json (default 0.1 $/MWh; a blank or 0 uses the default), so wind and solar at the same bus are curtailed first. The price at a bus with surplus is minus that value, so the small default keeps it near zero. A higher value makes must-run output firmer and prices more negative, but in a case with branch losses it also makes two-way flow (below) more attractive than reporting the surplus. It is not a floor for the whole system: congestion or a negative import price can push a price lower.
+No bus can dispose of energy freely. Energy may be surplus only where the model cannot avoid producing it:
+
+- a fixed injection;
+- the `min_mw` of a plant that has to run: hydro, thermal with unit commitment off, or thermal with `commit` set to 0;
+- a committed plant while its starting state keeps it on: its minimum until the minimum up time is served, or more if it can only ramp down slowly.
+
+A plant the model can shut down, or chose to start, gets no such allowance. The surplus stays at that bus and cannot exceed this output in that hour. It costs `spill_usd_mwh` in case.json (default 50 $/MWh; a blank or 0 uses the default), so it comes after curtailing wind and solar, exporting and storing. The price at a bus with surplus is minus that value, which can make the mean price of a case with much must-run output negative. It is not a floor for the whole system: congestion or a negative import price can push a price lower. A high value can also leave load unserved on a congested grid, where the only other way to relieve a line is to turn must-run output down.
 
 Every run reports three separate things:
 
@@ -115,11 +121,14 @@ Every run reports three separate things:
 - **Unused hydro budget** is water a hydro plant was allowed to use over the solved hours and did not (`hydro_budget_YEAR.csv`). It has no hourly value.
 - **Must-take surplus** is minimum output or fixed injection that the network could not use (`must_take_surplus_YEAR.csv` by bus and hour, and `must_take_surplus_MWh` in `unserved_YEAR.csv`). The older `spill_MW` columns of the pool and imbalance tables hold the same quantity.
 
-### Line losses and two-way flow
+### Line losses
 
-Each branch has a forward and a reverse flow, and loses `loss_pct` of both. Where prices are negative enough (about −`flow_cost_usd_mwh` ÷ loss fraction, averaged over the two ends), the model gains by sending energy both ways at once and burning it as losses. No real line does this. `flows_YEAR.csv` reports it (`two_way_MWh`, `two_way_loss_MWh`), and a run warns when it burns more than a millionth of load.
+By default a branch itself loses nothing, and its losses are added to demand. The run solves the network, works out each branch's loss (`loss_pct`, or `line_loss_frac`, × net flow) hour by hour, adds half to demand at each end, and solves again until the losses in demand match those of the final flows. The target is one part in a million of losses; the last few solves start from the one before and are quick. With storage or unit commitment, a match within 1% is accepted. The run warns if it cannot get within 1%.
 
-`"losses_in_demand_pct": 5` avoids it: every branch becomes lossless, `loss_pct` and `line_loss_frac` are ignored, and demand is multiplied by 1.05. Loads and unserved energy are then reported with losses included, and `losses_in_demand_MWh` shows the added part. The percentage is of delivered demand; reserve requirements stay on demand before losses. To match a case's branch losses, use (`line_losses_MWh` − two-way `loss_MWh`) ÷ `load_MWh` from the summary of a lossy run. The option is off by default. There is no linear constraint that rules out two-way flow with percentage losses, so the default only detects it.
+Power therefore never flows both ways on a branch in the same hour. `load_MWh` and unserved energy include losses, `losses_in_demand_MWh` in `unserved_YEAR.csv` shows the added part by bus, and `flows_YEAR.csv` gives each branch's `net_MWh` and `loss_MWh`. The pool tables keep delivered load and `internal_losses_MW` apart. Reserve requirements stay on demand before losses. Prices differ between buses because of congestion and wheeling charges, and no longer because of losses along the way.
+
+- `"losses_in_demand_pct": 5` replaces the calculation with a flat 5% of delivered demand. Branch loss percentages are then ignored.
+- `"line_losses": "branch"` brings back the model used before 0.9.1, in which each branch loses a share of its forward and reverse flow and prices include marginal losses. Where prices are negative enough, that model gains by sending energy both ways at once and burning it as losses, which no real line does. `two_way_MWh` and `two_way_loss_MWh` report it and the run warns. A high `spill_usd_mwh` makes it worse, because burning energy is then cheaper than reporting it as surplus; the run warns about that too.
 
 ### Reserves
 
