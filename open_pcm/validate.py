@@ -149,6 +149,12 @@ def check_case(case):
         try: v=float(v)
         except (TypeError,ValueError): out.append(f'case.json: {k} must be a number'); continue
         if not 0<=v<top: out.append(f'case.json: {k} must be '+('>= 0' if top==np.inf else 'from 0 to below 100'))
+    v=str(cfg.get('line_losses') or 'demand').strip().lower()
+    if v not in ('demand','branch'): out.append(f'case.json: line_losses must be "demand" or "branch", got {v!r}')
+    elif v=='branch' and str(cfg.get('losses_in_demand_pct') or '').strip()!='': out.append('case.json: losses_in_demand_pct cannot be combined with line_losses "branch"')
+    try: ok=float(cfg.get('flow_cost_usd_mwh',0.))>=0
+    except (TypeError,ValueError): ok=False
+    if not ok: out.append('case.json: flow_cost_usd_mwh must be a number >= 0')
     if float(cfg.get('reserve_up_frac') or 0)>1: out.append('case.json: reserve_up_frac must be at most 1')
     try: voll=float(cfg.get('voll_usd_mwh',1500.))
     except (TypeError,ValueError): voll=np.nan
