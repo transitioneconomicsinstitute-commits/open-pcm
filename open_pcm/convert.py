@@ -648,7 +648,7 @@ def from_iso_atlas(network_json, dest, title=None, region='United States', descr
     connected=list(main_nodes)
     biggest=nd[nd.node.isin(connected)].sort_values('peak_MW').node.iloc[-1]
     cfg=dict(title=title, region=region, description=description, source=source, base_year=2025, voll_usd_mwh=5000,
-             ref_node=int(biggest), demand_growth=0.02, spill_usd_mwh=0)
+             ref_node=int(biggest), demand_growth=0.02)
     return _write_case(dest, cfg, nd, gens, branches, prof, st, notes)
 
 def reduce_case(src, dest, column, title=None, note=None, min_import=None):
