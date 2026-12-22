@@ -77,13 +77,18 @@ The CSV tables:
 | `prices_hourly_YEAR.csv` | $/MWh at each bus (or zone) each hour |
 | `generation_YEAR.csv` | MWh (and reserve MWh) by plant |
 | `unserved_YEAR.csv` | load and unserved energy by bus |
-| `flows_YEAR.csv` | forward and reverse MWh on each line |
+| `flows_YEAR.csv` | forward and reverse MWh on each line, its losses, and any two-way flow |
+| `curtailment_YEAR.csv`, `curtailment_by_plant_YEAR.csv` | wind and solar MWh available but not generated, by plant |
+| `hydro_budget_YEAR.csv` | water budget each hydro plant had, used and left unused |
+| `must_take_surplus_YEAR.csv` | minimum output or fixed injection the network could not use, by bus and hour |
 | `storage_YEAR.csv`, `reserve_YEAR.csv`, `interchange_YEAR.csv`, `wheeling_YEAR.csv`, `region_limits_YEAR.csv` | when those features are used |
 
 Things to check first:
 
 - **Unserved energy above zero** means the system cannot meet load in some hours. Prices in those hours sit at VOLL (`hours_at_voll` in the summary). Usually capacity is short, or a line limit cuts off a load.
 - **A line with mean loading near 1** is congested much of the time. Look at the price difference across it.
+- **Must-take surplus** means plants with `min_mw` had to run when the network could not use the energy. Check `min_mw`, or turn on unit commitment so plants can shut down.
+- **A two-way flow warning** means some lines burn energy as false losses where prices are negative. Set `"losses_in_demand_pct"` in `case.json` to your system's losses as a percentage of demand; lines are then lossless and demand carries the losses.
 - **Reserve shortfall** means plants cannot hold the reserve and serve load together.
 
 ## 6. Use the app instead

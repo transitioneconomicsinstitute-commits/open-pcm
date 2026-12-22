@@ -5,6 +5,7 @@ and plant commitment state at a retained boundary are the starting state of the 
 Optional look-ahead guides decisions without double-counting future results. Results are stitched back into
 one set of tables, the same shape as a single solve.
 """
+import warnings
 import numpy as np, pandas as pd
 from . import model as M
 from . import zonal
@@ -87,10 +88,15 @@ def stitch(parts):
     if 'region_limits' in parts[0]:
         rl=_sum_aligned([p['region_limits'].drop(columns='mean_shadow_usd_mwh') for p in parts], ['hours_binding'])
         out['region_limits']=rl
-    out['use']=_sum_aligned([p['use'] for p in parts], [c for c in ('unserved_MWh','shed_MWh','load_MWh') if c in parts[0]['use'].columns])
-    out['flows']=_sum_aligned([p['flows'] for p in parts], [c for c in ('fwd_MWh','rev_MWh','congested_h') if c in parts[0]['flows'].columns])
+    out['use']=_sum_aligned([p['use'] for p in parts], [c for c in ('unserved_MWh','shed_MWh','load_MWh','must_take_MWh','must_take_surplus_MWh','losses_in_demand_MWh') if c in parts[0]['use'].columns])
+    out['flows']=_sum_aligned([p['flows'] for p in parts], [c for c in ('fwd_MWh','rev_MWh','congested_h','loss_MWh','two_way_MWh','two_way_loss_MWh') if c in parts[0]['flows'].columns])
     if 'gen_hourly' in parts[0]:
         out['gen_hourly']=pd.concat([p['gen_hourly'] for p in parts], ignore_index=True).fillna(0.)
+    for key in ('curtailment','must_take_surplus'):
+        if key in parts[0]: out[key]=pd.concat([p[key] for p in parts], ignore_index=True).fillna(0.)
+    for key,cols in [('curtailment_by_plant',['available_MWh','generated_MWh','curtailed_MWh']),
+                     ('hydro_budget',['budget_MWh','generated_MWh','unused_budget_MWh'])]:
+        if key in parts[0]: out[key]=_sum_aligned([p[key] for p in parts], cols)
     if 'storage' in parts[0]:
         out['storage']=_stack([p['storage'] for p in parts], ['name'])
     for key in ('zones','transfers'):
@@ -251,7 +257,7 @@ def _run(case, year, hours, log, mode, method, workers, time_limit, accept_gap, 
         imbalance['spill_MW']=physical.spill_MW.to_numpy()
         imbalance['balancing_up_MW']=np.maximum(adjust.adjustment_MW,0)
         imbalance['balancing_down_MW']=np.maximum(-adjust.adjustment_MW,0)
-        imbalance['penalty_usd']=imbalance.short_MW*float(case.cfg['voll_usd_mwh'])+imbalance.spill_MW*float(case.cfg.get('spill_usd_mwh') or 0)
+        imbalance['penalty_usd']=imbalance.short_MW*float(case.cfg['voll_usd_mwh'])+imbalance.spill_MW*M.must_take_price(case)
         out['imbalance']=imbalance
         receipts=zonal.tie_receipts(M.retained_model(schedule,keep),meta)
         cleared=[]
@@ -375,6 +381,9 @@ def dispatch(case, year, hours=None, log=print, mode=None, method='ipm', workers
     terminal_policy=terminal_policy or case.cfg.get('storage_terminal_policy', 'initial' if lookahead else 'free')
     if terminal_policy not in ('free','initial','target','value'): raise ValueError('unknown terminal storage policy')
     pool_mapping(case)  # fail before any solve on invalid grouping
+    if M.num(case.cfg.get('spill_usd_mwh'),1.)==0:
+        warnings.warn('spill_usd_mwh is 0. Energy can no longer be disposed of for free: only must-take surplus is allowed, '
+                      f'at its own bus, priced at the default {M.MUST_TAKE_USD_MWH:g} $/MWh.', RuntimeWarning, stacklevel=2)
     linked=M.has_storage(case) or case.cfg.get('unit_commitment') or lookahead
     if linked and len(H)>1 and np.any(np.diff(H)!=1): raise ValueError('chronological dispatch needs contiguous hours')
     explicit=sizes is not None
@@ -420,4 +429,7 @@ def dispatch(case, year, hours=None, log=print, mode=None, method='ipm', workers
                            final_state=state,market_pools=case.cfg.get('market_pools') or {},
                            pool_area_column=case.cfg.get('pool_area_column','zone'),
                            clearing='connected physical re-clear' if mode=='zonal-nodal' else 'coupled')
+    for where,part in (('',out),('market schedule: ',out.get('zonal') or {})):
+        note=M.two_way_note(part)
+        if note: warnings.warn(where+note, RuntimeWarning, stacklevel=2)
     return out

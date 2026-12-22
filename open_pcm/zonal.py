@@ -19,7 +19,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np, pandas as pd
 from .case import Case, INTERCHANGE_COLUMNS
 from .lp import LP, check_status
-from .model import build, solve, extract, has_storage, terminal_storage, shed_price
+from .model import build, solve, extract, has_storage, terminal_storage, shed_price, branch_loss
 
 class Slice(Case):
     """In-memory case. Load growth matches Case."""
@@ -74,9 +74,6 @@ def zone_map(case):
             + '. Add a zone column on nodes.csv or a zones map in case.json.')
     return out
 
-def _loss_frac(row, cfg):
-    return float(row.get('loss_pct', cfg['line_loss_frac']*100))/100
-
 def aggregate(case):
     """Collapse the case to one bus per zone. Returns (Slice, meta)."""
     zmap=zone_map(case)
@@ -118,7 +115,7 @@ def aggregate(case):
         if za==zb: continue
         mva=float(r['MVA'])
         if mva<=0: continue
-        groups[tuple(sorted((za,zb)))].append((u,v,mva,_loss_frac(r, case.cfg)))
+        groups[tuple(sorted((za,zb)))].append((u,v,mva,branch_loss(case, r)))
     ties=[]
     for za,zb in sorted(groups):
         members=groups[(za,zb)]
@@ -189,7 +186,10 @@ def _label_zonal(result, meta):
     price.columns=[idz.get(int(c), c) if c!='hour' else c for c in price.columns]
     result['price']=price
     if 'interchange' in result: result['interchange']['zone']=result['interchange']['node'].astype(int).map(idz)
-    for frame,col in ((result['gen'],'node'), (result['use'],'node')):
+    if 'must_take_surplus' in result:
+        result['must_take_surplus']=result['must_take_surplus'].rename(columns=lambda c: c if c=='hour' else idz.get(int(c), c))
+    extra=[(result[k],'node') for k in ('curtailment_by_plant','hydro_budget') if k in result]
+    for frame,col in ((result['gen'],'node'), (result['use'],'node'), *extra):
         frame['zone']=frame[col].astype(int).map(idz)
     if len(result['flows']):
         result['flows']=result['flows'].copy()
@@ -347,6 +347,7 @@ def stage_c(meta, hours, received, deficit, penalty, flow_cost, method, time_lim
     received and deficit are zone -> (hours,) arrays. The balance asked of
     each zone is the stage A receipt plus the stage B deficit.
     """
+    if not float(penalty)>0: raise ValueError('the imbalance penalty must be positive')
     zones=meta['zones']; T=len(hours); w=np.ones(T); zi={z:i for i,z in enumerate(zones)}
     tgt=np.vstack([np.asarray(received[z],float)+np.asarray(deficit[z],float) for z in zones])
     lp=LP(); bal=lp.rows((len(zones), T), tgt, tgt)

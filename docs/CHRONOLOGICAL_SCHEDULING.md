@@ -155,8 +155,8 @@ Combined-mode outputs retain scheduled zonal prices/flows and add
 `schedule_adjustments_YEAR.csv`. `net_position` contains final physical net
 positions; `balancing_flows` compares scheduled ties with physically cleared
 ties. The compatibility `imbalance` table now describes actual final shortfall
-and spill, with up/down net-position adjustments. Its penalty is actual
-unserved/spill cost, not an artificial penalty for departing from a physically
+and must-take surplus (`spill_MW`), with up/down net-position adjustments. Its penalty is actual
+unserved/surplus cost, not an artificial penalty for departing from a physically
 impossible market schedule. This changes the old combined-mode slack semantics.
 
 ## Validation and performance
