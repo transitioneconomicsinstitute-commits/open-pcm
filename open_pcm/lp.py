@@ -81,7 +81,10 @@ class LP:
         lb,ub=s.lb,s.ub; lo=np.concatenate(lb); hi=np.concatenate(ub); cost=np.concatenate(s.c)
         charging=np.concatenate([k[x[c]>=x[d]] for c,d,k in s.exclusive]); both=s._both(x)
         try:
-            for _ in range(10):
+            for turn in range(10):
+                # The overlap can move from hour to hour, so a store that keeps doing it has every hour fixed.
+                if turn>1: both=np.concatenate([k for _,_,k in s.exclusive if np.isin(k,both).any()])
+                both=both[lo[both]<hi[both]]  # a direction already fixed stays as it is
                 one=np.isin(both,charging); lo[both[one]]=1.; hi[both[~one]]=0.
                 s.lb,s.ub=[lo],[hi]
                 st,x,dual=s.solve(method,tol,threads,time_limit,accept_gap,crossover)
