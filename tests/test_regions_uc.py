@@ -54,8 +54,9 @@ def test_bad_wheeling_region_is_reported(case_dir):
 
 def test_unit_commitment_lets_plants_turn_off(case_dir):
     g = pd.read_csv(case_dir / 'generators.csv'); g['min_mw'] = [150, 60, 40, 0, 0]
-    g['start_usd'] = [5000, 500, 300, None, None]; g.to_csv(case_dir / 'generators.csv', index=False)
+    g['start_usd'] = [5000, 500, 300, None, None]; g['must_run'] = [1, 1, 1, 0, 0]; g.to_csv(case_dir / 'generators.csv', index=False)
     c0, r0 = run(case_dir, 72)
+    g['must_run'] = 0; g.to_csv(case_dir / 'generators.csv', index=False)
     cfg = json.loads((case_dir / 'case.json').read_text()); cfg.update(unit_commitment=True, uc_min_up_h=4, uc_min_down_h=4)
     (case_dir / 'case.json').write_text(json.dumps(cfg))
     c1, r1 = run(case_dir, 72, blocks=24)

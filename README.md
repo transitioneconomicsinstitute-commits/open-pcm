@@ -88,7 +88,7 @@ A case is a folder of CSV files:
 | `case.json` | `base_year`, `discount_rate`, `voll_usd_mwh`, `ref_node`, `demand_growth` (annual fraction applied to `peak_MW` from `base_year`, default 0), optional `line_loss_frac`, `line_losses` (`demand` or `branch`), `losses_in_demand_pct`, `flow_cost_usd_mwh`, `spill_usd_mwh`, `mode` (`nodal`, `zonal`, `zonal-nodal`), `zones` (bus id to zone name), `imbalance_penalty_usd_mwh` |
 | `nodes.csv` | `node`, `name`, `peak_MW`, optional `zone` |
 | `profiles.csv` | 8760 rows: `load` and any wind or solar capacity-factor columns |
-| `generators.csv` | `name`, `node`, `type` (`thermal`, `hydro`, `solar`, `wind`), `mw`, `heat_rate`, `fuel_usd_mmbtu`, `vom`, `profile` (solar/wind capacity factor, or hydro inflow shape), optional `min_mw`, `energy_mwh_year` (hydro), `reserve_mw` |
+| `generators.csv` | `name`, `node`, `type` (`thermal`, `hydro`, `solar`, `wind`), `mw`, `heat_rate`, `fuel_usd_mmbtu`, `vom`, `profile` (solar/wind capacity factor, or hydro inflow shape), optional `min_mw`, `must_run` (true or false, default false), `energy_mwh_year` (hydro), `reserve_mw` |
 | `branches.csv` | `name`, `from`, `to`, `MVA`, `x_pu`, `loss_pct` |
 | `storage.csv` | optional: `name`, `node`, `mw`, `mwh`, `efficiency`, `initial_mwh`, `vom` |
 | `interchange.csv` | optional: `name`, `node`, `import_mw`, `export_mw`, and `price_usd_mwh` or `price_profile` (a $/MWh column in `profiles.csv`) |
@@ -103,14 +103,22 @@ A `hydro` plant may produce up to `mw` in any hour and at most its energy budget
 
 ### Minimum output
 
-`min_mw` holds a thermal or hydro plant at or above that output in every hour (must-run). For hydro it is cut back if the budget cannot cover it. With commitment disabled, this is must-run output. With thermal unit commitment enabled, the minimum applies only while the plant is on.
+`min_mw` is the lowest output of a thermal or hydro plant while it runs. What it does depends on the run:
+
+| | Unit commitment on | Unit commitment off (default) |
+|---|---|---|
+| `must_run` is true | output stays at or above `min_mw` in every hour | the same |
+| thermal, unmarked | applies while the plant is on; the model may shut it down | relaxed to zero |
+| hydro, unmarked | output stays at or above `min_mw` | relaxed to zero |
+
+A linear dispatch cannot represent a plant that is off, so holding every minimum would force plants to run that could be shut down. The run prints one line with the number of plants relaxed, and the summary reports it as `relaxed_minimums`. Turn on unit commitment when minimums matter. Mark `must_run` only for plants that really have to run, such as nuclear or a contracted minimum. With commitment on, `commit` set to 0 also holds a thermal plant at its minimum. A hydro minimum is cut back if the water budget cannot cover it.
 
 ### Must-take surplus and curtailment
 
 No bus can dispose of energy freely. Energy may be surplus only where the model cannot avoid producing it:
 
 - a fixed injection;
-- the `min_mw` of a plant that has to run: hydro, thermal with unit commitment off, or thermal with `commit` set to 0;
+- the `min_mw` of a plant that has to run: one marked `must_run` or, with unit commitment on, hydro and thermal with `commit` set to 0;
 - a committed plant while its starting state keeps it on: its minimum until the minimum up time is served, or more if it can only ramp down slowly.
 
 A plant the model can shut down, or chose to start, gets no such allowance. The surplus stays at that bus and cannot exceed this output in that hour. It costs `spill_usd_mwh` in case.json (default 50 $/MWh; a blank or 0 uses the default), so it comes after curtailing wind and solar, exporting and storing. The price at a bus with surplus is minus that value, which can make the mean price of a case with much must-run output negative. It is not a floor for the whole system: congestion or a negative import price can push a price lower. A high value can also leave load unserved on a congested grid, where the only other way to relieve a line is to turn must-run output down.

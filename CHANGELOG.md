@@ -1,7 +1,10 @@
 # Changelog
 
 ## 0.9.1 (2026-12-22)
-Default results change for every case with line losses, and for every case with must-take output.
+**`min_mw` no longer makes a plant must-run by itself.** With unit commitment off, a plant with `min_mw` can go down to zero unless it is marked `must_run` (new true/false column on generators.csv, default false). Before, every such plant was forced to run at its minimum, because a linear dispatch cannot represent a plant that is off. A run prints how many minimums were relaxed. Mark plants that really have to run, or turn unit commitment on. With commitment on, minimums work as before, and a `must_run` plant is never shut down.
+
+Default results change for every case with `min_mw` or line losses.
+- In the library, only nuclear plants with a minimum output are marked `must_run`: 6 units in Pakistan and 30 zonal fleets in Europe. West Africa and Central Asia have minimums but no evidence of must-run plants, so none is marked.
 - Line losses are now carried in demand by default, so power can no longer flow both ways on a branch in the same hour or burn energy that way. Branches are lossless; each branch's own loss percentage is applied to its net flow, hour by hour, and added to demand at its two ends, half each. The network is solved again until the losses in demand match those of the flows. Library cases took from less time than before to four times as long, and MISO about six times. Cases without line losses are solved once, as before.
 - Prices no longer include marginal losses, so they are usually a little lower and more even across buses. Load and unserved energy include losses.
 - `"line_losses": "branch"` keeps the earlier lossy-branch model, with its two-way flow warning. `losses_in_demand_pct` still sets a flat percentage instead.

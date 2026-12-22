@@ -15,6 +15,9 @@ import json, math, os, re
 from pathlib import Path
 import numpy as np, pandas as pd
 from .case import num as _num
+from .model import must_run as _must_run
+
+NUCLEAR_NOTE='nuclear plants with a minimum output are marked must_run; other minimums apply only with unit commitment on'
 
 MONTH_HOURS=np.array([31,28,31,30,31,30,31,31,30,31,30,31])*24
 MONTH_OF_HOUR=np.repeat(np.arange(12),MONTH_HOURS)
@@ -189,6 +192,7 @@ def from_pro(src, dest, year=2027, title=None, region=None, description='', sour
             fp=_num(fp,np.nan)
             if math.isnan(fp): fp=fuel_price.get(str(r.get('fuel')), fuel_price.get(str(r.get('fuel_class')), fuel_default_usd_mmbtu))
             rec.update(type='thermal', heat_rate=hr, fuel_usd_mmbtu=fp, min_mw=round(_num(r.get('min_frac'))*mw,3))
+            if rec['min_mw']>0 and (_must_run(r) or 'nuclear' in (t,str(r.get('fuel')).lower(),str(r.get('fuel_class')).lower())): rec['must_run']='true'
             su=_num(r.get('start_usd_mw'),np.nan)
             if su==su: rec['start_usd_mw']=su
         elif t.startswith('hydro') or t in ('ror','hydro_ror'):
@@ -223,9 +227,10 @@ def from_pro(src, dest, year=2027, title=None, region=None, description='', sour
             dropped+=1; notes.append(f'{name}: type {t!r} not modelled'); continue
         rows.append(rec)
     gens=pd.DataFrame(rows)
-    cols=['name','node','type','mw','heat_rate','fuel_usd_mmbtu','vom','profile','min_mw','energy_mwh_year']
+    cols=['name','node','type','mw','heat_rate','fuel_usd_mmbtu','vom','profile','min_mw','must_run','energy_mwh_year']
     gens=gens.reindex(columns=[c for c in cols if c in gens.columns])
     gens['name']=_unique(gens['name'])
+    if 'must_run' in gens.columns: notes.append(NUCLEAR_NOTE)
 
     # ---- lines
     b=_read(src,'branches.csv'); br=[]
@@ -480,7 +485,9 @@ def from_europe_zonal(src, dest, title=None, region=None, description='', source
         cost=(fp.get(str(r.get('fuel')),0.)/eff + _num(r.get('co2_t_mwhth'))*co2/eff + _num(r.get('vom_eur_mwh')))*usd_per_eur
         rows.append(dict(name=name,node=nd,type='thermal',mw=mw,heat_rate=0.,fuel_usd_mmbtu=0.,vom=round(cost,2),
                          min_mw=round(_num(r.get('min_frac'))*mw,1)))
+        if t=='nuclear' and rows[-1]['min_mw']>0: rows[-1]['must_run']='true'
     gens=pd.DataFrame(rows); gens['name']=_unique(gens['name'])
+    if 'must_run' in gens.columns: notes.append(NUCLEAR_NOTE)
     notes.append('thermal cost = (fuel / efficiency + CO2 x carbon price / efficiency + VOM) in the vom column')
     br=[]
     for i,r in enumerate(b.to_dict('records')):
