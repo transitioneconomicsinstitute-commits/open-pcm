@@ -4,8 +4,9 @@ solved hours, plants can have a minimum output, an upward reserve requirement ca
 interchange points buy or sell at a given price, flows between regions can pay wheeling charges, regions can have
 net export and import limits, and with `unit_commitment` on thermal plants get on/off decisions (a MIP). No expansion.
 transport=True drops the DC angles and keeps branch ratings as transfer limits."""
+import time, warnings
 import numpy as np, pandas as pd
-from .lp import LP
+from .lp import LP, within_gap
 from .case import num
 from . import regions as R
 from . import n1_sens, n1_lp
@@ -28,7 +29,7 @@ def build(case, hours, year=None, transport=False, injections=None, feas_penalty
     H=np.asarray(hours); T=len(H); w=np.ones(T); y=case.cfg['base_year'] if year is None else year
     net_load=case.load(y,H); L=gross_up(case,net_load)
     # Output that has to be taken whatever the price: the only energy that may be surplus, and only at its own bus.
-    must=np.maximum(-L,0.); must_on=[]
+    must=np.maximum(-L,0.)
     if injections is None:
         rhs=L
     else:
@@ -36,7 +37,7 @@ def build(case, hours, year=None, transport=False, injections=None, feas_penalty
         if inj.shape!=(N,T): raise ValueError(f'injections must have shape {(N,T)}, got {inj.shape}')
         rhs=L-inj
         if feas_penalty is None: must+=np.maximum(inj,0.)
-    lp=LP(); bal=lp.rows((N,T),rhs,rhs); units=[]; lines=[]
+    lp=LP(); bal=lp.rows((N,T),rhs,rhs); units=[]; lines=[]; lossy=lossy_branches(case)
     for g in case.generators.to_dict('records'):
         b=ni[int(g['node'])]; cap=float(g['mw']); t=g['type']
         if t=='thermal':
@@ -49,11 +50,10 @@ def build(case, hours, year=None, transport=False, injections=None, feas_penalty
             if commit:
                 gen=lp.var((T,),cost,0,ub)
                 uc=_commit(c,g,lp,gen,ub,min(num(g.get('min_mw'),0),cap),cap,T,w, (commitment_state or {}).get(str(g["name"])), detail_hours)
-                # Must-take while on, plus what the initial state forces before the plant may shut down.
-                mn=min(num(g.get('min_mw'),0),cap); must[b]+=uc['forced_mw']
-                if mn>0: must_on.append((b,uc['on'],mn))
+                # A committed plant is must-take only while its starting state keeps it on. Later the model can shut it down.
+                must[b]+=uc['forced_mw']
             else:
-                lo=np.minimum(min(num(g.get('min_mw'),0),cap),ub); gen=lp.var((T,),cost,lo,ub); must[b]+=lo
+                lo=np.minimum(min(held_minimum(c,g),cap),ub); gen=lp.var((T,),cost,lo,ub); must[b]+=lo
                 uc=None
         elif t in ('solar','wind'):
             cf=case.profiles[g['profile']].values[H]
@@ -62,7 +62,7 @@ def build(case, hours, year=None, transport=False, injections=None, feas_penalty
             budget=hydro_budget(case,g,H)
             # The minimum output cannot need more water than the budget of any decision period.
             step=T if budget_hours is None else min(T,int(budget_hours))
-            lo=np.concatenate([np.full(min(T,k+step)-k,min(num(g.get('min_mw'),0),cap,
+            lo=np.concatenate([np.full(min(T,k+step)-k,min(held_minimum(c,g),cap,
                 hydro_budget(case,g,H[k:k+step])/(min(T,k+step)-k))) for k in range(0,T,step)])
             ub=np.full(T,cap); gen=lp.var((T,),num(g.get('vom'),0)*w,lo,ub); must[b]+=lo
             row=lp.rows((1,),-np.inf,budget); lp.a(np.repeat(row,T),gen)
@@ -85,34 +85,28 @@ def build(case, hours, year=None, transport=False, injections=None, feas_penalty
     for r in case.branches.to_dict('records'):
         a_,b_=int(r['from']),int(r['to']); mva=float(r['MVA']); x=float(r['x_pu'])
         wc,pair=R.line_charge(breg.get(a_),breg.get(b_),parents,wtab)
-        loss=branch_loss(case,r)
+        frac=branch_loss(case,r); loss=frac if lossy else 0.  # losses in demand leave the branch itself lossless
         ia,ib=ni[a_],ni[b_]
         fp=lp.var((T,),(c['flow_cost_usd_mwh']+wc)*w,0,mva); fm=lp.var((T,),(c['flow_cost_usd_mwh']+wc)*w,0,mva)
         if not transport:
             row=lp.rows((T,),0,0); lp.a(row,fp); lp.a(row,fm,-1); lp.a(row,th[ia],-1/x); lp.a(row,th[ib],1/x)
         lp.a(bal[ia],fp,-1); lp.a(bal[ia],fm,1-loss); lp.a(bal[ib],fp,1-loss); lp.a(bal[ib],fm,-1)
-        lines.append((a_,b_,mva,r.get('name',f'{a_}-{b_}'),fp,fm,wc,pair,loss))
+        lines.append((a_,b_,mva,r.get('name',f'{a_}-{b_}'),fp,fm,wc,pair,loss,frac))
     if not transport:
         if refs is None: refs=island_refs(nodes,case.branches,int(c['ref_node']))
         for b in refs:
             rr=lp.rows((T,),0,0); lp.a(rr,th[ni[int(b)]])
-    use=lp.var((N,T),c['voll_usd_mwh']*w[None,:],0,np.maximum(L,0.)); lp.a(bal,use)
-    shed=None
+    use_at=len(lp.ub); use=lp.var((N,T),c['voll_usd_mwh']*w[None,:],0,np.maximum(L,0.)); lp.a(bal,use)
+    shed=shed_at=None
     shed_price_bus=shed_price(case)
     if shed_price_bus is not None:
         # Optional economic shedding: load priced out of the market before the VOLL tier.
-        shed=lp.var((N,T),shed_price_bus[:,None]*w[None,:],0,shed_frac(case)*np.maximum(L,0.)); lp.a(bal,shed)
+        shed_at=len(lp.ub); shed=lp.var((N,T),shed_price_bus[:,None]*w[None,:],0,shed_frac(case)*np.maximum(L,0.)); lp.a(bal,shed)
     dump=None
-    most=must.copy()
-    for b,_on,mn in must_on: most[b]+=mn
-    if (most>0).any():
+    if (must>0).any():
         # Must-take output the network cannot use, at most the must-take output of that bus and hour.
         # The upper bound is zero at every other bus: no grid can dispose of energy where nothing has to run.
-        dump=lp.var((N,T),must_take_price(case)*w[None,:],0,most); lp.a(bal,dump,-1)
-        for b in sorted({b for b,_on,_mn in must_on}):
-            row=lp.rows((T,),-np.inf,must[b]); lp.a(row,dump[b])
-            for k,on,mn in must_on:
-                if k==b: lp.a(row,on,-mn)
+        dump=lp.var((N,T),must_take_price(case)*w[None,:],0,must); lp.a(bal,dump,-1)
     short=spill=None
     if feas_penalty is not None:
         if not np.isfinite(float(feas_penalty)) or float(feas_penalty)<=0: raise ValueError('feas_penalty must be positive')
@@ -141,8 +135,12 @@ def build(case, hours, year=None, transport=False, injections=None, feas_penalty
     region_rows=_region_limits(case,lp,lines,nid,T)
     uc_cfg=dict(time_limit=num(c.get('uc_time_limit_s'),300.),mip_gap=num(c.get('uc_mip_gap'),0.01))
     res=dict(region_rows=region_rows,uc_cfg=uc_cfg,lp=lp,bal=bal,units=units,lines=lines,use=use,shed=shed,L=L,w=w,nid=nid,hours=H,short=short,spill=spill,stores=stores,
-             interchange=ties,reserve=reserve,dump=dump,must_take=dict(fixed=must,committed=must_on),
-             must_take_bus=(most>0).any(1).tolist(),net_load=net_load,losses_in_demand=losses_in_demand(case))
+             interchange=ties,reserve=reserve,dump=dump,must_take=must,
+             must_take_bus=(must>0).any(1).tolist(),net_load=net_load,losses_in_demand=losses_in_demand(case))
+    if not lossy and losses_in_demand(case) is None and any(ln[9]>0 for ln in lines):
+        # solve() adds the branches' own losses to demand: what it needs to move the balance and the load bounds.
+        res['auto_losses']=dict(rhs=rhs,load=L,use_at=use_at,shed_at=shed_at,shed_frac=shed_frac(case))
+        res['losses_in_demand']=True
     if n1 is not None: res['n1_flows']=n1_flows
     return res
 
@@ -178,10 +176,9 @@ def shed_frac(case):
     """Most of each bus-hour load that may be shed at shed_usd_mwh (default 0.25)."""
     return num(case.cfg.get('shed_frac'),0.25)
 
-# Default price of must-take surplus. Small on purpose: any positive price curtails wind and solar first and keeps
-# the price at a surplus bus near zero, and a price below flow cost / loss fraction (0.33 at 3% losses) leaves no
-# reason to hide the surplus as two-way flow losses.
-MUST_TAKE_USD_MWH=0.1
+# Default price of must-take surplus: dear enough that running a plant nobody can use is a last resort, after
+# curtailing wind and solar, exporting or storing, and well below the cost of unserved energy.
+MUST_TAKE_USD_MWH=50.
 
 def must_take_price(case):
     """$/MWh paid to dispose of must-take surplus: spill_usd_mwh, or the default when it is unset or 0.
@@ -192,8 +189,16 @@ def must_take_price(case):
     if v<0: raise ValueError('spill_usd_mwh must not be negative')
     return v if v>0 else MUST_TAKE_USD_MWH
 
+def lossy_branches(case):
+    """True for the older model, `"line_losses": "branch"`, in which each branch loses a share of what it carries."""
+    mode=str(case.cfg.get('line_losses') or 'demand').strip().lower()
+    if mode not in ('demand','branch'): raise ValueError(f'line_losses must be demand or branch; got {mode!r}')
+    if mode=='branch' and losses_in_demand(case) is not None:
+        raise ValueError('losses_in_demand_pct cannot be combined with line_losses "branch"')
+    return mode=='branch'
+
 def losses_in_demand(case):
-    """System losses as a fraction of demand when `losses_in_demand_pct` moves them into demand; otherwise None."""
+    """System losses as a fraction of demand when `losses_in_demand_pct` states them; None when branches set them."""
     v=case.cfg.get('losses_in_demand_pct')
     if v is None or (isinstance(v,str) and not v.strip()): return None
     f=num(v,np.nan)/100
@@ -201,14 +206,14 @@ def losses_in_demand(case):
     return f
 
 def gross_up(case, load):
-    """Demand including system losses, when the case carries them in demand. Negative load is an injection and is kept."""
+    """Demand raised by a stated `losses_in_demand_pct`. Negative load is an injection and is kept."""
     f=losses_in_demand(case)
     return load if f is None else np.where(load>0,load*(1+f),load)
 
 def branch_loss(case, row):
-    """Loss fraction of one branch: its loss_pct, else line_loss_frac. Zero when losses are carried in demand."""
+    """Loss fraction of one branch: its loss_pct, else line_loss_frac. Zero when losses_in_demand_pct replaces it."""
     if losses_in_demand(case) is not None: return 0.
-    return float(row.get('loss_pct',case.cfg['line_loss_frac']*100))/100
+    return num(row.get('loss_pct'),case.cfg['line_loss_frac']*100)/100
 
 def hydro_budget(case, g, H):
     """MWh a hydro plant may release over hours H: its annual energy, shared by its profile (or evenly)."""
@@ -269,8 +274,24 @@ def _reserves(case, lp, units, stores, L, T, w):
     short=lp.var((T,),pen*w,0,np.inf); lp.a(sysrow,short)
     return dict(row=sysrow,req=req,held=held,short=short)
 
+def must_run(g):
+    """True for a plant marked `must_run` on generators.csv: it keeps its min_mw in every mode and is never shut down."""
+    v=g.get('must_run')
+    return v is not None and str(v).strip().lower() in ('1','1.0','true','yes','y')
+
+def held_minimum(cfg, g):
+    """The min_mw a plant without an on/off decision must hold. With commitment off the model cannot represent "off",
+    so holding the minimum would force the plant to run: only a must-run plant holds it."""
+    return num(g.get('min_mw'),0.) if cfg.get('unit_commitment') or must_run(g) else 0.
+
+def relaxed_minimums(case):
+    """(plants, MW) whose min_mw is not enforced because commitment is off and they are not marked must-run."""
+    left=[num(g.get('min_mw'),0.) for g in case.generators.to_dict('records')
+          if g['type'] in ('thermal','hydro') and num(g.get('min_mw'),0.)>held_minimum(case.cfg,g)]
+    return len(left),float(sum(left))
+
 def _committed(cfg, g):
-    if not cfg.get('unit_commitment'): return False
+    if not cfg.get('unit_commitment') or must_run(g): return False
     v=g.get('commit')
     if v is None or (isinstance(v,float) and v!=v) or str(v).strip()=='': return True
     return str(v).strip().lower() not in ('0','0.0','false','no','n')
@@ -310,12 +331,15 @@ def _commit(cfg, g, lp, gen, ub, mn, cap, T, w, state=None, detail_hours=None):
     if T>1: lp.a(row[1:],on[:-1])
     row=lp.rows((T,),-np.inf,0); lp.a(row,st); lp.a(row,on,-1)
     row=lp.rows((T,),-np.inf,1); lp.a(row,sd); lp.a(row,on)
-    owed=max(0,(up if was_on else down)-elapsed); forced_mw=np.zeros(T)
+    owed=max(0,(up if was_on else down)-elapsed)
     avail=np.asarray(ub,float)
     if was_on:
         # An outage the previous solve could not see trips the plant and ends its minimum run.
         out=np.flatnonzero(avail<mn-1e-9)
         if out.size: owed=min(owed,int(out[0]))
+    # Output the starting state forces: the minimum until the plant may shut down, or more if it can only ramp down slowly.
+    forced_mw=np.zeros(T)
+    if was_on: forced_mw[:owed]=mn
     if owed:
         row=lp.rows((min(T,owed),),was_on,was_on); lp.a(row,on[:min(T,owed)])
     for t in range(T):
@@ -332,7 +356,7 @@ def _commit(cfg, g, lp, gen, ub, mn, cap, T, w, state=None, detail_hours=None):
                 # While the plant may not shut down, it can only ramp down from its previous output.
                 level=previous
                 for t in range(min(T,owed) if was_on else 0):
-                    level=min(avail[t],max(mn,level-ramp)); forced_mw[t]=max(0.,level-mn)
+                    level=min(avail[t],max(mn,level-ramp)); forced_mw[t]=level
                 # At the initial boundary previous MW is known, so the exact forced
                 # drop is available directly. Internal transitions use a disjunction below.
                 bounds[0]=max(bounds[0],-avail[0])
@@ -469,13 +493,92 @@ def _storage(case, lp, bal, ni, T, w, storage_state, detail_hours=None, terminal
     return stores
 
 def solve(model,method='ipm',tol=None,threads=None,time_limit=None,accept_gap=None):
-    lp=model['lp']; uc=model.get('uc_cfg') or {}
-    kw={}
-    if lp.integer:
-        if time_limit is None: time_limit=uc.get('time_limit')
-        kw['mip_gap']=uc.get('mip_gap',0.01)
-    st,x,dual=lp.solve(method,tol=tol,threads=threads,time_limit=time_limit,accept_gap=accept_gap,**kw)
-    model.update(status=st,x=x,dual=dual,report=model['lp'].report); return model
+    lp=model['lp']; uc=model.get('uc_cfg') or {}; auto=model.get('auto_losses')
+    end=None if time_limit is None else time.time()+float(time_limit); passes=0
+    def run():
+        nonlocal passes
+        passes+=1; kw={}; left=None if end is None else max(0.,end-time.time())
+        if lp.integer:
+            if left is None: left=uc.get('time_limit')
+            kw['mip_gap']=uc.get('mip_gap',0.01)
+        return lp.solve(method,tol=tol,threads=threads,time_limit=left,accept_gap=accept_gap,**kw)
+    if auto is None:
+        st,x,dual=run()
+    else:
+        def usable(st): return st=='Optimal' or within_gap(st,lp.report,accept_gap)
+        def settle(extra,tol=LOSS_SETTLED,warm=False):
+            """Solve, set demand to load plus the losses of the flows found, and repeat until the two agree.
+            From the third solve each starts from the last one. That takes a fraction of the time, and keeps the choice
+            between equally good schedules (which hour a reservoir or battery runs) from changing with every solve."""
+            off=None; lp.reuse=warm
+            try:
+                for n in range(1,LOSS_PASSES+1):
+                    _add_losses(model,extra); st,x,dual=run()
+                    if not usable(st): return st,x,dual,extra,extra,None
+                    want=branch_losses(model,x); off=loss_gap(want,extra); lp.reuse=n>1 or off<0.2
+                    if off<=tol or n==LOSS_PASSES: return st,x,dual,extra,want,off
+                    extra=want
+            finally: lp.reuse=False
+        extra=model.get('loss_start'); extra=np.zeros_like(auto['load']) if extra is None else extra
+        integer=lp.integer; hard=lp._hard() if integer else []
+        if integer:
+            # Settle the linear relaxation first: it is much faster and leaves little to correct.
+            lp.integer=[]
+            try: extra=settle(extra)[4]
+            finally: lp.integer=integer
+        if not len(hard):
+            # Storage directions are decided anew in each solve, so with storage the first close match is taken.
+            st,x,dual,used,want,off=settle(extra,LOSS_TOL if integer else LOSS_SETTLED,warm=bool(integer))
+        else:
+            # Decide commitment once, then settle the losses of that commitment, so that the integer solve is not repeated.
+            _add_losses(model,extra); st,x,dual=run(); used=extra; off=None
+            if usable(st):
+                first=st,lp.report; want=branch_losses(model,x); off=loss_gap(want,used)
+                if off>LOSS_SETTLED:
+                    undo=lp.fix(hard,np.round(x[hard])); lp.integer=[k for _,_,k in lp.exclusive]
+                    try: last=settle(want)
+                    finally: lp.integer=integer; undo()
+                    if usable(last[0]) and last[5]<=LOSS_TOL:
+                        st,x,dual,used,want,off=last; st=first[0]; lp.report=first[1]  # status and gap are the commitment's
+                    elif off>LOSS_TOL:
+                        st,x,dual,used,want,off=settle(want,LOSS_TOL)
+                    else: lp.report=first[1]
+            _add_losses(model,used)
+        if off is not None and off>LOSS_TOL:
+            warnings.warn(f'line losses did not settle: losses in demand and those of the final flows differ by {100*off:.1f}%',
+                          RuntimeWarning,stacklevel=2)
+        model.update(loss_added=used,loss_passes=passes)
+    if len(x): net_lossless(model,x)
+    model.update(status=st,x=x,dual=dual,report=lp.report); return model
+
+LOSS_SETTLED=1e-6  # the losses in demand are adjusted until they match those of the flows within this share of losses
+LOSS_TOL=0.01      # what is accepted when they stop getting closer; beyond it the run warns
+LOSS_PASSES=12     # most solves while the losses settle
+
+def branch_losses(m, x):
+    """MW lost at each bus and hour, shape (nodes, hours): loss fraction x net flow, half at each end of the branch."""
+    at={int(b):i for i,b in enumerate(m['nid'])}; out=np.zeros(m['bal'].shape)
+    for l in m['lines']:
+        if l[9]>0:
+            half=l[9]*np.abs(x[l[4]]-x[l[5]])/2; out[at[l[0]]]+=half; out[at[l[1]]]+=half
+    return out
+
+def loss_gap(want, have):
+    """Hourly system losses in demand against those of the flows, as a share of losses. Under 1 kWh in all is nothing."""
+    off=float(np.abs(want.sum(0)-have.sum(0)).sum())
+    return 0. if off<1e-3 else off/max(float(want.sum()),1e-9)
+
+def _add_losses(m, extra):
+    """Set demand to load plus these losses: the bus balances, and the most each bus can leave unserved or shed."""
+    a=m['auto_losses']; lp=m['lp']; L=a['load']+extra; top=np.maximum(a['load'],0.)+extra
+    lp.rl[0]=lp.ru[0]=(a['rhs']+extra).ravel(); lp.ub[a['use_at']]=top.ravel(); m['L']=L
+    if a['shed_at'] is not None: lp.ub[a['shed_at']]=(a['shed_frac']*top).ravel()
+
+def net_lossless(m, x):
+    """On a branch that loses nothing, forward and reverse flow in the same hour cancel exactly. Keep the net flow."""
+    for l in m['lines']:
+        if l[8]==0:
+            both=np.minimum(x[l[4]],x[l[5]]); both=np.where(both>0,both,0.); x[l[4]]-=both; x[l[5]]-=both
 
 def terminal_storage(m):
     """MWh in each tank at the last hour. This is the level the next block starts from."""
@@ -500,12 +603,6 @@ def unused_hydro(m):
                unused_budget_MWh=max(0.,float(np.sum(u['budget'])-x[g].sum()))) for u,g in m['units'] if u['type']=='hydro']
     return pd.DataFrame(rows,columns=['name','node','budget_MWh','generated_MWh','unused_budget_MWh'])
 
-def must_take_limit(m):
-    """MW of must-take output at each bus and hour, shape (nodes, hours): the most that can be surplus."""
-    lim=m['must_take']['fixed'].copy()
-    for b,on,mn in m['must_take']['committed']: lim[b]+=mn*m['x'][on]
-    return lim
-
 def two_way(fwd, rev, loss):
     """Energy sent both ways over a branch at once (MWh each way) and what that burns as losses in the model.
 
@@ -525,7 +622,7 @@ def two_way_note(result):
     worst=fl.loc[fl.two_way_loss_MWh.idxmax()]
     return (f'{int((fl.two_way_loss_MWh>0).sum())} branch(es) carry forward and reverse flow in the same hour, which burns '
             f'{burnt:,.3f} MWh as losses that no real line has (most on {worst["name"]}, {worst.two_way_loss_MWh:,.3f} MWh). '
-            'It happens where prices are negative. Set losses_in_demand_pct in case.json to carry losses in demand instead.')
+            'It happens where prices are negative and line_losses is "branch". The default, "demand", rules it out.')
 
 def extract(m):
     """Hourly prices, generation by unit, unserved energy and line flows."""
@@ -547,9 +644,9 @@ def extract(m):
     fl=pd.DataFrame([dict(frm=l[0],to=l[1],MVA=l[2],name=l[3],
         fwd_MWh=float(x[l[4]].sum()),rev_MWh=float(x[l[5]].sum()),
         congested_h=float(((x[l[4]]+x[l[5]])>=0.999*l[2]).sum()) if l[2]>0 else 0.,
-        loss_MWh=float(l[8]*(x[l[4]]+x[l[5]]).sum()),
+        net_MWh=float((x[l[4]]-x[l[5]]).sum()),loss_MWh=float(l[9]*(x[l[4]]+x[l[5]]).sum()),
         **dict(zip(('two_way_MWh','two_way_loss_MWh'),two_way(x[l[4]],x[l[5]],l[8])))) for l in m['lines']])
-    if not len(fl): fl=pd.DataFrame(columns=['frm','to','MVA','name','fwd_MWh','rev_MWh','congested_h','loss_MWh','two_way_MWh','two_way_loss_MWh'])
+    if not len(fl): fl=pd.DataFrame(columns=['frm','to','MVA','name','fwd_MWh','rev_MWh','congested_h','net_MWh','loss_MWh','two_way_MWh','two_way_loss_MWh'])
     types=sorted({u['type'] for u,_ in m['units']})
     gh={t:np.zeros(len(H)) for t in types}
     for u,g in m['units']: gh[u['type']]+=x[g]
@@ -566,7 +663,7 @@ def extract(m):
     if any(u['type'] in ('solar','wind') for u,_ in m['units']): out['curtailment'],out['curtailment_by_plant']=curtailment(m)
     if any(u['type']=='hydro' for u,_ in m['units']): out['hydro_budget']=unused_hydro(m)
     # Always present, so blocks with and without must-take output still line up. The hourly table has a column per must-take bus.
-    lim=must_take_limit(m); sur=x[m['dump']] if m.get('dump') is not None else np.zeros_like(lim)
+    lim=m['must_take']; sur=x[m['dump']] if m.get('dump') is not None else np.zeros_like(lim)
     use['must_take_MWh']=lim.sum(1); use['must_take_surplus_MWh']=sur.sum(1)
     out['must_take_surplus']=pd.DataFrame({'hour':H,**{n:sur[i] for i,n in enumerate(nid) if m['must_take_bus'][i]}})
     if m.get('losses_in_demand') is not None: use['losses_in_demand_MWh']=(m['L']-m['net_load']).sum(1)

@@ -19,3 +19,4 @@ Converted from `open-pcm-pro/open_pcm_pro/inputs_validated` for 2027.
 - network built from lines.csv and transformers.csv
 - wheeling charges for 10 borders from wheeling.csv
 - regions.csv: each zone rolls up to WAPP
+- no plant is marked must_run: the case data and notes give minimum outputs but no evidence that any plant must run, so the minimums apply only with unit commitment on
