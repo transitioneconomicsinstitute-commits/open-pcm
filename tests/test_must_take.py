@@ -52,7 +52,7 @@ def test_no_disposal_at_a_bus_without_a_plant(tmp_path):
 
 @pytest.mark.parametrize('mode', ['nodal', 'zonal', 'zonal-nodal'])
 def test_every_mode_reports_the_disposal_it_allows(tmp_path, mode):
-    must = dict(name='Must', node=1, type='thermal', mw=80, min_mw=80, vom=1)
+    must = dict(name='Must', node=1, type='thermal', mw=80, min_mw=80, must_run=True, vom=1)
     c = make(tmp_path, {1: 10, 2: 0, 3: 30}, [must], cfg=dict(spill_usd_mwh=5))
     r = P.dispatch(c, 2026, range(T), log=quiet, mode=mode)
     assert r['use'].must_take_surplus_MWh.sum() == pytest.approx(40 * T, rel=1e-5)
@@ -69,7 +69,7 @@ def test_n1_and_blocks_have_no_free_disposal(tmp_path):
 
 def test_must_take_surplus_stays_at_its_bus_and_within_its_limit(tmp_path):
     # Bus 1 must run 50 MW and can export 10. Bus 2 has a flexible plant and may not dispose of anything.
-    gens = [dict(name='Must', node=1, type='thermal', mw=100, min_mw=50, vom=1), dict(name='Flex', node=2, type='thermal', mw=100, vom=20)]
+    gens = [dict(name='Must', node=1, type='thermal', mw=100, min_mw=50, must_run=True, vom=1), dict(name='Flex', node=2, type='thermal', mw=100, vom=20)]
     c = make(tmp_path, {1: 5, 2: 40}, gens, lines=[dict(name='L', a=1, b=2, MVA=10)])
     m = solved(c); d = disposal(m)
     assert d[0] == pytest.approx(np.full(T, 35), abs=1e-4) and d[1].max() == pytest.approx(0, abs=1e-6)
@@ -80,7 +80,7 @@ def test_must_take_surplus_stays_at_its_bus_and_within_its_limit(tmp_path):
     assert 'spilled' not in r['gen_hourly'] and r['gen_hourly'].must_take_surplus.sum() == pytest.approx(35 * T, rel=1e-5)
 
 def test_wind_is_curtailed_before_must_take_output(tmp_path):
-    gens = [dict(name='Must', node=1, type='thermal', mw=50, min_mw=50, vom=1), dict(name='Wind', node=1, type='wind', mw=40, vom=0, profile='wind')]
+    gens = [dict(name='Must', node=1, type='thermal', mw=50, min_mw=50, must_run=True, vom=1), dict(name='Wind', node=1, type='wind', mw=40, vom=0, profile='wind')]
     wind = np.full(8760, .5); wind[0] = 1.
     c = make(tmp_path, {1: 60, 2: 0, 3: 0}, gens, profiles=dict(wind=wind))
     r = P.dispatch(c, 2026, range(T), log=quiet)
@@ -107,6 +107,43 @@ def test_committed_plant_has_surplus_only_while_its_starting_state_forces_it(tmp
     m = solved(c); d = disposal(m)
     assert d[0] == pytest.approx([70, 60, 50, 50, 0, 0], abs=1e-4) and d[1:].max() == pytest.approx(0, abs=1e-6)
     assert (d <= m['must_take'] + 1e-6).all() and imbalance(m) < 1e-5
+
+@pytest.mark.parametrize('kind', ['thermal', 'hydro'])
+@pytest.mark.parametrize('mode', ['nodal', 'zonal', 'zonal-nodal'])
+def test_without_commitment_only_a_must_run_plant_holds_its_minimum(tmp_path, kind, mode):
+    # A paid import sets the price at -20, so nothing that can stop should run.
+    unit = dict(name='Unit', node=1, type=kind, mw=100, min_mw=70, vom=1, energy_mwh_year=8760 * 90)
+    for name, mark, mwh, surplus in (('plain', '', 0, 0), ('marked', 'true', 70, 50)):
+        (tmp_path / name).mkdir(); lines = []
+        c = make(tmp_path / name, {1: 20, 2: 0, 3: 0}, [dict(unit, must_run=mark)], interchange=[dict(name='Paid', node=1, import_mw=100, export_mw=0, price_usd_mwh=-20)])
+        r = P.dispatch(c, 2026, range(T), log=lines.append, mode=mode); s = P.summary(c, r, 2026)
+        assert r['price'].drop(columns='hour').to_numpy().max() < 0
+        assert r['gen'].MWh.sum() == pytest.approx(mwh * T, abs=1e-3) and r['use'].must_take_surplus_MWh.sum() == pytest.approx(surplus * T, abs=1e-3)
+        said = [v for v in lines if 'relaxed to zero' in v]
+        if mark: assert not said and 'relaxed_minimums' not in s
+        else: assert len(said) == 1 and '1 plant(s) (70 MW)' in said[0] and s['relaxed_minimums'] == dict(plants=1, min_MW=70)
+
+def test_must_run_keeps_a_plant_on_with_commitment(tmp_path):
+    unit = dict(name='Unit', node=1, type='thermal', mw=100, min_mw=70, vom=1, must_run=True)
+    c = make(tmp_path, {1: 20, 2: 0, 3: 0}, [unit, dict(name='Peaker', node=1, type='thermal', mw=50, vom=900)], cfg=dict(unit_commitment=True, uc_mip_gap=0))
+    lines = []; r = P.dispatch(c, 2026, range(T), log=lines.append)
+    assert r['gen'].set_index('name').MWh['Unit'] == pytest.approx(70 * T, abs=1e-3)
+    assert r['use'].must_take_surplus_MWh.sum() == pytest.approx(50 * T, abs=1e-3) and not any('relaxed' in v for v in lines)
+
+@pytest.mark.parametrize('mark,min_mw,kind', [('maybe', 50, 'thermal'), (True, 0, 'thermal'), (True, 50, 'wind')])
+def test_must_run_marks_are_checked(tmp_path, mark, min_mw, kind):
+    with pytest.raises(P.CaseError, match='must_run'):
+        make(tmp_path, {1: 1, 2: 0, 3: 0}, [dict(name='U', node=1, type=kind, mw=100, vom=1, min_mw=min_mw, must_run=mark, profile='full')])
+
+def test_library_must_run_marks_are_nuclear():
+    from open_pcm import library
+    marked = {}
+    for m in library.list_models():
+        g = P.Case(m['path']).generators
+        names = [r['name'] for r in g.to_dict('records') if M.must_run(r)]
+        if names: marked[str(m['path']).replace('\\', '/').rsplit('/', 1)[1]] = names
+    assert set(marked) == {'pakistan_nodal', 'europe_zonal'} and all(n.endswith('_nuclear') for n in marked['europe_zonal'])
+    assert sorted(marked['pakistan_nodal']) == ['CHASNUPP_1', 'CHASNUPP_2', 'CHASNUPP_3', 'CHASNUPP_4', 'K2', 'K3']
 
 def test_a_plant_that_can_be_shut_down_does_not_discard_energy(tmp_path):
     # Cheap, but its 70 MW minimum is more than the 20 MW load. Committed, it stays off; as must-run it discards 50 MW.
@@ -237,7 +274,7 @@ def test_settings_are_checked(tmp_path, key, value):
 
 def test_blocks_with_and_without_must_take_output_line_up(tmp_path):
     inflow = np.ones(8760); inflow[3:] = 0.   # the second block has no water, so no minimum output
-    c = make(tmp_path, {1: 10, 2: 0, 3: 0}, [CHEAP, dict(name='Hydro', node=2, type='hydro', mw=50, min_mw=30, vom=0, energy_mwh_year=90, profile='inflow')],
+    c = make(tmp_path, {1: 10, 2: 0, 3: 0}, [CHEAP, dict(name='Hydro', node=2, type='hydro', mw=50, min_mw=30, must_run=True, vom=0, energy_mwh_year=90, profile='inflow')],
              profiles=dict(inflow=inflow))
     r = P.dispatch(c, 2026, range(T), log=quiet, blocks=3)
     assert r['must_take_surplus'][2].to_numpy() == pytest.approx([20, 20, 20, 0, 0, 0], abs=1e-4)
@@ -245,7 +282,7 @@ def test_blocks_with_and_without_must_take_output_line_up(tmp_path):
 
 def test_output_files(tmp_path):
     from open_pcm.__main__ import write_outputs
-    gens = [dict(name='Must', node=1, type='thermal', mw=50, min_mw=50, vom=1), dict(name='Wind', node=1, type='wind', mw=40, vom=0, profile='full'),
+    gens = [dict(name='Must', node=1, type='thermal', mw=50, min_mw=50, must_run=True, vom=1), dict(name='Wind', node=1, type='wind', mw=40, vom=0, profile='full'),
             dict(name='Hydro', node=2, type='hydro', mw=5, vom=0, energy_mwh_year=8760)]
     r = P.dispatch(make(tmp_path, {1: 20, 2: 0, 3: 0}, gens), 2026, range(T), log=quiet)
     write_outputs(r, 2026, str(tmp_path))
@@ -292,6 +329,6 @@ def test_stated_losses_and_lossy_branches_cannot_be_combined(tmp_path):
         make(tmp_path, {1: 1, 2: 0, 3: 0}, [CHEAP], cfg=dict(line_losses='branch', losses_in_demand_pct=5))
 
 def test_lossy_branches_warn_that_surplus_may_be_hidden(tmp_path):
-    must = dict(name='Must', node=1, type='thermal', mw=80, min_mw=80, vom=1)
+    must = dict(name='Must', node=1, type='thermal', mw=80, min_mw=80, must_run=True, vom=1)
     c = make(tmp_path, {1: 10, 2: 0, 3: 30}, [must], loss=3., cfg=dict(line_losses='branch'))
     with pytest.warns(RuntimeWarning, match='surplus may be hidden'): P.dispatch(c, 2026, range(T), log=quiet)

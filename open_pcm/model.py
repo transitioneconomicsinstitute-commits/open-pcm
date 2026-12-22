@@ -53,7 +53,7 @@ def build(case, hours, year=None, transport=False, injections=None, feas_penalty
                 # A committed plant is must-take only while its starting state keeps it on. Later the model can shut it down.
                 must[b]+=uc['forced_mw']
             else:
-                lo=np.minimum(min(num(g.get('min_mw'),0),cap),ub); gen=lp.var((T,),cost,lo,ub); must[b]+=lo
+                lo=np.minimum(min(held_minimum(c,g),cap),ub); gen=lp.var((T,),cost,lo,ub); must[b]+=lo
                 uc=None
         elif t in ('solar','wind'):
             cf=case.profiles[g['profile']].values[H]
@@ -62,7 +62,7 @@ def build(case, hours, year=None, transport=False, injections=None, feas_penalty
             budget=hydro_budget(case,g,H)
             # The minimum output cannot need more water than the budget of any decision period.
             step=T if budget_hours is None else min(T,int(budget_hours))
-            lo=np.concatenate([np.full(min(T,k+step)-k,min(num(g.get('min_mw'),0),cap,
+            lo=np.concatenate([np.full(min(T,k+step)-k,min(held_minimum(c,g),cap,
                 hydro_budget(case,g,H[k:k+step])/(min(T,k+step)-k))) for k in range(0,T,step)])
             ub=np.full(T,cap); gen=lp.var((T,),num(g.get('vom'),0)*w,lo,ub); must[b]+=lo
             row=lp.rows((1,),-np.inf,budget); lp.a(np.repeat(row,T),gen)
@@ -274,8 +274,24 @@ def _reserves(case, lp, units, stores, L, T, w):
     short=lp.var((T,),pen*w,0,np.inf); lp.a(sysrow,short)
     return dict(row=sysrow,req=req,held=held,short=short)
 
+def must_run(g):
+    """True for a plant marked `must_run` on generators.csv: it keeps its min_mw in every mode and is never shut down."""
+    v=g.get('must_run')
+    return v is not None and str(v).strip().lower() in ('1','1.0','true','yes','y')
+
+def held_minimum(cfg, g):
+    """The min_mw a plant without an on/off decision must hold. With commitment off the model cannot represent "off",
+    so holding the minimum would force the plant to run: only a must-run plant holds it."""
+    return num(g.get('min_mw'),0.) if cfg.get('unit_commitment') or must_run(g) else 0.
+
+def relaxed_minimums(case):
+    """(plants, MW) whose min_mw is not enforced because commitment is off and they are not marked must-run."""
+    left=[num(g.get('min_mw'),0.) for g in case.generators.to_dict('records')
+          if g['type'] in ('thermal','hydro') and num(g.get('min_mw'),0.)>held_minimum(case.cfg,g)]
+    return len(left),float(sum(left))
+
 def _committed(cfg, g):
-    if not cfg.get('unit_commitment'): return False
+    if not cfg.get('unit_commitment') or must_run(g): return False
     v=g.get('commit')
     if v is None or (isinstance(v,float) and v!=v) or str(v).strip()=='': return True
     return str(v).strip().lower() not in ('0','0.0','false','no','n')

@@ -20,3 +20,4 @@ Converted from `open-pcm-central-asia/open_pcm_pro/inputs` for 2027.
 - Pakistan buses (1) are an export point valued at 60 $/MWh (pak_export_value_usd_mwh), not local load
 - wheeling charges for 10 borders from wheeling.csv
 - regions.csv: each zone rolls up to CASA
+- no plant is marked must_run: the case data and notes give minimum outputs but no evidence that any plant must run (combined heat and power plants may have heat obligations, which they do not state). The minimums of thermal plants and run-of-river hydro apply only with unit commitment on

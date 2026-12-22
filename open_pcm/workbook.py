@@ -33,7 +33,7 @@ def new_case(folder, empty=False):
         (folder/'case.json').write_text(json.dumps(dict(base_year=2026, voll_usd_mwh=1500, ref_node=1,
                                                         demand_growth=0.0), indent=1)+'\n')
         (folder/'nodes.csv').write_text('node,name,peak_MW,zone\n')
-        (folder/'generators.csv').write_text('name,node,type,mw,heat_rate,fuel_usd_mmbtu,vom,profile,min_mw,energy_mwh_year,reserve_mw\n')
+        (folder/'generators.csv').write_text('name,node,type,mw,heat_rate,fuel_usd_mmbtu,vom,profile,min_mw,must_run,energy_mwh_year,reserve_mw\n')
         (folder/'branches.csv').write_text('name,from,to,MVA,x_pu,loss_pct\n')
         (folder/'profiles.csv').write_text('hour,load\n'+''.join(f'{h},\n' for h in range(8760)))
     else:

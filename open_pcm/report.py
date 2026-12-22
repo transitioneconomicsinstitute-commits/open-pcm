@@ -41,6 +41,9 @@ def summary(case, result, year):
                                 by_type={k:round(float(v),3) for k,v in cp.groupby('type').curtailed_MWh.sum().items()})
     if 'hydro_budget' in result: out['hydro_unused_budget_MWh']=round(float(result['hydro_budget'].unused_budget_MWh.sum()),3)
     if 'must_take_surplus_MWh' in use.columns: out['must_take_surplus_MWh']=round(float(use.must_take_surplus_MWh.sum()),3)
+    from .model import relaxed_minimums
+    relaxed,relaxed_mw=relaxed_minimums(case)
+    if relaxed: out['relaxed_minimums']=dict(plants=relaxed,min_MW=round(relaxed_mw,3))
     if 'losses_in_demand_MWh' in use.columns: out['losses_in_demand_MWh']=round(float(use.losses_in_demand_MWh.sum()),3)
     voll=float(case.cfg['voll_usd_mwh'])
     out['hours_at_voll']=int((price[cols]>=voll-1e-6).any(axis=1).sum()) if cols else 0
@@ -127,6 +130,7 @@ def html_report(case_name, s, result):
     for k,label in (('hydro_unused_budget_MWh','Hydro budget unused MWh'),('must_take_surplus_MWh','Must-take surplus MWh'),
                     ('line_losses_MWh','Line losses MWh'),('losses_in_demand_MWh','Losses carried in demand MWh')):
         if k in s: head.append((label,s[k]))
+    if 'relaxed_minimums' in s: head.append(('Plants with minimum output relaxed (commitment off)',s['relaxed_minimums']['plants']))
     tw=s.get('two_way_flow') or {}
     if tw.get('warning'): head.append(('Lost to two-way flow MWh',tw['loss_MWh']))
     for k in ('reserve','interchange','storage','commitment','wheeling'):
