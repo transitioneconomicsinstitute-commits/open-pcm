@@ -192,3 +192,23 @@ def test_storage_direction_repair_matches_the_mixed_integer_solve(tmp_path, monk
     monkeypatch.setattr(LP, '_solve_directions', lambda *a: None)
     exact = solved(c)
     assert mips and cost == pytest.approx(exact['x'] @ np.concatenate(exact['lp'].c), rel=.01)
+
+def test_storage_direction_repair_can_fix_a_whole_store():
+    """An overlap that moves between hours is settled by fixing every hour, without undoing a direction already fixed."""
+    from open_pcm.lp import LP
+    lp = LP(); n = 4
+    ch = lp.var((n,), -1., 0, 10); dis = lp.var((n,), -.9, 0, 10); way = lp.var((n,), 0, 0, 1, integer=True)
+    lp.exclusive.append((ch, dis, way))
+    row = lp.rows((n,), -np.inf, 0); lp.a(row, ch); lp.a(row, way, -10)
+    row = lp.rows((n,), -np.inf, 10); lp.a(row, dis); lp.a(row, way, 10)
+    overlap = iter([[0], [1], [2], []]); fixed = []
+    def solve(*a):
+        # Hour 0 ends up discharging-only and idle, which must not be read as charging later.
+        fixed.append((lp.lb[0][way].copy(), lp.ub[0][way].copy())); x = np.zeros(lp.n)
+        for h in next(overlap): x[ch[h]] = x[dis[h]] = 1.
+        lp.report = {}; return 'Optimal', x, None
+    lp.solve = solve
+    x = np.zeros(lp.n); x[ch[0]] = 1; x[dis[0]] = 2
+    st, _x, _dual = lp._solve_directions(x, 0., 'ipm', None, None, None, None, True, np.inf)
+    assert st == 'Optimal' and len(fixed) == 4
+    assert all((lo <= hi).all() for lo, hi in fixed) and (fixed[-1][0] == fixed[-1][1]).all() and fixed[-1][1][0] == 0
