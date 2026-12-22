@@ -148,8 +148,8 @@ renaming or combining a pool does not waive them.
 
 `pool_positions_YEAR.csv` contains hourly pool balances, including charge,
 discharge, external interchange, unserved energy, internal losses and net
-exports. Positive net exports leave the pool; an importing pool receives the
-loss-adjusted amount. Summary/dashboard pool tables aggregate retained hours.
+exports. Positive net exports leave the pool. Losses are carried in demand, half
+at each end of a line, and are shown as internal losses of the pool they fall in. Summary/dashboard pool tables aggregate retained hours.
 
 Combined-mode outputs retain scheduled zonal prices/flows and add
 `schedule_adjustments_YEAR.csv`. `net_position` contains final physical net
