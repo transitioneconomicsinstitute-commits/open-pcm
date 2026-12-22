@@ -36,7 +36,7 @@ Work in this order, since later files refer to earlier ones.
    - `thermal`: `heat_rate` (MMBtu/MWh) × `fuel_usd_mmbtu`, plus `vom`, gives its $/MWh cost.
    - `solar` and `wind`: `profile` names the capacity-factor column.
    - `hydro`: `energy_mwh_year` is the energy available in a year, and an optional `profile` gives its seasonal shape.
-   - Any plant can have `min_mw` (must-run) and `reserve_mw` (how much reserve it can hold).
+   - Thermal and hydro plants can have `min_mw`, their lowest output while running. It is enforced with unit commitment on, or for plants marked `must_run`; otherwise it is relaxed to zero. Any plant can have `reserve_mw` (how much reserve it can hold).
 5. **`branches.csv`**: lines between buses, with `MVA` rating, reactance `x_pu` (per unit, > 0) and `loss_pct`.
 6. **`storage.csv`** (optional): batteries or pumped hydro with power `mw`, energy `mwh` and round-trip `efficiency`.
 7. **`interchange.csv`** (optional): imports and exports with a neighbouring system, at a fixed or hourly price.
@@ -77,7 +77,7 @@ The CSV tables:
 | `prices_hourly_YEAR.csv` | $/MWh at each bus (or zone) each hour |
 | `generation_YEAR.csv` | MWh (and reserve MWh) by plant |
 | `unserved_YEAR.csv` | load and unserved energy by bus |
-| `flows_YEAR.csv` | forward and reverse MWh on each line, its losses, and any two-way flow |
+| `flows_YEAR.csv` | forward, reverse and net MWh on each line, and its losses |
 | `curtailment_YEAR.csv`, `curtailment_by_plant_YEAR.csv` | wind and solar MWh available but not generated, by plant |
 | `hydro_budget_YEAR.csv` | water budget each hydro plant had, used and left unused |
 | `must_take_surplus_YEAR.csv` | minimum output or fixed injection the network could not use, by bus and hour |
@@ -87,8 +87,9 @@ Things to check first:
 
 - **Unserved energy above zero** means the system cannot meet load in some hours. Prices in those hours sit at VOLL (`hours_at_voll` in the summary). Usually capacity is short, or a line limit cuts off a load.
 - **A line with mean loading near 1** is congested much of the time. Look at the price difference across it.
-- **Must-take surplus** means plants with `min_mw` had to run when the network could not use the energy. Check `min_mw`, or turn on unit commitment so plants can shut down.
-- **A two-way flow warning** means some lines burn energy as false losses where prices are negative. Set `"losses_in_demand_pct"` in `case.json` to your system's losses as a percentage of demand; lines are then lossless and demand carries the losses.
+- **Must-take surplus** means plants that must run did so when the network could not use the energy. Prices there are minus `spill_usd_mwh` (50 $/MWh unless set). Check which plants are marked `must_run`.
+- **Losses** are added to demand, so load and unserved energy include them (`losses_in_demand_MWh`). To state system losses yourself, set `"losses_in_demand_pct"` in `case.json` as a percentage of demand.
+- **A two-way flow warning** can only appear with `"line_losses": "branch"`. Some lines are then burning energy as false losses where prices are negative; the default setting rules it out.
 - **Reserve shortfall** means plants cannot hold the reserve and serve load together.
 
 ## 6. Use the app instead

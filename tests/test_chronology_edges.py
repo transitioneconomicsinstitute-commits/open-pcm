@@ -26,7 +26,7 @@ def test_separate_hours_are_the_hours_solved(tmp_path, mode):
 
 def test_hydro_minimum_fits_each_period_budget(tmp_path):
     inflow=np.ones(8760); inflow[24:48]=.01
-    hydro=dict(name='h',node=1,type='hydro',mw=50,energy_mwh_year=219000,min_mw=20,profile='inflow',vom=0)
+    hydro=dict(name='h',node=1,type='hydro',mw=50,energy_mwh_year=219000,min_mw=20,must_run=True,profile='inflow',vom=0)
     case=make(tmp_path,[BASE,hydro],np.full(8760,.5),inflow=inflow)
     out=dispatch(case,2026,hours=np.arange(24),blocks=24,lookahead=24,log=quiet)
     assert out['gen'].set_index('name').MWh['h']>=20*24-1e-6
