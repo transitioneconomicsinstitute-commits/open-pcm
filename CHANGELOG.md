@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Conversion notes name the source folder only, not its full path on the computer that ran the converter. A test now fails if a packaged file contains a local path.
+
 ## 0.9.1 (2026-12-22)
 **`min_mw` no longer makes a plant must-run by itself.** With unit commitment off, a plant with `min_mw` can go down to zero unless it is marked `must_run` (new true/false column on generators.csv, default false). Before, every such plant was forced to run at its minimum, because a linear dispatch cannot represent a plant that is off. A run prints how many minimums were relaxed. Mark plants that really have to run, or turn unit commitment on. With commitment on, minimums work as before, and a `must_run` plant is never shut down.
 
