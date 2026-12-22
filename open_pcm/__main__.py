@@ -63,7 +63,11 @@ def write_outputs(r, y, out):
     r['gen'].groupby(gcols)[vals].sum().round(0).reset_index().to_csv(
         os.path.join(out,f'generation_{y}.csv'), index=False)
     _csv(r['use'], os.path.join(out,f'unserved_{y}.csv'), 0)
-    _csv(r['flows'], os.path.join(out,f'flows_{y}.csv'), 0)
+    _csv(r['flows'], os.path.join(out,f'flows_{y}.csv'), {c: 3 if 'loss' in c or 'two_way' in c else 0 for c in r['flows'].columns})
+    for key in ('curtailment','must_take_surplus'):
+        if key in r and len(r[key].columns)>1: _csv(r[key], os.path.join(out,f'{key}_{y}.csv'), 2)
+    for key in ('curtailment_by_plant','hydro_budget'):
+        if key in r: _csv(r[key], os.path.join(out,f'{key}_{y}.csv'), 1)
     if 'net_position' in r: _csv(r['net_position'], os.path.join(out,f'net_position_{y}.csv'), 2)
     if 'transfers' in r: _csv(r['transfers'], os.path.join(out,'transfers.csv'), 4)
     if 'imbalance' in r: _csv(r['imbalance'], os.path.join(out,f'imbalance_{y}.csv'), 2)
