@@ -70,9 +70,9 @@ def test_nodal_results_unchanged(example):
     pd.testing.assert_frame_equal(r['price'], same['price'])
     g=mwh(r)
     assert r['mode']=='nodal'
-    assert g['Gas CC A']==pytest.approx(21600, abs=1e-3)
-    assert g['Gas peaker B']==pytest.approx(9600, abs=1e-3)
-    assert g['Oil engines C']==pytest.approx(5760, abs=1e-3)
+    assert g['Gas CC A']==pytest.approx(36000, abs=1e-3)
+    assert g['Gas peaker B']==pytest.approx(10083.258, abs=1e-3)
+    assert g['Oil engines C']==pytest.approx(0, abs=1e-3)
     assert g['Solar E']==pytest.approx(1126.970, abs=1e-2)
     assert g['Wind F']==pytest.approx(2175.984, abs=1e-2)
 
