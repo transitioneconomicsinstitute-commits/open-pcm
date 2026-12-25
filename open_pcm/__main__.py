@@ -1,6 +1,7 @@
 """Command line.
 
     open-pcm CASE OUT --year Y [--hours START END] [--blocks N ...] [--mode MODE]   solve (also: open-pcm run ...)
+    open-pcm demo OUT                      solve the bundled example (one command, no case needed)
     open-pcm new FOLDER [--empty]          start a case folder
     open-pcm check CASE                    list problems with a case
     open-pcm to-xlsx CASE BOOK.xlsx        case folder -> workbook
@@ -16,7 +17,7 @@ from .validate import CaseError
 def _csv(df, path, digits):
     df.round(digits).to_csv(path, index=False)
 
-COMMANDS=('run','new','check','to-xlsx','from-xlsx','gui')
+COMMANDS=('run','demo','new','check','to-xlsx','from-xlsx','gui')
 
 def main(argv=None):
     argv=list(sys.argv[1:] if argv is None else argv)
@@ -27,7 +28,7 @@ def main(argv=None):
         if cmd!='run': return _command(cmd, argv)
     try:
         return run(argv)
-    except CaseError as e:
+    except (CaseError, FileNotFoundError) as e:
         print(e, file=sys.stderr); return 2
 
 def _command(cmd, argv):
@@ -36,6 +37,12 @@ def _command(cmd, argv):
         from .gui import main as gui_main
         return gui_main(argv)
     a=argparse.ArgumentParser(prog=f'open-pcm {cmd}')
+    if cmd=='demo':
+        a.add_argument('out', nargs='?', default='open_pcm_demo', help='output folder (default open_pcm_demo)')
+        A=a.parse_args(argv)
+        case=os.path.join(os.path.dirname(os.path.abspath(__file__)),'examples','synthetic_4node')
+        print('Solving the bundled synthetic 4-node example (2027, first 48 hours).')
+        return run([case, A.out, '--year', '2027', '--hours', '0', '47'])
     if cmd=='new':
         a.add_argument('folder'); a.add_argument('--empty', action='store_true',
                        help='headers only, instead of a copy of the synthetic example')

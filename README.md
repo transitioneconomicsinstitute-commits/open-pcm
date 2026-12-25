@@ -21,6 +21,7 @@ For large cases, HiGHS's parallel interior-point solver HiPO needs `pip install 
 ## Quick start
 
 ```
+open-pcm demo out                    # solve the bundled example: no data needed, opens nothing, writes out/report_2027.html
 open-pcm new my_case                 # a copy of the synthetic example, to replace with your data
 open-pcm check my_case               # every problem, with file and row
 open-pcm my_case out --year 2027     # solve; writes CSV tables, summary_2027.json and report_2027.html
