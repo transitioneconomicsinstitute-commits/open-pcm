@@ -11,9 +11,9 @@ pd.DataFrame(dict(hour=h,load=load.round(4),solar=sol.round(4),wind=wind.round(4
 pd.DataFrame(dict(node=[1,2,3,4],name=['North','East','South','West'],peak_MW=[400,250,600,150],
                  zone=['NE','NE','SW','SW'])).to_csv(f'{O}/nodes.csv',index=False)
 pd.DataFrame([
- dict(name='Gas CC A',node=3,type='thermal',mw=450,heat_rate=7.0,fuel_usd_mmbtu=6.0,vom=3,profile=''),
- dict(name='Gas peaker B',node=1,type='thermal',mw=200,heat_rate=10.5,fuel_usd_mmbtu=6.0,vom=6,profile=''),
- dict(name='Oil engines C',node=4,type='thermal',mw=120,heat_rate=9.8,fuel_usd_mmbtu=16.0,vom=9,profile=''),
+ dict(name='Gas CC A',node=3,type='thermal',mw=750,heat_rate=7.0,fuel_usd_mmbtu=6.0,vom=3,profile=''),
+ dict(name='Gas peaker B',node=1,type='thermal',mw=400,heat_rate=10.5,fuel_usd_mmbtu=6.0,vom=6,profile=''),
+ dict(name='Oil engines C',node=4,type='thermal',mw=250,heat_rate=9.8,fuel_usd_mmbtu=16.0,vom=9,profile=''),
  dict(name='Solar E',node=4,type='solar',mw=100,heat_rate=0,fuel_usd_mmbtu=0,vom=0,profile='solar'),
  dict(name='Wind F',node=1,type='wind',mw=80,heat_rate=0,fuel_usd_mmbtu=0,vom=0,profile='wind'),
 ]).to_csv(f'{O}/generators.csv',index=False)

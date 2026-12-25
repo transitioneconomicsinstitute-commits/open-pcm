@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- The bundled synthetic 4-node example now has enough capacity: `open-pcm demo` shows no unserved energy and a mean price of about 69 $/MWh (before: 10,835 MWh unserved and a mean price pinned at VOLL, 1,500 $/MWh). Gas CC A is 750 MW, Gas peaker B 400 MW and Oil engines C 250 MW.
 - Conversion notes name the source folder only, not its full path on the computer that ran the converter. A test now fails if a packaged file contains a local path.
 
 ## 0.9.1 (2026-12-22)

@@ -138,9 +138,9 @@ def test_shedding_off_matches_baseline(tmp_path):
 
 def test_shedding_price_displaces_the_most_expensive_plant(tmp_path):
     """A shedding price below oil's $165.8/MWh cost pushes it out and caps the nodal price."""
-    base = P.dispatch(make(tmp_path / 'base', scale=0.75), 2027, H, log=quiet)
+    base = P.dispatch(make(tmp_path / 'base', scale=1.3), 2027, H, log=quiet)
     price = 80.0
-    c = make(tmp_path / 'shed', cfg=dict(shed_usd_mwh=price), scale=0.75)
+    c = make(tmp_path / 'shed', cfg=dict(shed_usd_mwh=price), scale=1.3)
     r = P.dispatch(c, 2027, H, log=quiet)
     assert gen_of(r, 'Oil engines C') < gen_of(base, 'Oil engines C')
     assert r['use'].shed_MWh.sum() > 0
@@ -155,7 +155,7 @@ def test_shedding_price_displaces_the_most_expensive_plant(tmp_path):
     assert np.allclose(dual[interior], price, atol=1e-4)
 
 def test_shedding_never_exceeds_its_share_of_load(tmp_path):
-    c = make(tmp_path, cfg=dict(shed_usd_mwh=80, shed_frac=0.1), scale=0.75)
+    c = make(tmp_path, cfg=dict(shed_usd_mwh=80, shed_frac=0.1), scale=1.3)
     r = P.dispatch(c, 2027, H, log=quiet)
     assert r['use'].shed_MWh.sum() > 0
     assert (r['use'].shed_MWh <= 0.1 * r['use'].load_MWh + 1e-6).all()
@@ -163,7 +163,7 @@ def test_shedding_never_exceeds_its_share_of_load(tmp_path):
     assert np.all(m['x'][m['shed']] <= 0.1 * m['L'] + 1e-6)
 
 def test_shedding_price_can_be_overridden_per_node(tmp_path):
-    c = make(tmp_path, cfg=dict(shed_usd_mwh=90), scale=0.75)
+    c = make(tmp_path, cfg=dict(shed_usd_mwh=90), scale=1.3)
     c.nodes['shed_usd_mwh'] = np.nan             # blank cells keep the case default
     c.nodes.loc[c.nodes.node == 4, 'shed_usd_mwh'] = 60
     assert P.check_case(c) == []
@@ -176,14 +176,14 @@ def test_shedding_price_can_be_overridden_per_node(tmp_path):
     assert prices[2] == pytest.approx(84)
 
 def test_shedding_stitches_blocks(tmp_path):
-    c = make(tmp_path, cfg=dict(shed_usd_mwh=80), scale=0.75)
+    c = make(tmp_path, cfg=dict(shed_usd_mwh=80), scale=1.3)
     whole = P.dispatch(c, 2027, H, log=quiet)
     part = P.dispatch(c, 2027, H, blocks=24, log=quiet)
     assert part['use'].shed_MWh.sum() == pytest.approx(whole['use'].shed_MWh.sum(), rel=1e-4)
     assert part['gen_hourly'].shed.sum() == pytest.approx(whole['gen_hourly'].shed.sum(), rel=1e-4)
 
 def test_shedding_works_in_zonal_mode(tmp_path):
-    c = make(tmp_path, cfg=dict(shed_usd_mwh=80), scale=0.75)
+    c = make(tmp_path, cfg=dict(shed_usd_mwh=80), scale=1.3)
     r = P.dispatch(c, 2027, H, mode='zonal', log=quiet)
     assert r['use'].shed_MWh.sum() > 0
     assert r['gen_hourly'].shed.sum() == pytest.approx(r['use'].shed_MWh.sum(), rel=1e-6)
