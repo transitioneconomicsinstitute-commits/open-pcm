@@ -47,6 +47,21 @@ res = gd.dispatch(case, 2027, range(48), mode='zonal')
 res = gd.dispatch(case, 2027, blocks=(48, 48, 72))
 ```
 
+## Use from Python
+
+```python
+import open_pcm
+
+r = open_pcm.demo("demo_out")             # bundled example, first 48 hours
+print(r.summary())                        # load, unserved energy, mean price, report path
+print(r.mean_price, r.unserved_mwh, r.load_mwh, r.report)
+
+r = open_pcm.run_case("my_case", year=2027, out="out", hours=(0, 167))
+print(r.summary())
+```
+
+Both calls use the same code as the command line and write the same outputs.
+
 ## Blocks
 
 `blocks` solves the horizon as consecutive blocks instead of one LP. An integer is a block length; the last block is shorter when the length does not divide the horizon. A sequence of lengths has to add up to the number of hours. The storage level at the end of a block is the starting level of the next, and the tables come back in the same shape as a single solve: hourly prices, with generation, unserved energy and flows totalled over the whole horizon.
