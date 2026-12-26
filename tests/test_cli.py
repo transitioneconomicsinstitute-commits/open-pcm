@@ -64,3 +64,13 @@ def test_gui_opens_absolute_paths_only_on_loopback(tmp_path):
     assert gui.ALLOW_PATHS
     r = gui.run_case(str(case), 2027, 0, 23)
     assert r['case'] == 'mine' and r['hours'] == 24
+
+def test_year_defaults_to_base_year_and_summary_line(tmp_path, capsys):
+    case = tmp_path / 'mine'; out = tmp_path / 'out'; main(['new', str(case)])
+    capsys.readouterr()
+    assert main([str(case), str(out), '--hours', '0', '5']) == 0
+    text = capsys.readouterr().out
+    year = json.loads((case / 'case.json').read_text())['base_year']
+    assert (out / f'report_{year}.html').exists()
+    line = [l for l in text.splitlines() if l.startswith('load ')][0]
+    assert 'unserved' in line and 'mean price' in line and f'report_{year}.html' in line

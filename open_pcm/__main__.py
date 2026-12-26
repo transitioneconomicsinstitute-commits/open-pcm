@@ -1,6 +1,6 @@
 """Command line.
 
-    open-pcm CASE OUT --year Y [--hours START END] [--blocks N ...] [--mode MODE]   solve (also: open-pcm run ...)
+    open-pcm CASE OUT [--year Y] [--hours START END] [--blocks N ...] [--mode MODE]   solve (also: open-pcm run ...)
     open-pcm demo OUT                      solve the bundled example (one command, no case needed)
     open-pcm new FOLDER [--empty]          start a case folder
     open-pcm check CASE                    list problems with a case
@@ -97,7 +97,7 @@ def write_outputs(r, y, out):
 
 def run(argv):
     a=argparse.ArgumentParser(prog='open-pcm', epilog='Other commands: '+', '.join(COMMANDS[1:])+'. See open-pcm COMMAND -h.')
-    a.add_argument('case'); a.add_argument('out'); a.add_argument('--year',type=int,required=True)
+    a.add_argument('case'); a.add_argument('out'); a.add_argument('--year',type=int,default=None,help='year to solve (default: base_year in case.json)')
     a.add_argument('--hours',type=int,nargs=2,metavar=('START','END'),help='inclusive hour-of-year range (default 0 167)')
     a.add_argument('--mode', choices=('nodal','zonal','zonal-nodal'),
                    help='nodal (default), zonal, or zonal-nodal; overrides case.json')
@@ -114,6 +114,7 @@ def run(argv):
                    help='keep a time-limited solve whose relative gap or objective error is at most this')
     a.add_argument('--no-report', action='store_true', help='skip summary_YEAR.json and report_YEAR.html')
     A=a.parse_args(argv); C=Case(A.case); os.makedirs(A.out,exist_ok=True)
+    if A.year is None: A.year=int(C.cfg['base_year'])
     initial_state=None
     if A.initial_state:
         with open(A.initial_state) as f: initial_state=json.load(f)
@@ -133,6 +134,7 @@ def run(argv):
         s=report.write(C, r, y, A.out, case_name=name)
         print(f"load {s['load_MWh']:,.0f} MWh, unserved {s['unserved_MWh']:,.0f} MWh, mean price "
               f"{s['price_mean_usd_mwh']:,.2f} $/MWh. Report: {os.path.join(A.out, f'report_{y}.html')}")
+    else: print(f'Outputs: {A.out}')
     print('done')
     return 0
 
