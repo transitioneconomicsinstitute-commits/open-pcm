@@ -51,12 +51,15 @@ def _command(cmd, argv):
     if cmd=='compare':
         a.description='Print a table of load, unserved energy, mean price, production cost, curtailment and line losses for two finished runs. Differences are B minus A.'
         a.add_argument('out_a', metavar='OUT_A', help='output folder of the first run (holds summary_YEAR.json)')
-        a.add_argument('out_b', metavar='OUT_B', help='output folder of the second run'); A=a.parse_args(argv)
+        a.add_argument('out_b', metavar='OUT_B', help='output folder of the second run')
+        a.add_argument('--csv', metavar='OUT', help='also write the table to this CSV file'); A=a.parse_args(argv)
         from .compare import compare
         try: c=compare(A.out_a, A.out_b)
         except FileNotFoundError as e: print(e, file=sys.stderr); return 2
         c.name_a,c.name_b=os.path.basename(os.path.normpath(A.out_a))[:14],os.path.basename(os.path.normpath(A.out_b))[:14]
-        print(c); return 0
+        print(c)
+        if A.csv: c.to_csv(A.csv)
+        return 0
     if cmd=='sweep':
         a.add_argument('case'); a.add_argument('--param', required=True, choices=('fuel_price_scale','load_scale','renewable_scale'))
         a.add_argument('--values', nargs='+', type=float, required=True); a.add_argument('--year', type=int)
