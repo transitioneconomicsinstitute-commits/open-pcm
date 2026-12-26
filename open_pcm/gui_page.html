@@ -232,7 +232,8 @@ async function openModel(path){
     if(d.config.pool_area_column)pc.value=d.config.pool_area_column;renderPools();
     $('desc').textContent=d.config.description||d.info.description||'No description.';
     $('src').textContent=d.config.source?('Source: '+d.config.source):'';
-    $('problems').innerHTML=d.problems.length?('<p class="warn">'+d.problems.length+' problem(s) with the data:</p><ul>'+d.problems.slice(0,50).map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul>'):'<p class="ok">The data passes every check.</p>';
+    $('problems').innerHTML=d.problems.length?'<p class="warn">'+d.problems.length+' problem(s) with the data:</p>':'<p class="ok">The data passes every check.</p>';
+    if(d.problems.length)$('problems').appendChild(problemTable(d.problem_rows,d.problems));
     $('profTbl').innerHTML='<tr><th>Column</th><th>Mean</th><th>Max</th></tr>'+d.profiles.map(p=>`<tr><td>${esc(p.name)}</td><td class="num">${fmt(p.mean,3)}</td><td class="num">${fmt(p.max,3)}</td></tr>`).join('');
     const tbl=$('tbl');tbl.innerHTML='';for(const k of Object.keys(t)){const o=document.createElement('option');o.value=k;o.textContent=k+' ('+t[k].rows.length+')';tbl.appendChild(o);}
     loadTable('nodes');renderCfg();$('dash').hidden=true;status(d.problems.length?'Fix the data problems in Overview before running.':'Ready. Choose a period and press Run.',d.problems.length?'warn':'muted');
@@ -452,6 +453,10 @@ async function browse(p){
     $('files').innerHTML=j.entries.length?j.entries.map(e=>`<button data-p="${esc(e.path)}" data-k="${e.kind}">${e.kind==='folder'?'📁':e.kind==='case'?'⚡':'📗'} ${esc(e.name)} <span class="muted">${e.kind==='folder'?'':e.kind==='case'?'case':'workbook'}</span></button>`).join(''):'<p class="muted" style="padding:8px">No folders or workbooks here.</p>';
   }catch(e){$('dlgNote').textContent=e.message;}
 }
+function problemTable(rows,texts){const t=document.createElement('table');t.className='problems-table';
+  const h=t.createTHead().insertRow();for(const c of ['File','Row','Column','Problem','Fix']){const th=document.createElement('th');th.textContent=c;h.appendChild(th);}
+  const b=t.createTBody();(rows||texts.map(x=>({file:'',row:null,column:null,problem:x,fix:''}))).slice(0,50).forEach(r=>{const tr=b.insertRow();
+    for(const v of [r.file,r.row==null?'':r.row,r.column||'',r.problem,r.fix])tr.insertCell().textContent=v;});return t;}
 $('newBtn').onclick=()=>{$('newOut').hidden=true;$('newDlg').showModal();};
 $('newClose').onclick=()=>$('newDlg').close();
 $('newCopy').onclick=()=>{const t=$('newPath').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t);};
@@ -459,7 +464,7 @@ $('newForm').onsubmit=async e=>{e.preventDefault();const b=$('newGo');b.disabled
   try{const r=await api('/api/new_case',{name:$('newName').value,mode:$('newMode').value,year:+$('newYear').value});
     $('newPath').textContent=r.path;$('newOut').hidden=false;
     $('newRes').textContent=r.problems.length?'Check found '+r.problems.length+' problem(s) to fix:':'Check passed.';
-    if(r.problems.length){const u=document.createElement('ul');for(const p of r.problems){const l=document.createElement('li');l.textContent=p;u.appendChild(l);}$('newRes').appendChild(u);}
+    if(r.problems.length)$('newRes').appendChild(problemTable(r.problem_rows,r.problems));
     await boot();await openModel(r.path);
   }catch(err){$('newOut').hidden=false;$('newPath').textContent='';$('newRes').textContent='Could not create: '+err.message;}
   b.disabled=false;};

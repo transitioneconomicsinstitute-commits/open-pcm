@@ -1,6 +1,7 @@
 import shutil, pandas as pd, pytest
 from pathlib import Path
 import open_pcm as P
+from open_pcm import validate as V
 
 CASE=Path(__file__).resolve().parents[1]/'open_pcm'/'examples'/'synthetic_4node'
 
@@ -65,3 +66,16 @@ def test_friendly_unknown_bus_negative_capacity_missing_column(tmp_path):
     assert any('branches.csv is missing column' in s and 'x_pu' in s and 'Fix:' in s for s in p)
     text=P.validate.format_problems(p)
     assert text.splitlines()[-1]==f'{len(p)} problems found.' and 'generators.csv (2):' in text
+
+
+def test_row_problems_name_row_and_column(tmp_path):
+    import shutil
+    d = tmp_path / 'c'; shutil.copytree(CASE, d)
+    g = pd.read_csv(d / 'generators.csv'); g.loc[2, 'node'] = 999; g.to_csv(d / 'generators.csv', index=False)
+    probs = P.check_case(P.Case(str(d), validate=False))
+    msg = [p for p in probs if p.startswith('generators.csv row 4')]
+    assert msg and ', column node' in msg[0] and 'Fix:' in msg[0]
+    rows = V.problem_rows(probs)
+    r = [x for x in rows if x['row'] == 4][0]
+    assert (r['file'], r['column']) == ('generators.csv', 'node') and r['fix']
+    assert V.problem_rows(['case.json: shed_frac must be a number'])[0]['row'] is None
