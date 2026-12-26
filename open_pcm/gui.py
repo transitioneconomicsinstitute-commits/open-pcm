@@ -412,6 +412,33 @@ def new_case(name, mode, year):
     problems = check_case(Case(str(folder), validate=False))
     return dict(path=str(folder), problems=problems)
 
+def saved_runs():
+    """Finished runs saved under the results root: folders holding a summary_YEAR.json."""
+    root = library.results_root()
+    out = []
+    if root.is_dir():
+        for f in sorted(root.glob('*/*/summary_*.json'), key=lambda f: str(f), reverse=True):
+            out.append(dict(path=str(f.parent), label=f'{f.parent.parent.name} / {f.parent.name}'))
+    return dict(runs=out)
+
+def _run_dir(path):
+    """A saved run folder inside the results root, or ValueError."""
+    p = Path(path or '').resolve()
+    try:
+        p.relative_to(library.results_root().resolve())
+    except ValueError:
+        raise ValueError('run is not inside the results folder')
+    if not ALLOW_PATHS or not p.is_dir():
+        raise ValueError('run not found')
+    return p
+
+def compare_runs(a, b):
+    from .compare import compare
+    pa, pb = _run_dir(a), _run_dir(b)
+    c = compare(pa, pb)
+    c.name_a, c.name_b = f'{pa.parent.name} / {pa.name}', f'{pb.parent.name} / {pb.name}'
+    return c
+
 def models():
     out = library.list_models()
     if not ALLOW_PATHS: out = [m for m in out if m['readonly']]
@@ -466,8 +493,25 @@ class Handler(BaseHTTPRequestHandler):
             '/api/run_status': run_status,
             '/api/series': lambda: location_series(q.get('run', ''), q.get('loc', '')),
         }
+        routes['/api/runs'] = saved_runs
+        routes['/api/compare'] = lambda: (lambda c: dict(name_a=c.name_a, name_b=c.name_b, rows=c.rows))(compare_runs(q.get('a'), q.get('b')))
         if path in routes:
             self._guard(routes[path]); return
+        if path == '/api/compare_csv':
+            try:
+                c = compare_runs(q.get('a'), q.get('b'))
+                import tempfile
+                with tempfile.TemporaryDirectory() as t:
+                    c.to_csv(Path(t) / 'c.csv'); data = (Path(t) / 'c.csv').read_bytes()
+            except (ValueError, OSError) as e:
+                self._json(400, dict(error=str(e))); return
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/csv; charset=utf-8')
+            self.send_header('Content-Disposition', 'attachment; filename="comparison.csv"')
+            self.send_header('Content-Length', str(len(data)))
+            self.send_header('Cache-Control', 'no-store')
+            self.end_headers(); self.wfile.write(data)
+            return
         if path == '/api/demo_report':
             f = DEMOS.get(q.get('id'))
             if f and os.path.isfile(f): self._send(200, Path(f).read_text(encoding='utf-8'), 'text/html; charset=utf-8')

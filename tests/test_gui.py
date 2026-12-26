@@ -314,3 +314,24 @@ def test_sweep_endpoint(server, tmp_path, monkeypatch):
     assert st['state'] == 'done', st
     rows = st['result']['rows']
     assert [r['value'] for r in rows] == [0.9, 1.1] and rows[1]['load_mwh'] > rows[0]['load_mwh']
+
+def test_compare_saved_runs(server, tmp_path, monkeypatch):
+    monkeypatch.setenv('OPEN_PCM_HOME', str(tmp_path / 'home'))
+    root = gui.library.results_root()
+    for i, name in enumerate(('t1', 't2')):
+        d = root / 'm' / name; d.mkdir(parents=True)
+        (d / 'summary_2027.json').write_text(json.dumps(dict(load_MWh=100, price_mean_usd_mwh=10 + i)))
+    q = urllib.parse.quote
+    a, b = str(root / 'm' / 't1'), str(root / 'm' / 't2')
+    assert len(get_json(server + '/api/runs')[1]['runs']) == 2
+    s, out = get_json(server + f'/api/compare?a={q(a)}&b={q(b)}')
+    assert s == 200 and any(r['key'] == 'price_mean_usd_mwh' and r['diff'] == 1 for r in out['rows'])
+    code, ct, body = get(server + f'/api/compare_csv?a={q(a)}&b={q(b)}')
+    assert code == 200 and ct == 'text/csv' and body.startswith(b'metric,unit')
+    for bad in (str(tmp_path), str(root / 'm' / '..' / '..'), '/etc'):
+        with pytest.raises(urllib.error.HTTPError) as e:
+            get(server + f'/api/compare?a={q(bad)}&b={q(b)}')
+        assert e.value.code == 400
+        with pytest.raises(urllib.error.HTTPError) as e:
+            get(server + f'/api/compare_csv?a={q(a)}&b={q(bad)}')
+        assert e.value.code == 400
