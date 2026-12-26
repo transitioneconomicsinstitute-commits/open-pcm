@@ -7,3 +7,4 @@ from .validate import check_case, CaseError
 from .report import summary
 __version__='0.9.1'
 from .api import demo, run_case, RunResult
+from .compare import compare
