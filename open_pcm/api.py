@@ -39,7 +39,7 @@ def sweep(case, param, values, year=None, hours=(0, 167), out=None):
     """Run `case` once per value with one input scaled: fuel_price_scale (fuel_usd_mmbtu of thermal plants), load_scale
     (peak_MW of every node), renewable_scale (mw of plants with a profile). Each run uses a temporary copy; the case
     folder is never changed. Returns a list of dicts: value, load_mwh, unserved_mwh, mean_price, production_cost_usd.
-    Run folders go under `out` (default: a new temporary folder)."""
+    Run folders go under `out` (default: a new temporary folder). Also writes `sweep.csv` in `out` (value plus the metrics)."""
     import shutil, pandas as pd
     if param not in SWEEP_PARAMS: raise ValueError(f'param must be one of {", ".join(SWEEP_PARAMS)}, not {param!r}')
     fname, col, _ = SWEEP_PARAMS[param]
@@ -60,6 +60,8 @@ def sweep(case, param, values, year=None, hours=(0, 167), out=None):
             r=run_case(work, year, os.path.join(out, f'{param}_{i}_{v:g}'), hours=hours)
         rows.append(dict(value=v, load_mwh=r.load_mwh, unserved_mwh=r.unserved_mwh, mean_price=r.mean_price,
                          production_cost_usd=r.summary_data.get('production_cost_usd')))
+    os.makedirs(out, exist_ok=True)
+    pd.DataFrame(rows, columns=['value','load_mwh','unserved_mwh','mean_price','production_cost_usd']).to_csv(os.path.join(out,'sweep.csv'), index=False)
     return rows
 
 def format_sweep(rows, param='value'):
