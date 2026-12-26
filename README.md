@@ -12,7 +12,7 @@ The core solves a contiguous block of hours as one linear programme. The same ho
 pip install "open-pcm[excel] @ git+https://github.com/transitioneconomicsinstitute-commits/open-pcm"
 ```
 
-or, from a checkout, `pip install -e ".[test]"`. The `excel` extra (openpyxl) is only needed for `.xlsx` workbooks.
+or, from a checkout, `pip install -e ".[excel]"` (add the `test` extra to run the tests). The `excel` extra (openpyxl) is needed for `.xlsx` workbooks and for `export-results`.
 
 Requires Python 3.9 or later, numpy, pandas, scipy and highspy.
 
@@ -21,17 +21,46 @@ For large cases, HiGHS's parallel interior-point solver HiPO needs `pip install 
 ## Quick start
 
 ```
-pip install "open-pcm[excel] @ git+https://github.com/transitioneconomicsinstitute-commits/open-pcm"
-open-pcm demo out                    # solve the bundled example: no data needed, writes out/report_2027.html
-open-pcm-gui                         # local web page: click "Load example", then run it
-open-pcm new my_case                 # a copy of the synthetic example, to replace with your data
-open-pcm check my_case               # every problem, with file and row
+open-pcm demo out
+```
+
+This solves the bundled synthetic example (the first 48 hours) and writes the CSV tables, `summary_2027.json` and `report_2027.html` to `out`. The last line printed gives the report path and a one-line summary: load, unserved energy and mean price. Open the report in a browser. `open-pcm demo` with no folder writes to `open_pcm_demo`.
+
+## Your own case
+
+```
+open-pcm new my_case                 # a copy of the synthetic example; add --empty for headers only
+open-pcm check my_case               # lists every problem with file, row and column, and how to fix it
 open-pcm run my_case out             # solve; the year defaults to base_year in case.json
 ```
 
-Every run writes CSV tables, `summary_YEAR.json` and `report_YEAR.html`, and ends by printing the report path and a one-line summary (load, unserved energy, mean price). Pass `--year 2030` to choose another year, `--hours 0 47` for a shorter block, `--blocks 48 48 72` to solve the default week as three blocks, or `--mode zonal` to clear the example's two zones (NE and SW).
+1. `new` creates the folder. Replace the example data with yours. The files and columns are described under [Case format](#case-format).
+2. `check` reads the case without solving it. Fix what it lists and run it again until it is clean. The same checks run at the start of every solve.
+3. `run` writes the tables and the report to the output folder.
 
-## Use from Python
+Useful options for `run` (see `open-pcm run --help` for all of them): `--year 2030` for another year, `--hours 0 47` for hours 0 to 47 (the default is 0 to 167), `--mode zonal` to clear zones instead of buses, `--blocks 48 48 72` to solve the horizon as consecutive blocks, `--time-limit` and `--accept-gap` for the solver, and `--no-report` to skip the HTML report. A case can also be a single `.xlsx` workbook (see [Case format](#case-format)).
+
+To compare two runs, `open-pcm compare out_a out_b` prints each headline metric for both folders and the difference (B minus A).
+
+## The app
+
+```
+open-pcm-gui
+```
+
+opens OPEN-PCM in your browser at http://127.0.0.1:8760/. Options are `--host`, `--port` and `--no-browser`. Bound to any address other than 127.0.0.1, the server serves the packaged models read-only and does not browse, edit or save.
+
+- **Header.** *Load example* solves the bundled example and shows its report, with no other setup. *New case...* creates a case in your workspace, `~/OPEN-PCM/models` (or `$OPEN_PCM_HOME/models`). *Open folder or workbook...* is a file explorer for this computer; folders with `nodes.csv` and `.xlsx` workbooks open directly.
+- **Model library** (left). Models grouped by region: the synthetic example, West Africa (WAPP nodal, Liberia), Southern Africa (SAPP zonal), Pakistan, Central Asia (CASA), Europe (90 zones) and seven US ISOs (ERCOT, CAISO, PJM, MISO, SPP, NYISO, ISO-NE, at county level). Extra library folders can be listed in `$OPEN_PCM_LIBRARY`. Packaged models are read-only; *Save a copy to edit* copies one into your workspace.
+- **Run & results.** Choose the year, a period (first week, January, July, first quarter, whole year or custom hours), the mode (nodal, zonal or zonal-nodal), the decision period for blocks, look-ahead, commitment detail, storage ending charge, and whether to commit plants on and off. Market pools can be set under *Group areas into market pools*. A run goes on in the background: the page shows elapsed time and progress, and you can keep using it. The dashboard then shows headline figures, hourly generation by source against load, prices (mean or any bus or zone), the price duration curve, a network map coloured by price with line loading, energy by source, the most loaded lines, prices by location, reserve and plants. A second run of the same model adds a comparison with the previous one. With *Save results* on, the CSV tables and the HTML report are written to `~/OPEN-PCM/results/<model>/<time>`.
+- **Edit data.** Every table of the case in a grid (filter, add and delete rows) and the `case.json` settings. Every save is checked and problems are listed with their file and row.
+- **Overview.** Where the model's data came from and what was assumed (`conversion_notes.md` in its folder), with the case's headline figures.
+
+### Library models
+
+The models are converted from TEI's regional model data by `scripts/build_library.py` using `open_pcm/convert.py`. They are starting points for studies, not calibrated or validated models. In particular the US ISO models are built from public data only (HIFLD lines, EIA-860 plants, county load estimates) with generic costs and synthetic wind and solar shapes, and the SAPP model is zonal because the nodal SAPP network is still under review. Large models (Europe, the CASA and Pakistan nodal grids, MISO and PJM) take minutes per simulated week; use blocks for a year.
+
+## Python API
 
 ```python
 import open_pcm
@@ -40,11 +69,25 @@ r = open_pcm.demo("demo_out")             # bundled example, first 48 hours
 print(r.summary())                        # load, unserved energy, mean price, report path
 print(r.mean_price, r.unserved_mwh, r.load_mwh, r.report)
 
-r = open_pcm.run_case("my_case", year=2027, out="out", hours=(0, 167))
-print(r.summary())
+a = open_pcm.run_case("my_case", year=2027, out="out_a", hours=(0, 167))
+b = open_pcm.run_case("my_case_v2", year=2027, out="out_b", hours=(0, 167))
+print(open_pcm.compare(a, b))             # metric table, differences are B minus A
 ```
 
-Both calls use the same code as the command line and write the same outputs.
+`run_case` takes a case folder, and `compare` takes two results, summary dictionaries or output folders. Both use the same code as the command line and write the same outputs. Lower-level functions such as `gd.dispatch` are shown under [Reference](#reference).
+
+## Export to Excel
+
+```
+open-pcm export-results out                  # writes out/results.xlsx
+open-pcm export-results out --out book.xlsx  # or choose the file
+```
+
+`export-results` turns the CSV tables and summary of a finished run into one workbook. It needs the `excel` extra. To move a case itself between folders and workbooks, use `open-pcm to-xlsx` and `open-pcm from-xlsx`.
+
+## Working with open-pcm-expand
+
+[open-pcm-expand](https://github.com/transitioneconomicsinstitute-commits/open-pcm-expand) plans which generators, batteries and lines to build, year by year, on top of an open-pcm case. Its `export-to-pcm` command (or `result.to_pcm(out)` in Python) writes a case folder for a chosen year. Run it with `open-pcm check` and `open-pcm run`, or open it in the app, like any other case. The tools stay separate: open-pcm does not need open-pcm-expand installed.
 
 ## Reference
 
@@ -210,30 +253,6 @@ Scheduled zonal prices and flows remain available alongside actual nodal results
 net positions and schedule adjustments. See [chronological scheduling](docs/CHRONOLOGICAL_SCHEDULING.md)
 for changed imbalance-table semantics, ending-energy rules and configurable
 commercial pools (including user-defined groups of areas within WECC cases).
-
-## The app
-
-```
-open-pcm gui
-```
-
-opens OPEN-PCM in your browser (http://127.0.0.1:8760/). From there you can:
-
-- **Pick a model** from the library on the left, grouped by region. The packaged library holds the synthetic example plus models of West Africa (WAPP nodal, Liberia), Southern Africa (SAPP zonal), Pakistan, Central Asia (CASA), Europe (90 zones) and seven US ISOs (ERCOT, CAISO, PJM, MISO, SPP, NYISO, ISO-NE, at county level). Each model's Overview tab says where its data came from and what was assumed (`conversion_notes.md` in its folder).
-- **Open your own case** with *Open folder or workbook…*, a file explorer for this computer. Folders with `nodes.csv` and `.xlsx` workbooks open directly.
-- **Edit** any table in a grid (filter, add and delete rows) and the `case.json` settings. Packaged models are read-only: *Save a copy to edit* copies one into your workspace, `~/OPEN-PCM/models` (or `$OPEN_PCM_HOME/models`), where it appears under the library. Every save is checked and problems are listed.
-- **Run** a week, a month, a quarter, the whole year or any hours, in nodal, zonal or zonal-nodal mode, optionally in daily, weekly or monthly blocks.
-- **Read the dashboard**: headline figures, hourly generation by source against load, prices (mean or any bus or zone), the price duration curve, a network map coloured by price with line loading, energy by source, the most loaded lines, prices by location, reserve and plants. With *Save results* on, the CSV tables and the HTML report are written to `~/OPEN-PCM/results/<model>/<time>`.
-
-Extra library folders can be listed in `$OPEN_PCM_LIBRARY`. The server binds to 127.0.0.1 by default. Bound to any other address (`--host`), it serves the packaged models read-only and does not browse, edit or save.
-
-### Library models
-
-The models are converted from TEI's regional model data by `scripts/build_library.py` using `open_pcm/convert.py`. They are starting points for studies, not calibrated or validated models. In particular the US ISO models are built from public data only (HIFLD lines, EIA-860 plants, county load estimates) with generic costs and synthetic wind and solar shapes, and the SAPP model is zonal because the nodal SAPP network is still under review. Large models (Europe, the CASA and Pakistan nodal grids, MISO and PJM) take minutes per simulated week; use blocks for a year.
-
-## Open in open-pcm-expand
-
-[open-pcm-expand](https://github.com/transitioneconomicsinstitute-commits/open-pcm-expand) plans which generators, batteries and lines to build, year by year, on top of an open-pcm case. Its `export-to-pcm` command (or `result.to_pcm(out)` in Python) writes a case folder that `open-pcm` and the app here can open. The first-time route needs no command line: press **Load example** in the app to solve the bundled example and see its report.
 
 ## Tests
 
