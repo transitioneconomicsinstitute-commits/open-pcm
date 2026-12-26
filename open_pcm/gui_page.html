@@ -112,9 +112,6 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
         <label>Values, comma separated<input id="swVals" value="0.9, 1.0, 1.1"></label><button type="button" id="swRun">Run sweep</button></div>
         <p id="swMsg" class="muted"></p><p><a id="swCsv" href="#" download="sweep.csv" hidden>Download CSV</a></p><div class="scroll"><table id="swTbl"></table></div><div id="swChart"></div></div>
       <div class="card" id="cmpCard" hidden><h3>Compare runs</h3><p class="muted" id="cmpNote"></p><div class="scroll"><table id="cmpTbl"></table></div></div>
-      <div class="card" id="svCard"><h3>Compare saved runs</h3><p class="muted">Pick two saved runs. Difference is B minus A.</p>
-        <p>A <select id="svA"></select> B <select id="svB"></select> <button id="svGo">Compare</button> <a id="svCsv" href="#" hidden>Download CSV</a></p>
-        <p id="svMsg" class="muted"></p><div class="scroll"><table id="svTbl"></table></div></div>
       <div id="dash" hidden>
         <div class="card" id="poolResults" hidden><h3>Market pools</h3><div class="scroll"><table id="poolTotals"></table></div></div>
         <div class="grid" id="tiles"></div>
@@ -165,6 +162,10 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
       <div class="card"><h3>Hourly profiles</h3><div class="scroll" style="max-height:300px"><table id="profTbl"></table></div></div>
     </section>
   </div>
+      <p id="svHint" class="muted" hidden>Run a case with Save results ticked to compare runs here.</p>
+      <div class="card" id="svCard" hidden><h3>Compare saved runs</h3><p class="muted">Pick two saved runs. Difference is B minus A.</p>
+        <p>A <select id="svA"></select> B <select id="svB"></select> <button id="svGo">Compare</button> <a id="svCsv" href="#" hidden>Download CSV</a></p>
+        <p id="svMsg" class="muted"></p><div class="scroll"><table id="svTbl"></table></div></div>
 </main>
 </div>
 
@@ -385,7 +386,7 @@ function swSvg(R){const P=R.filter(r=>r.mean_price!=null);if(P.length<2)return '
 
 function tile(label,value){return '<div class="tile"><b>'+esc(label)+'</b><span>'+esc(value)+'</span></div>';}
 const CMP=[['load_MWh','Load','MWh',null],['unserved_MWh','Unserved energy','MWh',1],['price_mean_usd_mwh','Mean price','$/MWh',1],['production_cost_usd','Production cost','$',1],['curtailment_MWh','Curtailment','MWh',1],['line_losses_MWh','Line losses','MWh',1]];
-async function svLoad(){try{const j=await api('/api/runs');const o=j.runs.map(r=>'<option value="'+esc(r.path)+'">'+esc(r.label)+'</option>').join('');$('svA').innerHTML=o;$('svB').innerHTML=o;if(j.runs.length>1)$('svB').selectedIndex=1;$('svMsg').textContent=j.runs.length<2?'Save at least two runs to compare them.':'';}catch(e){}}
+async function svLoad(){try{const j=await api('/api/runs');const o=j.runs.map(r=>'<option value="'+esc(r.path)+'">'+esc(r.label)+'</option>').join('');$('svA').innerHTML=o;$('svB').innerHTML=o;if(j.runs.length>1)$('svB').selectedIndex=1;$('svMsg').textContent=j.runs.length<2?'Save at least two runs to compare them.':'';$('svCard').hidden=j.runs.length<2;$('svHint').hidden=j.runs.length>1;}catch(e){}}
 $('svGo').onclick=async()=>{const q='a='+encodeURIComponent($('svA').value)+'&b='+encodeURIComponent($('svB').value);$('svCsv').hidden=true;
   try{const j=await api('/api/compare?'+q);const f=v=>v==null?'n/a':v.toLocaleString(undefined,{maximumFractionDigits:2});
   $('svTbl').innerHTML='<tr><th>Metric</th><th>Unit</th><th>A</th><th>B</th><th>Difference</th><th>%</th><th>Better</th></tr>'+j.rows.map(r=>'<tr><td>'+esc(r.label)+'</td><td>'+esc(r.unit)+'</td><td>'+f(r.a)+'</td><td>'+f(r.b)+'</td><td>'+f(r.diff)+'</td><td>'+(r.pct==null?'':r.pct.toFixed(1)+'%')+'</td><td>'+(r.better==='a'?'A':r.better==='b'?'B':'')+'</td></tr>').join('');
