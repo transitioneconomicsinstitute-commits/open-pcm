@@ -31,6 +31,7 @@ ALLOW_PATHS = False  # set by make_server: only a loopback-bound server opens ar
 RUNS = {}            # run id -> (case, result, meta); the last few runs, for per-location price series
 MAX_RUNS = 8
 _lock = threading.Lock()
+RUN = dict(state='idle', message='', started=0.0, ended=0.0, result=None, error=None)  # the one background run
 
 DEMOS = {}  # demo id -> report html path
 def run_demo():
@@ -145,7 +146,7 @@ def parse_run(body):
                 pool_area_column=body.get('pool_area_column'),full_detail='detail_hours' in body and detail is None)
 
 def run_case(case_name, year, start, end, mode=None, blocks=None, save=False, unit_commitment=None, lookahead=None, detail_hours=None,
-             terminal_policy=None, market_pools=None, pool_area_column=None, full_detail=False):
+             terminal_policy=None, market_pools=None, pool_area_column=None, full_detail=False, log=None):
     """Solve a case and return the summary, chart series and dashboard data.
     unit_commitment, when given, overrides case.json for this run only."""
     folder = resolve_case(case_name)
@@ -156,7 +157,7 @@ def run_case(case_name, year, start, end, mode=None, blocks=None, save=False, un
     if pool_area_column is not None: case.cfg['pool_area_column'] = pool_area_column
     t0 = time.time()
     result = dispatch(case, year, range(start, end + 1), mode=mode, blocks=blocks, lookahead=lookahead, detail_hours=detail_hours,
-                      terminal_policy=terminal_policy, log=lambda _s: None)
+                      terminal_policy=terminal_policy, log=log or (lambda _s: None))
     out = summarise(result, case_name=folder.name, year=year, start=start, end=end)
     out['seconds'] = round(time.time() - t0, 2)
     out['dashboard'] = dashboard(case, result, year)
@@ -168,6 +169,35 @@ def run_case(case_name, year, start, end, mode=None, blocks=None, save=False, un
     if save and ALLOW_PATHS:
         out['saved_to'] = str(save_run(case, result, year, folder))
     return out
+
+def _run_worker(kwargs):
+    def note(msg):
+        with _lock: RUN['message'] = str(msg).strip().splitlines()[-1] if str(msg).strip() else RUN['message']
+    try:
+        out = run_case(log=note, **kwargs)
+        with _lock: RUN.update(state='done', result=out, ended=time.time())
+    except Exception as e:
+        if not isinstance(e, (ValueError, CaseError, FileNotFoundError)): traceback.print_exc()
+        with _lock: RUN.update(state='error', error=str(e) or 'the run failed; see the server window for details', ended=time.time())
+
+def start_run(kwargs):
+    """Start a run in a background thread. Only one run at a time."""
+    resolve_case(kwargs['case_name'])          # a bad case name is refused straight away
+    with _lock:
+        if RUN['state'] == 'running':
+            raise RunBusy('a run is already in progress; wait for it to finish')
+        RUN.update(state='running', message='Starting', started=time.time(), ended=0.0, result=None, error=None)
+    threading.Thread(target=_run_worker, args=(kwargs,), daemon=True).start()
+    return dict(started=True)
+
+def run_status():
+    with _lock:
+        st = RUN['state']
+        end = RUN['ended'] if st in ('done', 'error') else time.time()
+        out = dict(state=st, message=RUN['message'], elapsed_s=round(end - RUN['started'], 1) if st != 'idle' else 0.0)
+        if st == 'error': out['error'] = RUN['error']
+        if st == 'done': out['result'] = RUN['result']
+        return out
 
 def save_run(case, result, year, folder):
     """Write the run's CSV tables and report under ~/OPEN-PCM/results/<model>/<timestamp>."""
@@ -363,6 +393,9 @@ def models():
 
 # ---------------------------------------------------------------- HTTP
 
+class RunBusy(Exception):
+    pass
+
 class Handler(BaseHTTPRequestHandler):
     server_version = 'OPEN-PCM-GUI/' + __version__
 
@@ -386,6 +419,8 @@ class Handler(BaseHTTPRequestHandler):
             self._json(200, fn())
         except (ValueError, CaseError, json.JSONDecodeError, FileExistsError, FileNotFoundError) as e:
             self._json(400, dict(error=str(e)))
+        except RunBusy as e:
+            self._json(409, dict(error=str(e)))
         except PermissionError as e:
             self._json(403, dict(error=str(e)))
         except Exception:
@@ -402,6 +437,7 @@ class Handler(BaseHTTPRequestHandler):
             '/api/models': lambda: dict(models=models(), workspace=str(library.workspace()), paths=ALLOW_PATHS, version=__version__),
             '/api/browse': lambda: browse(q.get('path')),
             '/api/model': lambda: open_model(q.get('path', '')),
+            '/api/run_status': run_status,
             '/api/series': lambda: location_series(q.get('run', ''), q.get('loc', '')),
         }
         if path in routes:
@@ -436,7 +472,7 @@ class Handler(BaseHTTPRequestHandler):
             self._json(400, dict(error='request must be a JSON object')); return
         routes = {
             '/api/demo': run_demo,
-            '/api/run': lambda: run_case(**parse_run(body)),
+            '/api/run': lambda: start_run(parse_run(body)),
             '/api/save_table': lambda: save_table(body.get('path', ''), body.get('table'), body.get('columns') or [], body.get('rows') or []),
             '/api/save_config': lambda: save_config(body.get('path', ''), body.get('config')),
             '/api/new_case': lambda: new_case(body.get('name'), body.get('mode'), body.get('year')),
