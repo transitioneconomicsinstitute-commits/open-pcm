@@ -236,36 +236,19 @@ def dashboard(case, result, year):
     for c in cols:
         v = price[c].to_numpy(float)
         loc[str(c)] = dict(mean=round(float(v.mean()), 2), max=round(float(v.max()), 2))
-    pts = []
-    has_xy = {'lat', 'lon'} <= set(nodes.columns)
-    use = result['use'].set_index('node')['unserved_MWh'] if 'node' in result['use'].columns else pd.Series(dtype=float)
-    if has_xy and result.get('mode') == 'nodal':
-        for r in nodes.to_dict('records'):
-            try: lat, lon = float(r['lat']), float(r['lon'])
-            except (TypeError, ValueError): continue
-            if not (math.isfinite(lat) and math.isfinite(lon)): continue
-            n = int(r['node']); p = loc.get(str(n), {})
-            pts.append(dict(node=n, name=str(r.get('name', n)), lat=lat, lon=lon, price=p.get('mean'),
-                            load=float(r.get('peak_MW') or 0), unserved=round(float(use.get(n, 0.0)), 1)))
-    xy = {p['node']: (p['lat'], p['lon']) for p in pts}
+    mp = report.map_data(case, result)
     hours = max(len(price), 1)
     lines = []
     for r in result['flows'].to_dict('records'):
         mva = float(r['MVA']); load = (float(r['fwd_MWh']) + float(r['rev_MWh'])) / hours / mva if mva > 0 else 0.
-        row = dict(name=str(r['name']), frm=str(r['frm']), to=str(r['to']), MVA=mva, loading=round(load, 3),
-                   congested_h=int(r.get('congested_h', 0) or 0))
-        try:
-            a, b = xy.get(int(r['frm'])), xy.get(int(r['to']))
-        except (TypeError, ValueError):
-            a = b = None
-        if a and b: row['path'] = [a, b]
-        lines.append(row)
+        lines.append(dict(name=str(r['name']), frm=str(r['frm']), to=str(r['to']), MVA=mva, loading=round(load, 3),
+                          congested_h=int(r.get('congested_h', 0) or 0)))
     lines.sort(key=lambda d: (-d['congested_h'], -d['loading']))
     gen = result['gen']
     by_type = gen.groupby('type').MWh.sum().sort_values(ascending=False) if len(gen) else pd.Series(dtype=float)
     plants = gen.sort_values('MWh', ascending=False).head(200)
     out = dict(summary=s, hour=[int(h) for h in price['hour']], mix=mix, mean_price=_series(mean),
-               duration=duration, locations=loc, map=dict(nodes=pts, lines=[l for l in lines if 'path' in l]),
+               duration=duration, locations=loc, map=mp,
                lines=lines[:300], gen_by_type={k: round(float(v), 1) for k, v in by_type.items()},
                plants=[dict(name=str(r['name']), type=str(r['type']), node=str(r.get('zone', r['node'])),
                             MWh=round(float(r['MWh']), 1)) for r in plants.to_dict('records')])

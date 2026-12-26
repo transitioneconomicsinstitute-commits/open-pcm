@@ -156,3 +156,27 @@ def test_demo_report_unknown(server):
 
 def test_page_has_load_example(server):
     assert b'Load example' in get(server + '/')[2]
+
+
+def _solved_example():
+    case = P.Case(str(Path(P.__file__).parent / 'examples' / 'synthetic_4node'))
+    return case, P.dispatch(case, 2026, range(48), log=lambda *a: None)
+
+
+def test_map_data_averages_only():
+    from open_pcm import report
+    case, res = _solved_example()
+    m = report.map_data(case, res)
+    assert len(m['nodes']) == 4 and len(m['lines']) == 4
+    b = m['nodes'][0]
+    assert set(b) == {'node', 'name', 'lat', 'lon', 'price', 'unserved'} and 7 <= b['lat'] <= 9
+    assert b['price'] == round(float(res['price'][1].mean()), 2)
+    assert all(0 <= l['loading'] and len(l['path']) == 2 for l in m['lines'])
+    assert 'Click a bus' in report.html_report('x', report.summary(case, res, 2026), res, case)
+
+
+def test_map_data_none_without_coordinates():
+    from open_pcm import report
+    case, res = _solved_example()
+    case.nodes = case.nodes.drop(columns=['lat', 'lon'])
+    assert report.map_data(case, res) is None
