@@ -33,6 +33,7 @@ This solves the bundled synthetic example (the first 48 hours) and writes the CS
 ```
 open-pcm new my_case                 # a copy of the synthetic example; add --empty for headers only
 open-pcm check my_case               # lists every problem with file, row and column, and how to fix it
+open-pcm info my_case              # short summary: buses, lines, plants by type, load hours and peak, years (add --json)
 open-pcm library                     # list the bundled models (add --json) with the case path to pass to run
 open-pcm run my_case out             # solve; the year defaults to base_year in case.json
 ```

@@ -4,6 +4,7 @@
     open-pcm demo OUT                      solve the bundled example (one command, no case needed)
     open-pcm new FOLDER [--empty]          start a case folder
     open-pcm check CASE                    list problems with a case
+    open-pcm info CASE [--json]            short case summary: buses, lines, plants by type, load, years
     open-pcm to-xlsx CASE BOOK.xlsx        case folder -> workbook
     open-pcm from-xlsx BOOK.xlsx FOLDER    workbook -> case folder
     open-pcm export-results DIR [--out F.xlsx]   saved results -> one Excel workbook
@@ -31,7 +32,7 @@ def _version():
 def _csv(df, path, digits):
     df.round(digits).to_csv(path, index=False)
 
-COMMANDS=('run','demo','new','check','to-xlsx','from-xlsx','compare','sweep','export-results','gui','doctor','library')
+COMMANDS=('run','demo','new','check','to-xlsx','from-xlsx','compare','sweep','export-results','gui','doctor','library','info')
 
 def main(argv=None):
     argv=list(sys.argv[1:] if argv is None else argv)
@@ -105,6 +106,22 @@ def _command(cmd, argv):
                        help='headers only, instead of a copy of the synthetic example')
         A=a.parse_args(argv); workbook.new_case(A.folder, empty=A.empty)
         print(f'created {A.folder}. Edit the CSV files, then: open-pcm check {A.folder}'); return 0
+    if cmd=='info':
+        a=argparse.ArgumentParser(prog='open-pcm info', description='Print a short summary of a case before running it.')
+        a.add_argument('case'); a.add_argument('--json', action='store_true', help='print the summary as JSON'); A=a.parse_args(argv)
+        try: C=Case(A.case, validate=False)
+        except (CaseError, FileNotFoundError) as e:
+            print(f'Cannot read case {A.case}: {e}', file=sys.stderr); return 2
+        g=C.generators; col='fuel' if 'fuel' in g.columns else 'type'
+        plants=[dict(type=str(k), count=int(len(d)), mw=round(float(d.mw.sum()),1)) for k,d in g.groupby(col, sort=True)]
+        n=len(C.profiles); by=int(C.cfg['base_year'])
+        peak=float(C.load(by, range(n)).sum(axis=0).max()) if n else 0.0
+        S=dict(buses=len(C.nodes), lines=len(C.branches), plants=plants, plants_total=dict(count=int(len(g)), mw=round(float(g.mw.sum()),1)),
+               load_hours=n, peak_load_mw=round(peak,1), years=[by])
+        if A.json: print(json.dumps(S, indent=2)); return 0
+        print(f"Buses: {S['buses']}\nLines: {S['lines']}\nPlants: {len(g)} ({S['plants_total']['mw']:.0f} MW)")
+        for p in plants: print(f"  {p['type']}: {p['count']} plants, {p['mw']:.0f} MW")
+        print(f"Load data: {n} hours, peak {peak:.0f} MW\nYears: {by} (base year; others scale demand by demand_growth)"); return 0
     if cmd=='check':
         a.add_argument('case'); a.add_argument('--json', action='store_true', help='print problems as JSON rows'); A=a.parse_args(argv)
         from .validate import check_case, format_problems, problem_rows
