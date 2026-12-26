@@ -31,3 +31,23 @@ def test_compare_better_and_missing():
     r = {x['key']: x for x in P.compare(a, b)}
     assert r['unserved_MWh']['better'] == 'b' and r['price_mean_usd_mwh']['better'] == 'a'
     assert r['production_cost_usd']['better'] is None and r['curtailment_MWh']['diff'] is None
+
+
+def test_sweep(tmp_path):
+    case = os.path.join(os.path.dirname(P.__file__), 'examples', 'synthetic_4node')
+    before = open(os.path.join(case, 'nodes.csv')).read()
+    rows = P.sweep(case, 'load_scale', [1.0, 1.5], year=2027, hours=(0, 5), out=tmp_path / 's')
+    assert [r['value'] for r in rows] == [1.0, 1.5]
+    assert rows[1]['load_mwh'] > 1.4 * rows[0]['load_mwh']
+    assert open(os.path.join(case, 'nodes.csv')).read() == before
+    g = P.sweep(case, 'fuel_price_scale', [1.0, 2.0], year=2027, hours=(0, 5), out=tmp_path / 'g')
+    assert g[1]['production_cost_usd'] > g[0]['production_cost_usd']
+    with pytest.raises(ValueError): P.sweep(case, 'bogus', [1])
+
+
+def test_sweep_cli(tmp_path, capsys):
+    from open_pcm.__main__ import main
+    case = os.path.join(os.path.dirname(P.__file__), 'examples', 'synthetic_4node')
+    assert main(['sweep', case, '--param', 'renewable_scale', '--values', '0', '1', '--year', '2027',
+                 '--hours', '0', '5', '--out', str(tmp_path / 'c')]) == 0
+    assert 'Mean $/MWh' in capsys.readouterr().out
