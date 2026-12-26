@@ -14,7 +14,7 @@
 
 CASE is a case folder or an .xlsx workbook.
 """
-import argparse, json, os, shlex, sys
+import argparse, json, os, shlex, subprocess, sys
 from . import Case, dispatch, __version__
 from .validate import CaseError
 
@@ -135,11 +135,16 @@ def write_outputs(r, y, out):
             f.write('\n')
     if 'gen_hourly' in r: _csv(r['gen_hourly'], os.path.join(out,f'generation_hourly_by_type_{y}.csv'), 2)
 
+def _quote(path):
+    """Quote a path for the current shell: double quotes on Windows (cmd, PowerShell), shlex.quote elsewhere."""
+    path=str(path)
+    return subprocess.list2cmdline([path]) if sys.platform=='win32' else shlex.quote(path)
+
 def _next_steps(out, y, report=True):
     """Print the commands to open the report, export to Excel and compare runs, using the real output folder."""
-    q=shlex.quote(out)
+    q=_quote(out)
     print('\nNext steps:')
-    if report: print(f'  open the report:   {shlex.quote(os.path.join(out, f"report_{y}.html"))}')
+    if report: print(f'  open the report:   {_quote(os.path.join(out, f"report_{y}.html"))}')
     print(f'  export to Excel:   open-pcm export-results {q}')
     print(f'  compare with run:  open-pcm compare {q} OTHER_OUTPUT_FOLDER')
 
