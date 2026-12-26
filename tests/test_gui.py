@@ -413,3 +413,12 @@ def test_estimate_remaining():
     assert gui.estimate_remaining(10, 0, 100) is None
     assert gui.estimate_remaining(60, 50, 100) == 60
     assert gui.estimate_remaining(60, 100, 100) == 0
+
+
+def test_map_has_screen_reader_summary():
+    from pathlib import Path
+    import open_pcm
+    html = (Path(open_pcm.__file__).parent / "gui_page.html").read_text(encoding="utf-8")
+    assert 'role="img" aria-label="${esc(mapSummary)}"' in html
+    assert "const mapSummary=`Network map:" in html
+    assert "Prices by location and Most loaded lines tables" in html
