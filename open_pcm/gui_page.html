@@ -60,6 +60,17 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 .dlg-foot{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
 #status{min-height:1.4em}
 .empty{padding:40px;text-align:center;color:var(--mute)}
+@media (max-width:480px){
+html,body{overflow-x:hidden}
+header{flex-wrap:wrap;padding:8px 10px}
+main{padding:10px}
+button,.btn,input,select{min-height:32px}
+.row{flex-direction:column;align-items:stretch}
+.row>*{width:100%}
+.tabs{overflow-x:auto}
+.dlg-foot,.dlg-head{flex-wrap:wrap}
+.scroll{max-width:100%}
+}
 </style>
 </head>
 <body>
@@ -112,10 +123,10 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
       <div class="card" id="swCard"><h3>Sensitivity</h3><p class="muted">Run the case once per value with one input scaled (1.0 = unchanged). Uses the period above.</p>
         <div class="row"><label>Parameter<select id="swParam"><option value="fuel_price_scale">Fuel price scale</option><option value="load_scale">Load scale</option><option value="renewable_scale">Renewable capacity scale</option></select></label>
         <label>Values, comma separated<input id="swVals" value="0.9, 1.0, 1.1"></label><button type="button" id="swRun">Run sweep</button></div>
-        <p id="swMsg" class="muted" aria-live="polite"></p><p><a id="swCsv" href="#" download="sweep.csv" hidden>Download CSV</a></p><div class="scroll"><table id="swTbl"></table></div><div id="swChart"></div></div>
-      <div class="card" id="cmpCard" hidden><h3>Compare runs</h3><p class="muted" id="cmpNote"></p><div class="scroll"><table id="cmpTbl"></table></div></div>
+        <p id="swMsg" class="muted" aria-live="polite"></p><p><a id="swCsv" href="#" download="sweep.csv" hidden>Download CSV</a></p><div class="scroll" tabindex="0" role="region" aria-label="Table swTbl"><table id="swTbl"></table></div><div id="swChart"></div></div>
+      <div class="card" id="cmpCard" hidden><h3>Compare runs</h3><p class="muted" id="cmpNote"></p><div class="scroll" tabindex="0" role="region" aria-label="Table cmpTbl"><table id="cmpTbl"></table></div></div>
       <div id="dash" hidden>
-        <div class="card" id="poolResults" hidden><h3>Market pools</h3><div class="scroll"><table id="poolTotals"></table></div></div>
+        <div class="card" id="poolResults" hidden><h3>Market pools</h3><div class="scroll" tabindex="0" role="region" aria-label="Table poolTotals"><table id="poolTotals"></table></div></div>
         <div class="grid" id="tiles"></div>
         <div class="card" style="margin-top:12px"><h3>Hourly generation by source</h3><div id="mixChart"></div><div class="legend" id="mixLegend"></div></div>
         <div class="two">
@@ -127,13 +138,13 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
           <div class="card"><h3>Energy by source</h3><div id="typeChart"></div></div>
         </div>
         <div class="two">
-          <div class="card"><h3>Most loaded lines</h3><div class="scroll" style="max-height:320px"><table id="lineTbl"></table></div></div>
-          <div class="card"><h3>Prices by location</h3><div class="scroll" style="max-height:320px"><table id="locTbl"></table></div></div>
+          <div class="card"><h3>Most loaded lines</h3><div class="scroll" style="max-height:320px" tabindex="0" role="region" aria-label="Table lineTbl"><table id="lineTbl"></table></div></div>
+          <div class="card"><h3>Prices by location</h3><div class="scroll" style="max-height:320px" tabindex="0" role="region" aria-label="Table locTbl"><table id="locTbl"></table></div></div>
         </div>
-        <div class="card" id="regCard" hidden><h3>Regions</h3><div class="scroll" style="max-height:320px"><table id="regTbl"></table></div></div>
-        <div class="card" id="whCard" hidden><h3>Wheeling</h3><div class="scroll" style="max-height:320px"><table id="whTbl"></table></div></div>
+        <div class="card" id="regCard" hidden><h3>Regions</h3><div class="scroll" style="max-height:320px" tabindex="0" role="region" aria-label="Table regTbl"><table id="regTbl"></table></div></div>
+        <div class="card" id="whCard" hidden><h3>Wheeling</h3><div class="scroll" style="max-height:320px" tabindex="0" role="region" aria-label="Table whTbl"><table id="whTbl"></table></div></div>
         <div class="card" id="resCard" hidden><h3>Reserve</h3><div id="resChart"></div></div>
-        <div class="card"><h3>Plants</h3><div class="scroll" style="max-height:320px"><table id="plantTbl"></table></div></div>
+        <div class="card"><h3>Plants</h3><div class="scroll" style="max-height:320px" tabindex="0" role="region" aria-label="Table plantTbl"><table id="plantTbl"></table></div></div>
       </div>
     </section>
 
@@ -144,7 +155,7 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
           <div class="row"><button id="addRow">Add row</button><button id="saveTbl" class="primary">Save table</button></div>
         </div>
         <p class="muted" id="editNote"></p>
-        <div class="scroll"><table class="edit" id="grid"></table></div>
+        <div class="scroll" tabindex="0" role="region" aria-label="Table grid"><table class="edit" id="grid"></table></div>
       </div>
       <div class="card"><h3>Settings (case.json)</h3><div id="cfg" class="grid"></div>
         <div id="shedBlock" style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px">
@@ -161,13 +172,13 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 
     <section data-p="info" hidden>
       <div class="card"><h3>About this model</h3><p id="desc"></p><p class="muted" id="src"></p><div id="problems"></div></div>
-      <div class="card"><h3>Hourly profiles</h3><div class="scroll" style="max-height:300px"><table id="profTbl"></table></div></div>
+      <div class="card"><h3>Hourly profiles</h3><div class="scroll" style="max-height:300px" tabindex="0" role="region" aria-label="Table profTbl"><table id="profTbl"></table></div></div>
     </section>
   </div>
       <p id="svHint" class="muted" hidden>Run a case with Save results ticked to compare runs here.</p>
       <div class="card" id="svCard" hidden><h3>Compare saved runs</h3><p class="muted">Pick two saved runs. Difference is B minus A.</p>
         <p>A <select id="svA" aria-label="Run A"></select> B <select id="svB" aria-label="Run B"></select> <button id="svGo">Compare</button> <a id="svCsv" href="#" hidden>Download CSV</a></p>
-        <p id="svMsg" class="muted" aria-live="polite"></p><div class="scroll"><table id="svTbl"></table></div></div>
+        <p id="svMsg" class="muted" aria-live="polite"></p><div class="scroll" tabindex="0" role="region" aria-label="Table svTbl"><table id="svTbl"></table></div></div>
 </main>
 </div>
 
