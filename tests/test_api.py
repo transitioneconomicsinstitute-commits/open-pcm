@@ -42,6 +42,11 @@ def test_sweep(tmp_path):
     assert open(os.path.join(case, 'nodes.csv')).read() == before
     g = P.sweep(case, 'fuel_price_scale', [1.0, 2.0], year=2027, hours=(0, 5), out=tmp_path / 'g')
     assert g[1]['production_cost_usd'] > g[0]['production_cost_usd']
+    import csv
+    with open(tmp_path / 's' / 'sweep.csv') as f: c = list(csv.DictReader(f))
+    assert [float(x['value']) for x in c] == [1.0, 1.5]
+    assert set(c[0]) == {'value', 'load_mwh', 'unserved_mwh', 'mean_price', 'production_cost_usd'}
+    assert float(c[1]['load_mwh']) == pytest.approx(rows[1]['load_mwh'])
     with pytest.raises(ValueError): P.sweep(case, 'bogus', [1])
 
 
@@ -51,3 +56,4 @@ def test_sweep_cli(tmp_path, capsys):
     assert main(['sweep', case, '--param', 'renewable_scale', '--values', '0', '1', '--year', '2027',
                  '--hours', '0', '5', '--out', str(tmp_path / 'c')]) == 0
     assert 'Mean $/MWh' in capsys.readouterr().out
+    assert (tmp_path / 'c' / 'sweep.csv').is_file()
