@@ -42,6 +42,7 @@ th{position:sticky;top:0;background:var(--panel);font-weight:600}
 td.num{text-align:right;font-variant-numeric:tabular-nums}
 .scroll{overflow:auto;max-height:480px;border:1px solid var(--line);border-radius:6px}
 .edit td{padding:0}.edit td input{border:none;border-radius:0;width:100%;min-width:70px;padding:4px 6px;background:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .edit td input:focus{outline:2px solid var(--accent);background:var(--panel)}
 .edit td.x{width:28px;text-align:center}
 .muted{color:var(--mute)}.warn{color:var(--warn)}.ok{color:var(--ok)}
@@ -105,20 +106,20 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
           <p class="muted">Assign areas to a shared pool. Unassigned areas stay separate. Physical lines, losses and wheeling charges remain active in nodal runs.</p>
           <label>Area column<select id="poolColumn"></select></label><div id="poolAreas" class="row"></div><button type="button" id="saveSetup">Save scheduling and pool setup</button>
         </details>
-        <p id="status" class="muted"></p>
-        <p id="runProg" class="muted" hidden><b id="runElapsed"></b> <span id="runMsg"></span></p>
+        <p id="status" class="muted" aria-live="polite"></p>
+        <p id="runProg" class="muted" hidden aria-live="polite"><b id="runElapsed"></b> <span id="runMsg"></span></p>
       </div>
       <div class="card" id="swCard"><h3>Sensitivity</h3><p class="muted">Run the case once per value with one input scaled (1.0 = unchanged). Uses the period above.</p>
         <div class="row"><label>Parameter<select id="swParam"><option value="fuel_price_scale">Fuel price scale</option><option value="load_scale">Load scale</option><option value="renewable_scale">Renewable capacity scale</option></select></label>
         <label>Values, comma separated<input id="swVals" value="0.9, 1.0, 1.1"></label><button type="button" id="swRun">Run sweep</button></div>
-        <p id="swMsg" class="muted"></p><p><a id="swCsv" href="#" download="sweep.csv" hidden>Download CSV</a></p><div class="scroll"><table id="swTbl"></table></div><div id="swChart"></div></div>
+        <p id="swMsg" class="muted" aria-live="polite"></p><p><a id="swCsv" href="#" download="sweep.csv" hidden>Download CSV</a></p><div class="scroll"><table id="swTbl"></table></div><div id="swChart"></div></div>
       <div class="card" id="cmpCard" hidden><h3>Compare runs</h3><p class="muted" id="cmpNote"></p><div class="scroll"><table id="cmpTbl"></table></div></div>
       <div id="dash" hidden>
         <div class="card" id="poolResults" hidden><h3>Market pools</h3><div class="scroll"><table id="poolTotals"></table></div></div>
         <div class="grid" id="tiles"></div>
         <div class="card" style="margin-top:12px"><h3>Hourly generation by source</h3><div id="mixChart"></div><div class="legend" id="mixLegend"></div></div>
         <div class="two">
-          <div class="card"><h3>Price <select id="series" style="margin-left:8px"></select></h3><div id="priceChart"></div></div>
+          <div class="card"><h3>Price <select id="series" aria-label="Price series" style="margin-left:8px"></select></h3><div id="priceChart"></div></div>
           <div class="card"><h3>Price duration (mean price, sorted)</h3><div id="durChart"></div></div>
         </div>
         <div class="two">
@@ -139,7 +140,7 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
     <section data-p="edit" hidden>
       <div class="card">
         <div class="row" style="justify-content:space-between">
-          <div class="row"><label>Table<select id="tbl"></select></label><label>Filter<input id="filter" placeholder="type to filter rows"></label></div>
+          <div class="row"><label>Table<select id="tbl"></select></label><label>Filter<input id="filter" aria-label="Filter rows" placeholder="type to filter rows"></label></div>
           <div class="row"><button id="addRow">Add row</button><button id="saveTbl" class="primary">Save table</button></div>
         </div>
         <p class="muted" id="editNote"></p>
@@ -165,8 +166,8 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
   </div>
       <p id="svHint" class="muted" hidden>Run a case with Save results ticked to compare runs here.</p>
       <div class="card" id="svCard" hidden><h3>Compare saved runs</h3><p class="muted">Pick two saved runs. Difference is B minus A.</p>
-        <p>A <select id="svA"></select> B <select id="svB"></select> <button id="svGo">Compare</button> <a id="svCsv" href="#" hidden>Download CSV</a></p>
-        <p id="svMsg" class="muted"></p><div class="scroll"><table id="svTbl"></table></div></div>
+        <p>A <select id="svA" aria-label="Run A"></select> B <select id="svB" aria-label="Run B"></select> <button id="svGo">Compare</button> <a id="svCsv" href="#" hidden>Download CSV</a></p>
+        <p id="svMsg" class="muted" aria-live="polite"></p><div class="scroll"><table id="svTbl"></table></div></div>
 </main>
 </div>
 
@@ -176,11 +177,11 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
   <label>Mode <select id="newMode"><option>nodal</option><option>zonal</option></select></label>
   <label>Year <input id="newYear" type="number" min="2000" max="2100" value="2027"></label>
   <p class="muted" id="newNote">Saved in your home folder under open_pcm_cases.</p>
-  <div id="newOut" hidden><div id="newRes"></div><code id="newPath"></code> <button type="button" id="newCopy">Copy path</button></div>
+  <div id="newOut" hidden><div id="newRes" aria-live="polite"></div><code id="newPath"></code> <button type="button" id="newCopy">Copy path</button></div>
   <div class="dlg-foot" style="padding:0;border:0"><button type="button" id="newClose">Close</button><button class="primary" id="newGo" type="submit">Create</button></div>
 </form></dialog>
 <dialog id="dlg">
-  <div class="dlg-head"><button id="up" title="Up one folder">↑</button><input id="dlgPath"><button id="go">Go</button></div>
+  <div class="dlg-head"><button id="up" title="Up one folder" aria-label="Up one folder">↑</button><input id="dlgPath" aria-label="Folder path"><button id="go">Go</button></div>
   <div class="row" id="shortcuts" style="padding:6px 12px"></div>
   <div class="files" id="files"></div>
   <div class="dlg-foot"><span class="muted" id="dlgNote">Folders with nodes.csv are cases. Excel workbooks (.xlsx) open directly.</span>
@@ -245,7 +246,7 @@ async function openModel(path){
     $('src').textContent=d.config.source?('Source: '+d.config.source):'';
     $('problems').innerHTML=d.problems.length?'<p class="warn">'+d.problems.length+' problem(s) with the data:</p>':'<p class="ok">The data passes every check.</p>';
     if(d.problems.length)$('problems').appendChild(problemTable(d.problem_rows,d.problems));
-    $('profTbl').innerHTML='<tr><th>Column</th><th>Mean</th><th>Max</th></tr>'+d.profiles.map(p=>`<tr><td>${esc(p.name)}</td><td class="num">${fmt(p.mean,3)}</td><td class="num">${fmt(p.max,3)}</td></tr>`).join('');
+    $('profTbl').innerHTML='<tr><th scope="col">Column</th><th scope="col">Mean</th><th scope="col">Max</th></tr>'+d.profiles.map(p=>`<tr><td>${esc(p.name)}</td><td class="num">${fmt(p.mean,3)}</td><td class="num">${fmt(p.max,3)}</td></tr>`).join('');
     const tbl=$('tbl');tbl.innerHTML='';for(const k of Object.keys(t)){const o=document.createElement('option');o.value=k;o.textContent=k+' ('+t[k].rows.length+')';tbl.appendChild(o);}
     loadTable('nodes');renderCfg();syncRun();$('dash').hidden=true;status(d.problems.length?'Fix the data problems in Overview before running.':'Ready. Choose a period and press Run.',d.problems.length?'warn':'muted');
   }catch(e){alert(e.message);}
@@ -276,11 +277,11 @@ function loadTable(name){
 function defaultCols(n){return {storage:['name','node','mw','mwh','efficiency','initial_mwh','vom'],interchange:['name','node','import_mw','export_mw','price_usd_mwh','price_profile'],regions:['region','parent','max_export_mw','max_import_mw'],wheeling:['a','b','usd_mwh']}[n]||[];}
 function renderGrid(){
   const f=$('filter').value.toLowerCase();const ro=S.data.info.readonly;
-  let h='<tr><th></th>'+S.cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>';let shown=0;
+  let h='<tr><th scope="col"></th>'+S.cols.map(c=>'<th scope="col">'+esc(c)+'</th>').join('')+'</tr>';let shown=0;
   S.rows.forEach((r,i)=>{
     if(f&&!r.some(v=>String(v??'').toLowerCase().includes(f)))return; if(++shown>1500)return;
-    h+='<tr><td class="x">'+(ro?'':'<button data-del="'+i+'" title="Delete row" style="border:none;background:none;padding:0 4px">×</button>')+'</td>'+
-      S.cols.map((c,j)=>'<td><input data-r="'+i+'" data-c="'+j+'" value="'+esc(r[j]??'')+'"'+(ro?' readonly':'')+'></td>').join('')+'</tr>';
+    h+='<tr><td class="x">'+(ro?'':'<button data-del="'+i+'" title="Delete row" aria-label="Delete row" style="border:none;background:none;padding:0 4px">×</button>')+'</td>'+
+      S.cols.map((c,j)=>'<td><input aria-label="'+esc(c)+', row '+(i+1)+'" data-r="'+i+'" data-c="'+j+'" value="'+esc(r[j]??'')+'"'+(ro?' readonly':'')+'></td>').join('')+'</tr>';
   });
   $('grid').innerHTML=h+(shown>1500?'<tr><td colspan="99" class="muted">Showing the first 1,500 matching rows. Filter to find others.</td></tr>':'');
 }
@@ -375,7 +376,7 @@ $('swRun').onclick=async()=>{
       if(s.state==='error')throw new Error('The sweep failed: '+s.error);
       await new Promise(r=>setTimeout(r,1000));}
     const R=j.rows;msg.textContent='Done: '+R.length+' runs.';
-    $('swTbl').innerHTML='<tr><th>Value</th><th>Load, MWh</th><th>Unserved, MWh</th><th>Mean price</th><th>Production cost, $</th></tr>'+R.map(r=>`<tr><td class="num">${fmt(r.value,3)}</td><td class="num">${fmt(r.load_mwh,1)}</td><td class="num">${fmt(r.unserved_mwh,2)}</td><td class="num">${r.mean_price==null?'':fmt(r.mean_price,2)}</td><td class="num">${r.production_cost_usd==null?'':fmt(r.production_cost_usd,0)}</td></tr>`).join('');
+    $('swTbl').innerHTML='<tr><th scope="col">Value</th><th scope="col">Load, MWh</th><th scope="col">Unserved, MWh</th><th scope="col">Mean price</th><th scope="col">Production cost, $</th></tr>'+R.map(r=>`<tr><td class="num">${fmt(r.value,3)}</td><td class="num">${fmt(r.load_mwh,1)}</td><td class="num">${fmt(r.unserved_mwh,2)}</td><td class="num">${r.mean_price==null?'':fmt(r.mean_price,2)}</td><td class="num">${r.production_cost_usd==null?'':fmt(r.production_cost_usd,0)}</td></tr>`).join('');
     $('swChart').innerHTML=swSvg(R);
     const csv='value,load_mwh,unserved_mwh,mean_price,production_cost_usd\n'+R.map(r=>[r.value,r.load_mwh,r.unserved_mwh,r.mean_price,r.production_cost_usd].map(v=>v==null?'':v).join(',')).join('\n')+'\n';
     const a=$('swCsv');if(a.dataset.u)URL.revokeObjectURL(a.dataset.u);a.dataset.u=a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.hidden=false;
@@ -391,7 +392,7 @@ const CMP=[['load_MWh','Load','MWh',null],['unserved_MWh','Unserved energy','MWh
 async function svLoad(){try{const j=await api('/api/runs');const o=j.runs.map(r=>'<option value="'+esc(r.path)+'">'+esc(r.label)+'</option>').join('');$('svA').innerHTML=o;$('svB').innerHTML=o;if(j.runs.length>1)$('svB').selectedIndex=1;$('svMsg').textContent=j.runs.length<2?'Save at least two runs to compare them.':'';$('svCard').hidden=j.runs.length<2;$('svHint').hidden=j.runs.length>1;}catch(e){}}
 $('svGo').onclick=async()=>{const q='a='+encodeURIComponent($('svA').value)+'&b='+encodeURIComponent($('svB').value);$('svCsv').hidden=true;
   try{const j=await api('/api/compare?'+q);const f=v=>v==null?'n/a':v.toLocaleString(undefined,{maximumFractionDigits:2});
-  $('svTbl').innerHTML='<tr><th>Metric</th><th>Unit</th><th>A</th><th>B</th><th>Difference</th><th>%</th><th>Better</th></tr>'+j.rows.map(r=>'<tr><td>'+esc(r.label)+'</td><td>'+esc(r.unit)+'</td><td>'+f(r.a)+'</td><td>'+f(r.b)+'</td><td>'+f(r.diff)+'</td><td>'+(r.pct==null?'':r.pct.toFixed(1)+'%')+'</td><td>'+(r.better==='a'?'A':r.better==='b'?'B':'')+'</td></tr>').join('');
+  $('svTbl').innerHTML='<tr><th scope="col">Metric</th><th scope="col">Unit</th><th scope="col">A</th><th scope="col">B</th><th scope="col">Difference</th><th scope="col">%</th><th scope="col">Better</th></tr>'+j.rows.map(r=>'<tr><td>'+esc(r.label)+'</td><td>'+esc(r.unit)+'</td><td>'+f(r.a)+'</td><td>'+f(r.b)+'</td><td>'+f(r.diff)+'</td><td>'+(r.pct==null?'':r.pct.toFixed(1)+'%')+'</td><td>'+(r.better==='a'?'A':r.better==='b'?'B':'')+'</td></tr>').join('');
   $('svMsg').textContent='';$('svCsv').href='/api/compare_csv?'+q;$('svCsv').hidden=false;}catch(e){$('svMsg').textContent=e.message||String(e);}};
 svLoad();
 function cmpVal(s,k){return k==='curtailment_MWh'?(s.curtailment||{}).curtailed_MWh:s[k];}
@@ -399,7 +400,7 @@ function runLabel(j,n){return '#'+n+' '+j.case+' '+j.year+' h'+j.start+'-'+j.end
 function renderCompare(){
   const R=S.runs||[];$('cmpCard').hidden=R.length<2;if(R.length<2)return;
   const a=R[R.length-2],b=R[R.length-1];$('cmpNote').textContent='Difference is the latest run minus the one before it. Green with a sign: better (lower).';
-  $('cmpTbl').innerHTML='<tr><th>Metric</th><th>'+esc(a.label)+'</th><th>'+esc(b.label)+'</th><th>Difference</th></tr>'+CMP.map(([k,l,u,low])=>{
+  $('cmpTbl').innerHTML='<tr><th scope="col">Metric</th><th scope="col">'+esc(a.label)+'</th><th scope="col">'+esc(b.label)+'</th><th scope="col">Difference</th></tr>'+CMP.map(([k,l,u,low])=>{
     const x=cmpVal(a.s,k),y=cmpVal(b.s,k),has=x!=null&&y!=null,d=has?y-x:null;
     const good=has&&low&&Math.abs(d)>1e-9&&d<0,bad=has&&low&&Math.abs(d)>1e-9&&d>0;
     const txt=!has?'n/a':(d>0?'+':d<0?'-':'')+fmt(Math.abs(d),2)+(x?' ('+(d>0?'+':d<0?'-':'')+fmt(Math.abs(100*d/x),1)+'%)':'')+(good?' better':bad?' worse':'');
@@ -422,13 +423,13 @@ function show(j){
   lineChart($('priceChart'),d.hour,[{v:d.mean_price,c:css('--c1')}],'$/MWh');
   lineChart($('durChart'),d.duration.map((_,i)=>i),[{v:d.duration,c:css('--c2')}],'$/MWh','hours, highest price first');
   mapChart(d.map);barChart($('typeChart'),d.gen_by_type);
-  $('lineTbl').innerHTML='<tr><th>Line</th><th>From</th><th>To</th><th>MVA</th><th>Mean loading</th><th>Hours at limit</th></tr>'+d.lines.slice(0,100).map(l=>`<tr><td>${esc(l.name)}</td><td>${esc(l.frm)}</td><td>${esc(l.to)}</td><td class="num">${fmt(l.MVA,0)}</td><td class="num">${fmt(100*l.loading,0)}%</td><td class="num">${fmt(l.congested_h,0)}</td></tr>`).join('');
+  $('lineTbl').innerHTML='<tr><th scope="col">Line</th><th scope="col">From</th><th scope="col">To</th><th scope="col">MVA</th><th scope="col">Mean loading</th><th scope="col">Hours at limit</th></tr>'+d.lines.slice(0,100).map(l=>`<tr><td>${esc(l.name)}</td><td>${esc(l.frm)}</td><td>${esc(l.to)}</td><td class="num">${fmt(l.MVA,0)}</td><td class="num">${fmt(100*l.loading,0)}%</td><td class="num">${fmt(l.congested_h,0)}</td></tr>`).join('');
   const locs=Object.entries(d.locations).sort((a,b)=>b[1].mean-a[1].mean);
-  $('locTbl').innerHTML='<tr><th>Location</th><th>Mean $/MWh</th><th>Max $/MWh</th></tr>'+locs.slice(0,300).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="num">${fmt(v.mean,1)}</td><td class="num">${fmt(v.max,0)}</td></tr>`).join('');
-  $('plantTbl').innerHTML='<tr><th>Plant</th><th>Type</th><th>Bus / zone</th><th>GWh</th></tr>'+d.plants.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.type)}</td><td>${esc(p.node)}</td><td class="num">${fmt(p.MWh/1e3,2)}</td></tr>`).join('');
-  $('regCard').hidden=!d.regions; if(d.regions) $('regTbl').innerHTML='<tr><th>Region</th><th>Parent</th><th>Load, GWh</th><th>Unserved, GWh</th><th>Generation, GWh</th><th>Net export, GWh</th><th>Mean price</th></tr>'+d.regions.map(r=>`<tr><td>${'&nbsp;&nbsp;'.repeat(Math.max(0,(d.regions.reduce((m,x)=>Math.max(m,x.level),0))-r.level))}${esc(r.region)}</td><td>${esc(r.parent||'')}</td><td class="num">${fmt(r.load_MWh/1e3,1)}</td><td class="num">${fmt(r.unserved_MWh/1e3,2)}</td><td class="num">${fmt(r.generation_MWh/1e3,1)}</td><td class="num">${fmt(r.net_position_MWh/1e3,1)}</td><td class="num">${r.price_mean_usd_mwh==null?'':fmt(r.price_mean_usd_mwh,1)}</td></tr>`).join('');
-  $('whCard').hidden=!d.wheeling; if(d.wheeling) $('whTbl').innerHTML='<tr><th>Border</th><th>GWh</th><th>Charges, $</th></tr>'+d.wheeling.map(r=>`<tr><td>${esc(r.border)}</td><td class="num">${fmt(r.MWh/1e3,2)}</td><td class="num">${fmt(r.usd,0)}</td></tr>`).join('');
-  $('poolResults').hidden=!d.pools; if(d.pools)$('poolTotals').innerHTML='<tr><th>Pool</th><th>Load, MWh</th><th>Generation, MWh</th><th>Net export, MWh</th><th>Unserved, MWh</th></tr>'+d.pools.map(r=>`<tr><td>${esc(r.pool)}</td><td>${fmt(r.load_MWh,1)}</td><td>${fmt(r.gen_MWh,1)}</td><td>${fmt(r.net_export_MWh,1)}</td><td>${fmt(r.unserved_MWh,1)}</td></tr>`).join('');
+  $('locTbl').innerHTML='<tr><th scope="col">Location</th><th scope="col">Mean $/MWh</th><th scope="col">Max $/MWh</th></tr>'+locs.slice(0,300).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="num">${fmt(v.mean,1)}</td><td class="num">${fmt(v.max,0)}</td></tr>`).join('');
+  $('plantTbl').innerHTML='<tr><th scope="col">Plant</th><th scope="col">Type</th><th scope="col">Bus / zone</th><th scope="col">GWh</th></tr>'+d.plants.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.type)}</td><td>${esc(p.node)}</td><td class="num">${fmt(p.MWh/1e3,2)}</td></tr>`).join('');
+  $('regCard').hidden=!d.regions; if(d.regions) $('regTbl').innerHTML='<tr><th scope="col">Region</th><th scope="col">Parent</th><th scope="col">Load, GWh</th><th scope="col">Unserved, GWh</th><th scope="col">Generation, GWh</th><th scope="col">Net export, GWh</th><th scope="col">Mean price</th></tr>'+d.regions.map(r=>`<tr><td>${'&nbsp;&nbsp;'.repeat(Math.max(0,(d.regions.reduce((m,x)=>Math.max(m,x.level),0))-r.level))}${esc(r.region)}</td><td>${esc(r.parent||'')}</td><td class="num">${fmt(r.load_MWh/1e3,1)}</td><td class="num">${fmt(r.unserved_MWh/1e3,2)}</td><td class="num">${fmt(r.generation_MWh/1e3,1)}</td><td class="num">${fmt(r.net_position_MWh/1e3,1)}</td><td class="num">${r.price_mean_usd_mwh==null?'':fmt(r.price_mean_usd_mwh,1)}</td></tr>`).join('');
+  $('whCard').hidden=!d.wheeling; if(d.wheeling) $('whTbl').innerHTML='<tr><th scope="col">Border</th><th scope="col">GWh</th><th scope="col">Charges, $</th></tr>'+d.wheeling.map(r=>`<tr><td>${esc(r.border)}</td><td class="num">${fmt(r.MWh/1e3,2)}</td><td class="num">${fmt(r.usd,0)}</td></tr>`).join('');
+  $('poolResults').hidden=!d.pools; if(d.pools)$('poolTotals').innerHTML='<tr><th scope="col">Pool</th><th scope="col">Load, MWh</th><th scope="col">Generation, MWh</th><th scope="col">Net export, MWh</th><th scope="col">Unserved, MWh</th></tr>'+d.pools.map(r=>`<tr><td>${esc(r.pool)}</td><td>${fmt(r.load_MWh,1)}</td><td>${fmt(r.gen_MWh,1)}</td><td>${fmt(r.net_export_MWh,1)}</td><td>${fmt(r.unserved_MWh,1)}</td></tr>`).join('');
   $('resCard').hidden=!d.reserve; if(d.reserve) lineChart($('resChart'),d.hour,[{v:d.reserve.requirement,c:css('--c1')},{v:d.reserve.shortfall,c:css('--c4')},],'MW');
 }
 $('series').onchange=async()=>{
