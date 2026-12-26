@@ -38,11 +38,12 @@ def run_demo():
     """Solve the bundled demo through the Python API (open_pcm.demo) and return its summary and a report URL."""
     import tempfile
     from . import api
-    r = api.demo(tempfile.mkdtemp(prefix='open_pcm_demo_'))
+    saved = _run_dest('synthetic_4node') if ALLOW_PATHS else None  # loopback only: keep it with the other saved runs
+    r = api.demo(str(saved) if saved else tempfile.mkdtemp(prefix='open_pcm_demo_'))
     with _lock:
         did = uuid.uuid4().hex[:10]; DEMOS[did] = r.report
         while len(DEMOS) > MAX_RUNS: DEMOS.pop(next(iter(DEMOS)))
-    return dict(demo=did, year=r.year, report_url='/api/demo_report?id=' + did, text=r.summary(), mean_price=r.mean_price, unserved_mwh=r.unserved_mwh, load_mwh=r.load_mwh)
+    return dict(demo=did, year=r.year, report_url='/api/demo_report?id=' + did, text=r.summary(), mean_price=r.mean_price, unserved_mwh=r.unserved_mwh, load_mwh=r.load_mwh, saved_to=str(saved) if saved else None)
 
 # ---------------------------------------------------------------- cases
 
@@ -225,10 +226,13 @@ def run_status():
         if st == 'done': out['result'] = RUN['result']
         return out
 
+def _run_dest(folder):
+    return library.results_root() / Path(folder).stem / time.strftime('%Y%m%d-%H%M%S')
+
 def save_run(case, result, year, folder):
     """Write the run's CSV tables and report under ~/OPEN-PCM/results/<model>/<timestamp>."""
     from .__main__ import write_outputs
-    dest = library.results_root() / Path(folder).stem / time.strftime('%Y%m%d-%H%M%S')
+    dest = _run_dest(folder)
     dest.mkdir(parents=True, exist_ok=True)
     write_outputs(result, year, str(dest))
     report.write(case, result, year, str(dest), case_name=Path(folder).stem)

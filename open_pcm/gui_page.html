@@ -342,7 +342,7 @@ $('saveSetup').onclick=async()=>{
   try{const j=await api('/api/save_config',{path:S.model,config});S.data.config=config;renderCfg();status(j.problems.length?j.problems.join('; '):'Saved scheduling and pool setup.',j.problems.length?'warn':'ok');}catch(e){status(e.message,'warn');}
 };
 $('demoBtn').onclick=async()=>{const b=$('demoBtn');b.disabled=true;b.textContent='Solving example…';
-  try{const j=await api('/api/demo',{});$('demoTxt').textContent='Bundled synthetic example, '+j.year+': '+j.text.replace(/ Report:.*$/,'');$('demoFrame').src=j.report_url;$('demoView').hidden=false;}
+  try{const j=await api('/api/demo',{});$('demoTxt').textContent='Bundled synthetic example, '+j.year+': '+j.text.replace(/ Report:.*$/,'')+(j.saved_to?'. Saved to '+j.saved_to:'');$('demoFrame').src=j.report_url;$('demoView').hidden=false;}
   catch(e){alert(e.message);}finally{b.disabled=false;b.textContent='Load example';}};
 $('demoClose').onclick=()=>{$('demoView').hidden=true;};
 $('form').addEventListener('submit',async e=>{
