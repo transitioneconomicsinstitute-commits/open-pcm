@@ -340,3 +340,13 @@ def test_compare_saved_runs(server, tmp_path, monkeypatch):
 def test_start_page_has_compare_card(server):
     page = get(server + '/')[2]
     assert b'id="svCard"' in page and b'Save results ticked' in page
+
+
+def test_example_is_saved_with_runs(server, tmp_path, monkeypatch):
+    monkeypatch.setenv('HOME', str(tmp_path))
+    monkeypatch.delenv('OPEN_PCM_HOME', raising=False)
+    monkeypatch.setattr(gui, 'ALLOW_PATHS', True)
+    st, j = post(server + '/api/demo', {})
+    assert st == 200 and '/synthetic_4node/' in j['saved_to'].replace('\\', '/')
+    st, r = get_json(server + '/api/runs')
+    assert any(x['path'] == j['saved_to'] for x in r['runs'])
