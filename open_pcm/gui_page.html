@@ -202,6 +202,7 @@ async function api(path,body){
   const j=await r.json(); if(!r.ok) throw new Error(j.error||'request failed'); return j;
 }
 function syncRun(){const bad=!!(S.data&&S.data.problems&&S.data.problems.length);$('run').disabled=bad;$('runGuard').hidden=!bad;}
+function showFail(title,s){const d=document.createElement('details');d.innerHTML='<summary>Technical detail</summary>';const pre=document.createElement('pre');pre.textContent=s.error;d.appendChild(pre);$('status').className='warn';$('status').textContent=title+(s.help||'The run stopped before it finished. Check the case inputs, then try again.')+' ';$('status').appendChild(d);}
 function status(msg,cls){$('status').className=cls||'muted';$('status').textContent=msg;}
 
 async function boot(){
@@ -357,13 +358,13 @@ $('form').addEventListener('submit',async e=>{
     let j;for(;;){const s=await api('/api/run_status');
       $('runElapsed').textContent=s.elapsed_s.toFixed(0)+' s';$('runMsg').textContent=s.message?'· '+s.message:'';
       if(s.state==='done'){j=s.result;break;}
-      if(s.state==='error')throw new Error('The run failed: '+s.error);
+      if(s.state==='error'){const e=new Error('The run failed: '+s.error);e.fail=s;throw e;}
       await new Promise(r=>setTimeout(r,1000));}
     S.last=j;
     status(`${j.status} in ${j.seconds}s · ${j.mode} · ${j.year} · hours ${j.start}–${j.end}`+(j.saved_to?' · results saved to '+j.saved_to:''),'ok');
     if(j.saved_to) $('status').innerHTML+=' · <a href="/api/report?path='+encodeURIComponent(j.saved_to+'/report_'+j.year+'.html')+'" target="_blank">open report</a>'+' · <a href="/api/export_excel?path='+encodeURIComponent(j.saved_to)+'" download>Download Excel</a>';
     show(j);
-  }catch(err){status(err.message,'warn');}finally{prog.hidden=true;syncRun();}
+  }catch(err){if(err.fail)showFail('The run failed. ',err.fail);else status(err.message,'warn');}finally{prog.hidden=true;syncRun();}
 });
 
 $('swRun').onclick=async()=>{
