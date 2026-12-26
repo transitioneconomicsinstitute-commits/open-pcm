@@ -180,3 +180,17 @@ def test_map_data_none_without_coordinates():
     case, res = _solved_example()
     case.nodes = case.nodes.drop(columns=['lat', 'lon'])
     assert report.map_data(case, res) is None
+
+def test_new_case_endpoint(server, tmp_path, monkeypatch):
+    monkeypatch.setenv('HOME', str(tmp_path))
+    st, r = post(server + '/api/new_case', dict(name='mine', mode='zonal', year=2030))
+    assert st == 200 and r['path'] == str(tmp_path / 'open_pcm_cases' / 'mine')
+    assert isinstance(r['problems'], list)
+    cfg = json.loads((tmp_path / 'open_pcm_cases' / 'mine' / 'case.json').read_text())
+    assert cfg['mode'] == 'zonal' and cfg['base_year'] == 2030
+    st, _ = post(server + '/api/new_case', dict(name='mine', mode='nodal', year=2030))
+    assert st == 400
+    for bad in ('../x', 'a/b', '', '.hidden'):
+        assert post(server + '/api/new_case', dict(name=bad, mode='nodal', year=2030))[0] == 400
+    assert post(server + '/api/new_case', dict(name='ok2', mode='bogus', year=2030))[0] == 400
+    assert sorted(p.name for p in (tmp_path / 'open_pcm_cases').iterdir()) == ['mine']

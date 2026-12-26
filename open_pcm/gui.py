@@ -9,14 +9,14 @@ packaged models read-only and nothing else.
 """
 from __future__ import annotations
 
-import argparse, json, math, os, sys, threading, time, traceback, uuid, webbrowser
+import argparse, json, re, math, os, sys, threading, time, traceback, uuid, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 
 import numpy as np, pandas as pd
 
-from . import Case, CaseError, __version__, dispatch, library, report
+from . import workbook, Case, CaseError, __version__, dispatch, library, report
 from .run import MODES
 from .validate import check_case
 
@@ -331,6 +331,29 @@ def copy_model(src, name):
     if not ALLOW_PATHS: raise PermissionError('copying needs the server on 127.0.0.1')
     return dict(path=str(library.copy_model(resolve_case(src), name)))
 
+def cases_root():
+    return Path.home() / 'open_pcm_cases'
+
+def new_case(name, mode, year):
+    """Start a case in ~/open_pcm_cases/<name> (never overwriting), check it and report."""
+    if not ALLOW_PATHS: raise PermissionError('creating a case needs the server on 127.0.0.1')
+    name = str(name or '').strip()
+    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}', name):
+        raise ValueError('folder name: 1 to 64 letters, digits, hyphens or underscores, starting with a letter or digit')
+    if mode not in ('nodal', 'zonal'): raise ValueError('mode must be nodal or zonal')
+    year = _int(year, 'year')
+    if not 2000 <= year <= 2100: raise ValueError('year must be between 2000 and 2100')
+    root = cases_root(); folder = root / name
+    if folder.exists(): raise ValueError(f'{folder} already exists; choose another name')
+    root.mkdir(parents=True, exist_ok=True)
+    workbook.new_case(folder)
+    cfg_path = folder / 'case.json'
+    cfg = json.loads(cfg_path.read_text())
+    cfg.update(mode=mode, base_year=year, title=name)
+    cfg_path.write_text(json.dumps(cfg, indent=1) + '\n')
+    problems = check_case(Case(str(folder), validate=False))
+    return dict(path=str(folder), problems=problems)
+
 def models():
     out = library.list_models()
     if not ALLOW_PATHS: out = [m for m in out if m['readonly']]
@@ -414,6 +437,7 @@ class Handler(BaseHTTPRequestHandler):
             '/api/run': lambda: run_case(**parse_run(body)),
             '/api/save_table': lambda: save_table(body.get('path', ''), body.get('table'), body.get('columns') or [], body.get('rows') or []),
             '/api/save_config': lambda: save_config(body.get('path', ''), body.get('config')),
+            '/api/new_case': lambda: new_case(body.get('name'), body.get('mode'), body.get('year')),
             '/api/copy': lambda: copy_model(body.get('path', ''), body.get('name', '')),
         }
         if path not in routes:

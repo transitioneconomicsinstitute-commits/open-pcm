@@ -63,7 +63,7 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 </head>
 <body>
 <header><h1>OPEN-PCM</h1><span class="v" id="ver"></span><span style="flex:1"></span>
-  <button id="demoBtn" class="primary" title="Solve the bundled synthetic example and show its report">Load example</button> <button id="openBtn" hidden>Open folder or workbook…</button></header>
+  <button id="demoBtn" class="primary" title="Solve the bundled synthetic example and show its report">Load example</button> <button id="newBtn" hidden>New case…</button> <button id="openBtn" hidden>Open folder or workbook…</button></header>
 <style>#demoView[hidden]{display:none!important}</style><div id="demoView" hidden style="position:fixed;inset:48px 0 0 0;background:#fff;z-index:9;display:flex;flex-direction:column"><div style="padding:6px 12px;color:#111"><b id="demoTxt"></b> <button id="demoClose">Close report</button></div><iframe id="demoFrame" style="flex:1;border:0"></iframe></div>
 <div class="app">
 <aside>
@@ -160,6 +160,15 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 </main>
 </div>
 
+<dialog id="newDlg"><form id="newForm" style="padding:14px;display:grid;gap:10px" method="dialog">
+  <b>New case</b>
+  <label>Folder name <input id="newName" required pattern="[A-Za-z0-9][A-Za-z0-9_\-]*" maxlength="64"></label>
+  <label>Mode <select id="newMode"><option>nodal</option><option>zonal</option></select></label>
+  <label>Year <input id="newYear" type="number" min="2000" max="2100" value="2027"></label>
+  <p class="muted" id="newNote">Saved in your home folder under open_pcm_cases.</p>
+  <div id="newOut" hidden><div id="newRes"></div><code id="newPath"></code> <button type="button" id="newCopy">Copy path</button></div>
+  <div class="dlg-foot" style="padding:0;border:0"><button type="button" id="newClose">Close</button><button class="primary" id="newGo" type="submit">Create</button></div>
+</form></dialog>
 <dialog id="dlg">
   <div class="dlg-head"><button id="up" title="Up one folder">↑</button><input id="dlgPath"><button id="go">Go</button></div>
   <div class="row" id="shortcuts" style="padding:6px 12px"></div>
@@ -185,7 +194,7 @@ function status(msg,cls){$('status').className=cls||'muted';$('status').textCont
 
 async function boot(){
   const j=await api('/api/models'); S.paths=j.paths; $('ver').textContent='v'+j.version;
-  $('openBtn').hidden=!j.paths;
+  $('openBtn').hidden=!j.paths;$('newBtn').hidden=!j.paths;
   $('wsNote').textContent=j.paths?'Your copies are saved in '+j.workspace:'This server is not on 127.0.0.1, so only packaged models can be opened.';
   const lib=$('lib'); lib.innerHTML=''; let region=null;
   for(const m of j.models){
@@ -443,6 +452,17 @@ async function browse(p){
     $('files').innerHTML=j.entries.length?j.entries.map(e=>`<button data-p="${esc(e.path)}" data-k="${e.kind}">${e.kind==='folder'?'📁':e.kind==='case'?'⚡':'📗'} ${esc(e.name)} <span class="muted">${e.kind==='folder'?'':e.kind==='case'?'case':'workbook'}</span></button>`).join(''):'<p class="muted" style="padding:8px">No folders or workbooks here.</p>';
   }catch(e){$('dlgNote').textContent=e.message;}
 }
+$('newBtn').onclick=()=>{$('newOut').hidden=true;$('newDlg').showModal();};
+$('newClose').onclick=()=>$('newDlg').close();
+$('newCopy').onclick=()=>{const t=$('newPath').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t);};
+$('newForm').onsubmit=async e=>{e.preventDefault();const b=$('newGo');b.disabled=true;
+  try{const r=await api('/api/new_case',{name:$('newName').value,mode:$('newMode').value,year:+$('newYear').value});
+    $('newPath').textContent=r.path;$('newOut').hidden=false;
+    $('newRes').textContent=r.problems.length?'Check found '+r.problems.length+' problem(s) to fix:':'Check passed.';
+    if(r.problems.length){const u=document.createElement('ul');for(const p of r.problems){const l=document.createElement('li');l.textContent=p;u.appendChild(l);}$('newRes').appendChild(u);}
+    await boot();await openModel(r.path);
+  }catch(err){$('newOut').hidden=false;$('newPath').textContent='';$('newRes').textContent='Could not create: '+err.message;}
+  b.disabled=false;};
 $('openBtn').onclick=()=>{$('dlg').showModal();browse(localStorageGet('dir'));};
 $('files').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k==='workbook'){choose(b.dataset.p);}else browse(b.dataset.p);};
 $('files').ondblclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.k==='case')choose(b.dataset.p);};
