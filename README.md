@@ -1,5 +1,7 @@
 # OPEN-PCM
 
+See the [changelog](CHANGELOG.md) for what has changed.
+
 OPEN-PCM is a small production cost model for power systems, written in Python. It solves hourly dispatch with DC power flow, line losses, thermal plant fuel costs, wind and solar profiles, storage, hydro energy budgets, minimum plant output, an upward reserve requirement co-optimised with energy, and import/export points, using the open-source HiGHS solver. The default is one nodal linear programme. The same case can also be cleared as a zonal market, or as a zonal market followed by a nodal solve inside each zone.
 
 It is a standalone tool: install it, start a case with `open-pcm new`, fill in CSV files or one Excel workbook, check it, solve it, and read the HTML report, from the command line or a local web page. **[docs/USER_GUIDE.md](docs/USER_GUIDE.md)** walks through a study from start to finish.
