@@ -40,7 +40,7 @@ def test_sweep(tmp_path):
     assert [r['value'] for r in rows] == [1.0, 1.5]
     assert rows[1]['load_mwh'] > 1.4 * rows[0]['load_mwh']
     assert open(os.path.join(case, 'nodes.csv')).read() == before
-    g = P.sweep(case, 'gas_price_scale', [1.0, 2.0], year=2027, hours=(0, 5), out=tmp_path / 'g')
+    g = P.sweep(case, 'fuel_price_scale', [1.0, 2.0], year=2027, hours=(0, 5), out=tmp_path / 'g')
     assert g[1]['production_cost_usd'] > g[0]['production_cost_usd']
     with pytest.raises(ValueError): P.sweep(case, 'bogus', [1])
 

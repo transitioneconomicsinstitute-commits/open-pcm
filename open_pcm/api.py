@@ -31,12 +31,12 @@ def demo(out=None):
     case=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'examples', 'synthetic_4node')
     return run_case(case, 2027, out, hours=(0, 47))
 
-SWEEP_PARAMS={'gas_price_scale':('generators.csv','fuel_usd_mmbtu','thermal plants with a fuel price: fuel price'),
+SWEEP_PARAMS={'fuel_price_scale':('generators.csv','fuel_usd_mmbtu','thermal plants with a fuel price: fuel price'),
               'load_scale':('nodes.csv','peak_MW','every node: peak_MW (the load profile is a fraction of it)'),
               'renewable_scale':('generators.csv','mw','plants with a profile: mw')}
 
 def sweep(case, param, values, year=None, hours=(0, 167), out=None):
-    """Run `case` once per value with one input scaled: gas_price_scale (fuel_usd_mmbtu of thermal plants), load_scale
+    """Run `case` once per value with one input scaled: fuel_price_scale (fuel_usd_mmbtu of thermal plants), load_scale
     (peak_MW of every node), renewable_scale (mw of plants with a profile). Each run uses a temporary copy; the case
     folder is never changed. Returns a list of dicts: value, load_mwh, unserved_mwh, mean_price, production_cost_usd.
     Run folders go under `out` (default: a new temporary folder)."""
@@ -52,7 +52,7 @@ def sweep(case, param, values, year=None, hours=(0, 167), out=None):
         with tempfile.TemporaryDirectory(prefix='open_pcm_case_') as tmp:
             work=os.path.join(tmp, 'case'); shutil.copytree(case, work)
             p=os.path.join(work, fname); df=pd.read_csv(p)
-            if param=='gas_price_scale': m=(df['type']=='thermal')
+            if param=='fuel_price_scale': m=(df['type']=='thermal')
             elif param=='renewable_scale': m=df['profile'].notna() & (df['profile'].astype(str).str.strip()!='')
             else: m=pd.Series(True, index=df.index)
             df.loc[m, col]=df.loc[m, col]*v

@@ -8,7 +8,7 @@
     open-pcm from-xlsx BOOK.xlsx FOLDER    workbook -> case folder
     open-pcm export-results DIR [--out F.xlsx]   saved results -> one Excel workbook
     open-pcm compare OUT_A OUT_B           side-by-side table of two finished runs
-    open-pcm sweep CASE --param P --values V...  rerun with gas_price_scale, load_scale or renewable_scale
+    open-pcm sweep CASE --param P --values V...  rerun with fuel_price_scale, load_scale or renewable_scale
     open-pcm gui                           local web UI
 
 CASE is a case folder or an .xlsx workbook.
@@ -48,7 +48,7 @@ def _command(cmd, argv):
         c.name_a,c.name_b=os.path.basename(os.path.normpath(A.out_a))[:14],os.path.basename(os.path.normpath(A.out_b))[:14]
         print(c); return 0
     if cmd=='sweep':
-        a.add_argument('case'); a.add_argument('--param', required=True, choices=('gas_price_scale','load_scale','renewable_scale'))
+        a.add_argument('case'); a.add_argument('--param', required=True, choices=('fuel_price_scale','load_scale','renewable_scale'))
         a.add_argument('--values', nargs='+', type=float, required=True); a.add_argument('--year', type=int)
         a.add_argument('--hours', nargs=2, type=int, default=[0,167], metavar=('START','END')); a.add_argument('--out')
         A=a.parse_args(argv)
