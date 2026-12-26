@@ -72,6 +72,7 @@ button,.btn,input,select{min-height:32px}
 .scroll{max-width:100%}
 }
 #docOut td{overflow-wrap:anywhere}
+#lib [hidden]{display:none}
 </style>
 </head>
 <body>
@@ -81,7 +82,10 @@ button,.btn,input,select{min-height:32px}
 <div class="app">
 <aside>
   <h2>Model library</h2>
+  <label for="libFilter" class="muted" style="font-size:12px">Filter models</label>
+  <input id="libFilter" type="search" placeholder="Name or region" autocomplete="off" style="width:100%;box-sizing:border-box">
   <div id="lib"></div>
+  <p class="muted" id="libNone" hidden>No models match</p>
   <p class="muted" id="wsNote" style="font-size:12px"></p>
 </aside>
 <main>
@@ -211,6 +215,17 @@ const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim
 const col=(k,i)=>css(COLORS[k]||('--c'+((i%10)+1)));
 let S={paths:false,model:null,data:null,last:null,table:null,rows:[],cols:[]};
 
+function filterLib(){
+  const q=$('libFilter').value.trim().toLowerCase(); let any=false, head=null, headShown=false;
+  for(const el of $('lib').children){
+    if(el.tagName==='H2'){head=el;head.hidden=true;continue;}
+    const hit=!q||(el.dataset.name||'').toLowerCase().includes(q)||(el.dataset.region||'').toLowerCase().includes(q);
+    el.hidden=!hit; if(hit){any=true; if(head)head.hidden=false;}
+  }
+  $('libNone').hidden=any||!$('lib').children.length;
+}
+$('libFilter').addEventListener('input',filterLib);
+$('libFilter').addEventListener('keydown',e=>{if(e.key==='Escape'){e.target.value='';filterLib();}});
 async function api(path,body){
   const r=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});
   const j=await r.json(); if(!r.ok) throw new Error(j.error||'request failed'); return j;
@@ -226,11 +241,12 @@ async function boot(){
   $('wsNote').textContent=j.paths?'Your copies are saved in '+j.workspace:'This server is not on 127.0.0.1, so only packaged models can be opened.';
   const lib=$('lib'); lib.innerHTML=''; let region=null;
   for(const m of j.models){
-    if(m.region!==region){region=m.region;const h=document.createElement('h2');h.textContent=region;lib.appendChild(h);}
-    const b=document.createElement('button');b.className='model';b.dataset.path=m.path;
+    if(m.region!==region){region=m.region;const h=document.createElement('h2');h.textContent=region;h.dataset.region=region;lib.appendChild(h);}
+    const b=document.createElement('button');b.className='model';b.dataset.path=m.path;b.dataset.region=m.region||'';b.dataset.name=m.name;
     b.innerHTML=esc(m.name)+'<small>'+fmt(m.nodes,0)+' buses · '+fmt(m.generators,0)+' plants'+(m.readonly?'':' · editable')+'</small>';
     b.onclick=()=>openModel(m.path);lib.appendChild(b);
   }
+  filterLib();
   if(!$('mode').options.length){const ex=await api('/api/examples');
     for(const mo of ex.modes){const o=document.createElement('option');o.value=mo;o.textContent=mo;$('mode').appendChild(o);}}
   const last=localStorageGet('model'); if(last&&!S.model&&j.models.some(m=>m.path===last)) openModel(last);
