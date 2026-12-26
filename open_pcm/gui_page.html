@@ -201,6 +201,7 @@ async function api(path,body){
   const r=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});
   const j=await r.json(); if(!r.ok) throw new Error(j.error||'request failed'); return j;
 }
+function leftText(sec){if(sec<45)return 'less than a minute left';const m=Math.round(sec/60);if(m<60)return 'about '+m+' min left';const h=Math.round(sec/360)/10;return 'about '+h+' h left';}
 function syncRun(){const bad=!!(S.data&&S.data.problems&&S.data.problems.length);$('run').disabled=bad;$('runGuard').hidden=!bad;}
 function showFail(title,s){const d=document.createElement('details');d.innerHTML='<summary>Technical detail</summary>';const pre=document.createElement('pre');pre.textContent=s.error;d.appendChild(pre);$('status').className='warn';$('status').textContent=title+(s.help||'The run stopped before it finished. Check the case inputs, then try again.')+' ';$('status').appendChild(d);}
 function status(msg,cls){$('status').className=cls||'muted';$('status').textContent=msg;}
@@ -356,7 +357,7 @@ $('form').addEventListener('submit',async e=>{
   const prog=$('runProg');
   try{await api('/api/run',body);prog.hidden=false;status('Solving chronological windows…');
     let j;for(;;){const s=await api('/api/run_status');
-      $('runElapsed').textContent=s.elapsed_s.toFixed(0)+' s';$('runMsg').textContent=s.message?'· '+s.message:'';
+      $('runElapsed').textContent=s.elapsed_s.toFixed(0)+' s';$('runMsg').textContent=(s.hours_total?'· '+s.hours_done+' of '+s.hours_total+' hours solved'+(s.state==='running'&&s.remaining_s!=null?', '+leftText(s.remaining_s):''):'')+(s.message?' · '+s.message:'');
       if(s.state==='done'){j=s.result;break;}
       if(s.state==='error'){const e=new Error('The run failed: '+s.error);e.fail=s;throw e;}
       await new Promise(r=>setTimeout(r,1000));}

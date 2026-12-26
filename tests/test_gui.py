@@ -398,3 +398,10 @@ def test_page_accessibility(server):
     bad = [a for a, wrapped in p.ctrls if not (wrapped or a.get('aria-label') or a.get('id') in p.labelled)]
     assert not bad, bad
     assert p.live
+
+
+def test_estimate_remaining():
+    assert gui.estimate_remaining(10, 5, 100) is None
+    assert gui.estimate_remaining(10, 0, 100) is None
+    assert gui.estimate_remaining(60, 50, 100) == 60
+    assert gui.estimate_remaining(60, 100, 100) == 0
