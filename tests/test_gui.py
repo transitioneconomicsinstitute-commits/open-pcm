@@ -100,11 +100,11 @@ def test_run_rejects_bad_case(server):
 
 def test_save_config_shedding_round_trip(server, tmp_path):
     case = copy_case(tmp_path)
-    cfg = json.loads((case / 'case.json').read_text())
+    cfg = json.loads((case / 'case.json').read_text(encoding='utf-8'))
     cfg.update(shed_usd_mwh=80, shed_frac=0.2)
     status, out = post(server + '/api/save_config', dict(path=str(case), config=cfg))
     assert status == 200 and out['problems'] == []
-    saved = json.loads((case / 'case.json').read_text())
+    saved = json.loads((case / 'case.json').read_text(encoding='utf-8'))
     assert saved['shed_usd_mwh'] == 80 and saved['shed_frac'] == 0.2
     status, model = get_json(server + '/api/model?path=' + urllib.parse.quote(str(case)))
     assert status == 200
@@ -120,7 +120,7 @@ def test_run_reports_shedding_summary(server, tmp_path):
     nodes = pd.read_csv(case / 'nodes.csv')
     nodes['peak_MW'] *= 0.75          # spare capacity, so the shedding price is what binds
     nodes.to_csv(case / 'nodes.csv', index=False)
-    cfg = json.loads((case / 'case.json').read_text())
+    cfg = json.loads((case / 'case.json').read_text(encoding='utf-8'))
     cfg.update(shed_usd_mwh=80, shed_frac=0.25)
     status, saved = post(server + '/api/save_config', dict(path=str(case), config=cfg))
     assert status == 200 and saved['problems'] == []
@@ -134,7 +134,7 @@ def test_run_reports_shedding_summary(server, tmp_path):
 
 def test_run_without_shedding_has_no_shedding_fields(server, tmp_path):
     case = copy_case(tmp_path)
-    cfg = json.loads((case / 'case.json').read_text())
+    cfg = json.loads((case / 'case.json').read_text(encoding='utf-8'))
     cfg.update(shed_usd_mwh=None, shed_frac=0.25)   # what un-ticking the GUI box saves
     status, saved = post(server + '/api/save_config', dict(path=str(case), config=cfg))
     assert status == 200 and saved['problems'] == []
@@ -199,7 +199,7 @@ def test_new_case_endpoint(server, tmp_path, monkeypatch):
     st, r = post(server + '/api/new_case', dict(name='mine', mode='zonal', year=2030))
     assert st == 200 and r['path'] == str(tmp_path / 'open_pcm_cases' / 'mine')
     assert isinstance(r['problems'], list)
-    cfg = json.loads((tmp_path / 'open_pcm_cases' / 'mine' / 'case.json').read_text())
+    cfg = json.loads((tmp_path / 'open_pcm_cases' / 'mine' / 'case.json').read_text(encoding='utf-8'))
     assert cfg['mode'] == 'zonal' and cfg['base_year'] == 2030
     st, _ = post(server + '/api/new_case', dict(name='mine', mode='nodal', year=2030))
     assert st == 400
@@ -331,7 +331,7 @@ def test_compare_saved_runs(server, tmp_path, monkeypatch):
     root = gui.library.results_root()
     for i, name in enumerate(('t1', 't2')):
         d = root / 'm' / name; d.mkdir(parents=True)
-        (d / 'summary_2027.json').write_text(json.dumps(dict(load_MWh=100, price_mean_usd_mwh=10 + i)))
+        (d / 'summary_2027.json').write_text(json.dumps(dict(load_MWh=100, price_mean_usd_mwh=10 + i)), encoding='utf-8')
     q = urllib.parse.quote
     a, b = str(root / 'm' / 't1'), str(root / 'm' / 't2')
     assert len(get_json(server + '/api/runs')[1]['runs']) == 2

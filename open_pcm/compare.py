@@ -18,7 +18,7 @@ def _data(x):
         names=sorted(n for n in os.listdir(p) if n.startswith('summary_') and n.endswith('.json'))
         if not names: raise FileNotFoundError(f'no summary_YEAR.json in {p} (was the run made with --no-report?)')
         p=os.path.join(p,names[0])
-    with open(p) as f: return json.load(f)
+    with open(p, encoding='utf-8') as f: return json.load(f)
 
 def _value(d,key):
     if key=='curtailment_MWh': return (d.get('curtailment') or {}).get('curtailed_MWh')
@@ -41,7 +41,7 @@ class Comparison:
     def to_csv(s, path):
         """Write the table to a CSV file: one row per metric, with the run names as column headers."""
         import csv
-        with open(path,'w',newline='') as f:
+        with open(path,'w',newline='', encoding='utf-8') as f:
             w=csv.writer(f); w.writerow(['metric','unit',s.name_a,s.name_b,'diff_b_minus_a','pct','better'])
             for r in s.rows: w.writerow([r['label'],r['unit']]+['' if r[k] is None else r[k] for k in ('a','b','diff','pct')]+[{'a':s.name_a,'b':s.name_b}.get(r['better'],'')])
 

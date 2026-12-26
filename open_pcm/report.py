@@ -226,6 +226,6 @@ def write(case, result, year, out_dir, case_name='case'):
     """Write summary.json and report.html into out_dir. Returns the summary dict."""
     import os
     s=summary(case, result, year)
-    with open(os.path.join(out_dir,f'summary_{year}.json'),'w') as f: json.dump(s,f,indent=1); f.write('\n')
+    with open(os.path.join(out_dir,f'summary_{year}.json'),'w', encoding='utf-8') as f: json.dump(s,f,indent=1); f.write('\n')
     with open(os.path.join(out_dir,f'report_{year}.html'),'w',encoding='utf-8') as f: f.write(html_report(case_name,s,result,case))
     return s

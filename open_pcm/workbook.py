@@ -31,27 +31,27 @@ def new_case(folder, empty=False):
     if empty:
         folder.mkdir(parents=True, exist_ok=True)
         (folder/'case.json').write_text(json.dumps(dict(base_year=2026, voll_usd_mwh=1500, ref_node=1,
-                                                        demand_growth=0.0), indent=1)+'\n')
-        (folder/'nodes.csv').write_text('node,name,peak_MW,zone\n')
-        (folder/'generators.csv').write_text('name,node,type,mw,heat_rate,fuel_usd_mmbtu,vom,profile,min_mw,must_run,energy_mwh_year,reserve_mw\n')
-        (folder/'branches.csv').write_text('name,from,to,MVA,x_pu,loss_pct\n')
-        (folder/'profiles.csv').write_text('hour,load\n'+''.join(f'{h},\n' for h in range(8760)))
+                                                        demand_growth=0.0), indent=1)+'\n', encoding='utf-8')
+        (folder/'nodes.csv').write_text('node,name,peak_MW,zone\n', encoding='utf-8')
+        (folder/'generators.csv').write_text('name,node,type,mw,heat_rate,fuel_usd_mmbtu,vom,profile,min_mw,must_run,energy_mwh_year,reserve_mw\n', encoding='utf-8')
+        (folder/'branches.csv').write_text('name,from,to,MVA,x_pu,loss_pct\n', encoding='utf-8')
+        (folder/'profiles.csv').write_text('hour,load\n'+''.join(f'{h},\n' for h in range(8760)), encoding='utf-8')
     else:
         shutil.copytree(EXAMPLE, folder, dirs_exist_ok=True)
-        c=json.loads((folder/'case.json').read_text())
+        c=json.loads((folder/'case.json').read_text(encoding='utf-8'))
         c['description']='Copied from the SYNTHETIC 4-node example. Replace every file with your own data.'
-        (folder/'case.json').write_text(json.dumps(c, indent=1)+'\n')
+        (folder/'case.json').write_text(json.dumps(c, indent=1)+'\n', encoding='utf-8')
         rm=folder/'README.md'
         if rm.exists(): rm.unlink()
     for name,head in OPTIONAL_HEADERS.items():
         p=folder/f'{name}.csv'
-        if not p.exists(): p.write_text(head)
+        if not p.exists(): p.write_text(head, encoding='utf-8')
     return folder
 
 def case_to_xlsx(folder, xlsx):
     """Write a case folder to one workbook."""
     _need_openpyxl(); folder=Path(folder)
-    cfg=json.loads((folder/'case.json').read_text()) if (folder/'case.json').exists() else {}
+    cfg=json.loads((folder/'case.json').read_text(encoding='utf-8')) if (folder/'case.json').exists() else {}
     with pd.ExcelWriter(xlsx, engine='openpyxl') as w:
         pd.DataFrame([dict(key=k, value=json.dumps(v) if isinstance(v,(dict,list)) else v) for k,v in cfg.items()],
                      columns=['key','value']).to_excel(w, sheet_name='case', index=False)
@@ -84,7 +84,7 @@ def xlsx_to_case(xlsx, folder, overwrite=False):
     for rec in sheets['case'].to_dict('records'):
         k=rec.get('key')
         if isinstance(k,str) and k.strip(): cfg[k.strip()]=_value(rec.get('value'))
-    (folder/'case.json').write_text(json.dumps(cfg, indent=1)+'\n')
+    (folder/'case.json').write_text(json.dumps(cfg, indent=1)+'\n', encoding='utf-8')
     for t in TABLES:
         if t in sheets:
             df=sheets[t].dropna(how='all')

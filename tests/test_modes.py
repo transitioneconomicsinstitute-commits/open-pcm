@@ -14,7 +14,7 @@ def write_case(path, nodes, gens, branches, cfg, load=1.0):
     pd.DataFrame(nodes).to_csv(os.path.join(path,'nodes.csv'), index=False)
     pd.DataFrame(gens).to_csv(os.path.join(path,'generators.csv'), index=False)
     pd.DataFrame(branches).to_csv(os.path.join(path,'branches.csv'), index=False)
-    with open(os.path.join(path,'case.json'),'w') as f: json.dump(cfg, f)
+    with open(os.path.join(path,'case.json'),'w', encoding='utf-8') as f: json.dump(cfg, f)
     return path
 
 def thermal(name, node, mw, cost):
@@ -184,9 +184,9 @@ def test_missing_zone_and_bad_mode(tmp_path, example):
 
 def test_config_mode_and_cli_flag(tmp_path):
     path=open_network(tmp_path/'cli')
-    with open(os.path.join(path,'case.json')) as f: cfg=json.load(f)
+    with open(os.path.join(path,'case.json'), encoding='utf-8') as f: cfg=json.load(f)
     cfg['mode']='zonal'
-    with open(os.path.join(path,'case.json'),'w') as f: json.dump(cfg, f)
+    with open(os.path.join(path,'case.json'),'w', encoding='utf-8') as f: json.dump(cfg, f)
     case=P.Case(path)
     assert P.dispatch(case, 2026, range(1), log=lambda s: None)['mode']=='zonal'
     out=tmp_path/'out'
@@ -198,7 +198,7 @@ def test_config_mode_and_cli_flag(tmp_path):
     assert not os.path.exists(os.path.join(out,'net_position_2026.csv'))
     out2=tmp_path/'out2'
     cfg['mode']='zonal-nodal'
-    with open(os.path.join(path,'case.json'),'w') as f: json.dump(cfg, f)
+    with open(os.path.join(path,'case.json'),'w', encoding='utf-8') as f: json.dump(cfg, f)
     subprocess.check_call([sys.executable,'-m','open_pcm', path, str(out2),
                            '--year','2026','--hours','0','0'],
                           cwd=os.path.join(os.path.dirname(__file__),'..'))

@@ -11,7 +11,7 @@ LINES = [dict(name='L12', a=1, b=2, MVA=500), dict(name='L13', a=1, b=3, MVA=500
 def make(tmp_path, load, gens, lines=LINES, loss=0., cfg=None, profiles=None, validate=True, **tables):
     """A small case. load is bus -> MW, flat over the year. The first bus is the reference."""
     d = tmp_path / 'case'; d.mkdir()
-    (d / 'case.json').write_text(json.dumps(dict(base_year=2026, voll_usd_mwh=1000, ref_node=1, **(cfg or {}))))
+    (d / 'case.json').write_text(json.dumps(dict(base_year=2026, voll_usd_mwh=1000, ref_node=1, **(cfg or {}))), encoding='utf-8')
     pd.DataFrame([dict(node=n, name=f'B{n}', zone='A' if n < 3 else 'B', peak_MW=v) for n, v in load.items()]).to_csv(d / 'nodes.csv', index=False)
     pd.DataFrame([dict(name=r['name'], **{'from': r['a'], 'to': r['b']}, MVA=r['MVA'], x_pu=.1, loss_pct=r.get('loss', loss)) for r in lines]).to_csv(d / 'branches.csv', index=False)
     pd.DataFrame([dict(dict(heat_rate=0, fuel_usd_mmbtu=0, profile=''), **g) for g in gens]).to_csv(d / 'generators.csv', index=False)

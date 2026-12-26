@@ -17,8 +17,8 @@ def make(tmp_path, gens=None, cfg=None, interchange=None, profiles=None, validat
         g = pd.read_csv(d / 'generators.csv')
         pd.concat([g, pd.DataFrame(gens)], ignore_index=True).to_csv(d / 'generators.csv', index=False)
     if cfg:
-        c = json.loads((d / 'case.json').read_text()); c.update(cfg)
-        (d / 'case.json').write_text(json.dumps(c))
+        c = json.loads((d / 'case.json').read_text(encoding='utf-8')); c.update(cfg)
+        (d / 'case.json').write_text(json.dumps(c), encoding='utf-8')
     if interchange is not None:
         pd.DataFrame(interchange).to_csv(d / 'interchange.csv', index=False)
     if profiles:
