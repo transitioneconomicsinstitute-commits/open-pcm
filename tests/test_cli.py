@@ -111,3 +111,13 @@ def test_check_json_problem(tmp_path, capsys):
     rows = json.loads(capsys.readouterr().out)
     assert len(rows) == 1 and rows[0]['file'] == 'generators.csv' and 'not a node' in rows[0]['problem']
     assert {'file', 'row', 'column', 'problem', 'fix'} <= set(rows[0])
+
+def test_run_prints_next_steps_with_real_folder(tmp_path, capsys):
+    case = tmp_path / 'mine'; out = tmp_path / 'out dir'; main(['new', str(case)])
+    capsys.readouterr()
+    assert main([str(case), str(out), '--hours', '0', '5']) == 0
+    text = capsys.readouterr().out
+    assert 'Next steps:' in text
+    assert f"open-pcm export-results '{out}'" in text
+    assert f"open-pcm compare '{out}' OTHER_OUTPUT_FOLDER" in text
+    assert text.index('done') < text.index('Next steps:')
