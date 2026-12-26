@@ -361,3 +361,29 @@ def test_run_refused_when_case_has_problems(server, tmp_path):
     assert status == 400
     assert out['problems'] and out['problem_rows']
     assert gui.RUN['state'] != 'running'
+
+
+def test_page_accessibility(server):
+    from html.parser import HTMLParser
+    _, _, body = get(server + '/')
+
+    class P(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.labelled, self.bad, self.live, self.stack = set(), [], False, []
+            self.ctrls = []
+        def handle_starttag(self, tag, attrs):
+            a = dict(attrs)
+            if 'aria-live' in a: self.live = True
+            if tag == 'label':
+                self.stack.append(1)
+                if a.get('for'): self.labelled.add(a['for'])
+            if tag in ('input', 'select', 'textarea') and a.get('type') != 'hidden':
+                self.ctrls.append((a, bool(self.stack)))
+        def handle_endtag(self, tag):
+            if tag == 'label' and self.stack: self.stack.pop()
+    p = P()
+    p.feed(body.decode())
+    bad = [a for a, wrapped in p.ctrls if not (wrapped or a.get('aria-label') or a.get('id') in p.labelled)]
+    assert not bad, bad
+    assert p.live
