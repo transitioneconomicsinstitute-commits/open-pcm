@@ -21,6 +21,10 @@ Changes merged since 0.9.1.
 - Optional `--year`, which defaults to the base year.
 - Library smoke tests: every packaged model loads, opens in the GUI and passes `check_case`.
 - Manual install smoke workflow (`pip install .` then `open-pcm demo`).
+- `open-pcm version` prints the installed version.
+- `open-pcm check CASE --json` prints problems as JSON rows.
+- `open-pcm compare A B --csv OUT` also writes the comparison table to a CSV file.
+- GUI: Compare saved runs card compares two saved runs (B minus A).
 
 ### Changed
 
