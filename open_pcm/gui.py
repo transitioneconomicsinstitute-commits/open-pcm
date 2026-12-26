@@ -18,7 +18,7 @@ import numpy as np, pandas as pd
 
 from . import workbook, Case, CaseError, __version__, dispatch, library, report
 from .run import MODES
-from .validate import check_case
+from .validate import check_case, problem_rows
 
 ROOT = Path(__file__).resolve().parent
 EXAMPLES = ROOT / 'examples'
@@ -313,19 +313,21 @@ def open_model(path):
                      max=round(float(pd.to_numeric(prof[c], errors='coerce').max()), 4)) for c in prof.columns if c != 'hour']
     info = library.describe(folder) if folder.is_dir() else dict(path=str(folder), name=folder.name, readonly=True)
     info['readonly'] = info.get('readonly') or not ALLOW_PATHS or folder.suffix.lower() == '.xlsx'
-    return dict(info=info, config=case.cfg, tables=tables, profiles=profiles, problems=check_case(case),
+    return dict(info=info, config=case.cfg, tables=tables, profiles=profiles, problems=check_case(case), problem_rows=problem_rows(check_case(case)),
                 modes=list(MODES))
 
 def save_table(path, table, columns, rows):
     folder = _writable(path)
     n = library.write_table(folder, table, rows, columns)
     case = Case(str(folder), validate=False)
-    return dict(saved=n, problems=check_case(case))
+    probs = check_case(case)
+    return dict(saved=n, problems=probs, problem_rows=problem_rows(probs))
 
 def save_config(path, config):
     folder = _writable(path)
     library.write_config(folder, config)
-    return dict(saved=True, problems=check_case(Case(str(folder), validate=False)))
+    probs = check_case(Case(str(folder), validate=False))
+    return dict(saved=True, problems=probs, problem_rows=problem_rows(probs))
 
 def copy_model(src, name):
     if not ALLOW_PATHS: raise PermissionError('copying needs the server on 127.0.0.1')
