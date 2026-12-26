@@ -55,7 +55,7 @@ def sweep(case, param, values, year=None, hours=(0, 167), out=None):
             if param=='fuel_price_scale': m=(df['type']=='thermal')
             elif param=='renewable_scale': m=df['profile'].notna() & (df['profile'].astype(str).str.strip()!='')
             else: m=pd.Series(True, index=df.index)
-            df.loc[m, col]=df.loc[m, col]*v
+            df[col]=df[col].astype(float); df.loc[m, col]=df.loc[m, col]*v
             df.to_csv(p, index=False)
             r=run_case(work, year, os.path.join(out, f'{param}_{i}_{v:g}'), hours=hours)
         rows.append(dict(value=v, load_mwh=r.load_mwh, unserved_mwh=r.unserved_mwh, mean_price=r.mean_price,
