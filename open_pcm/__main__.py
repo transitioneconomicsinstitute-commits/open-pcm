@@ -10,6 +10,7 @@
     open-pcm compare OUT_A OUT_B           table of load, unserved energy, mean price, cost, curtailment, losses for two runs (B minus A)
     open-pcm sweep CASE --param P --values V...  rerun with fuel_price_scale, load_scale or renewable_scale; [--out DIR] keeps runs and sweep.csv
     open-pcm gui                           local web UI
+    open-pcm doctor [--json]               check the installation (exit 1 if any check FAILs)
     open-pcm version                       print the installed version (also --version)
 
 CASE is a case folder or an .xlsx workbook.
@@ -29,7 +30,7 @@ def _version():
 def _csv(df, path, digits):
     df.round(digits).to_csv(path, index=False)
 
-COMMANDS=('run','demo','new','check','to-xlsx','from-xlsx','compare','sweep','export-results','gui')
+COMMANDS=('run','demo','new','check','to-xlsx','from-xlsx','compare','sweep','export-results','gui','doctor')
 
 def main(argv=None):
     argv=list(sys.argv[1:] if argv is None else argv)
@@ -48,6 +49,13 @@ def _command(cmd, argv):
     if cmd=='gui':
         from .gui import main as gui_main
         return gui_main(argv)
+    if cmd=='doctor':
+        a=argparse.ArgumentParser(prog='open-pcm doctor', description='Check the installation. Exit 0 if no check FAILs, 1 otherwise.')
+        a.add_argument('--json', action='store_true', help='print the checks as JSON rows'); A=a.parse_args(argv)
+        from .doctor import run_checks, format_checks
+        rows=run_checks()
+        print(json.dumps(rows, indent=2) if A.json else format_checks(rows))
+        return 1 if any(r['status']=='FAIL' for r in rows) else 0
     a=argparse.ArgumentParser(prog=f'open-pcm {cmd}')
     if cmd=='compare':
         a.description='Print a table of load, unserved energy, mean price, production cost, curtailment and line losses for two finished runs. Differences are B minus A.'

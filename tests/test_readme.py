@@ -42,13 +42,17 @@ def test_readme_documents_the_commands_tested():
                    "open-pcm check my_case", "open-pcm run my_case out",
                    "open-pcm compare out_a out_b",
                    "open-pcm compare out_a out_b --csv diff.csv",
-                   "open-pcm check my_case --json", "open-pcm version"):
+                   "open-pcm check my_case --json", "open-pcm version",
+                   "open-pcm doctor"):
         assert needed in cmds, needed
 
 
 def test_readme_quick_start(tmp_path, env):
     r = _cli(env, tmp_path, "version")
     assert r.returncode == 0 and "open-pcm" in r.stdout
+
+    r = _cli(env, tmp_path, "doctor")
+    assert r.returncode == 0 and "FAIL" not in r.stdout, r.stdout
 
     r = _cli(env, tmp_path, "demo", "out")
     assert r.returncode == 0, r.stderr
