@@ -107,6 +107,10 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
         <p id="status" class="muted"></p>
         <p id="runProg" class="muted" hidden><b id="runElapsed"></b> <span id="runMsg"></span></p>
       </div>
+      <div class="card" id="swCard"><h3>Sensitivity</h3><p class="muted">Run the case once per value with one input scaled (1.0 = unchanged). Uses the period above.</p>
+        <div class="row"><label>Parameter<select id="swParam"><option value="fuel_price_scale">Fuel price scale</option><option value="load_scale">Load scale</option><option value="renewable_scale">Renewable capacity scale</option></select></label>
+        <label>Values, comma separated<input id="swVals" value="0.9, 1.0, 1.1"></label><button type="button" id="swRun">Run sweep</button></div>
+        <p id="swMsg" class="muted"></p><div class="scroll"><table id="swTbl"></table></div><div id="swChart"></div></div>
       <div class="card" id="cmpCard" hidden><h3>Compare runs</h3><p class="muted" id="cmpNote"></p><div class="scroll"><table id="cmpTbl"></table></div></div>
       <div id="dash" hidden>
         <div class="card" id="poolResults" hidden><h3>Market pools</h3><div class="scroll"><table id="poolTotals"></table></div></div>
@@ -354,6 +358,25 @@ $('form').addEventListener('submit',async e=>{
     show(j);
   }catch(err){status(err.message,'warn');}finally{btn.disabled=false;prog.hidden=true;}
 });
+
+$('swRun').onclick=async()=>{
+  const btn=$('swRun'),msg=$('swMsg');btn.disabled=true;$('run').disabled=true;msg.textContent='Starting the sweep…';
+  try{const vals=$('swVals').value.split(',').map(x=>x.trim()).filter(x=>x).map(Number);
+    if(!vals.length||vals.some(v=>!isFinite(v)))throw new Error('Enter numbers separated by commas.');
+    await api('/api/sweep',{case:S.model,param:$('swParam').value,values:vals,year:+$('year').value,start:+$('start').value,end:+$('end').value});
+    let j;for(;;){const s=await api('/api/run_status');msg.textContent='Sweeping… '+s.elapsed_s.toFixed(0)+' s';
+      if(s.state==='done'){j=s.result;break;}
+      if(s.state==='error')throw new Error('The sweep failed: '+s.error);
+      await new Promise(r=>setTimeout(r,1000));}
+    const R=j.rows;msg.textContent='Done: '+R.length+' runs.';
+    $('swTbl').innerHTML='<tr><th>Value</th><th>Load, MWh</th><th>Unserved, MWh</th><th>Mean price</th><th>Production cost, $</th></tr>'+R.map(r=>`<tr><td class="num">${fmt(r.value,3)}</td><td class="num">${fmt(r.load_mwh,1)}</td><td class="num">${fmt(r.unserved_mwh,2)}</td><td class="num">${r.mean_price==null?'':fmt(r.mean_price,2)}</td><td class="num">${r.production_cost_usd==null?'':fmt(r.production_cost_usd,0)}</td></tr>`).join('');
+    $('swChart').innerHTML=swSvg(R);
+  }catch(err){msg.textContent=err.message;}finally{btn.disabled=false;$('run').disabled=false;}
+};
+function swSvg(R){const P=R.filter(r=>r.mean_price!=null);if(P.length<2)return '';
+  const W=420,H=160,m=36,xs=P.map(r=>r.value),ys=P.map(r=>r.mean_price),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const X=v=>m+(x1==x0?0.5:(v-x0)/(x1-x0))*(W-m-10),Y=v=>H-24-(y1==y0?0.5:(v-y0)/(y1-y0))*(H-40);
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" role="img" aria-label="Mean price against value"><polyline fill="none" stroke="currentColor" stroke-width="2" points="${P.map(r=>X(r.value)+','+Y(r.mean_price)).join(' ')}"/>${P.map(r=>`<circle cx="${X(r.value)}" cy="${Y(r.mean_price)}" r="3" fill="currentColor"/>`).join('')}<text x="${m}" y="${H-6}" font-size="10" fill="currentColor">${fmt(x0,2)}</text><text x="${W-10}" y="${H-6}" font-size="10" text-anchor="end" fill="currentColor">${fmt(x1,2)}</text><text x="${m-4}" y="${Y(y0)}" font-size="10" text-anchor="end" fill="currentColor">${fmt(y0,1)}</text><text x="${m-4}" y="${Y(y1)+8}" font-size="10" text-anchor="end" fill="currentColor">${fmt(y1,1)}</text></svg>`;}
 
 function tile(label,value){return '<div class="tile"><b>'+esc(label)+'</b><span>'+esc(value)+'</span></div>';}
 const CMP=[['load_MWh','Load','MWh',null],['unserved_MWh','Unserved energy','MWh',1],['price_mean_usd_mwh','Mean price','$/MWh',1],['production_cost_usd','Production cost','$',1],['curtailment_MWh','Curtailment','MWh',1],['line_losses_MWh','Line losses','MWh',1]];

@@ -298,3 +298,19 @@ def test_export_results_excel(tmp_path, monkeypatch):
             urllib.request.urlopen(base + '/api/export_excel?path=' + urllib.parse.quote(str(out)))
     finally:
         httpd.shutdown(); httpd.server_close()
+
+
+def test_sweep_endpoint(server, tmp_path, monkeypatch):
+    monkeypatch.setenv('HOME', str(tmp_path))
+    import time
+    assert post(server + '/api/sweep', dict(case=CASE, param='bogus', values=[1], year=2027))[0] == 400
+    assert post(server + '/api/sweep', dict(case=CASE, param='load_scale', values=[], year=2027))[0] == 400
+    status, out = post(server + '/api/sweep', dict(case=CASE, param='load_scale', values=[0.9, 1.1], year=2027, start=0, end=5))
+    assert status == 200 and out['started'] is True
+    for _ in range(600):
+        _s, st = get_json(server + '/api/run_status')
+        if st['state'] != 'running': break
+        time.sleep(0.2)
+    assert st['state'] == 'done', st
+    rows = st['result']['rows']
+    assert [r['value'] for r in rows] == [0.9, 1.1] and rows[1]['load_mwh'] > rows[0]['load_mwh']
