@@ -170,11 +170,37 @@ def run_case(case_name, year, start, end, mode=None, blocks=None, save=False, un
         out['saved_to'] = str(save_run(case, result, year, folder))
     return out
 
+def parse_sweep(body):
+    """Read and check a sweep request. Returns kwargs for sweep_case."""
+    from .api import SWEEP_PARAMS
+    if not isinstance(body, dict): raise ValueError('request must be a JSON object')
+    param = body.get('param')
+    if param not in SWEEP_PARAMS: raise ValueError('param must be one of ' + ', '.join(SWEEP_PARAMS))
+    vals = body.get('values')
+    if not isinstance(vals, list) or not 1 <= len(vals) <= 12: raise ValueError('give between 1 and 12 values')
+    try: vals = [float(v) for v in vals]
+    except (TypeError, ValueError): raise ValueError('values must be numbers')
+    if any(not math.isfinite(v) or v <= 0 for v in vals): raise ValueError('values must be positive numbers')
+    year = _int(body.get('year'), 'year')
+    start = _int(body.get('start', 0), 'start'); end = _int(body.get('end', 167), 'end')
+    if start < 0 or end > 8759 or start > end: raise ValueError('hours must satisfy 0 <= start <= end <= 8759')
+    if end - start + 1 > MAX_HOURS: raise ValueError(f'a run can cover at most {MAX_HOURS} hours')
+    return dict(case_name=body.get('case') or body.get('example'), param=param, values=vals, year=year, start=start, end=end)
+
+def sweep_case(case_name, param, values, year, start, end, log=None):
+    from .api import sweep
+    folder = resolve_case(case_name)
+    if log: log(f'Sweeping {param} over {len(values)} values')
+    rows = sweep(str(folder), param, values, year=year, hours=(start, end))
+    return dict(kind='sweep', param=param, year=year, start=start, end=end, rows=_clean(rows))
+
 def _run_worker(kwargs):
+    fn = run_case
+    if 'param' in kwargs: fn = sweep_case
     def note(msg):
         with _lock: RUN['message'] = str(msg).strip().splitlines()[-1] if str(msg).strip() else RUN['message']
     try:
-        out = run_case(log=note, **kwargs)
+        out = fn(log=note, **kwargs)
         with _lock: RUN.update(state='done', result=out, ended=time.time())
     except Exception as e:
         if not isinstance(e, (ValueError, CaseError, FileNotFoundError)): traceback.print_exc()
@@ -494,6 +520,7 @@ class Handler(BaseHTTPRequestHandler):
         routes = {
             '/api/demo': run_demo,
             '/api/run': lambda: start_run(parse_run(body)),
+            '/api/sweep': lambda: start_run(parse_sweep(body)),
             '/api/save_table': lambda: save_table(body.get('path', ''), body.get('table'), body.get('columns') or [], body.get('rows') or []),
             '/api/save_config': lambda: save_config(body.get('path', ''), body.get('config')),
             '/api/new_case': lambda: new_case(body.get('name'), body.get('mode'), body.get('year')),
