@@ -38,6 +38,12 @@ class Comparison:
             out.append(f"{r['label']+' ('+r['unit']+')':<24}{f(r['a']):>16}{f(r['b']):>16}{d:>16}{pct:>9}{tag}")
         return '\n'.join(out)
     __repr__=__str__
+    def to_csv(s, path):
+        """Write the table to a CSV file: one row per metric, with the run names as column headers."""
+        import csv
+        with open(path,'w',newline='') as f:
+            w=csv.writer(f); w.writerow(['metric','unit',s.name_a,s.name_b,'diff_b_minus_a','pct','better'])
+            for r in s.rows: w.writerow([r['label'],r['unit']]+['' if r[k] is None else r[k] for k in ('a','b','diff','pct')]+[{'a':s.name_a,'b':s.name_b}.get(r['better'],'')])
 
 def compare(result_a, result_b):
     """Compare two runs. Each is a RunResult, a summary dict, or a run output folder. Differences are B minus A."""
