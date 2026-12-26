@@ -22,3 +22,6 @@ open-pcm-gui = "open_pcm.gui:main"
 include = ["open_pcm*"]
 [tool.setuptools.package-data]
 open_pcm = ["gui_page.html", "examples/*/*.csv", "examples/*/*.json", "examples/*/*.md", "library/*/*/*.csv", "library/*/*/*.gz", "library/*/*/*.json", "library/*/*/*.md"]
+[tool.pytest.ini_options]
+markers = ["slow: opens every library model through the GUI path and runs check_case (run with -m slow)"]
+addopts = "-m 'not slow'"
