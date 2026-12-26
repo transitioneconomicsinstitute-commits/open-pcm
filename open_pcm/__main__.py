@@ -8,6 +8,7 @@
     open-pcm from-xlsx BOOK.xlsx FOLDER    workbook -> case folder
     open-pcm export-results DIR [--out F.xlsx]   saved results -> one Excel workbook
     open-pcm compare OUT_A OUT_B           side-by-side table of two finished runs
+    open-pcm sweep CASE --param P --values V...  rerun with gas_price_scale, load_scale or renewable_scale
     open-pcm gui                           local web UI
 
 CASE is a case folder or an .xlsx workbook.
@@ -19,7 +20,7 @@ from .validate import CaseError
 def _csv(df, path, digits):
     df.round(digits).to_csv(path, index=False)
 
-COMMANDS=('run','demo','new','check','to-xlsx','from-xlsx','compare','export-results','gui')
+COMMANDS=('run','demo','new','check','to-xlsx','from-xlsx','compare','sweep','export-results','gui')
 
 def main(argv=None):
     argv=list(sys.argv[1:] if argv is None else argv)
@@ -46,6 +47,15 @@ def _command(cmd, argv):
         except FileNotFoundError as e: print(e, file=sys.stderr); return 2
         c.name_a,c.name_b=os.path.basename(os.path.normpath(A.out_a))[:14],os.path.basename(os.path.normpath(A.out_b))[:14]
         print(c); return 0
+    if cmd=='sweep':
+        a.add_argument('case'); a.add_argument('--param', required=True, choices=('gas_price_scale','load_scale','renewable_scale'))
+        a.add_argument('--values', nargs='+', type=float, required=True); a.add_argument('--year', type=int)
+        a.add_argument('--hours', nargs=2, type=int, default=[0,167], metavar=('START','END')); a.add_argument('--out')
+        A=a.parse_args(argv)
+        from .api import sweep, format_sweep
+        try: rows=sweep(A.case, A.param, A.values, A.year, tuple(A.hours), A.out)
+        except (CaseError, FileNotFoundError) as e: print(e, file=sys.stderr); return 2
+        print(format_sweep(rows, A.param)); return 0
     if cmd=='export-results':
         a.add_argument('results_dir'); a.add_argument('--out', help='workbook to write (default RESULTS_DIR/results.xlsx)')
         A=a.parse_args(argv)
