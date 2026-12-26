@@ -119,7 +119,64 @@ def _chart(result):
             f'<text x="{W/2}" y="{Hh+28}" text-anchor="middle">hour ({int(price.hour.iloc[0])}–{int(price.hour.iloc[-1])}), mean price $/MWh</text>'
             f'<polyline points="{pts}" class="ln"/></svg>')
 
-def html_report(case_name, s, result):
+def map_data(case, result):
+    """Averages only, for the network map: buses (lat, lon, mean price, unserved MWh) and lines (mean loading).
+    Returns None when the run is not nodal or the bus table has no usable lat/lon columns."""
+    nodes=case.nodes
+    if result.get('mode')!='nodal' or not {'lat','lon'}<=set(nodes.columns): return None
+    price=result['price']; use=result['use']
+    unserved=use.set_index('node')['unserved_MWh'] if 'node' in use.columns else pd.Series(dtype=float)
+    pcol={str(c):c for c in price.columns if c!='hour'}
+    buses=[]
+    for r in nodes.to_dict('records'):
+        try: lat,lon,n=float(r['lat']),float(r['lon']),int(r['node'])
+        except (TypeError,ValueError): continue
+        if not (np.isfinite(lat) and np.isfinite(lon)): continue
+        p=float(price[pcol[str(n)]].mean()) if str(n) in pcol else None
+        buses.append(dict(node=n,name=str(r.get('name',n)),lat=lat,lon=lon,
+                          price=None if p is None else round(p,2),unserved=round(float(unserved.get(n,0.0)),1)))
+    if not buses: return None
+    xy={b['node']:(b['lat'],b['lon']) for b in buses}
+    h=max(len(price),1); lines=[]
+    fl=result.get('flows')
+    for r in (fl.to_dict('records') if fl is not None else []):
+        try: a,b=xy.get(int(r['frm'])),xy.get(int(r['to'])); mva=float(r['MVA'])
+        except (TypeError,ValueError): continue
+        if a and b:
+            load=(float(r['fwd_MWh'])+float(r['rev_MWh']))/h/mva if mva>0 else 0.
+            lines.append(dict(name=str(r['name']),frm=int(r['frm']),to=int(r['to']),MVA=mva,loading=round(load,3),
+                              congested_h=int(r.get('congested_h',0) or 0),path=[a,b]))
+    return dict(nodes=buses,lines=lines)
+
+def _map_svg(m):
+    """Self-contained SVG network map. Click a bus to read its price and unserved energy."""
+    if not m: return '<p>No map: the bus table has no lat and lon columns, or the run is not nodal.</p>'
+    la=[b['lat'] for b in m['nodes']]; lo=[b['lon'] for b in m['nodes']]
+    k=float(np.cos(np.radians((min(la)+max(la))/2))); w=((max(lo)-min(lo))*k) or 1.; hh=(max(la)-min(la)) or 1.
+    W=760; H=max(260,min(620,W*hh/w)); sc=min((W-40)/w,(H-40)/hh)
+    X=lambda v:20+(v-min(lo))*k*sc; Y=lambda v:H-20-(v-min(la))*sc
+    pr=sorted(b['price'] for b in m['nodes'] if b['price'] is not None)
+    plo=pr[int(len(pr)*.05)] if pr else 0.; phi=pr[min(int(len(pr)*.95),len(pr)-1)] if pr else 1.
+    def col(v):
+        if v is None: return '#9aa3b5'
+        t=max(0.,min(1.,(v-plo)/((phi-plo) or 1.))); return f'hsl({220-200*t:.0f},70%,48%)'
+    g=''
+    for l in m['lines']:
+        (a0,a1),(b0,b1)=l['path']; t=min(l['loading'],1.)
+        g+=(f'<line x1="{X(a1):.1f}" y1="{Y(a0):.1f}" x2="{X(b1):.1f}" y2="{Y(b0):.1f}" stroke="{"#d9534f" if l["congested_h"]>0 else "#9aa3b5"}" '
+            f'stroke-opacity="{.25+.6*t:.2f}" stroke-width="{.8+3*t:.1f}"><title>{html.escape(l["name"])}: {l["loading"]*100:.0f}% of limit on average</title></line>')
+    for b in m['nodes']:
+        info=f'{b["name"]} (bus {b["node"]}): '+('no price' if b['price'] is None else f'{b["price"]:,.1f} $/MWh mean')+f', unserved {b["unserved"]:,.1f} MWh'
+        g+=(f'<circle class="bus" cx="{X(b["lon"]):.1f}" cy="{Y(b["lat"]):.1f}" r="{7 if b["unserved"]>0 else 5}" fill="{col(b["price"])}" '
+            f'data-info="{html.escape(info)}"><title>{html.escape(info)}</title></circle>')
+    legend=(f'<p class="note"><span style="color:{col(plo)}">&#9632;</span> {plo:,.0f} $/MWh to <span style="color:{col(phi)}">&#9632;</span> {phi:,.0f} $/MWh (bus mean price). '
+            'Line width and opacity show mean loading as a share of the limit; red lines reached their limit in some hours. Click a bus for details.</p>')
+    js=("<script>document.querySelectorAll('.bus').forEach(function(c){c.addEventListener('click',function(){"
+        "document.getElementById('busInfo').textContent=c.getAttribute('data-info');});});</script>")
+    return (f'<svg viewBox="0 0 {W:.0f} {H:.0f}" role="img" aria-label="Network map">{g}</svg>{legend}'
+            f'<p id="busInfo" aria-live="polite">Click a bus.</p>{js}')
+
+def html_report(case_name, s, result, case=None):
     head=[('Mode',s['mode']),('Hours',s['hours']),('Status',s['status']+(' (flagged)' if s['flagged'] else '')),
           ('Load MWh',s['load_MWh']),('Unserved MWh',s['unserved_MWh']),('Generation MWh',s['generation_MWh']),
           ('Production cost $',s['production_cost_usd']),('Mean price $/MWh',s['price_mean_usd_mwh']),
@@ -150,13 +207,15 @@ def html_report(case_name, s, result):
         ['name','node','budget_MWh','generated_MWh','unused_budget_MWh']))
     if s.get('regions'): parts.append('<h2>Regions</h2>'+_table(s['regions'],['region','parent','level','load_MWh','unserved_MWh','generation_MWh','net_position_MWh','price_mean_usd_mwh']))
     if s.get('wheeling'): parts.append('<h2>Wheeling</h2>'+_table(s['wheeling']['by_border'],['border','MWh','usd']))
+    m=map_data(case,result) if case is not None else None
+    if case is not None: parts.insert(2,'<h2>Network map</h2>'+_map_svg(m))
     if s.get('line_loading'): parts.append('<h2>Lines</h2>'+_table(s['line_loading'],['name','MVA','mean_loading']))
     if 'interchange' in result: parts.append('<h2>Interchange</h2>'+_table(result['interchange'].to_dict('records'),
         [c for c in ('name','node','zone','import_MWh','export_MWh','net_cost_usd') if c in result['interchange'].columns]))
     css=('body{font:15px/1.45 system-ui,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#1d2433;background:#fff}'
          'table{border-collapse:collapse;margin:8px 0 20px;width:100%}th,td{border-bottom:1px solid #dde2ea;padding:4px 8px;text-align:left}'
          'td{font-variant-numeric:tabular-nums}.kv th{width:40%;font-weight:500}svg{width:100%;height:auto}'
-         'svg text{font-size:12px;fill:#56607a}.ax{stroke:#9aa3b5}.ln{fill:none;stroke:#2c5cc5;stroke-width:1.5}'
+         'svg text{font-size:12px;fill:#56607a}.bus{cursor:pointer;stroke:#fff;stroke-width:1}.note{color:#56607a;font-size:13px}.ax{stroke:#9aa3b5}.ln{fill:none;stroke:#2c5cc5;stroke-width:1.5}'
          '@media (prefers-color-scheme:dark){body{background:#151922;color:#e4e8f0}th,td{border-color:#323a4a}.ln{stroke:#7ea6ff}}')
     title=f'OPEN-PCM run: {case_name} {s["year"]}'
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -168,5 +227,5 @@ def write(case, result, year, out_dir, case_name='case'):
     import os
     s=summary(case, result, year)
     with open(os.path.join(out_dir,f'summary_{year}.json'),'w') as f: json.dump(s,f,indent=1); f.write('\n')
-    with open(os.path.join(out_dir,f'report_{year}.html'),'w',encoding='utf-8') as f: f.write(html_report(case_name,s,result))
+    with open(os.path.join(out_dir,f'report_{year}.html'),'w',encoding='utf-8') as f: f.write(html_report(case_name,s,result,case))
     return s

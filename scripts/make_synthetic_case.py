@@ -9,7 +9,7 @@ sol=np.clip(np.sin((hod-6)/12*np.pi),0,None)*(0.85+0.15*rng.random(8760))*(0.9+0
 wind=np.clip(0.35+0.25*np.sin(doy/365*2*np.pi+1)+0.15*rng.standard_normal(8760).cumsum()/60,0.02,0.95)
 pd.DataFrame(dict(hour=h,load=load.round(4),solar=sol.round(4),wind=wind.round(4))).to_csv(f'{O}/profiles.csv',index=False)
 pd.DataFrame(dict(node=[1,2,3,4],name=['North','East','South','West'],peak_MW=[400,250,600,150],
-                 zone=['NE','NE','SW','SW'])).to_csv(f'{O}/nodes.csv',index=False)
+                 zone=['NE','NE','SW','SW'],lat=[8.4,7.6,6.6,7.2],lon=[21.0,22.4,21.6,20.2])).to_csv(f'{O}/nodes.csv',index=False)
 pd.DataFrame([
  dict(name='Gas CC A',node=3,type='thermal',mw=750,heat_rate=7.0,fuel_usd_mmbtu=6.0,vom=3,profile=''),
  dict(name='Gas peaker B',node=1,type='thermal',mw=400,heat_rate=10.5,fuel_usd_mmbtu=6.0,vom=6,profile=''),
