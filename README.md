@@ -46,7 +46,7 @@ To compare two runs, `open-pcm compare out_a out_b` prints each headline metric 
 
 If `open-pcm run` fails, a `Hint:` line after the error says in plain language what to try. The next-step commands printed after a run quote paths for your platform (double quotes on Windows).
 
-Add `--csv OUT` to `open-pcm compare` to also write the table to a CSV file, for example `open-pcm compare out_a out_b --csv diff.csv`. `open-pcm check my_case --json` prints the problems as JSON rows for scripts, and `open-pcm version` prints the installed version.
+Add `--csv OUT` to `open-pcm compare` to also write the table to a CSV file, for example `open-pcm compare out_a out_b --csv diff.csv`. `open-pcm check my_case --json` prints the problems as JSON rows for scripts, and `open-pcm version` prints the installed version. `open-pcm doctor` checks the installation (Python, solver, Excel support, GUI, results folder, bundled example) and prints OK, WARN or FAIL with a fix hint for each.
 
 ## The app
 
