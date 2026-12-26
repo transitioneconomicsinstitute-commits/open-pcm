@@ -195,7 +195,7 @@ def test_map_data_none_without_coordinates():
     assert report.map_data(case, res) is None
 
 def test_new_case_endpoint(server, tmp_path, monkeypatch):
-    monkeypatch.setenv('HOME', str(tmp_path))
+    monkeypatch.setenv('HOME', str(tmp_path)); monkeypatch.setenv('USERPROFILE', str(tmp_path))
     st, r = post(server + '/api/new_case', dict(name='mine', mode='zonal', year=2030))
     assert st == 200 and r['path'] == str(tmp_path / 'open_pcm_cases' / 'mine')
     assert isinstance(r['problems'], list)
@@ -301,7 +301,7 @@ def test_export_results_excel(tmp_path, monkeypatch):
 
 
 def test_sweep_endpoint(server, tmp_path, monkeypatch):
-    monkeypatch.setenv('HOME', str(tmp_path))
+    monkeypatch.setenv('HOME', str(tmp_path)); monkeypatch.setenv('USERPROFILE', str(tmp_path))
     import time
     assert post(server + '/api/sweep', dict(case=CASE, param='bogus', values=[1], year=2027))[0] == 400
     assert post(server + '/api/sweep', dict(case=CASE, param='load_scale', values=[], year=2027))[0] == 400
@@ -343,7 +343,7 @@ def test_start_page_has_compare_card(server):
 
 
 def test_example_is_saved_with_runs(server, tmp_path, monkeypatch):
-    monkeypatch.setenv('HOME', str(tmp_path))
+    monkeypatch.setenv('HOME', str(tmp_path)); monkeypatch.setenv('USERPROFILE', str(tmp_path))
     monkeypatch.delenv('OPEN_PCM_HOME', raising=False)
     monkeypatch.setattr(gui, 'ALLOW_PATHS', True)
     st, j = post(server + '/api/demo', {})
