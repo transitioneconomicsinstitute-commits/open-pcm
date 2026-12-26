@@ -25,6 +25,9 @@ Changes merged since 0.9.1.
 - `open-pcm check CASE --json` prints problems as JSON rows.
 - `open-pcm compare A B --csv OUT` also writes the comparison table to a CSV file.
 - GUI: Compare saved runs card compares two saved runs (B minus A).
+- Failed runs show a plain-language hint: a "Hint:" line in the CLI and a short explanation in the GUI, with the raw error kept in a collapsible section (`open_pcm/errors.py`).
+- GUI: the run panel shows hours solved and a rough time left.
+- GUI accessibility: form labels, live status regions, table header scopes and a visible focus outline.
 
 ### Changed
 
@@ -36,6 +39,7 @@ Changes merged since 0.9.1.
 
 ### Fixed
 
+- Next steps quote paths for the current platform (double quotes on Windows).
 - GUI responses write NaN and infinity as null, so the JSON is valid.
 - Sweep casts columns to float before scaling, so integer `peak_MW` no longer fails.
 
