@@ -99,6 +99,7 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
           <label title="On/off decisions with start costs and minimum up and down times for thermal plants. Much slower: use daily blocks on large grids."><input type="checkbox" id="uc"> Commit plants on/off</label>
           <label style="flex-direction:row;align-items:center;gap:6px" id="saveL"><input type="checkbox" id="save" checked> Save results</label>
           <button id="run" class="primary" type="submit">Run</button>
+          <span id="runGuard" class="warn" hidden>Fix the problems listed above before running.</span>
         </form>
         <details style="margin-top:12px"><summary>Group areas into market pools</summary>
           <p class="muted">Assign areas to a shared pool. Unassigned areas stay separate. Physical lines, losses and wheeling charges remain active in nodal runs.</p>
@@ -199,6 +200,7 @@ async function api(path,body){
   const r=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});
   const j=await r.json(); if(!r.ok) throw new Error(j.error||'request failed'); return j;
 }
+function syncRun(){const bad=!!(S.data&&S.data.problems&&S.data.problems.length);$('run').disabled=bad;$('runGuard').hidden=!bad;}
 function status(msg,cls){$('status').className=cls||'muted';$('status').textContent=msg;}
 
 async function boot(){
@@ -245,7 +247,7 @@ async function openModel(path){
     if(d.problems.length)$('problems').appendChild(problemTable(d.problem_rows,d.problems));
     $('profTbl').innerHTML='<tr><th>Column</th><th>Mean</th><th>Max</th></tr>'+d.profiles.map(p=>`<tr><td>${esc(p.name)}</td><td class="num">${fmt(p.mean,3)}</td><td class="num">${fmt(p.max,3)}</td></tr>`).join('');
     const tbl=$('tbl');tbl.innerHTML='';for(const k of Object.keys(t)){const o=document.createElement('option');o.value=k;o.textContent=k+' ('+t[k].rows.length+')';tbl.appendChild(o);}
-    loadTable('nodes');renderCfg();$('dash').hidden=true;status(d.problems.length?'Fix the data problems in Overview before running.':'Ready. Choose a period and press Run.',d.problems.length?'warn':'muted');
+    loadTable('nodes');renderCfg();syncRun();$('dash').hidden=true;status(d.problems.length?'Fix the data problems in Overview before running.':'Ready. Choose a period and press Run.',d.problems.length?'warn':'muted');
   }catch(e){alert(e.message);}
 }
 function renderPools(){
@@ -289,7 +291,7 @@ $('addRow').onclick=()=>{S.rows.unshift(S.cols.map(()=>''));$('filter').value=''
 $('saveTbl').onclick=async()=>{
   try{const j=await api('/api/save_table',{path:S.model,table:S.table,columns:S.cols,rows:S.rows});
     S.data.tables[S.table]={columns:S.cols,rows:S.rows};$('editNote').textContent='Saved '+j.saved+' rows. '+(j.problems.length?j.problems.length+' problem(s): '+j.problems.slice(0,3).join('; '):'The data passes every check.');
-    S.data.problems=j.problems;}catch(e){$('editNote').textContent=e.message;}
+    S.data.problems=j.problems;syncRun();}catch(e){$('editNote').textContent=e.message;}
 };
 const SHED_KEYS=['shed_usd_mwh','shed_frac'];
 function syncShed(){
@@ -326,7 +328,7 @@ $('shedOn').onchange=syncShed;
 $('addKey').onclick=()=>{const k=prompt('Setting name (for example reserve_up_frac)');if(k){S.data.config[k]='';renderCfg();}};
 $('saveCfg').onclick=async()=>{
   const cfg=readCfg();
-  try{const j=await api('/api/save_config',{path:S.model,config:cfg});S.data.config=cfg;alert(j.problems.length?'Saved. Problems: '+j.problems.slice(0,5).join('; '):'Saved.');}catch(e){alert(e.message);}
+  try{const j=await api('/api/save_config',{path:S.model,config:cfg});S.data.config=cfg;S.data.problems=j.problems;syncRun();alert(j.problems.length?'Saved. Problems: '+j.problems.slice(0,5).join('; '):'Saved.');}catch(e){alert(e.message);}
 };
 $('copyBtn').onclick=async()=>{
   const name=prompt('Name for your copy',S.data.info.name+' copy');if(!name)return;
@@ -339,7 +341,7 @@ $('saveSetup').onclick=async()=>{
   const config=applyShed({...S.data.config,market_pools:selectedPools(),pool_area_column:$('poolColumn').value||'zone',
     decision_hours:$('blocks').value?+$('blocks').value:null,lookahead_hours:+$('lookahead').value,
     detail_hours:$('detail').value?+$('detail').value:null,storage_terminal_policy:$('terminal').value});
-  try{const j=await api('/api/save_config',{path:S.model,config});S.data.config=config;renderCfg();status(j.problems.length?j.problems.join('; '):'Saved scheduling and pool setup.',j.problems.length?'warn':'ok');}catch(e){status(e.message,'warn');}
+  try{const j=await api('/api/save_config',{path:S.model,config});S.data.config=config;S.data.problems=j.problems;syncRun();renderCfg();status(j.problems.length?j.problems.join('; '):'Saved scheduling and pool setup.',j.problems.length?'warn':'ok');}catch(e){status(e.message,'warn');}
 };
 $('demoBtn').onclick=async()=>{const b=$('demoBtn');b.disabled=true;b.textContent='Solving example…';
   try{const j=await api('/api/demo',{});$('demoTxt').textContent='Bundled synthetic example, '+j.year+': '+j.text.replace(/ Report:.*$/,'')+(j.saved_to?'. Saved to '+j.saved_to:'');$('demoFrame').src=j.report_url;$('demoView').hidden=false;}
@@ -360,7 +362,7 @@ $('form').addEventListener('submit',async e=>{
     status(`${j.status} in ${j.seconds}s · ${j.mode} · ${j.year} · hours ${j.start}–${j.end}`+(j.saved_to?' · results saved to '+j.saved_to:''),'ok');
     if(j.saved_to) $('status').innerHTML+=' · <a href="/api/report?path='+encodeURIComponent(j.saved_to+'/report_'+j.year+'.html')+'" target="_blank">open report</a>'+' · <a href="/api/export_excel?path='+encodeURIComponent(j.saved_to)+'" download>Download Excel</a>';
     show(j);
-  }catch(err){status(err.message,'warn');}finally{btn.disabled=false;prog.hidden=true;}
+  }catch(err){status(err.message,'warn');}finally{prog.hidden=true;syncRun();}
 });
 
 $('swRun').onclick=async()=>{
@@ -377,7 +379,7 @@ $('swRun').onclick=async()=>{
     $('swChart').innerHTML=swSvg(R);
     const csv='value,load_mwh,unserved_mwh,mean_price,production_cost_usd\n'+R.map(r=>[r.value,r.load_mwh,r.unserved_mwh,r.mean_price,r.production_cost_usd].map(v=>v==null?'':v).join(',')).join('\n')+'\n';
     const a=$('swCsv');if(a.dataset.u)URL.revokeObjectURL(a.dataset.u);a.dataset.u=a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.hidden=false;
-  }catch(err){msg.textContent=err.message;}finally{btn.disabled=false;$('run').disabled=false;}
+  }catch(err){msg.textContent=err.message;}finally{btn.disabled=false;syncRun();}
 };
 function swSvg(R){const P=R.filter(r=>r.mean_price!=null);if(P.length<2)return '';
   const W=420,H=160,m=36,xs=P.map(r=>r.value),ys=P.map(r=>r.mean_price),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);

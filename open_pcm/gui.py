@@ -209,7 +209,9 @@ def _run_worker(kwargs):
 
 def start_run(kwargs):
     """Start a run in a background thread. Only one run at a time."""
-    resolve_case(kwargs['case_name'])          # a bad case name is refused straight away
+    folder = resolve_case(kwargs['case_name'])          # a bad case name is refused straight away
+    probs = check_case(Case(str(folder), validate=False))
+    if probs: raise ProblemsError(probs)
     with _lock:
         if RUN['state'] == 'running':
             raise RunBusy('a run is already in progress; wait for it to finish')
@@ -453,6 +455,11 @@ def models():
 class RunBusy(Exception):
     pass
 
+class ProblemsError(Exception):
+    def __init__(self, problems):
+        self.problems = problems
+        super().__init__('the case has %d problem(s); fix them before running' % len(problems))
+
 class Handler(BaseHTTPRequestHandler):
     server_version = 'OPEN-PCM-GUI/' + __version__
 
@@ -476,6 +483,8 @@ class Handler(BaseHTTPRequestHandler):
             self._json(200, fn())
         except (ValueError, CaseError, json.JSONDecodeError, FileExistsError, FileNotFoundError) as e:
             self._json(400, dict(error=str(e)))
+        except ProblemsError as e:
+            self._json(400, dict(error=str(e), problems=e.problems, problem_rows=problem_rows(e.problems)))
         except RunBusy as e:
             self._json(409, dict(error=str(e)))
         except PermissionError as e:
