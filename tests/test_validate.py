@@ -40,7 +40,7 @@ def test_unknown_type_and_missing_column(tmp_path):
     d=copy(tmp_path); edit(d,'generators.csv',lambda g: g.assign(type=g.type.replace('thermal','nuclear')))
     assert any("type='nuclear'" in s for s in problems(d))
     d2=tmp_path/'c2'; shutil.copytree(CASE,d2); edit(d2,'branches.csv',lambda b: b.drop(columns='MVA'))
-    assert problems(d2)==['branches.csv is missing column(s): MVA']
+    assert len(problems(d2))==1 and problems(d2)[0].startswith('branches.csv is missing column(s): MVA')
 
 def test_short_profiles_and_bad_cf(tmp_path):
     d=copy(tmp_path)
@@ -54,3 +54,14 @@ def test_validate_can_be_skipped(tmp_path):
     d=copy(tmp_path); edit(d,'generators.csv',lambda g: g.assign(node=99))
     c=P.Case(str(d),validate=False)
     assert P.check_case(c)
+
+def test_friendly_unknown_bus_negative_capacity_missing_column(tmp_path):
+    d=copy(tmp_path)
+    edit(d,'generators.csv',lambda g: g.assign(node=g.node.where(g.index!=0,99),mw=g.mw.where(g.index!=1,-5)))
+    d2=tmp_path/'c2'; shutil.copytree(CASE,d2); edit(d2,'branches.csv',lambda b: b.drop(columns=['x_pu']))
+    p=P.check_case(P.Case(str(d),validate=False))+P.check_case(P.Case(str(d2),validate=False))
+    assert any('generators.csv row 2' in s and 'node=99' in s and 'Fix:' in s for s in p)
+    assert any('generators.csv row 3' in s and 'mw must be >= 0' in s and 'Fix:' in s for s in p)
+    assert any('branches.csv is missing column' in s and 'x_pu' in s and 'Fix:' in s for s in p)
+    text=P.validate.format_problems(p)
+    assert text.splitlines()[-1]==f'{len(p)} problems found.' and 'generators.csv (2):' in text

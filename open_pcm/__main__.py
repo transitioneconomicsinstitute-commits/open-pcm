@@ -58,10 +58,10 @@ def _command(cmd, argv):
         print(f'created {A.folder}. Edit the CSV files, then: open-pcm check {A.folder}'); return 0
     if cmd=='check':
         a.add_argument('case'); A=a.parse_args(argv)
-        from .validate import check_case
+        from .validate import check_case, format_problems
         problems=check_case(Case(A.case, validate=False))
         if problems:
-            print('invalid case:\n  - '+'\n  - '.join(problems)); return 1
+            print(format_problems(problems)); return 1
         print('ok'); return 0
     if cmd=='to-xlsx':
         a.add_argument('case'); a.add_argument('xlsx'); A=a.parse_args(argv)
