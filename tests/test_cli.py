@@ -1,5 +1,5 @@
 """Command line, workbook round trip, report, and opening cases by path in the GUI."""
-import json
+import json, sys
 from pathlib import Path
 import pandas as pd, pytest
 import open_pcm as P
@@ -118,9 +118,22 @@ def test_run_prints_next_steps_with_real_folder(tmp_path, capsys):
     assert main([str(case), str(out), '--hours', '0', '5']) == 0
     text = capsys.readouterr().out
     assert 'Next steps:' in text
-    assert f"open-pcm export-results '{out}'" in text
-    assert f"open-pcm compare '{out}' OTHER_OUTPUT_FOLDER" in text
+    q = '"' if sys.platform == 'win32' else "'"
+    assert f"open-pcm export-results {q}{out}{q}" in text
+    assert f"open-pcm compare {q}{out}{q} OTHER_OUTPUT_FOLDER" in text
     assert text.index('done') < text.index('Next steps:')
+
+def test_next_steps_quoting_per_platform(monkeypatch, capsys):
+    from open_pcm.__main__ import _next_steps
+    monkeypatch.setattr(sys, 'platform', 'win32')
+    _next_steps(r'C:\my out', 2030)
+    text = capsys.readouterr().out
+    assert 'open-pcm export-results "C:\\my out"' in text and "'" not in text
+    _next_steps(r'C:\out', 2030, report=False)
+    assert 'open-pcm export-results C:\\out\n' in capsys.readouterr().out
+    monkeypatch.setattr(sys, 'platform', 'linux')
+    _next_steps('/my out', 2030)
+    assert "open-pcm export-results '/my out'" in capsys.readouterr().out
 
 def _bad_case(tmp_path):
     case = tmp_path / 'bad'; workbook.new_case(case)
