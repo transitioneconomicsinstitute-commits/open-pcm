@@ -106,6 +106,7 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
         </details>
         <p id="status" class="muted"></p>
       </div>
+      <div class="card" id="cmpCard" hidden><h3>Compare runs</h3><p class="muted" id="cmpNote"></p><div class="scroll"><table id="cmpTbl"></table></div></div>
       <div id="dash" hidden>
         <div class="card" id="poolResults" hidden><h3>Market pools</h3><div class="scroll"><table id="poolTotals"></table></div></div>
         <div class="grid" id="tiles"></div>
@@ -337,8 +338,20 @@ $('form').addEventListener('submit',async e=>{
 });
 
 function tile(label,value){return '<div class="tile"><b>'+esc(label)+'</b><span>'+esc(value)+'</span></div>';}
+const CMP=[['load_MWh','Load','MWh',null],['unserved_MWh','Unserved energy','MWh',1],['price_mean_usd_mwh','Mean price','$/MWh',1],['production_cost_usd','Production cost','$',1],['curtailment_MWh','Curtailment','MWh',1],['line_losses_MWh','Line losses','MWh',1]];
+function cmpVal(s,k){return k==='curtailment_MWh'?(s.curtailment||{}).curtailed_MWh:s[k];}
+function runLabel(j,n){return '#'+n+' '+j.case+' '+j.year+' h'+j.start+'-'+j.end+' '+j.mode;}
+function renderCompare(){
+  const R=S.runs||[];$('cmpCard').hidden=R.length<2;if(R.length<2)return;
+  const a=R[R.length-2],b=R[R.length-1];$('cmpNote').textContent='Difference is the latest run minus the one before it. Green with a sign: better (lower).';
+  $('cmpTbl').innerHTML='<tr><th>Metric</th><th>'+esc(a.label)+'</th><th>'+esc(b.label)+'</th><th>Difference</th></tr>'+CMP.map(([k,l,u,low])=>{
+    const x=cmpVal(a.s,k),y=cmpVal(b.s,k),has=x!=null&&y!=null,d=has?y-x:null;
+    const good=has&&low&&Math.abs(d)>1e-9&&d<0,bad=has&&low&&Math.abs(d)>1e-9&&d>0;
+    const txt=!has?'n/a':(d>0?'+':d<0?'-':'')+fmt(Math.abs(d),2)+(x?' ('+(d>0?'+':d<0?'-':'')+fmt(Math.abs(100*d/x),1)+'%)':'')+(good?' better':bad?' worse':'');
+    return '<tr><td>'+l+' ('+u+')</td><td class="num">'+(x==null?'n/a':fmt(x,2))+'</td><td class="num">'+(y==null?'n/a':fmt(y,2))+'</td><td class="num'+(good?' ok':bad?' warn':'')+'"><b>'+txt+'</b></td></tr>';}).join('');
+}
 function show(j){
-  const d=j.dashboard,s=d.summary;$('dash').hidden=false;
+  const d=j.dashboard,s=d.summary;(S.runs=S.runs||[]).push({s:s,label:runLabel(j,(S.runN=(S.runN||0)+1))});renderCompare();$('dash').hidden=false;
   const share=s.load_MWh?100*s.unserved_MWh/s.load_MWh:0;
   const shedOn=s.shed_MWh!==undefined&&s.shed_MWh!==null;
   const shedTile=shedOn?tile('Shed, MWh',fmt(s.shed_MWh,1)):'';
