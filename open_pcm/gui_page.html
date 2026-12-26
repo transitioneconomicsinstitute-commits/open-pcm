@@ -350,7 +350,7 @@ $('form').addEventListener('submit',async e=>{
       await new Promise(r=>setTimeout(r,1000));}
     S.last=j;
     status(`${j.status} in ${j.seconds}s · ${j.mode} · ${j.year} · hours ${j.start}–${j.end}`+(j.saved_to?' · results saved to '+j.saved_to:''),'ok');
-    if(j.saved_to) $('status').innerHTML+=' · <a href="/api/report?path='+encodeURIComponent(j.saved_to+'/report_'+j.year+'.html')+'" target="_blank">open report</a>';
+    if(j.saved_to) $('status').innerHTML+=' · <a href="/api/report?path='+encodeURIComponent(j.saved_to+'/report_'+j.year+'.html')+'" target="_blank">open report</a>'+' · <a href="/api/export_excel?path='+encodeURIComponent(j.saved_to)+'" download>Download Excel</a>';
     show(j);
   }catch(err){status(err.message,'warn');}finally{btn.disabled=false;prog.hidden=true;}
 });

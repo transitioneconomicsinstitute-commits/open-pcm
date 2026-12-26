@@ -270,3 +270,31 @@ def test_open_sapp_model_returns_200(server):
         pytest.skip('SAPP model data not present')
     code, ct, body = get(server + '/api/model?path=' + urllib.parse.quote(sapp[0]['path']))
     assert code == 200
+
+def test_export_results_excel(tmp_path, monkeypatch):
+    openpyxl = pytest.importorskip('openpyxl')
+    monkeypatch.setenv('OPEN_PCM_HOME', str(tmp_path / 'home'))
+    from open_pcm.__main__ import main
+    from open_pcm.export import export_results
+    out = tmp_path / 'run'
+    assert main(['demo', str(out)]) == 0
+    x = export_results(out, tmp_path / 'r.xlsx')
+    wb = openpyxl.load_workbook(x, read_only=True)
+    csvs = [p.stem for p in out.glob('*.csv')]
+    assert 'Summary' in wb.sheetnames and len(wb.sheetnames) >= len(csvs) + 1
+    assert main(['export-results', str(out), '--out', str(tmp_path / 'c.xlsx')]) == 0
+    assert (tmp_path / 'c.xlsx').is_file()
+    from open_pcm import gui
+    httpd = gui.make_server('127.0.0.1', 0)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    base = 'http://%s:%s' % httpd.server_address[:2]
+    dest = gui.library.results_root() / 'm' / 't'; dest.mkdir(parents=True)
+    for f in out.iterdir():
+        if f.is_file(): shutil.copy(f, dest)
+    try:
+        with urllib.request.urlopen(base + '/api/export_excel?path=' + urllib.parse.quote(str(dest))) as r:
+            assert 'attachment' in r.headers['Content-Disposition'] and r.read()[:2] == b'PK'
+        with pytest.raises(urllib.error.HTTPError):
+            urllib.request.urlopen(base + '/api/export_excel?path=' + urllib.parse.quote(str(out)))
+    finally:
+        httpd.shutdown(); httpd.server_close()

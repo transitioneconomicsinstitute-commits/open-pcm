@@ -6,6 +6,7 @@
     open-pcm check CASE                    list problems with a case
     open-pcm to-xlsx CASE BOOK.xlsx        case folder -> workbook
     open-pcm from-xlsx BOOK.xlsx FOLDER    workbook -> case folder
+    open-pcm export-results DIR [--out F.xlsx]   saved results -> one Excel workbook
     open-pcm compare OUT_A OUT_B           side-by-side table of two finished runs
     open-pcm gui                           local web UI
 
@@ -18,7 +19,7 @@ from .validate import CaseError
 def _csv(df, path, digits):
     df.round(digits).to_csv(path, index=False)
 
-COMMANDS=('run','demo','new','check','to-xlsx','from-xlsx','compare','gui')
+COMMANDS=('run','demo','new','check','to-xlsx','from-xlsx','compare','export-results','gui')
 
 def main(argv=None):
     argv=list(sys.argv[1:] if argv is None else argv)
@@ -45,6 +46,12 @@ def _command(cmd, argv):
         except FileNotFoundError as e: print(e, file=sys.stderr); return 2
         c.name_a,c.name_b=os.path.basename(os.path.normpath(A.out_a))[:14],os.path.basename(os.path.normpath(A.out_b))[:14]
         print(c); return 0
+    if cmd=='export-results':
+        a.add_argument('results_dir'); a.add_argument('--out', help='workbook to write (default RESULTS_DIR/results.xlsx)')
+        A=a.parse_args(argv)
+        from .export import export_results
+        try: print(f'wrote {export_results(A.results_dir, A.out)}'); return 0
+        except (RuntimeError, FileNotFoundError) as e: print(e, file=sys.stderr); return 2
     if cmd=='demo':
         a.add_argument('out', nargs='?', default='open_pcm_demo', help='output folder (default open_pcm_demo)')
         A=a.parse_args(argv)
