@@ -22,7 +22,7 @@ def test_merit_order(case):
 
 def test_case_files_are_synthetic():
     import json
-    assert 'SYNTHETIC' in json.load(open(os.path.join(CASE,'case.json')))['description']
+    assert 'SYNTHETIC' in json.load(open(os.path.join(CASE,'case.json'), encoding='utf-8'))['description']
 
 def test_demand_growth(case):
     g=case.cfg['demand_growth']; assert g>0

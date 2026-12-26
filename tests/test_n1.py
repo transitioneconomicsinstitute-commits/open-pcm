@@ -18,9 +18,9 @@ def make(tmp_path, cfg=None, validate=True, storage=None):
     n['peak_MW'] *= 0.75
     n.to_csv(d / 'nodes.csv', index=False)
     if cfg:
-        c = json.loads((d / 'case.json').read_text())
+        c = json.loads((d / 'case.json').read_text(encoding='utf-8'))
         c.update(cfg)
-        (d / 'case.json').write_text(json.dumps(c))
+        (d / 'case.json').write_text(json.dumps(c), encoding='utf-8')
     case = P.Case(d, validate=validate)
     if storage is not None:
         case.storage = pd.DataFrame(storage)

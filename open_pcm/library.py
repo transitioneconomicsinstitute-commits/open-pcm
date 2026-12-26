@@ -47,7 +47,7 @@ def describe(folder):
     folder=Path(folder)
     cfg={}
     if (folder/'case.json').is_file():
-        try: cfg=json.loads((folder/'case.json').read_text())
+        try: cfg=json.loads((folder/'case.json').read_text(encoding='utf-8'))
         except ValueError: cfg={}
     return dict(path=str(folder), name=cfg.get('title') or folder.name, region=cfg.get('region') or 'Other',
                 description=cfg.get('description',''), base_year=cfg.get('base_year'),
@@ -78,9 +78,9 @@ def copy_model(src, name):
     if dest.exists(): raise FileExistsError(f'{dest} already exists')
     shutil.copytree(src, dest, ignore=shutil.ignore_patterns('results'))
     cfg_path=dest/'case.json'
-    cfg=json.loads(cfg_path.read_text()) if cfg_path.is_file() else {}
+    cfg=json.loads(cfg_path.read_text(encoding='utf-8')) if cfg_path.is_file() else {}
     cfg['title']=safe
-    cfg_path.write_text(json.dumps(cfg, indent=1)+'\n')
+    cfg_path.write_text(json.dumps(cfg, indent=1)+'\n', encoding='utf-8')
     return dest
 
 def write_table(folder, table, rows, columns):
@@ -94,4 +94,4 @@ def write_table(folder, table, rows, columns):
 def write_config(folder, cfg):
     if is_packaged(folder): raise PermissionError('packaged models are read-only; save a copy first')
     if not isinstance(cfg, dict): raise ValueError('settings must be an object')
-    (Path(folder)/'case.json').write_text(json.dumps(cfg, indent=1)+'\n')
+    (Path(folder)/'case.json').write_text(json.dumps(cfg, indent=1)+'\n', encoding='utf-8')

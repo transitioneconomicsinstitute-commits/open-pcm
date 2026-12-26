@@ -21,7 +21,7 @@ def write_case(path, nodes, gens, storage, load=1.0):
     cfg=dict(base_year=2026, ref_node=1, voll_usd_mwh=1500, demand_growth=0,
              line_loss_frac=0, flow_cost_usd_mwh=0,
              description='SYNTHETIC block test. Not a real power system.')
-    with open(os.path.join(path,'case.json'),'w') as f: json.dump(cfg, f)
+    with open(os.path.join(path,'case.json'),'w', encoding='utf-8') as f: json.dump(cfg, f)
     return path
 
 def tank_case(path):
@@ -179,6 +179,6 @@ def test_cli_blocks_and_meta(tmp_path):
                           cwd=os.path.join(os.path.dirname(__file__),'..'))
     price=pd.read_csv(os.path.join(out,'prices_hourly_2026.csv'))
     assert list(price.hour)==[0,1,2,3,4,5]
-    meta=json.load(open(os.path.join(out,'meta.json')))
+    meta=json.load(open(os.path.join(out,'meta.json'), encoding='utf-8'))
     assert meta['flagged'] is False and meta['blocks']==[2,2,2]
     assert not os.path.exists(os.path.join(out,'storage_2026.csv'))

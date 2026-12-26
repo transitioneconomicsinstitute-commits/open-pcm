@@ -35,15 +35,15 @@ def test_compare_better_and_missing():
 
 def test_sweep(tmp_path):
     case = os.path.join(os.path.dirname(P.__file__), 'examples', 'synthetic_4node')
-    before = open(os.path.join(case, 'nodes.csv')).read()
+    before = open(os.path.join(case, 'nodes.csv'), encoding='utf-8').read()
     rows = P.sweep(case, 'load_scale', [1.0, 1.5], year=2027, hours=(0, 5), out=tmp_path / 's')
     assert [r['value'] for r in rows] == [1.0, 1.5]
     assert rows[1]['load_mwh'] > 1.4 * rows[0]['load_mwh']
-    assert open(os.path.join(case, 'nodes.csv')).read() == before
+    assert open(os.path.join(case, 'nodes.csv'), encoding='utf-8').read() == before
     g = P.sweep(case, 'fuel_price_scale', [1.0, 2.0], year=2027, hours=(0, 5), out=tmp_path / 'g')
     assert g[1]['production_cost_usd'] > g[0]['production_cost_usd']
     import csv
-    with open(tmp_path / 's' / 'sweep.csv') as f: c = list(csv.DictReader(f))
+    with open(tmp_path / 's' / 'sweep.csv', encoding='utf-8') as f: c = list(csv.DictReader(f))
     assert [float(x['value']) for x in c] == [1.0, 1.5]
     assert set(c[0]) == {'value', 'load_mwh', 'unserved_mwh', 'mean_price', 'production_cost_usd'}
     assert float(c[1]['load_mwh']) == pytest.approx(rows[1]['load_mwh'])

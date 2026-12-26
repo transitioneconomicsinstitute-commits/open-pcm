@@ -324,14 +324,14 @@ def _unique(s):
 
 def _write_case(dest, cfg, nodes, gens, branches, prof, storage=None, notes=(), intro=None, extra=None):
     dest=Path(dest); dest.mkdir(parents=True, exist_ok=True)
-    (dest/'case.json').write_text(json.dumps(cfg,indent=1)+'\n')
+    (dest/'case.json').write_text(json.dumps(cfg,indent=1)+'\n', encoding='utf-8')
     nodes.to_csv(dest/'nodes.csv',index=False); gens.to_csv(dest/'generators.csv',index=False)
     branches.to_csv(dest/'branches.csv',index=False); prof.round(4).to_csv(dest/'profiles.csv',index=False)
     if storage is not None and len(storage): storage.to_csv(dest/'storage.csv',index=False)
     summary=dict(nodes=len(nodes), generators=len(gens), storage=0 if storage is None else len(storage), branches=len(branches),
                  **(extra or {}), peak_MW=round(float(nodes.peak_MW.sum()),1), capacity_MW=round(float(gens.mw.sum()),1) if len(gens) else 0.0)
     text=[f'# Conversion notes: {cfg["title"]}','']+([intro,''] if intro else [])+['| item | value |','|---|---|']+[f'| {k} | {v} |' for k,v in summary.items()]+['','## Assumptions','']+[f'- {n}' for n in dict.fromkeys(notes)]
-    (dest/'conversion_notes.md').write_text('\n'.join(text)+'\n')
+    (dest/'conversion_notes.md').write_text('\n'.join(text)+'\n', encoding='utf-8')
     return summary
 
 def from_timeslice_nodal(src, dest, year=None, title=None, region=None, description='', source=''):
@@ -546,7 +546,7 @@ def from_iso_atlas(network_json, dest, title=None, region='United States', descr
     snapshots, a clear-sky solar shape and a synthetic wind shape. It is a teaching and screening model,
     not a validated ISO model.
     """
-    net=json.loads(Path(network_json).read_text())
+    net=json.loads(Path(network_json).read_text(encoding='utf-8'))
     notes=['public-data network (HIFLD lines, EIA-860 units, county load); not an ISO operational model',
            'plant costs are generic by technology (see US_TECH in open_pcm/convert.py), not market offers',
            'hourly load shape built from the atlas seasonal snapshots at 02, 08, 14 and 20 h; solar is a clear-sky shape; wind is synthetic']
@@ -700,10 +700,10 @@ def reduce_case(src, dest, column, title=None, note=None, min_import=None):
                 for e in ties: agg[e][0]*=f; agg[e][2]*=f
     branches=pd.DataFrame([dict(name=f'{keys[a-1]}-{keys[c-1]}', **{'from':a,'to':c}, MVA=round(v[0],1), x_pu=max(round(1/v[1],6),1e-3),
                                 loss_pct=round(v[2]/v[0],3) if v[0] else 1.0) for (a,c),v in agg.items()])
-    cfg=json.loads((src/'case.json').read_text())
+    cfg=json.loads((src/'case.json').read_text(encoding='utf-8'))
     if title: cfg['title']=title
     cfg['ref_node']=int(to.get(cfg.get('ref_node'), 1))
-    (dest/'case.json').write_text(json.dumps(cfg,indent=1)+'\n')
+    (dest/'case.json').write_text(json.dumps(cfg,indent=1)+'\n', encoding='utf-8')
     nodes.to_csv(dest/'nodes.csv',index=False); g.to_csv(dest/'generators.csv',index=False); branches.to_csv(dest/'branches.csv',index=False)
     for f in ('profiles.csv',):
         (dest/f).write_bytes((src/f).read_bytes())
@@ -712,9 +712,9 @@ def reduce_case(src, dest, column, title=None, note=None, min_import=None):
             t=pd.read_csv(src/f)
             if len(t): t['node']=t.node.map(to)
             t.to_csv(dest/f,index=False)
-    notes=(src/'conversion_notes.md').read_text() if (src/'conversion_notes.md').exists() else ''
+    notes=(src/'conversion_notes.md').read_text(encoding='utf-8') if (src/'conversion_notes.md').exists() else ''
     notes+=f'\n- buses merged by `{column}`: {len(n)} buses became {len(nodes)}; {len(b)} lines became {len(branches)} (parallel lines combined)\n'
     if note: notes+=f'- {note}\n'
     if raised: notes+=f'- {raised} groups had their ties scaled up to import {min_import:g} x (peak load - local capacity), because the public line data under-represent their supply\n'
-    (dest/'conversion_notes.md').write_text(notes)
+    (dest/'conversion_notes.md').write_text(notes, encoding='utf-8')
     return dict(nodes=len(nodes), branches=len(branches))

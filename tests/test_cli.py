@@ -20,15 +20,15 @@ def test_new_check_run(tmp_path, capsys):
     assert (case / 'interchange.csv').exists() and (case / 'storage.csv').exists()
     assert main(['check', str(case)]) == 0
     assert main([str(case), str(out), '--year', '2027', '--hours', '0', '23']) == 0
-    s = json.loads((out / 'summary_2027.json').read_text())
+    s = json.loads((out / 'summary_2027.json').read_text(encoding='utf-8'))
     assert s['hours'] == 24 and s['load_MWh'] > 0 and s['production_cost_usd'] > 0
-    html = (out / 'report_2027.html').read_text()
+    html = (out / 'report_2027.html').read_text(encoding='utf-8')
     assert '<title>OPEN-PCM run: mine 2027</title>' in html and '<svg' in html
     assert main(['run', str(case), str(tmp_path / 'o2'), '--year', '2027', '--hours', '0', '5', '--no-report']) == 0
     assert not (tmp_path / 'o2' / 'report_2027.html').exists()
 
 def test_new_refuses_non_empty(tmp_path):
-    (tmp_path / 'x').mkdir(); (tmp_path / 'x' / 'f').write_text('1')
+    (tmp_path / 'x').mkdir(); (tmp_path / 'x' / 'f').write_text('1', encoding='utf-8')
     with pytest.raises(FileExistsError):
         workbook.new_case(tmp_path / 'x')
 
@@ -53,7 +53,7 @@ def test_xlsx_round_trip(tmp_path):
     c = P.dispatch(P.Case(str(book)), 2027, range(24), log=lambda _s: None)
     for r in (b, c):
         assert r['gen'].MWh.sum() == pytest.approx(a['gen'].MWh.sum(), rel=1e-6)
-    assert json.loads((back / 'case.json').read_text())['ref_node'] == 3
+    assert json.loads((back / 'case.json').read_text(encoding='utf-8'))['ref_node'] == 3
 
 def test_gui_opens_absolute_paths_only_on_loopback(tmp_path):
     case = tmp_path / 'mine'; workbook.new_case(case)
@@ -72,7 +72,7 @@ def test_year_defaults_to_base_year_and_summary_line(tmp_path, capsys):
     capsys.readouterr()
     assert main([str(case), str(out), '--hours', '0', '5']) == 0
     text = capsys.readouterr().out
-    year = json.loads((case / 'case.json').read_text())['base_year']
+    year = json.loads((case / 'case.json').read_text(encoding='utf-8'))['base_year']
     assert (out / f'report_{year}.html').exists()
     line = [l for l in text.splitlines() if l.startswith('load ')][0]
     assert 'unserved' in line and 'mean price' in line and f'report_{year}.html' in line

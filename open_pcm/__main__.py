@@ -131,7 +131,7 @@ def write_outputs(r, y, out):
     for key in ('pool_positions','schedule_adjustments'):
         if key in r: _csv(r[key], os.path.join(out,f'{key}_{y}.csv'), 4)
     if 'meta' in r:
-        with open(os.path.join(out,'meta.json'),'w') as f:
+        with open(os.path.join(out,'meta.json'),'w', encoding='utf-8') as f:
             json.dump(r['meta'], f, indent=1)
             f.write('\n')
     if 'gen_hourly' in r: _csv(r['gen_hourly'], os.path.join(out,f'generation_hourly_by_type_{y}.csv'), 2)
@@ -178,10 +178,10 @@ def run(argv):
     if A.year is None: A.year=int(C.cfg['base_year'])
     initial_state=None
     if A.initial_state:
-        with open(A.initial_state) as f: initial_state=json.load(f)
+        with open(A.initial_state, encoding='utf-8') as f: initial_state=json.load(f)
         initial_state=initial_state.get('final_state',initial_state)
     if A.pools:
-        with open(A.pools) as f: C.cfg['market_pools']=json.load(f)
+        with open(A.pools, encoding='utf-8') as f: C.cfg['market_pools']=json.load(f)
     if A.pool_area_column: C.cfg['pool_area_column']=A.pool_area_column
     H=None if A.hours is None else range(A.hours[0],A.hours[1]+1)
     blocks=None if A.blocks is None else (A.blocks[0] if len(A.blocks)==1 else A.blocks)
