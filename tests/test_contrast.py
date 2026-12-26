@@ -20,7 +20,7 @@ def var(block, name):
     return re.search(r'--%s:(#[0-9a-fA-F]{3,6})' % name, block).group(1)
 
 def test_gui_muted_text_contrast():
-    html = (ROOT / 'gui_page.html').read_text()
+    html = (ROOT / 'gui_page.html').read_text(encoding='utf-8')
     light = re.search(r':root\{(.*?)\}', html, re.S).group(1)
     dark = re.search(r'prefers-color-scheme:dark\)\{:root\{(.*?)\}', html, re.S).group(1)
     for theme in (light, dark):
@@ -29,7 +29,7 @@ def test_gui_muted_text_contrast():
                 assert ratio(var(theme, fg), var(theme, bg)) >= 4.5, (fg, bg)
 
 def test_report_muted_text_contrast():
-    src = (ROOT / 'report.py').read_text()
+    src = (ROOT / 'report.py').read_text(encoding='utf-8')
     css = src[src.index("css=('body{"):]
     css = css[:css.index("')\n") + 1]
     body_bg = re.search(r'body\{[^}]*background:(#[0-9a-fA-F]{3,6})', css).group(1)
