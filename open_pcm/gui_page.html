@@ -47,7 +47,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .edit td.x{width:28px;text-align:center}
 .muted{color:var(--mute)}.warn{color:var(--warn)}.ok{color:var(--ok)}
 .badge{font-size:11px;padding:2px 6px;border-radius:10px;background:var(--soft);color:var(--mute)}
-svg{display:block;width:100%;height:auto}svg text{fill:var(--mute);font-size:11px}
+svg{display:block;width:100%;height:auto}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}svg text{fill:var(--mute);font-size:11px}
 .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mute);margin-top:4px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 dialog{border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);width:min(720px,94vw);padding:0}
@@ -506,7 +506,9 @@ function mapChart(m){
   const pc=v=>{if(v==null)return css('--mute');const t=Math.max(0,Math.min(1,(v-plo)/((phi-plo)||1)));return `hsl(${220-200*t},70%,48%)`;};
   let g='';for(const l of m.lines){const [a,b]=l.path;const t=Math.min(l.loading,1);g+=`<line x1="${X(a[1])}" y1="${Y(a[0])}" x2="${X(b[1])}" y2="${Y(b[0])}" stroke="${l.congested_h>0?css('--c4'):css('--mute')}" stroke-opacity="${.25+.6*t}" stroke-width="${.6+2.4*t}"><title>${esc(l.name)}: ${fmt(100*l.loading,0)}% mean loading, ${l.congested_h} h at limit</title></line>`;}
   for(const n of m.nodes){g+=`<circle class="bus" style="cursor:pointer" data-i="${n.node}" cx="${X(n.lon)}" cy="${Y(n.lat)}" r="${n.unserved>0?4:2.6}" fill="${pc(n.price)}" ${n.unserved>0?'stroke="'+css('--c9')+'" stroke-width="1.5"':''}><title>${esc(n.name)} (bus ${n.node}): ${fmt(n.price,1)} $/MWh${n.unserved>0?', unserved '+fmt(n.unserved,0)+' MWh':''}</title></circle>`;}
-  $('map').innerHTML=`<svg viewBox="0 0 ${MW} ${MH}" role="img" aria-label="Network map">${g}</svg>`;
+  const top=m.lines.reduce((a,l)=>!a||l.loading>a.loading?l:a,null);
+  const mapSummary=`Network map: ${m.nodes.length} buses, price range ${pr.length?fmt(pr[0],1)+' to '+fmt(pr[pr.length-1],1):'not available'} $/MWh`+(top?`, most loaded line ${top.name} at ${fmt(100*top.loading,0)}%`:'');
+  $('map').innerHTML=`<svg viewBox="0 0 ${MW} ${MH}" role="img" aria-label="${esc(mapSummary)}">${g}</svg><span class="vh">The same information is in the Prices by location and Most loaded lines tables.</span>`;
   $('busInfo').textContent='';$('map').querySelectorAll('.bus').forEach(c=>c.onclick=()=>{const n=m.nodes.find(x=>String(x.node)===c.dataset.i);$('busInfo').textContent=n.name+' (bus '+n.node+'): '+fmt(n.price,1)+' $/MWh mean, unserved '+fmt(n.unserved,1)+' MWh';});
   $('mapLegend').innerHTML=`<span><i style="background:hsl(220,70%,48%)"></i>${fmt(plo,0)} $/MWh</span><span><i style="background:hsl(20,70%,48%)"></i>${fmt(phi,0)} $/MWh</span><span><i style="background:${css('--c4')}"></i>line at its limit some hours</span><span>Click a bus for its price and unserved energy</span>`;
 }
