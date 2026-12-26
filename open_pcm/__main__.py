@@ -17,6 +17,7 @@ CASE is a case folder or an .xlsx workbook.
 import argparse, json, os, shlex, subprocess, sys
 from . import Case, dispatch, __version__
 from .validate import CaseError
+from .errors import explain_error
 
 def _version():
     try:
@@ -40,7 +41,7 @@ def main(argv=None):
     try:
         return run(argv)
     except (CaseError, FileNotFoundError) as e:
-        print(e, file=sys.stderr); return 2
+        print(e, file=sys.stderr); print('Hint: '+explain_error(e)['help'], file=sys.stderr); return 2
 
 def _command(cmd, argv):
     from . import workbook

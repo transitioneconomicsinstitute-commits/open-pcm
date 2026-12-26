@@ -18,6 +18,7 @@ import numpy as np, pandas as pd
 
 from . import workbook, Case, CaseError, __version__, dispatch, library, report
 from .run import MODES
+from .errors import explain_error
 from .validate import check_case, problem_rows
 
 ROOT = Path(__file__).resolve().parent
@@ -31,7 +32,7 @@ ALLOW_PATHS = False  # set by make_server: only a loopback-bound server opens ar
 RUNS = {}            # run id -> (case, result, meta); the last few runs, for per-location price series
 MAX_RUNS = 8
 _lock = threading.Lock()
-RUN = dict(state='idle', message='', started=0.0, ended=0.0, result=None, error=None)  # the one background run
+RUN = dict(state='idle', message='', started=0.0, ended=0.0, result=None, error=None, help=None)  # the one background run
 
 DEMOS = {}  # demo id -> report html path
 def run_demo():
@@ -205,7 +206,7 @@ def _run_worker(kwargs):
         with _lock: RUN.update(state='done', result=out, ended=time.time())
     except Exception as e:
         if not isinstance(e, (ValueError, CaseError, FileNotFoundError)): traceback.print_exc()
-        with _lock: RUN.update(state='error', error=str(e) or 'the run failed; see the server window for details', ended=time.time())
+        with _lock: RUN.update(state='error', error=str(e) or 'the run failed; see the server window for details', help=explain_error(e)['help'], ended=time.time())
 
 def start_run(kwargs):
     """Start a run in a background thread. Only one run at a time."""
@@ -215,7 +216,7 @@ def start_run(kwargs):
     with _lock:
         if RUN['state'] == 'running':
             raise RunBusy('a run is already in progress; wait for it to finish')
-        RUN.update(state='running', message='Starting', started=time.time(), ended=0.0, result=None, error=None)
+        RUN.update(state='running', message='Starting', started=time.time(), ended=0.0, result=None, error=None, help=None)
     threading.Thread(target=_run_worker, args=(kwargs,), daemon=True).start()
     return dict(started=True)
 
@@ -224,7 +225,7 @@ def run_status():
         st = RUN['state']
         end = RUN['ended'] if st in ('done', 'error') else time.time()
         out = dict(state=st, message=RUN['message'], elapsed_s=round(end - RUN['started'], 1) if st != 'idle' else 0.0)
-        if st == 'error': out['error'] = RUN['error']
+        if st == 'error': out['error'] = RUN['error']; out['help'] = RUN['help']
         if st == 'done': out['result'] = RUN['result']
         return out
 

@@ -258,6 +258,17 @@ def test_run_error_is_reported(server, monkeypatch):
         time.sleep(0.1)
     assert st['state'] == 'error' and 'hours out of range' in st['error']
 
+def test_run_error_has_plain_help(server, monkeypatch):
+    def boom(**kw): raise RuntimeError('Problem is infeasible')
+    monkeypatch.setattr(gui, 'run_case', boom)
+    post(server + '/api/run', dict(case=CASE, year=2027, start=0, end=5, mode='nodal'))
+    import time
+    for _ in range(100):
+        _s, st = get_json(server + '/api/run_status')
+        if st['state'] != 'running': break
+        time.sleep(0.1)
+    assert st['state'] == 'error' and 'No dispatch meets demand' in st['help'] and 'infeasible' in st['error']
+
 def test_json_nan_and_inf_become_null():
     payload = dict(a=float('nan'), b=float('inf'), c=[-float('inf'), __import__('numpy').nan, dict(d=__import__('numpy').float64('nan'))], e=pd.NA, f=1.5)
     out = json.loads(json.dumps(gui._clean(payload), allow_nan=False, default=gui._jsonable))
