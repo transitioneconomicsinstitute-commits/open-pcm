@@ -1,4 +1,5 @@
 """Checks on a loaded case, so bad inputs fail early with a message that names the file and row."""
+import re
 import numpy as np, pandas as pd
 from .model import must_run
 
@@ -16,9 +17,10 @@ REQUIRED={
 }
 GEN_TYPES=('thermal','hydro','solar','wind')
 
-def _label(df,i,f):
+def _label(df,i,f,col):
+    """Spreadsheet position of a problem: header is row 1, so data index i is row i+2."""
     n=df['name'].iloc[i] if 'name' in df.columns else None
-    return f'{f} row {i+2}'+(f' ({n})' if isinstance(n,str) and n else '')
+    return f'{f} row {i+2}'+(f' ({n})' if isinstance(n,str) and n else '')+f', column {col}'
 
 def _fmt(v):
     return repr(v) if isinstance(v,str) else (f'{v:g}' if isinstance(v,(int,float,np.number)) else str(v))
@@ -29,12 +31,12 @@ def _numeric(df,col,f,out,min_value=None,positive=False,optional=False):
     for i in range(len(df)):
         raw=df[col].iloc[i]
         if pd.isna(raw):
-            if not optional: out.append(f'{_label(df,i,f)}: {col} is empty')
+            if not optional: out.append(f'{_label(df,i,f,col)}: {col} is empty')
             continue
         x=v.iloc[i]
-        if pd.isna(x) or not np.isfinite(x): out.append(f'{_label(df,i,f)}: {col}={_fmt(raw)} is not a number'); continue
-        if positive and not x>0: out.append(f'{_label(df,i,f)}: {col} must be > 0, got {x:g}')
-        elif min_value is not None and x<min_value: out.append(f'{_label(df,i,f)}: {col} must be >= {min_value:g}, got {x:g}')
+        if pd.isna(x) or not np.isfinite(x): out.append(f'{_label(df,i,f,col)}: {col}={_fmt(raw)} is not a number'); continue
+        if positive and not x>0: out.append(f'{_label(df,i,f,col)}: {col} must be > 0, got {x:g}')
+        elif min_value is not None and x<min_value: out.append(f'{_label(df,i,f,col)}: {col} must be >= {min_value:g}, got {x:g}')
 
 _HINTS=(
     ('is not a node in nodes.csv','add the node to nodes.csv or correct the id'),
@@ -66,6 +68,22 @@ def format_problems(problems):
     lines.append(f'{n} problem{"" if n==1 else "s"} found.')
     return '\n'.join(lines)
 
+_ROW=re.compile(r'^(?P<file>\S+) row (?P<row>\d+)(?: \([^)]*\))?, column (?P<column>[^:]+): (?P<problem>.*?)(?:\. Fix: (?P<fix>.*))?$',re.S)
+
+def problem_rows(problems):
+    """Split problem strings into dicts with file, row, column, problem and fix. Row and column are None for file-level problems."""
+    out=[]
+    for m in problems:
+        r=_ROW.match(m)
+        if r: out.append(dict(file=r['file'],row=int(r['row']),column=r['column'],problem=r['problem'],fix=r['fix'] or ''))
+        else:
+            head,_,rest=m.partition(': ')
+            f=head if head.endswith(('.csv','.json')) and rest else ''
+            body=rest if f else m
+            body,_,fix=body.partition('. Fix: ')
+            out.append(dict(file=f,row=None,column=None,problem=body,fix=fix))
+    return out
+
 def check_case(case):
     """Return a list of problems with `case`, each with a fix hint. An empty list means the case looks usable."""
     return [add_hint(m) for m in _check_case(case)]
@@ -86,36 +104,36 @@ def _check_case(case):
     def ref(df,col,f):
         for i,v in enumerate(pd.to_numeric(df[col],errors='coerce')):
             if pd.isna(v) or int(v) not in known:
-                out.append(f'{_label(df,i,f)}: {col}={_fmt(df[col].iloc[i])} is not a node in nodes.csv')
+                out.append(f'{_label(df,i,f,col)}: {col}={_fmt(df[col].iloc[i])} is not a node in nodes.csv')
     g=case.generators
     ref(g,'node','generators.csv'); _numeric(g,'mw','generators.csv',out,min_value=0)
     for c in ('heat_rate','fuel_usd_mmbtu','vom','min_mw','reserve_mw','energy_mwh_year','ramp_up_mw','ramp_down_mw','initial_mw','initial_state_hours','start_usd','start_usd_mw','min_up_h','min_down_h'): _numeric(g,c,'generators.csv',out,min_value=0,optional=True)
     if 'min_mw' in g.columns:
         lo=pd.to_numeric(g.min_mw,errors='coerce'); hi=pd.to_numeric(g.mw,errors='coerce')
-        for i in np.where(lo>hi)[0]: out.append(f'{_label(g,i,"generators.csv")}: min_mw {lo.iloc[i]:g} is above mw {hi.iloc[i]:g}')
+        for i in np.where(lo>hi)[0]: out.append(f'{_label(g,i,"generators.csv","min_mw")}: min_mw {lo.iloc[i]:g} is above mw {hi.iloc[i]:g}')
     if 'must_run' in g.columns:
         lo=pd.to_numeric(g.min_mw,errors='coerce').fillna(0) if 'min_mw' in g.columns else pd.Series(0.,index=g.index)
         for i,v in enumerate(g.must_run):
             if pd.isna(v) or str(v).strip()=='': continue
             if str(v).strip().lower() not in ('1','1.0','true','yes','y','0','0.0','false','no','n'):
-                out.append(f'{_label(g,i,"generators.csv")}: must_run must be true or false, got {_fmt(v)}')
+                out.append(f'{_label(g,i,"generators.csv","must_run")}: must_run must be true or false, got {_fmt(v)}')
             elif must_run(dict(must_run=v)) and (g['type'].iloc[i] not in ('thermal','hydro') or not lo.iloc[i]>0):
-                out.append(f'{_label(g,i,"generators.csv")}: a must_run plant must be thermal or hydro with min_mw above 0')
+                out.append(f'{_label(g,i,"generators.csv","must_run")}: a must_run plant must be thermal or hydro with min_mw above 0')
     for i,t in enumerate(g['type']):
         if t not in GEN_TYPES:
-            out.append(f'{_label(g,i,"generators.csv")}: type={t!r}, expected one of {", ".join(GEN_TYPES)}')
+            out.append(f'{_label(g,i,"generators.csv","type")}: type={t!r}, expected one of {", ".join(GEN_TYPES)}')
         elif t=='hydro':
             e=pd.to_numeric(g['energy_mwh_year'],errors='coerce').iloc[i] if 'energy_mwh_year' in g.columns else np.nan
-            if pd.isna(e): out.append(f'{_label(g,i,"generators.csv")}: hydro plant needs energy_mwh_year')
+            if pd.isna(e): out.append(f'{_label(g,i,"generators.csv","energy_mwh_year")}: hydro plant needs energy_mwh_year')
             p=g['profile'].iloc[i] if 'profile' in g.columns else None
             if isinstance(p,str) and p and p not in case.profiles.columns:
-                out.append(f'{_label(g,i,"generators.csv")}: profile {p!r} is not a column in profiles.csv')
+                out.append(f'{_label(g,i,"generators.csv","profile")}: profile {p!r} is not a column in profiles.csv')
         elif t!='thermal':
             p=g['profile'].iloc[i] if 'profile' in g.columns else None
             if not isinstance(p,str) or not p:
-                out.append(f'{_label(g,i,"generators.csv")}: {t} plant needs a profile column name')
+                out.append(f'{_label(g,i,"generators.csv","profile")}: {t} plant needs a profile column name')
             elif p not in case.profiles.columns:
-                out.append(f'{_label(g,i,"generators.csv")}: profile {p!r} is not a column in profiles.csv')
+                out.append(f'{_label(g,i,"generators.csv","profile")}: profile {p!r} is not a column in profiles.csv')
     for table,label in [(g,'generators.csv'),(case.storage,'storage.csv')]:
         if table is not None and 'name' in table and table.name.duplicated().any(): out.append(f'{label}: names must be unique for chronological state handoff')
     for col in ('initial_on','initial_state_hours','min_up_h','min_down_h'):
@@ -153,7 +171,7 @@ def _check_case(case):
                 if str(profile) and str(profile) not in case.profiles: out.append(f'storage.csv: unknown availability profile {profile!r}')
         if 'efficiency' in st.columns:
             e=pd.to_numeric(st.efficiency,errors='coerce')
-            for i in np.where(e>1)[0]: out.append(f'{_label(st,i,"storage.csv")}: efficiency must be <= 1, got {e.iloc[i]:g}')
+            for i in np.where(e>1)[0]: out.append(f'{_label(st,i,"storage.csv","efficiency")}: efficiency must be <= 1, got {e.iloc[i]:g}')
     ic=getattr(case,'interchange',None)
     prices=set()
     if ic is not None and len(ic):
@@ -168,16 +186,16 @@ def _check_case(case):
             has_p=isinstance(pp,str) and pp!=''
             if has_p:
                 prices.add(pp)
-                if pp not in case.profiles.columns: out.append(f'{_label(ic,i,f)}: price_profile {pp!r} is not a column in profiles.csv')
+                if pp not in case.profiles.columns: out.append(f'{_label(ic,i,f,"price_profile")}: price_profile {pp!r} is not a column in profiles.csv')
             elif 'price_usd_mwh' not in ic.columns or pd.isna(ic['price_usd_mwh'].iloc[i]):
-                out.append(f'{_label(ic,i,f)}: give price_usd_mwh or price_profile')
+                out.append(f'{_label(ic,i,f,"price_usd_mwh")}: give price_usd_mwh or price_profile')
     hydro=set(g.loc[g['type']=='hydro','profile'].dropna()) if 'profile' in g.columns else set()
     loads={'load'}
     if 'load_profile' in case.nodes.columns:
         for i,c in enumerate(case.nodes.load_profile):
             if isinstance(c,str) and c:
                 loads.add(c)
-                if c not in case.profiles.columns: out.append(f'{_label(case.nodes,i,"nodes.csv")}: load_profile {c!r} is not a column in profiles.csv')
+                if c not in case.profiles.columns: out.append(f'{_label(case.nodes,i,"nodes.csv","load_profile")}: load_profile {c!r} is not a column in profiles.csv')
     cfg=case.cfg
     for k in ('reserve_up_frac','reserve_up_mw','reserve_penalty_usd_mwh'):
         v=cfg.get(k)
@@ -216,12 +234,12 @@ def _check_case(case):
         if vals.notna().any() or default is not None:
             for i,raw_value in enumerate(case.nodes.shed_usd_mwh):
                 if pd.isna(raw_value):
-                    if default is None: out.append(f'{_label(case.nodes,i,"nodes.csv")}: shed_usd_mwh is empty and case.json has no default')
+                    if default is None: out.append(f'{_label(case.nodes,i,"nodes.csv","shed_usd_mwh")}: shed_usd_mwh is empty and case.json has no default')
                     continue
                 value=vals.iloc[i]
-                if pd.isna(value) or not np.isfinite(value): out.append(f'{_label(case.nodes,i,"nodes.csv")}: shed_usd_mwh={_fmt(raw_value)} is not a number')
-                elif value<=0: out.append(f'{_label(case.nodes,i,"nodes.csv")}: shed_usd_mwh must be > 0, got {value:g}')
-                elif np.isfinite(voll) and value>=voll: out.append(f'{_label(case.nodes,i,"nodes.csv")}: shed_usd_mwh must be below voll_usd_mwh, got {value:g}')
+                if pd.isna(value) or not np.isfinite(value): out.append(f'{_label(case.nodes,i,"nodes.csv","shed_usd_mwh")}: shed_usd_mwh={_fmt(raw_value)} is not a number')
+                elif value<=0: out.append(f'{_label(case.nodes,i,"nodes.csv","shed_usd_mwh")}: shed_usd_mwh must be > 0, got {value:g}')
+                elif np.isfinite(voll) and value>=voll: out.append(f'{_label(case.nodes,i,"nodes.csv","shed_usd_mwh")}: shed_usd_mwh must be below voll_usd_mwh, got {value:g}')
     n1=cfg.get('n1')
     if n1 is not None:
         if not isinstance(n1,dict): out.append('case.json: n1 must be an object')
