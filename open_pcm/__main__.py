@@ -10,6 +10,7 @@
     open-pcm compare OUT_A OUT_B           table of load, unserved energy, mean price, cost, curtailment, losses for two runs (B minus A)
     open-pcm sweep CASE --param P --values V...  rerun with fuel_price_scale, load_scale or renewable_scale; [--out DIR] keeps runs and sweep.csv
     open-pcm gui                           local web UI
+    open-pcm library [--json]              list the bundled model library: region, name, buses, plants, case path for run
     open-pcm doctor [--json]               check the installation (exit 1 if any check FAILs)
     open-pcm version                       print the installed version (also --version)
 
@@ -30,7 +31,7 @@ def _version():
 def _csv(df, path, digits):
     df.round(digits).to_csv(path, index=False)
 
-COMMANDS=('run','demo','new','check','to-xlsx','from-xlsx','compare','sweep','export-results','gui','doctor')
+COMMANDS=('run','demo','new','check','to-xlsx','from-xlsx','compare','sweep','export-results','gui','doctor','library')
 
 def main(argv=None):
     argv=list(sys.argv[1:] if argv is None else argv)
@@ -49,6 +50,15 @@ def _command(cmd, argv):
     if cmd=='gui':
         from .gui import main as gui_main
         return gui_main(argv)
+    if cmd=='library':
+        a=argparse.ArgumentParser(prog='open-pcm library', description='List the model library the GUI shows: region, name, buses, plants and the case path to pass to open-pcm run.')
+        a.add_argument('--json', action='store_true', help='print the models as JSON rows'); A=a.parse_args(argv)
+        from .library import list_models
+        rows=[dict(region=m['region'], name=m['name'], buses=m['nodes'], plants=m['generators'], path=m['path']) for m in list_models()]
+        if A.json: print(json.dumps(rows, indent=2))
+        else:
+            for r in rows: print(f"{r['region']}\t{r['name']}\t{r['buses']} buses\t{r['plants']} plants\t{r['path']}")
+        return 0
     if cmd=='doctor':
         a=argparse.ArgumentParser(prog='open-pcm doctor', description='Check the installation. Exit 0 if no check FAILs, 1 otherwise.')
         a.add_argument('--json', action='store_true', help='print the checks as JSON rows'); A=a.parse_args(argv)
