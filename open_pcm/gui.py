@@ -196,11 +196,19 @@ def sweep_case(case_name, param, values, year, start, end, log=None):
     rows = sweep(str(folder), param, values, year=year, hours=(start, end))
     return dict(kind='sweep', param=param, year=year, start=start, end=end, rows=_clean(rows))
 
+def estimate_remaining(elapsed_s, done, total):
+    """Rough seconds left from elapsed time and progress; None until 10% is done."""
+    if not total or done is None or done < 0.1 * total or done <= 0: return None
+    return max(0.0, elapsed_s * (total - done) / done)
+
 def _run_worker(kwargs):
     fn = run_case
     if 'param' in kwargs: fn = sweep_case
     def note(msg):
         with _lock: RUN['message'] = str(msg).strip().splitlines()[-1] if str(msg).strip() else RUN['message']
+        m = re.search(r'solved through (\d+)', str(msg))
+        if m and RUN.get('hours_total'):
+            with _lock: RUN['hours_done'] = max(0, min(RUN['hours_total'], int(m.group(1)) - RUN['hours_from'] + 1))
     try:
         out = fn(log=note, **kwargs)
         with _lock: RUN.update(state='done', result=out, ended=time.time())
@@ -216,7 +224,9 @@ def start_run(kwargs):
     with _lock:
         if RUN['state'] == 'running':
             raise RunBusy('a run is already in progress; wait for it to finish')
-        RUN.update(state='running', message='Starting', started=time.time(), ended=0.0, result=None, error=None, help=None)
+        a, b = kwargs.get('start'), kwargs.get('end')
+        RUN.update(state='running', message='Starting', started=time.time(), ended=0.0, result=None, error=None, help=None,
+                   hours_from=a, hours_total=(b - a + 1) if isinstance(a, int) and isinstance(b, int) and b >= a else 0, hours_done=0)
     threading.Thread(target=_run_worker, args=(kwargs,), daemon=True).start()
     return dict(started=True)
 
@@ -225,6 +235,9 @@ def run_status():
         st = RUN['state']
         end = RUN['ended'] if st in ('done', 'error') else time.time()
         out = dict(state=st, message=RUN['message'], elapsed_s=round(end - RUN['started'], 1) if st != 'idle' else 0.0)
+        if RUN.get('hours_total'):
+            out['hours_done'] = RUN.get('hours_done', 0); out['hours_total'] = RUN['hours_total']
+            out['remaining_s'] = estimate_remaining(out['elapsed_s'], out['hours_done'], out['hours_total']) if st == 'running' else None
         if st == 'error': out['error'] = RUN['error']; out['help'] = RUN['help']
         if st == 'done': out['result'] = RUN['result']
         return out
