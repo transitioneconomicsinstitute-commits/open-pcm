@@ -21,31 +21,15 @@ For large cases, HiGHS's parallel interior-point solver HiPO needs `pip install 
 ## Quick start
 
 ```
-open-pcm demo out                    # solve the bundled example: no data needed, opens nothing, writes out/report_2027.html
+pip install "open-pcm[excel] @ git+https://github.com/transitioneconomicsinstitute-commits/open-pcm"
+open-pcm demo out                    # solve the bundled example: no data needed, writes out/report_2027.html
+open-pcm-gui                         # local web page: click "Load example", then run it
 open-pcm new my_case                 # a copy of the synthetic example, to replace with your data
 open-pcm check my_case               # every problem, with file and row
-open-pcm my_case out --year 2027     # solve; writes CSV tables, summary_2027.json and report_2027.html
-open-pcm gui                         # the same in a local web page
+open-pcm run my_case out             # solve; the year defaults to base_year in case.json
 ```
 
-The commands below run the packaged example directly.
-
-```
-python -m open_pcm open_pcm/examples/synthetic_4node out --year 2027
-```
-
-By default this solves the first 168 hours of the year as a nodal model and writes hourly prices, generation by unit, unserved energy and line flows. Pass `--hours 0 47` for a shorter block, `--blocks 48 48 72` to solve that week as three blocks, or `--mode zonal` to clear the example's two zones (NE and SW) instead.
-
-From Python:
-
-```python
-import open_pcm as gd
-case = gd.Case('open_pcm/examples/synthetic_4node')
-res = gd.dispatch(case, 2027)          # dict of DataFrames: price, gen, use, flows
-res = gd.dispatch(case, 2027, range(48))
-res = gd.dispatch(case, 2027, range(48), mode='zonal')
-res = gd.dispatch(case, 2027, blocks=(48, 48, 72))
-```
+Every run writes CSV tables, `summary_YEAR.json` and `report_YEAR.html`, and ends by printing the report path and a one-line summary (load, unserved energy, mean price). Pass `--year 2030` to choose another year, `--hours 0 47` for a shorter block, `--blocks 48 48 72` to solve the default week as three blocks, or `--mode zonal` to clear the example's two zones (NE and SW).
 
 ## Use from Python
 
@@ -62,7 +46,9 @@ print(r.summary())
 
 Both calls use the same code as the command line and write the same outputs.
 
-## Blocks
+## Reference
+
+### Blocks
 
 `blocks` solves the horizon as consecutive blocks instead of one LP. An integer is a block length; the last block is shorter when the length does not divide the horizon. A sequence of lengths has to add up to the number of hours. The storage level at the end of a block is the starting level of the next, and the tables come back in the same shape as a single solve: hourly prices, with generation, unserved energy and flows totalled over the whole horizon.
 
@@ -79,7 +65,7 @@ python -m open_pcm open_pcm/examples/synthetic_4node out --year 2027 --blocks 48
 
 `storage.csv` is optional. `mw` is the charge and discharge rating, `mwh` the tank, `efficiency` the share of each charged MWh that is stored (default 1), `initial_mwh` the level at the first hour (default 0), and `vom` a cost on charge and discharge.
 
-## Time limit
+### Time limit
 
 `time_limit` is seconds, passed through to HiGHS. A solve that stops on the limit is a failure, as is any status other than optimal, unless `accept_gap` is set. It is then kept when HiGHS has a feasible primal solution and the relative gap, or the primal-dual objective error, is at most that tolerance. `meta['flagged']` is true on that result and `meta['status']` is `Time limit reached`. An optimal solve is not flagged. With `blocks`, `meta['flagged']` is true if any block was kept this way.
 
