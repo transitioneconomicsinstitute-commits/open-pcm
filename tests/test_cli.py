@@ -86,6 +86,19 @@ def test_compare_cli(tmp_path, capsys):
     assert 'Load (MWh)' in out and 'Line losses' in out and '+' in out
     assert main(['compare', str(tmp_path / 'a'), str(tmp_path / 'nope')]) == 2
 
+def test_compare_csv(tmp_path, capsys):
+    for n, h in (('a', '5'), ('b', '11')):
+        assert main([str(SRC), str(tmp_path / n), '--year', '2027', '--hours', '0', h]) == 0
+    capsys.readouterr()
+    out_csv = tmp_path / 'cmp.csv'
+    assert main(['compare', str(tmp_path / 'a'), str(tmp_path / 'b'), '--csv', str(out_csv)]) == 0
+    printed = capsys.readouterr().out
+    assert 'Load (MWh)' in printed
+    df = pd.read_csv(out_csv)
+    assert list(df.columns) == ['metric', 'unit', 'a', 'b', 'diff_b_minus_a', 'pct', 'better']
+    assert list(df['metric']) == ['Load', 'Unserved energy', 'Mean price', 'Production cost', 'Curtailment', 'Line losses']
+    assert df.loc[0, 'b'] > df.loc[0, 'a'] and df.loc[0, 'diff_b_minus_a'] == pytest.approx(df.loc[0, 'b'] - df.loc[0, 'a'])
+
 def test_check_json_clean(tmp_path, capsys):
     case = tmp_path / 'ok'; workbook.new_case(case)
     assert main(['check', str(case), '--json']) == 0
