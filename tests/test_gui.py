@@ -257,3 +257,16 @@ def test_run_error_is_reported(server, monkeypatch):
         if st['state'] != 'running': break
         time.sleep(0.1)
     assert st['state'] == 'error' and 'hours out of range' in st['error']
+
+def test_json_nan_and_inf_become_null():
+    payload = dict(a=float('nan'), b=float('inf'), c=[-float('inf'), __import__('numpy').nan, dict(d=__import__('numpy').float64('nan'))], e=pd.NA, f=1.5)
+    out = json.loads(json.dumps(gui._clean(payload), allow_nan=False, default=gui._jsonable))
+    assert out == dict(a=None, b=None, c=[None, None, dict(d=None)], e=None, f=1.5)
+
+def test_open_sapp_model_returns_200(server):
+    code, ct, body = get(server + '/api/models')
+    sapp = [m for m in json.loads(body)['models'] if 'SAPP' in m.get('name', '')]
+    if not sapp:
+        pytest.skip('SAPP model data not present')
+    code, ct, body = get(server + '/api/model?path=' + urllib.parse.quote(sapp[0]['path']))
+    assert code == 200
