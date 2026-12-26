@@ -41,3 +41,11 @@ def test_report_muted_text_contrast():
     dark_note = re.search(r'\.note\{color:(#[0-9a-fA-F]{3,6})', dark).group(1)
     assert ratio(muted, body_bg) >= 4.5 and ratio(note, body_bg) >= 4.5
     assert ratio(dark_svg, dark_bg) >= 4.5 and ratio(dark_note, dark_bg) >= 4.5
+
+def test_gui_narrow_layout():
+    html = (ROOT / 'gui_page.html').read_text(encoding='utf-8')
+    assert re.search(r'@media \(max-width:480px\)\{[^@]*min-height:32px', html)
+    for m in re.finditer(r'<table', html):
+        div = html.rfind('<div', 0, m.start())
+        tag = html[div:html.index('>', div)]
+        assert 'class="scroll"' in tag and 'tabindex="0"' in tag and 'role="region"' in tag and 'aria-label=' in tag, tag
