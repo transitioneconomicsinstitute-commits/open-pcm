@@ -216,7 +216,7 @@ def html_report(case_name, s, result, case=None):
          'table{border-collapse:collapse;margin:8px 0 20px;width:100%}th,td{border-bottom:1px solid #dde2ea;padding:4px 8px;text-align:left}'
          'td{font-variant-numeric:tabular-nums}.kv th{width:40%;font-weight:500}svg{width:100%;height:auto}'
          'svg text{font-size:12px;fill:#56607a}.bus{cursor:pointer;stroke:#fff;stroke-width:1}.note{color:#56607a;font-size:13px}.ax{stroke:#9aa3b5}.ln{fill:none;stroke:#2c5cc5;stroke-width:1.5}'
-         '@media (prefers-color-scheme:dark){body{background:#151922;color:#e4e8f0}th,td{border-color:#323a4a}.ln{stroke:#7ea6ff}}')
+         '@media (prefers-color-scheme:dark){body{background:#151922;color:#e4e8f0}th,td{border-color:#323a4a}.ln{stroke:#7ea6ff}svg text{fill:#98a2b6}.note{color:#98a2b6}}')
     title=f'OPEN-PCM run: {case_name} {s["year"]}'
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{html.escape(title)}</title><style>{css}</style></head><body><h1>{html.escape(title)}</h1>'
