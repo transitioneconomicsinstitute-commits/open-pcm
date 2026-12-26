@@ -74,3 +74,12 @@ def test_year_defaults_to_base_year_and_summary_line(tmp_path, capsys):
     assert (out / f'report_{year}.html').exists()
     line = [l for l in text.splitlines() if l.startswith('load ')][0]
     assert 'unserved' in line and 'mean price' in line and f'report_{year}.html' in line
+
+def test_compare_cli(tmp_path, capsys):
+    for n, h in (('a', '5'), ('b', '11')):
+        assert main([str(SRC), str(tmp_path / n), '--year', '2027', '--hours', '0', h]) == 0
+    capsys.readouterr()
+    assert main(['compare', str(tmp_path / 'a'), str(tmp_path / 'b')]) == 0
+    out = capsys.readouterr().out
+    assert 'Load (MWh)' in out and 'Line losses' in out and '+' in out
+    assert main(['compare', str(tmp_path / 'a'), str(tmp_path / 'nope')]) == 2

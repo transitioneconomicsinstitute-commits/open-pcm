@@ -56,7 +56,7 @@ def test_page(server):
     assert status == 200 and typ == 'text/html'
     text = body.decode()
     assert 'OPEN-PCM' in text and '/api/run' in text
-    assert 'id="series"' in text
+    assert 'id="series"' in text and 'id="cmpCard"' in text
 
 def test_examples_api(server):
     status, typ, body = get(server + '/api/examples')

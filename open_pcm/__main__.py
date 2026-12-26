@@ -6,6 +6,7 @@
     open-pcm check CASE                    list problems with a case
     open-pcm to-xlsx CASE BOOK.xlsx        case folder -> workbook
     open-pcm from-xlsx BOOK.xlsx FOLDER    workbook -> case folder
+    open-pcm compare OUT_A OUT_B           side-by-side table of two finished runs
     open-pcm gui                           local web UI
 
 CASE is a case folder or an .xlsx workbook.
@@ -17,7 +18,7 @@ from .validate import CaseError
 def _csv(df, path, digits):
     df.round(digits).to_csv(path, index=False)
 
-COMMANDS=('run','demo','new','check','to-xlsx','from-xlsx','gui')
+COMMANDS=('run','demo','new','check','to-xlsx','from-xlsx','compare','gui')
 
 def main(argv=None):
     argv=list(sys.argv[1:] if argv is None else argv)
@@ -37,6 +38,13 @@ def _command(cmd, argv):
         from .gui import main as gui_main
         return gui_main(argv)
     a=argparse.ArgumentParser(prog=f'open-pcm {cmd}')
+    if cmd=='compare':
+        a.add_argument('out_a'); a.add_argument('out_b'); A=a.parse_args(argv)
+        from .compare import compare
+        try: c=compare(A.out_a, A.out_b)
+        except FileNotFoundError as e: print(e, file=sys.stderr); return 2
+        c.name_a,c.name_b=os.path.basename(os.path.normpath(A.out_a))[:14],os.path.basename(os.path.normpath(A.out_b))[:14]
+        print(c); return 0
     if cmd=='demo':
         a.add_argument('out', nargs='?', default='open_pcm_demo', help='output folder (default open_pcm_demo)')
         A=a.parse_args(argv)
