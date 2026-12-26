@@ -71,6 +71,11 @@ def test_page(server):
     assert 'OPEN-PCM' in text and '/api/run' in text
     assert 'id="series"' in text and 'id="cmpCard"' in text
 
+def test_page_library_filter(server):
+    text = get(server + '/')[2].decode()
+    assert 'id="libFilter"' in text and 'for="libFilter"' in text and 'Filter models' in text
+    assert 'function filterLib' in text and 'No models match' in text and "'Escape'" in text
+
 def test_examples_api(server):
     status, typ, body = get(server + '/api/examples')
     assert status == 200
