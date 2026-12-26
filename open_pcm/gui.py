@@ -518,6 +518,7 @@ class Handler(BaseHTTPRequestHandler):
             '/api/browse': lambda: browse(q.get('path')),
             '/api/model': lambda: open_model(q.get('path', '')),
             '/api/run_status': run_status,
+            '/api/doctor': lambda: dict(rows=__import__('open_pcm.doctor', fromlist=['run_checks']).run_checks()),
             '/api/series': lambda: location_series(q.get('run', ''), q.get('loc', '')),
         }
         routes['/api/runs'] = saved_runs
