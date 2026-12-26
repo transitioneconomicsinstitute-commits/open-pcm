@@ -141,3 +141,18 @@ def test_cli_help():
     with pytest.raises(SystemExit) as e:
         gui.main(['--help'])
     assert e.value.code == 0
+
+
+def test_demo_endpoint(server):
+    st, j = post(server + '/api/demo', {})
+    assert st == 200
+    assert j['year'] == 2027 and j['unserved_mwh'] >= 0 and 'load' in j['text']
+    status, ctype, body = get(server + j['report_url'])
+    assert status == 200 and ctype == 'text/html' and b'<html' in body.lower()
+
+def test_demo_report_unknown(server):
+    with pytest.raises(urllib.error.HTTPError) as e: get(server + '/api/demo_report?id=nope')
+    assert e.value.code == 404
+
+def test_page_has_load_example(server):
+    assert b'Load example' in get(server + '/')[2]

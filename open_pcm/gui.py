@@ -32,6 +32,17 @@ RUNS = {}            # run id -> (case, result, meta); the last few runs, for pe
 MAX_RUNS = 8
 _lock = threading.Lock()
 
+DEMOS = {}  # demo id -> report html path
+def run_demo():
+    """Solve the bundled demo through the Python API (open_pcm.demo) and return its summary and a report URL."""
+    import tempfile
+    from . import api
+    r = api.demo(tempfile.mkdtemp(prefix='open_pcm_demo_'))
+    with _lock:
+        did = uuid.uuid4().hex[:10]; DEMOS[did] = r.report
+        while len(DEMOS) > MAX_RUNS: DEMOS.pop(next(iter(DEMOS)))
+    return dict(demo=did, year=r.year, report_url='/api/demo_report?id=' + did, text=r.summary(), mean_price=r.mean_price, unserved_mwh=r.unserved_mwh, load_mwh=r.load_mwh)
+
 # ---------------------------------------------------------------- cases
 
 def example_names():
@@ -387,6 +398,11 @@ class Handler(BaseHTTPRequestHandler):
         }
         if path in routes:
             self._guard(routes[path]); return
+        if path == '/api/demo_report':
+            f = DEMOS.get(q.get('id'))
+            if f and os.path.isfile(f): self._send(200, Path(f).read_text(encoding='utf-8'), 'text/html; charset=utf-8')
+            else: self._json(404, dict(error='not found'))
+            return
         if path == '/api/report':
             try:
                 p = Path(q.get('path', '')).resolve()
@@ -411,6 +427,7 @@ class Handler(BaseHTTPRequestHandler):
         if not isinstance(body, dict):
             self._json(400, dict(error='request must be a JSON object')); return
         routes = {
+            '/api/demo': run_demo,
             '/api/run': lambda: run_case(**parse_run(body)),
             '/api/save_table': lambda: save_table(body.get('path', ''), body.get('table'), body.get('columns') or [], body.get('rows') or []),
             '/api/save_config': lambda: save_config(body.get('path', ''), body.get('config')),
