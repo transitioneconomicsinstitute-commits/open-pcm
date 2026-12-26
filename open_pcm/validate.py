@@ -36,8 +36,41 @@ def _numeric(df,col,f,out,min_value=None,positive=False,optional=False):
         if positive and not x>0: out.append(f'{_label(df,i,f)}: {col} must be > 0, got {x:g}')
         elif min_value is not None and x<min_value: out.append(f'{_label(df,i,f)}: {col} must be >= {min_value:g}, got {x:g}')
 
+_HINTS=(
+    ('is not a node in nodes.csv','add the node to nodes.csv or correct the id'),
+    ('is missing column','add the column to the file header, then fill it in'),
+    ('is not a number','replace it with a plain number (no units or text)'),
+    ('is empty','fill in the cell'),
+    ('must be >= ','use a value at or above the limit'),
+    ('must be > 0','use a value above zero'),
+    ('is not a column in profiles.csv','add that column to profiles.csv or correct the name'),
+    ('expected one of','use one of the listed types'),
+)
+
+def add_hint(msg):
+    """Append a one-line fix hint to a known kind of problem message."""
+    for key,hint in _HINTS:
+        if key in msg: return f'{msg}. Fix: {hint}'
+    return msg
+
+def format_problems(problems):
+    """Group problem messages by file and end with a count, for the CLI and the GUI."""
+    groups={}
+    for m in problems:
+        head=m.split(' ',1)[0]
+        groups.setdefault(head.rstrip(':') if head.endswith(('.csv','.json','.csv:','.json:')) else 'other',[]).append(m)
+    lines=[]
+    for f,ms in groups.items():
+        lines.append(f'{f} ({len(ms)}):'); lines+=['  - '+m for m in ms]
+    n=len(problems)
+    lines.append(f'{n} problem{"" if n==1 else "s"} found.')
+    return '\n'.join(lines)
+
 def check_case(case):
-    """Return a list of problems with `case`. An empty list means the case looks usable."""
+    """Return a list of problems with `case`, each with a fix hint. An empty list means the case looks usable."""
+    return [add_hint(m) for m in _check_case(case)]
+
+def _check_case(case):
     out=[]
     tables={'nodes.csv':case.nodes,'generators.csv':case.generators,'branches.csv':case.branches,'profiles.csv':case.profiles}
     for f,cols in REQUIRED.items():
