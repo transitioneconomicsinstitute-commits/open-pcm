@@ -10,12 +10,20 @@
     open-pcm compare OUT_A OUT_B           side-by-side table of two finished runs
     open-pcm sweep CASE --param P --values V...  rerun with fuel_price_scale, load_scale or renewable_scale; [--out DIR] keeps runs and sweep.csv
     open-pcm gui                           local web UI
+    open-pcm version                       print the installed version (also --version)
 
 CASE is a case folder or an .xlsx workbook.
 """
 import argparse, json, os, sys
 from . import Case, dispatch, __version__
 from .validate import CaseError
+
+def _version():
+    try:
+        from importlib.metadata import version
+        return version('open-pcm')
+    except Exception:
+        return __version__
 
 def _csv(df, path, digits):
     df.round(digits).to_csv(path, index=False)
@@ -24,8 +32,8 @@ COMMANDS=('run','demo','new','check','to-xlsx','from-xlsx','compare','sweep','ex
 
 def main(argv=None):
     argv=list(sys.argv[1:] if argv is None else argv)
-    if argv and argv[0] in ('-V','--version'):
-        print(f'open-pcm {__version__}'); return 0
+    if argv and argv[0] in ('-V','--version','version'):
+        print(f'open-pcm {_version()}'); return 0
     if argv and argv[0] in COMMANDS:
         cmd=argv.pop(0)
         if cmd!='run': return _command(cmd, argv)

@@ -9,8 +9,10 @@ from open_pcm import gui, workbook
 SRC = Path(__file__).resolve().parents[1] / 'open_pcm' / 'examples' / 'synthetic_4node'
 
 def test_version(capsys):
-    assert main(['--version']) == 0
-    assert P.__version__ in capsys.readouterr().out
+    from importlib.metadata import version
+    for arg in ('--version', 'version'):
+        assert main([arg]) == 0
+        assert version('open-pcm') in capsys.readouterr().out
 
 def test_new_check_run(tmp_path, capsys):
     case = tmp_path / 'mine'; out = tmp_path / 'out'
