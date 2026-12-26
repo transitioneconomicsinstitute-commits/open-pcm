@@ -63,7 +63,8 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 </head>
 <body>
 <header><h1>OPEN-PCM</h1><span class="v" id="ver"></span><span style="flex:1"></span>
-  <button id="openBtn" hidden>Open folder or workbook…</button></header>
+  <button id="demoBtn" class="primary" title="Solve the bundled synthetic example and show its report">Load example</button> <button id="openBtn" hidden>Open folder or workbook…</button></header>
+<style>#demoView[hidden]{display:none!important}</style><div id="demoView" hidden style="position:fixed;inset:48px 0 0 0;background:#fff;z-index:9;display:flex;flex-direction:column"><div style="padding:6px 12px;color:#111"><b id="demoTxt"></b> <button id="demoClose">Close report</button></div><iframe id="demoFrame" style="flex:1;border:0"></iframe></div>
 <div class="app">
 <aside>
   <h2>Model library</h2>
@@ -320,6 +321,10 @@ $('saveSetup').onclick=async()=>{
     detail_hours:$('detail').value?+$('detail').value:null,storage_terminal_policy:$('terminal').value});
   try{const j=await api('/api/save_config',{path:S.model,config});S.data.config=config;renderCfg();status(j.problems.length?j.problems.join('; '):'Saved scheduling and pool setup.',j.problems.length?'warn':'ok');}catch(e){status(e.message,'warn');}
 };
+$('demoBtn').onclick=async()=>{const b=$('demoBtn');b.disabled=true;b.textContent='Solving example…';
+  try{const j=await api('/api/demo',{});$('demoTxt').textContent='Bundled synthetic example, '+j.year+': '+j.text.replace(/ Report:.*$/,'');$('demoFrame').src=j.report_url;$('demoView').hidden=false;}
+  catch(e){alert(e.message);}finally{b.disabled=false;b.textContent='Load example';}};
+$('demoClose').onclick=()=>{$('demoView').hidden=true;};
 $('form').addEventListener('submit',async e=>{
   e.preventDefault();const btn=$('run');btn.disabled=true;status('Solving chronological windows… retaining each decision period and carrying plant and storage state.');
   const marketPools=selectedPools();

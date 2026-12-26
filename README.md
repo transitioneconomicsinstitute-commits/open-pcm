@@ -245,6 +245,10 @@ Extra library folders can be listed in `$OPEN_PCM_LIBRARY`. The server binds to 
 
 The models are converted from TEI's regional model data by `scripts/build_library.py` using `open_pcm/convert.py`. They are starting points for studies, not calibrated or validated models. In particular the US ISO models are built from public data only (HIFLD lines, EIA-860 plants, county load estimates) with generic costs and synthetic wind and solar shapes, and the SAPP model is zonal because the nodal SAPP network is still under review. Large models (Europe, the CASA and Pakistan nodal grids, MISO and PJM) take minutes per simulated week; use blocks for a year.
 
+## Open in open-pcm-expand
+
+[open-pcm-expand](https://github.com/transitioneconomicsinstitute-commits/open-pcm-expand) plans which generators, batteries and lines to build, year by year, on top of an open-pcm case. Its `export-to-pcm` command (or `result.to_pcm(out)` in Python) writes a case folder that `open-pcm` and the app here can open. The first-time route needs no command line: press **Load example** in the app to solve the bundled example and see its report.
+
 ## Tests
 
 ```
