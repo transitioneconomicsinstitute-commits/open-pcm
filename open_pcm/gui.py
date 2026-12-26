@@ -447,6 +447,27 @@ class Handler(BaseHTTPRequestHandler):
             if f and os.path.isfile(f): self._send(200, Path(f).read_text(encoding='utf-8'), 'text/html; charset=utf-8')
             else: self._json(404, dict(error='not found'))
             return
+        if path == '/api/export_excel':
+            try:
+                from .export import export_results
+                p = Path(q.get('path', '')).resolve()
+                p.relative_to(library.results_root().resolve())
+                if not ALLOW_PATHS or not p.is_dir(): raise ValueError
+            except (ValueError, OSError):
+                self._json(404, dict(error='not found')); return
+            try:
+                import tempfile
+                with tempfile.TemporaryDirectory() as t:
+                    data = Path(export_results(p, Path(t) / 'results.xlsx')).read_bytes()
+            except (RuntimeError, FileNotFoundError) as e:
+                self._json(400, dict(error=str(e))); return
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+            self.send_header('Content-Disposition', 'attachment; filename="%s_results.xlsx"' % p.parent.name.replace('"', ''))
+            self.send_header('Content-Length', str(len(data)))
+            self.send_header('Cache-Control', 'no-store')
+            self.end_headers(); self.wfile.write(data)
+            return
         if path == '/api/report':
             try:
                 p = Path(q.get('path', '')).resolve()
