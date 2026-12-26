@@ -115,7 +115,7 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
           <div class="card"><h3>Price duration (mean price, sorted)</h3><div id="durChart"></div></div>
         </div>
         <div class="two">
-          <div class="card" id="mapCard"><h3>Network: mean price by bus, line loading</h3><div id="map"></div><div class="legend" id="mapLegend"></div></div>
+          <div class="card" id="mapCard"><h3>Network: mean price by bus, line loading</h3><div id="map"></div><p id="busInfo" class="muted" aria-live="polite"></p><div class="legend" id="mapLegend"></div></div>
           <div class="card"><h3>Energy by source</h3><div id="typeChart"></div></div>
         </div>
         <div class="two">
@@ -408,7 +408,7 @@ function barChart(el,obj){
   el.innerHTML=`<svg viewBox="0 0 ${BW} ${h}" style="max-width:640px">`+e.map(([k,v],i)=>{const w=(BW-210)*v/hi;return `<text x="110" y="${i*rh+18}" text-anchor="end" style="fill:${css('--ink')}">${esc(k)}</text><rect x="118" y="${i*rh+5}" width="${Math.max(w,1)}" height="18" rx="3" fill="${col(k,i)}"/><text x="${124+w}" y="${i*rh+18}">${fmt(v/1e3,1)} GWh</text>`}).join('')+'</svg>';
 }
 function mapChart(m){
-  const card=$('mapCard');if(!m||!m.nodes.length){card.hidden=true;return;}card.hidden=false;
+  const card=$('mapCard');if(!m||!m.nodes.length){card.hidden=false;$('map').textContent='No map: this run is not nodal or the bus table has no lat and lon columns.';$('mapLegend').innerHTML='';return;}card.hidden=false;
   const la=m.nodes.map(n=>n.lat),lo=m.nodes.map(n=>n.lon);const k=Math.cos((Math.min(...la)+Math.max(...la))/2*Math.PI/180);
   const x0=Math.min(...lo),x1=Math.max(...lo),y0=Math.min(...la),y1=Math.max(...la);const w=(x1-x0)*k||1,h=(y1-y0)||1;
   const MW=760,MH=Math.max(260,Math.min(620,MW*h/w));const sc=Math.min((MW-20)/w,(MH-20)/h);
@@ -416,9 +416,10 @@ function mapChart(m){
   const pr=m.nodes.map(n=>n.price).filter(v=>v!=null).sort((a,b)=>a-b);const plo=pr[Math.floor(pr.length*.05)]??0,phi=pr[Math.floor(pr.length*.95)]??1;
   const pc=v=>{if(v==null)return css('--mute');const t=Math.max(0,Math.min(1,(v-plo)/((phi-plo)||1)));return `hsl(${220-200*t},70%,48%)`;};
   let g='';for(const l of m.lines){const [a,b]=l.path;const t=Math.min(l.loading,1);g+=`<line x1="${X(a[1])}" y1="${Y(a[0])}" x2="${X(b[1])}" y2="${Y(b[0])}" stroke="${l.congested_h>0?css('--c4'):css('--mute')}" stroke-opacity="${.25+.6*t}" stroke-width="${.6+2.4*t}"><title>${esc(l.name)}: ${fmt(100*l.loading,0)}% mean loading, ${l.congested_h} h at limit</title></line>`;}
-  for(const n of m.nodes){g+=`<circle cx="${X(n.lon)}" cy="${Y(n.lat)}" r="${n.unserved>0?4:2.6}" fill="${pc(n.price)}" ${n.unserved>0?'stroke="'+css('--c9')+'" stroke-width="1.5"':''}><title>${esc(n.name)} (bus ${n.node}): ${fmt(n.price,1)} $/MWh${n.unserved>0?', unserved '+fmt(n.unserved,0)+' MWh':''}</title></circle>`;}
+  for(const n of m.nodes){g+=`<circle class="bus" style="cursor:pointer" data-i="${n.node}" cx="${X(n.lon)}" cy="${Y(n.lat)}" r="${n.unserved>0?4:2.6}" fill="${pc(n.price)}" ${n.unserved>0?'stroke="'+css('--c9')+'" stroke-width="1.5"':''}><title>${esc(n.name)} (bus ${n.node}): ${fmt(n.price,1)} $/MWh${n.unserved>0?', unserved '+fmt(n.unserved,0)+' MWh':''}</title></circle>`;}
   $('map').innerHTML=`<svg viewBox="0 0 ${MW} ${MH}" role="img" aria-label="Network map">${g}</svg>`;
-  $('mapLegend').innerHTML=`<span><i style="background:hsl(220,70%,48%)"></i>${fmt(plo,0)} $/MWh</span><span><i style="background:hsl(20,70%,48%)"></i>${fmt(phi,0)} $/MWh</span><span><i style="background:${css('--c4')}"></i>line at its limit some hours</span><span>Hover a bus or line for details</span>`;
+  $('busInfo').textContent='';$('map').querySelectorAll('.bus').forEach(c=>c.onclick=()=>{const n=m.nodes.find(x=>String(x.node)===c.dataset.i);$('busInfo').textContent=n.name+' (bus '+n.node+'): '+fmt(n.price,1)+' $/MWh mean, unserved '+fmt(n.unserved,1)+' MWh';});
+  $('mapLegend').innerHTML=`<span><i style="background:hsl(220,70%,48%)"></i>${fmt(plo,0)} $/MWh</span><span><i style="background:hsl(20,70%,48%)"></i>${fmt(phi,0)} $/MWh</span><span><i style="background:${css('--c4')}"></i>line at its limit some hours</span><span>Click a bus for its price and unserved energy</span>`;
 }
 
 // ---------- file explorer
