@@ -84,7 +84,9 @@ button,.btn,input,select{min-height:32px}
   <p class="muted" id="wsNote" style="font-size:12px"></p>
 </aside>
 <main>
-  <div id="none" class="empty">Choose a model from the library, or open your own case folder or Excel workbook.</div>
+  <div id="none" class="empty">Choose a model from the library, or open your own case folder or Excel workbook.
+    <div class="card" style="text-align:left;margin-top:16px"><h3>Installation</h3><button id="docBtn" title="Check Python, solver, Excel support and the results folder">Check installation</button>
+      <div id="docOut" aria-live="polite"></div></div></div>
   <div id="model" hidden>
     <div class="row" style="justify-content:space-between">
       <div><h2 id="mName" style="margin:0;font-size:20px"></h2><div class="muted" id="mMeta"></div></div>
@@ -357,6 +359,10 @@ $('saveSetup').onclick=async()=>{
     detail_hours:$('detail').value?+$('detail').value:null,storage_terminal_policy:$('terminal').value});
   try{const j=await api('/api/save_config',{path:S.model,config});S.data.config=config;S.data.problems=j.problems;syncRun();renderCfg();status(j.problems.length?j.problems.join('; '):'Saved scheduling and pool setup.',j.problems.length?'warn':'ok');}catch(e){status(e.message,'warn');}
 };
+$('docBtn').onclick=async()=>{const b=$('docBtn');b.disabled=true;$('docOut').textContent='Checking…';
+  try{const j=await api('/api/doctor');$('docOut').innerHTML='<div class="scroll" tabindex="0" role="region" aria-label="Table docTbl"><table id="docTbl"><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col">Detail</th><th scope="col">Fix</th></tr>'+j.rows.map(r=>`<tr><td class="${r.status==='OK'?'ok':'warn'}"><b>${esc(r.status)}</b>${r.status==='OK'?'':r.status==='FAIL'?' (problem)':' (warning)'}</td><td>${esc(r.check)}</td><td>${esc(r.detail)}</td><td>${esc(r.status==='OK'?'':r.hint)}</td></tr>`).join('')+'</table></div>';}
+  catch(e){$('docOut').textContent='Could not run the check: '+e.message;}
+  b.disabled=false;};
 $('demoBtn').onclick=async()=>{const b=$('demoBtn');b.disabled=true;b.textContent='Solving example…';
   try{const j=await api('/api/demo',{});$('demoTxt').textContent='Bundled synthetic example, '+j.year+': '+j.text.replace(/ Report:.*$/,'')+(j.saved_to?'. Saved to '+j.saved_to:'');$('demoFrame').src=j.report_url;$('demoView').hidden=false;}
   catch(e){alert(e.message);}finally{b.disabled=false;b.textContent='Load example';}};

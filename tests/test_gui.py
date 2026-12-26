@@ -170,6 +170,14 @@ def test_demo_report_unknown(server):
 def test_page_has_load_example(server):
     assert b'Load example' in get(server + '/')[2]
 
+def test_doctor_api(server):
+    j = json.loads(get(server + '/api/doctor')[2])
+    assert {r['check'] for r in j['rows']} >= {'python', 'solver'}
+    assert all(set(r) >= {'status', 'check', 'detail', 'hint'} for r in j['rows'])
+
+def test_page_has_check_installation(server):
+    assert b'Check installation' in get(server + '/')[2]
+
 
 def _solved_example():
     case = P.Case(str(Path(P.__file__).parent / 'examples' / 'synthetic_4node'))
