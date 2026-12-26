@@ -31,6 +31,19 @@ def post(url, obj):
     except urllib.error.HTTPError as e:
         return e.code, json.loads(e.read().decode())
 
+def run_api(server, body, timeout=120):
+    """Start a run and wait for it, returning (status, result or error body)."""
+    import time
+    status, out = post(server + '/api/run', body)
+    if status != 200: return status, out
+    end = time.time() + timeout
+    while time.time() < end:
+        _s, st = get_json(server + '/api/run_status')
+        if st['state'] == 'done': return 200, st['result']
+        if st['state'] == 'error': return 500, dict(error=st['error'])
+        time.sleep(0.2)
+    raise AssertionError('run did not finish')
+
 def get_json(url):
     status, _typ, body = get(url)
     return status, json.loads(body.decode())
@@ -66,7 +79,7 @@ def test_examples_api(server):
     assert data['modes'] == ['nodal', 'zonal', 'zonal-nodal']
 
 def test_run_matches_dispatch(server):
-    status, out = post(server + '/api/run', dict(case=CASE, year=2027, start=0, end=23, mode='nodal'))
+    status, out = run_api(server, dict(case=CASE, year=2027, start=0, end=23, mode='nodal'))
     assert status == 200
     assert out['status'] == 'Optimal'
     assert out['mode'] == 'nodal'
@@ -111,7 +124,7 @@ def test_run_reports_shedding_summary(server, tmp_path):
     cfg.update(shed_usd_mwh=80, shed_frac=0.25)
     status, saved = post(server + '/api/save_config', dict(path=str(case), config=cfg))
     assert status == 200 and saved['problems'] == []
-    status, out = post(server + '/api/run', dict(case=str(case), year=2027, start=0, end=47, mode='nodal'))
+    status, out = run_api(server, dict(case=str(case), year=2027, start=0, end=47, mode='nodal'))
     assert status == 200 and out['status'] == 'Optimal'
     assert out['shed_MWh'] > 0 and out['hours_with_shedding'] > 0
     summary = out['dashboard']['summary']
@@ -125,7 +138,7 @@ def test_run_without_shedding_has_no_shedding_fields(server, tmp_path):
     cfg.update(shed_usd_mwh=None, shed_frac=0.25)   # what un-ticking the GUI box saves
     status, saved = post(server + '/api/save_config', dict(path=str(case), config=cfg))
     assert status == 200 and saved['problems'] == []
-    status, out = post(server + '/api/run', dict(case=str(case), year=2027, start=0, end=23, mode='nodal'))
+    status, out = run_api(server, dict(case=str(case), year=2027, start=0, end=23, mode='nodal'))
     assert status == 200 and out['status'] == 'Optimal'
     assert 'shed_MWh' not in out and 'hours_with_shedding' not in out
     summary = out['dashboard']['summary']
@@ -194,3 +207,53 @@ def test_new_case_endpoint(server, tmp_path, monkeypatch):
         assert post(server + '/api/new_case', dict(name=bad, mode='nodal', year=2030))[0] == 400
     assert post(server + '/api/new_case', dict(name='ok2', mode='bogus', year=2030))[0] == 400
     assert sorted(p.name for p in (tmp_path / 'open_pcm_cases').iterdir()) == ['mine']
+
+
+def test_run_status_idle_then_done(server, monkeypatch):
+    status, st = get_json(server + '/api/run_status')
+    assert status == 200 and st['state'] in ('idle', 'done', 'error')
+    status, out = post(server + '/api/run', dict(case=CASE, year=2027, start=0, end=5, mode='nodal'))
+    assert status == 200 and out['started'] is True
+    import time
+    for _ in range(600):
+        _s, st = get_json(server + '/api/run_status')
+        if st['state'] != 'running': break
+        time.sleep(0.2)
+    assert st['state'] == 'done' and st['result']['status'] == 'Optimal'
+    assert st['elapsed_s'] >= 0 and 'message' in st
+
+def test_second_run_refused_while_running(server, monkeypatch):
+    release = threading.Event()
+    def slow(**kw):
+        kw['log']('Solving window 1')
+        release.wait(30)
+        return dict(status='Optimal')
+    monkeypatch.setattr(gui, 'run_case', slow)
+    body = dict(case=CASE, year=2027, start=0, end=5, mode='nodal')
+    try:
+        status, _ = post(server + '/api/run', body)
+        assert status == 200
+        status, out = post(server + '/api/run', body)
+        assert status == 409 and 'already' in out['error']
+        _s, st = get_json(server + '/api/run_status')
+        assert st['state'] == 'running' and st['message'] == 'Solving window 1'
+    finally:
+        release.set()
+    import time
+    for _ in range(100):
+        _s, st = get_json(server + '/api/run_status')
+        if st['state'] != 'running': break
+        time.sleep(0.1)
+    assert st['state'] == 'done'
+
+def test_run_error_is_reported(server, monkeypatch):
+    def boom(**kw): raise ValueError('hours out of range for this case')
+    monkeypatch.setattr(gui, 'run_case', boom)
+    status, out = post(server + '/api/run', dict(case=CASE, year=2027, start=0, end=5, mode='nodal'))
+    assert status == 200
+    import time
+    for _ in range(100):
+        _s, st = get_json(server + '/api/run_status')
+        if st['state'] != 'running': break
+        time.sleep(0.1)
+    assert st['state'] == 'error' and 'hours out of range' in st['error']

@@ -105,6 +105,7 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
           <label>Area column<select id="poolColumn"></select></label><div id="poolAreas" class="row"></div><button type="button" id="saveSetup">Save scheduling and pool setup</button>
         </details>
         <p id="status" class="muted"></p>
+        <p id="runProg" class="muted" hidden><b id="runElapsed"></b> <span id="runMsg"></span></p>
       </div>
       <div class="card" id="cmpCard" hidden><h3>Compare runs</h3><p class="muted" id="cmpNote"></p><div class="scroll"><table id="cmpTbl"></table></div></div>
       <div id="dash" hidden>
@@ -337,14 +338,21 @@ $('demoBtn').onclick=async()=>{const b=$('demoBtn');b.disabled=true;b.textConten
   catch(e){alert(e.message);}finally{b.disabled=false;b.textContent='Load example';}};
 $('demoClose').onclick=()=>{$('demoView').hidden=true;};
 $('form').addEventListener('submit',async e=>{
-  e.preventDefault();const btn=$('run');btn.disabled=true;status('Solving chronological windows… retaining each decision period and carrying plant and storage state.');
+  e.preventDefault();const btn=$('run');btn.disabled=true;status('Starting the run…');
   const marketPools=selectedPools();
   const body={lookahead:+$('lookahead').value,detail_hours:$('detail').value?+$('detail').value:null,terminal_policy:$('terminal').value,market_pools:marketPools,pool_area_column:$('poolColumn').value||null,case:S.model,year:+$('year').value,start:+$('start').value,end:+$('end').value,mode:$('mode').value,blocks:$('blocks').value||(+($('end').value)-+($('start').value)+1),unit_commitment:$('uc').checked,save:S.paths&&$('save').checked};
-  try{const j=await api('/api/run',body);S.last=j;
+  const prog=$('runProg');
+  try{await api('/api/run',body);prog.hidden=false;status('Solving chronological windows…');
+    let j;for(;;){const s=await api('/api/run_status');
+      $('runElapsed').textContent=s.elapsed_s.toFixed(0)+' s';$('runMsg').textContent=s.message?'· '+s.message:'';
+      if(s.state==='done'){j=s.result;break;}
+      if(s.state==='error')throw new Error('The run failed: '+s.error);
+      await new Promise(r=>setTimeout(r,1000));}
+    S.last=j;
     status(`${j.status} in ${j.seconds}s · ${j.mode} · ${j.year} · hours ${j.start}–${j.end}`+(j.saved_to?' · results saved to '+j.saved_to:''),'ok');
     if(j.saved_to) $('status').innerHTML+=' · <a href="/api/report?path='+encodeURIComponent(j.saved_to+'/report_'+j.year+'.html')+'" target="_blank">open report</a>';
     show(j);
-  }catch(err){status(err.message,'warn');}finally{btn.disabled=false;}
+  }catch(err){status(err.message,'warn');}finally{btn.disabled=false;prog.hidden=true;}
 });
 
 function tile(label,value){return '<div class="tile"><b>'+esc(label)+'</b><span>'+esc(value)+'</span></div>';}
