@@ -121,3 +121,21 @@ def test_run_prints_next_steps_with_real_folder(tmp_path, capsys):
     assert f"open-pcm export-results '{out}'" in text
     assert f"open-pcm compare '{out}' OTHER_OUTPUT_FOLDER" in text
     assert text.index('done') < text.index('Next steps:')
+
+def _bad_case(tmp_path):
+    case = tmp_path / 'bad'; workbook.new_case(case)
+    g = pd.read_csv(case / 'generators.csv'); g.loc[0, 'node'] = 99; g.to_csv(case / 'generators.csv', index=False)
+    return case
+
+def test_run_checks_before_solving(tmp_path, capsys):
+    case = _bad_case(tmp_path); out = tmp_path / 'out'
+    assert main(['run', str(case), str(out), '--hours', '0', '5']) == 1
+    text = capsys.readouterr().out
+    assert 'generators.csv' in text and 'Fix' in text
+    assert not out.exists()
+
+def test_run_skip_check_bypasses(tmp_path, capsys):
+    case = _bad_case(tmp_path)
+    try: main(['run', str(case), str(tmp_path / 'out'), '--hours', '0', '5', '--skip-check'])
+    except Exception: pass
+    assert 'Not solving' not in capsys.readouterr().out

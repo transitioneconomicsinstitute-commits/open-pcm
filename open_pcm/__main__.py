@@ -161,7 +161,14 @@ def run(argv):
     a.add_argument('--accept-gap', type=float,
                    help='keep a time-limited solve whose relative gap or objective error is at most this')
     a.add_argument('--no-report', action='store_true', help='skip summary_YEAR.json and report_YEAR.html')
-    A=a.parse_args(argv); C=Case(A.case); os.makedirs(A.out,exist_ok=True)
+    a.add_argument('--skip-check', action='store_true', help='do not run the open-pcm check validation before solving')
+    A=a.parse_args(argv); C=Case(A.case, validate=False)
+    if not A.skip_check:
+        from .validate import check_case, format_problems
+        problems=check_case(C)
+        if problems:
+            print(format_problems(problems)); print('Not solving: fix the problems above, or pass --skip-check.'); return 1
+    os.makedirs(A.out,exist_ok=True)
     if A.year is None: A.year=int(C.cfg['base_year'])
     initial_state=None
     if A.initial_state:
