@@ -7,7 +7,7 @@
     open-pcm to-xlsx CASE BOOK.xlsx        case folder -> workbook
     open-pcm from-xlsx BOOK.xlsx FOLDER    workbook -> case folder
     open-pcm export-results DIR [--out F.xlsx]   saved results -> one Excel workbook
-    open-pcm compare OUT_A OUT_B           side-by-side table of two finished runs
+    open-pcm compare OUT_A OUT_B           table of load, unserved energy, mean price, cost, curtailment, losses for two runs (B minus A)
     open-pcm sweep CASE --param P --values V...  rerun with fuel_price_scale, load_scale or renewable_scale; [--out DIR] keeps runs and sweep.csv
     open-pcm gui                           local web UI
     open-pcm version                       print the installed version (also --version)
@@ -49,7 +49,9 @@ def _command(cmd, argv):
         return gui_main(argv)
     a=argparse.ArgumentParser(prog=f'open-pcm {cmd}')
     if cmd=='compare':
-        a.add_argument('out_a'); a.add_argument('out_b'); A=a.parse_args(argv)
+        a.description='Print a table of load, unserved energy, mean price, production cost, curtailment and line losses for two finished runs. Differences are B minus A.'
+        a.add_argument('out_a', metavar='OUT_A', help='output folder of the first run (holds summary_YEAR.json)')
+        a.add_argument('out_b', metavar='OUT_B', help='output folder of the second run'); A=a.parse_args(argv)
         from .compare import compare
         try: c=compare(A.out_a, A.out_b)
         except FileNotFoundError as e: print(e, file=sys.stderr); return 2
