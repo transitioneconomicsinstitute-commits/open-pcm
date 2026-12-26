@@ -18,7 +18,7 @@ def export_results(results_dir, out=None):
     out = str(out) if out else os.path.join(d, 'results.xlsx')
     rows, notes = [], []
     if sums:
-        with open(os.path.join(d, sums[-1])) as f: s = json.load(f)
+        with open(os.path.join(d, sums[-1]), encoding='utf-8') as f: s = json.load(f)
         for k, v in s.items():
             rows.append((k, json.dumps(v) if isinstance(v, (dict, list)) else v))
     summary = pd.DataFrame(rows, columns=['figure', 'value'])

@@ -23,7 +23,7 @@ def run_case(path, year=None, out=None, hours=None):
     argv=[path, out, '--year', str(year)]
     if hours is not None: argv+=['--hours', str(hours[0]), str(hours[1])]
     with contextlib.redirect_stdout(io.StringIO()): run(argv)
-    with open(os.path.join(out, f'summary_{year}.json')) as f: data=json.load(f)
+    with open(os.path.join(out, f'summary_{year}.json'), encoding='utf-8') as f: data=json.load(f)
     return RunResult(data, out, os.path.join(out, f'report_{year}.html'), year)
 
 def demo(out=None):

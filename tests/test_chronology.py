@@ -202,11 +202,11 @@ def test_cli_window_and_checkpoint_roundtrip(tmp_path):
     c=one_bus(tmp_path,[1]*12);c.cfg['unit_commitment']=True
     c.generators=c.generators.assign(start_usd=100,min_up_h=5)
     c.generators.to_csv(c.path/'generators.csv',index=False)
-    (c.path/'case.json').write_text(json.dumps(c.cfg))
+    (c.path/'case.json').write_text(json.dumps(c.cfg), encoding='utf-8')
     first=tmp_path/'first';second=tmp_path/'second'
     base=[sys.executable,'-m','open_pcm',str(c.path)]
     subprocess.run(base+[str(first),'--year','2026','--hours','0','1','--blocks','1','--lookahead','2','--detail-hours','2'],check=True,capture_output=True)
     subprocess.run(base+[str(second),'--year','2026','--hours','2','3','--blocks','1','--initial-state',str(first/'meta.json')],check=True,capture_output=True)
     assert pd.read_csv(first/'generation_2026.csv').starts.sum()==1
     assert pd.read_csv(second/'generation_2026.csv').starts.sum()==0
-    assert json.loads((second/'meta.json').read_text())['final_state']['next_hour']==4
+    assert json.loads((second/'meta.json').read_text(encoding='utf-8'))['final_state']['next_hour']==4

@@ -27,7 +27,7 @@ class Case:
             if os.path.exists(p+'.gz'): return pd.read_csv(p+'.gz', comment=cm)  # large tables may be stored gzipped
             if req: raise FileNotFoundError(f'case is missing {f}')
             return None
-        cfg=json.load(open(os.path.join(path,'case.json'))) if os.path.exists(os.path.join(path,'case.json')) else {}
+        cfg=json.load(open(os.path.join(path,'case.json'), encoding='utf-8')) if os.path.exists(os.path.join(path,'case.json')) else {}
         s.cfg={**DEFAULTS,**cfg}
         s.nodes=r('nodes.csv'); s.generators=r('generators.csv'); s.branches=r('branches.csv')
         s.profiles=r('profiles.csv')

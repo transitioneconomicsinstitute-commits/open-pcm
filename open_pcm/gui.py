@@ -426,9 +426,9 @@ def new_case(name, mode, year):
     root.mkdir(parents=True, exist_ok=True)
     workbook.new_case(folder)
     cfg_path = folder / 'case.json'
-    cfg = json.loads(cfg_path.read_text())
+    cfg = json.loads(cfg_path.read_text(encoding='utf-8'))
     cfg.update(mode=mode, base_year=year, title=name)
-    cfg_path.write_text(json.dumps(cfg, indent=1) + '\n')
+    cfg_path.write_text(json.dumps(cfg, indent=1) + '\n', encoding='utf-8')
     problems = check_case(Case(str(folder), validate=False))
     return dict(path=str(folder), problems=problems)
 

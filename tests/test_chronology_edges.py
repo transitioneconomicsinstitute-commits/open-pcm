@@ -12,7 +12,7 @@ def make(tmp_path, gens, load, cfg=None, storage=None, **profiles):
     pd.DataFrame(gens).to_csv(tmp_path/'generators.csv',index=False)
     pd.DataFrame(columns=['from','to','MVA','x_pu','name']).to_csv(tmp_path/'branches.csv',index=False)
     pd.DataFrame(dict(load=load,**profiles)).to_csv(tmp_path/'profiles.csv',index=False)
-    (tmp_path/'case.json').write_text(json.dumps(dict(base_year=2026,**(cfg or {}))))
+    (tmp_path/'case.json').write_text(json.dumps(dict(base_year=2026,**(cfg or {}))), encoding='utf-8')
     if storage: pd.DataFrame(storage).to_csv(tmp_path/'storage.csv',index=False)
     return Case(str(tmp_path))
 
