@@ -350,3 +350,14 @@ def test_example_is_saved_with_runs(server, tmp_path, monkeypatch):
     assert st == 200 and '/synthetic_4node/' in j['saved_to'].replace('\\', '/')
     st, r = get_json(server + '/api/runs')
     assert any(x['path'] == j['saved_to'] for x in r['runs'])
+
+def test_run_refused_when_case_has_problems(server, tmp_path):
+    bad = tmp_path / 'broken'
+    shutil.copytree(SRC, bad)
+    nodes = pd.read_csv(bad / 'nodes.csv')
+    nodes.loc[0, 'load_profile'] = 'no_such_profile'
+    nodes.to_csv(bad / 'nodes.csv', index=False)
+    status, out = post(server + '/api/run', dict(case=str(bad), year=2024, start=0, end=5))
+    assert status == 400
+    assert out['problems'] and out['problem_rows']
+    assert gui.RUN['state'] != 'running'
