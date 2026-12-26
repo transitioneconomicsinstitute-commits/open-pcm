@@ -335,3 +335,8 @@ def test_compare_saved_runs(server, tmp_path, monkeypatch):
         with pytest.raises(urllib.error.HTTPError) as e:
             get(server + f'/api/compare_csv?a={q(a)}&b={q(bad)}')
         assert e.value.code == 400
+
+
+def test_start_page_has_compare_card(server):
+    page = get(server + '/')[2]
+    assert b'id="svCard"' in page and b'Save results ticked' in page
