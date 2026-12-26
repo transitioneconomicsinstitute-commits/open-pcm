@@ -412,7 +412,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def _json(self, status, obj):
-        self._send(status, json.dumps(obj, allow_nan=False, default=_jsonable), 'application/json; charset=utf-8')
+        self._send(status, json.dumps(_clean(obj), allow_nan=False, default=_jsonable), 'application/json; charset=utf-8')
 
     def _guard(self, fn):
         try:
@@ -481,6 +481,15 @@ class Handler(BaseHTTPRequestHandler):
         if path not in routes:
             self._json(404, dict(error='not found')); return
         self._guard(routes[path])
+
+def _clean(o):
+    """Recursively replace NaN and infinity (numpy, pandas or float) with None."""
+    if isinstance(o, dict): return {k: _clean(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)): return [_clean(v) for v in o]
+    if isinstance(o, np.ndarray): return _clean(o.tolist())
+    if isinstance(o, (float, np.floating)): return float(o) if math.isfinite(float(o)) else None
+    if o is pd.NaT or o is pd.NA: return None
+    return o
 
 def _jsonable(o):
     if isinstance(o, (np.integer,)): return int(o)
