@@ -85,3 +85,16 @@ def test_compare_cli(tmp_path, capsys):
     out = capsys.readouterr().out
     assert 'Load (MWh)' in out and 'Line losses' in out and '+' in out
     assert main(['compare', str(tmp_path / 'a'), str(tmp_path / 'nope')]) == 2
+
+def test_check_json_clean(tmp_path, capsys):
+    case = tmp_path / 'ok'; workbook.new_case(case)
+    assert main(['check', str(case), '--json']) == 0
+    assert json.loads(capsys.readouterr().out) == []
+
+def test_check_json_problem(tmp_path, capsys):
+    case = tmp_path / 'bad'; workbook.new_case(case)
+    g = pd.read_csv(case / 'generators.csv'); g.loc[0, 'node'] = 99; g.to_csv(case / 'generators.csv', index=False)
+    assert main(['check', str(case), '--json']) == 1
+    rows = json.loads(capsys.readouterr().out)
+    assert len(rows) == 1 and rows[0]['file'] == 'generators.csv' and 'not a node' in rows[0]['problem']
+    assert {'file', 'row', 'column', 'problem', 'fix'} <= set(rows[0])
